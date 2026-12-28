@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 03 (nhẹ) — VI: Cảnh chờ &amp; chuẩn bị trước khi bay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --hl: #fff4c8;
+  --hl-line: #e8c65a;
+  --code-bg: #111a26;
+  --code-fg: #e6edf5;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --jp-serif: "Noto Serif JP", "Hiragino Mincho", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --hl: #4a4216;
+    --hl-line: #a58b2e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 22px 80px;
+}
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.hero .badge-level {
+  display: inline-block;
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+h3 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+h4 { font-family: "Space Grotesk", sans-serif; font-size: 15px; margin: 18px 0 6px; }
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+.callout.tip { border-left-color: var(--purple); background: var(--purple-soft); }
+table.data { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.2px; background: var(--paper); }
+table.data th { text-align: left; background: var(--paper-2); border-bottom: 2px solid var(--line); padding: 8px 10px; font-size: 13px; letter-spacing: .01em; }
+table.data td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data td.hv { color: var(--purple, #5b4bbd); font-weight: 600; white-space: nowrap; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.badge.good { background: var(--green-soft); color: var(--green); }
+.badge.warn { background: var(--amber-soft); color: var(--amber); }
+.badge.soft { background: var(--accent-soft); color: var(--accent); }
+.badge.muted { background: var(--paper-2); color: var(--muted); }
+.badge.level { background: var(--purple-soft); color: var(--purple); }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+/* ===== Japanese-specific ===== */
+.jp { font-family: var(--jp); }
+.jp-serif { font-family: var(--jp-serif); }
+ruby { ruby-align: center; }
+rt {
+  font-family: var(--jp);
+  font-size: .55em;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+.kana { font-family: var(--jp); }
+/* Romaji: italic + muted + letter-spacing */
+.romaji {
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: .9em;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+.jp-sent {
+  font-family: var(--jp);
+  font-size: 1.12em;
+  line-height: 2.0;
+  margin: 4px 0;
+}
+/* New vocab highlight */
+.vocab-hl {
+  background: var(--hl);
+  border-bottom: 2px solid var(--hl-line);
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+/* ===== Lesson sentence block ===== */
+.line-block {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+.line-block .line-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.line-block .ja {
+  font-family: var(--jp);
+  font-size: 1.18em;
+  line-height: 2.05;
+  margin: 6px 0 2px;
+}
+.line-block .ro { margin: 2px 0; }
+.line-block .vi {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.seg-title {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin: 20px 0 6px;
+  color: var(--accent);
+}
+
+/* ===== Hiragana grid ===== */
+.kana-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+.kana-cell {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 10px 12px;
+  text-align: center;
+  transition: border-color .15s, transform .15s;
+}
+.kana-cell:hover { border-color: var(--accent); transform: translateY(-2px); }
+.kana-cell .glyph {
+  font-family: var(--jp);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.15;
+  display: block;
+}
+.kana-cell .ro {
+  display: block;
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: .08em;
+  margin-top: 4px;
+}
+.kana-cell .ex {
+  display: block;
+  font-family: var(--jp);
+  font-size: 13.5px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--line);
+}
+.kana-cell .ex small {
+  display: block;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* Grammar cards */
+.grammar-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  padding: 18px 20px;
+  margin: 14px 0;
+}
+.grammar-card .pattern {
+  font-family: var(--jp);
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+}
+.grammar-card .example {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0;
+}
+.grammar-card .example .ja {
+  font-family: var(--jp);
+  font-size: 1.08em;
+  line-height: 1.9;
+}
+.grammar-card .example .vi { font-size: 13.5px; color: var(--muted); }
+
+/* Question blocks */
+.question {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+.question .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.question .q-text { font-weight: 600; margin-bottom: 8px; }
+.question .q-text .jp-sent { font-weight: 500; }
+.choices { list-style: none; margin: 8px 0 0; padding: 0; }
+.choices li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.choices li .opt {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.choices li .jp { font-size: 1.02em; }
+.blank {
+  display: inline-block;
+  min-width: 90px;
+  border-bottom: 2px dashed var(--accent);
+  text-align: center;
+  font-family: var(--jp);
+  padding: 0 6px;
+}
+/* Answer reveal (details) */
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+details.answer .body ul { margin: 6px 0; }
+details.answer .body ul li { margin: 3px 0; }
+
+/* Prev / next navigation */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.pager a {
+  flex: 1 1 220px;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pager a .dir { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a .ttl { font-weight: 600; color: var(--accent); display: block; margin-top: 2px; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; flex: 1 1 100%; }
+
+/* ===== Audio play button ===== */
+.play-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:8px; border:none; border-radius:50%; background:var(--accent,#c94b3f); color:#fff; font-size:13px; cursor:pointer; vertical-align:middle; transition:transform .1s; }
+.play-btn:hover{transform:scale(1.15)}
+.play-btn.playing{background:#1f6a43}
+
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 26px; }
+  .card { padding: 20px 16px; }
+  .kana-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  .kana-cell .glyph { font-size: 36px; }
+  .choices li { flex-wrap: wrap; }
+}
+
+
+/* Grammar notes */
+.grammar-note {
+  margin: 8px 0 0 0;
+  padding: 10px 14px;
+  background: #fff8e1;
+  border-left: 3px solid #ffa726;
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.grammar-note strong {
+  color: #e65100;
+  font-weight: 600;
+}
+.grammar-note .pattern {
+  font-family: var(--jp);
+  font-size: 14px;
+  color: #bf360c;
+  margin: 2px 0;
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  .grammar-note {
+    background: #2a2520;
+    border-left-color: #ff9800;
+  }
+  .grammar-note strong { color: #ffb74d; }
+  .grammar-note .pattern { color: #ffcc80; }
+}
+
+/* Token row (exercise sắp xếp từ) */
+.tokrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 4px;
+}
+.tok {
+  display: inline-block;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-family: var(--jp);
+  font-size: 1.05em;
+  box-shadow: var(--shadow);
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<header class="hero">
+<div class="eyebrow">Japanese Vlog Lesson · Bài nhẹ (Light) · Câu 35–51 · Guam Travel Vlog</div>
+<span class="badge-level">📖 Đọc theo thứ tự: JA → romaji → Việt</span>
+<h1>VI — Cảnh chờ &amp; chuẩn bị trước khi bay</h1>
+<p class="lead">Đoạn ngắn từ vlog: ngắm trời mây lúc máy bay vừa cất cánh, chuẩn bị giấy tờ Guam (ETA + tờ khai hải quan), rồi "khó chịu" với màn hình giải trí và ổ cắm trên máy bay. Mỗi câu bấm <strong>▶</strong> để nghe audio thật từ video.</p>
+<div class="chips">
+<span class="chip">Câu <strong>35–51</strong> (17 câu)</span>
+<span class="chip">⏱ Thời lượng: <strong>01:15</strong> (từ 02:15 → 03:30 của video)</span>
+<span class="chip">🔊 Audio thật: s035–s051.mp3 (mỗi câu một nút ▶)</span>
+<span class="chip">Từ vựng: 10 · Bài tập: 5 · Đoán hiểu: 2</span>
+<span class="chip">💡 Đọc theo thứ tự: nhìn JA (có furigana) → đọc romaji → đối chiếu tiếng Việt</span>
+</div>
+</header>
+
+<!-- ============================================================
+     01 — MỤC TIÊU
+     ============================================================ -->
+<section class="card" id="s1">
+<h2><span class="num">01</span> 1. Mục tiêu bài học</h2>
+<ul class="checklist">
+<li>Đọc hiểu được <strong>17 câu ngắn</strong> (câu 35–51) về <strong>cảnh chờ trên máy bay</strong> và <strong>chuẩn bị trước chuyến bay</strong> — dạng JA có furigana → <em>romaji</em> → tiếng Việt, nghe được audio thật bằng nút ▶.</li>
+<li>Ghi nhớ <strong>10 từ vựng</strong> quanh chủ đề giấy tờ &amp; giải trí: <span class="jp">事前準備・無料・申請・税関申告書・用意・言語・映画・上映時間・コンセント・ダウンロード</span></li>
+<li>Nắm <strong>3 mẫu câu</strong> thường gặp: <span class="jp">〜ので</span> (nguyên nhân), <span class="jp">〜ても</span> (dù… vẫn), <span class="jp">〜ておく / 〜ほうがいい</span> (chuẩn bị trước / nên làm gì).</li>
+</ul>
+<div class="callout note"><div class="ct">Cách dùng file này</div><div class="cb">
+<p>File này là <strong>phiên bản nhẹ</strong> của bài 003 — chỉ 17 câu trong đoạn 01:15. Đọc theo thứ tự: mục 02 (từng câu, bấm ▶ nghe) → mục 03 (từ vựng) → mục 04 (bài tập, tự chấm bằng nút <em>Xem đáp án</em>) → mục 05 (đoán hiểu). Phiên bản đầy đủ vẫn ở <a href="lesson_003.html">lesson_003.html</a>.</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     02 — BÀI HỌC
+     ============================================================ -->
+<section class="card" id="s2">
+<h2><span class="num">02</span> 2. Bài học — Đọc 17 câu trong vlog</h2>
+<p class="small">Mỗi khối: <strong>dòng 1</strong> = chữ Nhật (kanji có furigana) · <strong>dòng 2</strong> = romaji (nghiêng) · <strong>dòng 3</strong> = dịch Việt. Từ mới được <span class="vocab-hl">highlight vàng</span>. Bấm <strong>▶</strong> để nghe audio thật của câu đó.</p>
+
+<div class="seg-title">A. Trời hôm nay nhiều mây (câu 35)</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 35</span>
+<p class="ja jp">今日は<ruby>曇<rt>くも</rt></ruby>りなので、<ruby>雲<rt>くも</rt></ruby>を<ruby>抜<rt>ぬ</rt></ruby>けた<ruby>後<rt>あと</rt></ruby>が<ruby>楽<rt>たの</rt></ruby>しみですね。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s035.mp3')">▶</button></p>
+<p class="ro romaji">Kyō wa kumori na node, kumo o nuketa ato ga tanoshimi desu ne.</p>
+<p class="vi">Hôm nay <span class="vocab-hl">trời nhiều mây</span>, nên mình mong cảnh sau khi <span class="vocab-hl">xuyên qua mây</span> lắm.</p>
+<div class="grammar-note"><span class="pattern">〜なので</span><strong>ので (node)</strong> = vì, bởi vì (lịch sự hơn から); <strong>〜なので</strong> = dạng nói thân mật thường dùng trong lời nói. <br><strong>Trợ từ:</strong> は (wa) = chủ đề (今日は = hôm nay); を (o) = tân ngữ (雲を = xuyên qua <em>mây</em>); が (ga) = chủ ngữ của phần tưởng tượng (後が楽しみ = mong chờ <em>cảnh sau đó</em>). <br><strong>Động từ:</strong> 抜けた (nuketa) = quá khứ thường của 抜ける (抜ける → 抜けた). <br><strong>Biểu cảm:</strong> 楽しみですね = mong chờ lắm nhỉ — ね mời người nghe đồng cảm. <br><span style="color:var(--purple,#5b4bbd);font-weight:600">今 — Hán Việt: Kim · 日 — Hán Việt: Nhật · 雲 — Hán Việt: Vân · 後 — Hán Việt: Hậu · 楽 — Hán Việt: Lạc · 抜 — Hán Việt: Bạt</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">曇 — Hán Việt: Đàm</span></div>
+</div>
+
+<div class="seg-title">B. Chuẩn bị giấy tờ cho Guam (câu 36–40)</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 36</span>
+<p class="ja jp">グアムの<ruby>事前準備<rt>じぜんじゅんび</rt></ruby>は、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s036.mp3')">▶</button></p>
+<p class="ro romaji">Guamu no jizenjunbi wa,</p>
+<p class="vi">Còn <span class="vocab-hl">việc chuẩn bị trước</span> cho Guam thì…</p>
+<div class="grammar-note"><span class="pattern">〜は（主題）</span><strong>は (wa)</strong> = trợ từ chủ đề — đặt "việc chuẩn bị cho Guam" làm chủ đề, các câu sau (37–40) sẽ nói tiếp nội dung. <br><strong>Trợ từ:</strong> の (no) = liên danh (グアムの事前準備 = việc chuẩn bị trước <em>của</em> Guam). <br>Câu này <strong>còn treo</strong> (chưa có vị ngữ) — nối tiếp thành một câu dài 36→40. <br><span style="color:var(--purple,#5b4bbd);font-weight:600">事 — Hán Việt: Sự · 前 — Hán Việt: Tiền · 準 — Hán Việt: Chuẩn · 備 — Hán Việt: Bị</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 37</span>
+<p class="ja jp">ESTAは<ruby>必要<rt>ひつよう</rt></ruby>ないなので、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s037.mp3')">▶</button></p>
+<p class="ro romaji">Esuta wa hitsuyō nai na node,</p>
+<p class="vi">không cần ESTA nên</p>
+<div class="grammar-note"><span class="pattern">〜なので</span><strong>なので (na node)</strong> = vì, nên (nguyên nhân, nói thân mật). <br><strong>Trợ từ:</strong> は (wa) = chủ đề, đối lập riêng ESTA với các thứ khác (riêng ESTA thì…). <br><strong>Phủ định:</strong> 必要ない (hitsuyō nai) = không cần — nói nhanh của 必要じゃない (na-adjective 必要だ → phủ định). <br>Lưu ý: trong audio có âm <em>nai</em> (romaji: hitsuyō <strong>nai na</strong> node) — bản chữ ghi 必要ないなので (な của なので được giữ nguyên). <br><span style="color:var(--purple,#5b4bbd);font-weight:600">必 — Hán Việt: Tất · 要 — Hán Việt: Yếu</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 38</span>
+<p class="ja jp"><ruby>無料<rt>むりょう</rt></ruby>で<ruby>申請<rt>しんせい</rt></ruby>できる<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s038.mp3')">▶</button></p>
+<p class="ro romaji">muryō de shinsei dekiru</p>
+<p class="vi">đăng ký <span class="vocab-hl">miễn phí</span> được</p>
+<div class="grammar-note"><span class="pattern">〜できる</span><strong>できる</strong> = có thể, làm được → 申請できる = đăng ký được. <br><strong>Trợ từ:</strong> で (de) = chỉ <em>phương tiện / điều kiện</em> ở đây: 無料で = bằng cách <em>miễn phí</em> (không phải "tại"). <br>Câu này là <strong>tiền ngữ</strong> cho "Guam-CNMI ETA" ở câu 39 (ETA mà đăng ký miễn phí được). <br><span style="color:var(--purple,#5b4bbd);font-weight:600">無 — Hán Việt: Vô · 料 — Hán Việt: Liệu · 申 — Hán Việt: Thân · 請 — Hán Việt: Thỉnh</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 39</span>
+<p class="ja jp">Guam-CNMI ETAと、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s039.mp3')">▶</button></p>
+<p class="ro romaji">Guam-CNMI Ītīē to,</p>
+<p class="vi">Guam-CNMI ETA, và</p>
+<div class="grammar-note"><span class="pattern">〜と（liệt kê）</span><strong>と (to)</strong> = và — trợ từ <em>liệt kê</em>, nối "Guam-CNMI ETA" với tờ khai hải quan ở câu 40. <br>Câu ngắn chỉ là một <strong>mảnh</strong> của câu dài 36→40; dấu phẩy sau と cho biết liệt kê còn tiếp.</div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 40</span>
+<p class="ja jp">あとはグアムデジタル<ruby>税関申告書<rt>ぜいかんしんこくしょ</rt></ruby>を<ruby>事前<rt>じぜん</rt></ruby>に<ruby>用意<rt>ようい</rt></ruby>しておきます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s040.mp3')">▶</button></p>
+<p class="ro romaji">Ato wa Guamu dejitaru zeikan shinkokusho o jizen ni yōi shite okimasu.</p>
+<p class="vi">còn <span class="vocab-hl">chuẩn bị sẵn</span> <span class="vocab-hl">tờ khai hải quan số</span> của Guam nữa.</p>
+<div class="grammar-note"><span class="pattern">〜ておく</span><strong>〜ておく</strong> = làm trước để đó, chuẩn bị sẵn → 用意しておきます = chuẩn bị sẵn (chuẩn bị trước cho việc dùng sau). <br><strong>Động từ:</strong> 用意して = te-form của 用意する (する → して); おきます = 〜ておく ở thể ます. <br><strong>Trợ từ:</strong> は (wa) = chủ đề (あとは = <em>còn</em> việc…); を (o) = tân ngữ (税関申告書を); に (ni) = chỉ <em>thời điểm</em> (事前に = từ trước). <br><span style="color:var(--purple,#5b4bbd);font-weight:600">税 — Hán Việt: Thuế · 関 — Hán Việt: Quan · 申 — Hán Việt: Thân · 告 — Hán Việt: Cáo · 書 — Hán Việt: Thư · 事 — Hán Việt: Sự · 前 — Hán Việt: Tiền · 用 — Hán Việt: Dụng · 意 — Hán Việt: Ý</span></div>
+</div>
+
+<div class="seg-title">C. Màn hình giải trí khó dùng (câu 41–44)</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 41</span>
+<p class="ja jp">このモニターが<ruby>少<rt>す</rt></ruby>し<ruby>使<rt>つか</rt></ruby>いづらくて、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s041.mp3')">▶</button></p>
+<p class="ro romaji">kono monitā ga sukoshi tsukaizurakute,</p>
+<p class="vi">Màn hình giải trí này hơi khó dùng,</p>
+<div class="grammar-note"><span class="pattern">〜づらい</span><strong>〜づらい</strong> = khó làm, khó dùng → 使いづらい = khó dùng. <br><strong>Động từ/adj:</strong> 使いづらくて = te-form của い-adjective 使いづらい (い → くて) để nối với câu sau (vai trò nguyên nhân). <br><strong>Trợ từ:</strong> が (ga) = chủ ngữ (このモニターが = chính <em>màn hình này</em> là thứ…); すこし = một chút.<br><span style="color:var(--purple,#5b4bbd);font-weight:600">使 — Hán Việt: Sử</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">少 — Hán Việt: Thiểu</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 42</span>
+<p class="ja jp"><ruby>何回<rt>なんかい</rt></ruby><ruby>違<rt>ちが</rt></ruby>う<ruby>言語<rt>げんご</rt></ruby>に<ruby>設定<rt>せってい</rt></ruby>しても、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s042.mp3')">▶</button></p>
+<p class="ro romaji">nankai chigau gengo ni settei shite mo,</p>
+<p class="vi">dù đã đổi <span class="vocab-hl">ngôn ngữ</span> bao nhiêu lần thì</p>
+<div class="grammar-note"><span class="pattern">〜ても</span><strong>ても (temo)</strong> = dù cho, cho dù — nhượng bộ: dù đã làm bao nhiêu lần đi nữa… vẫn thế. <br><strong>Động từ:</strong> 設定しても = te-form của 設定する (する → して) + も. <br><strong>Trợ từ:</strong> に (ni) = chỉ <em>đích</em> của 設定する (言語に = đặt <em>thành</em> ngôn ngữ khác); が (ga) = chủ ngữ (何回…言語に — 言語が được nói ẩn); も (mo) = cũng (gắn trong しても). <br><span style="color:var(--purple,#5b4bbd);font-weight:600">何 — Hán Việt: Hà · 回 — Hán Việt: Hồi · 違 — Hán Việt: Vi · 言 — Hán Việt: Ngôn · 語 — Hán Việt: Ngữ · 設 — Hán Việt: Thiết · 定 — Hán Việt: Định</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 43</span>
+<p class="ja jp"><ruby>中国語<rt>ちゅうごくご</rt></ruby>でしか<ruby>映画<rt>えいが</rt></ruby>が<ruby>流<rt>なが</rt></ruby>れなかったので、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s043.mp3')">▶</button></p>
+<p class="ro romaji">chūgokugo de shika eiga ga nagarenakatta node,</p>
+<p class="vi"><span class="vocab-hl">phim</span> vẫn chỉ phát bằng tiếng Trung, nên</p>
+<div class="grammar-note"><span class="pattern">〜でしか〜ない</span><strong>でしか〜ない</strong> = chỉ có… mà thôi, không có gì khác → 中国語でしか〜なかった = chỉ phát được tiếng Trung, không ngôn ngữ nào khác. <br><strong>Động từ:</strong> 流れなかった = quá khứ phủ định của 流れる (流れる → 流れなかった = không phát/phân phát được). <br><strong>Trợ từ:</strong> が (ga) = chủ ngữ (映画が = phim); でしか = で (phương tiện) + しか (phủ định restriction). <br><strong>〜ので</strong> = nguyên nhân, nối sang kết quả ở câu 44. <br><span style="color:var(--purple,#5b4bbd);font-weight:600">中 — Hán Việt: Trung · 国 — Hán Việt: Quốc · 語 — Hán Việt: Ngữ · 映 — Hán Việt: Ánh · 画 — Hán Việt: Họa · 流 — Hán Việt: Lưu</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 44</span>
+<p class="ja jp">フライトマップだけを見ていました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s044.mp3')">▶</button></p>
+<p class="ro romaji">Furaito mappu dake o mite imashita.</p>
+<p class="vi">mình chỉ xem bản đồ đường bay thôi.</p>
+<div class="grammar-note"><span class="pattern">〜ていました</span><strong>〜ていました</strong> = (lúc đó) đang làm… — ている ở quá khứ lịch sự, nhấn tiến trình kéo dài. <br><strong>Động từ:</strong> 見ていました = 見る → 見て + いました (te-form + いる → いました). <br><strong>Trợ từ:</strong> を (o) = tân ngữ (フライトマップを); だけ = chỉ, duy nhất (chỉ xem mỗi bản đồ đường bay).<br><span style="color:var(--purple,#5b4bbd);font-weight:600">見 — Hán Việt: Kiến</span></div>
+</div>
+
+<div class="seg-title">D. Giờ chiếu cố định &amp; không có ổ cắm (câu 45–51)</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 45</span>
+<p class="ja jp">あとですね、なんか、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s045.mp3')">▶</button></p>
+<p class="ro romaji">Ato desu ne, nanka,</p>
+<p class="vi">À còn nữa, hình như</p>
+<div class="grammar-note"><span class="pattern">〜ですね／なんか</span><strong>ですね</strong> = です + ね — nhấn mạnh và <em>mời người nghe đồng cảm</em> ("à, còn nữa nhé"). <br><strong>Từ đệm:</strong> なんか = hình như, kiểu như — từ ngập ngừng tự nhiên khi người nói đang nghĩ tiếp ý. <br><strong>〜あと</strong> = phần sau, ngoài ra — nối tiếp với các ý trước đó.</div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 46</span>
+<p class="ja jp"><ruby>映画<rt>えいが</rt></ruby>の<ruby>上映時間<rt>じょうえいじかん</rt></ruby>が<ruby>決<rt>き</rt></ruby>まっているみたいで、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s046.mp3')">▶</button></p>
+<p class="ro romaji">eiga no jōeijikan ga kimatte iru mitai de,</p>
+<p class="vi"><span class="vocab-hl">giờ chiếu phim</span> đã cố định rồi,</p>
+<div class="grammar-note"><span class="pattern">〜ている／〜みたいで</span><strong>〜ている</strong> = trạng thái đã hoàn thành còn duy trì → 決まっている = (giờ chiếu) <em>đã cố định</em> sẵn. <br><strong>〜みたいで</strong> = hình như… (nhận định) + て nối tiếp với câu sau. <br><strong>Trợ từ:</strong> が (ga) = chủ ngữ (上映時間が = giờ chiếu); の (no) = liên danh (映画の上映時間 = giờ chiếu <em>của</em> phim). <br><span style="color:var(--purple,#5b4bbd);font-weight:600">映 — Hán Việt: Ánh · 画 — Hán Việt: Họa · 上 — Hán Việt: Thượng · 時 — Hán Việt: Thời · 間 — Hán Việt: Gian · 決 — Hán Việt: Quyết</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 47</span>
+<p class="ja jp"><ruby>自分<rt>じぶん</rt></ruby>のタイミングで<ruby>見<rt>み</rt></ruby>ることができないんですね。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s047.mp3')">▶</button></p>
+<p class="ro romaji">jibun no timingu de miru koto ga dekinai n desu ne.</p>
+<p class="vi">nên không thể xem vào lúc mình muốn.</p>
+<div class="grammar-note"><span class="pattern">〜ことができる</span><strong>〜ことができる</strong> = có thể làm… (dạng trang trọng của 〜られる) → 見ることができない = <em>không thể</em> xem. <br><strong>Trợ từ:</strong> の (no) = liên danh (自分のタイミング = lúc <em>của mình</em>); で (de) = chỉ <em>thời điểm / phương thức</em> (タイミングで = vào lúc đó); が (ga) = chủ ngữ trong cấu trúc ことができる. <br><strong>〜んですね</strong> = giải thích + mời đồng cảm ("…đấy, bạn thấy không"). <br><span style="color:var(--purple,#5b4bbd);font-weight:600">自 — Hán Việt: Tự · 分 — Hán Việt: Phần · 見 — Hán Việt: Kiến</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 48</span>
+<p class="ja jp"><ruby>動画<rt>どうが</rt></ruby>をダウンロードするなど、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s048.mp3')">▶</button></p>
+<p class="ro romaji">Dōga o daunrōdo suru nado,</p>
+<p class="vi"><span class="vocab-hl">tải sẵn video</span> về</p>
+<div class="grammar-note"><span class="pattern">〜など</span><strong>〜など</strong> = ví dụ như…, chẳng hạn — nêu một ví dụ trong nhiều cách chuẩn bị. <br><strong>Trợ từ:</strong> を (o) = tân ngữ (動画を = <em>video</em> là thứ được tải). <br>Động từ ở thể nguyên: ダウンロードする (tải về) — câu này liệt kê ví dụ, lời khuyên đầy đủ nằm ở câu 49. <br><span style="color:var(--purple,#5b4bbd);font-weight:600">動 — Hán Việt: Động · 画 — Hán Việt: Họa</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 49</span>
+<p class="ja jp"><ruby>準備<rt>じゅんび</rt></ruby>しておく<ruby>方<rt>ほう</rt></ruby>がいいなと思います。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s049.mp3')">▶</button></p>
+<p class="ro romaji">junbi shite oku hō ga ii na to omoimasu.</p>
+<p class="vi"><span class="vocab-hl">chuẩn bị trước</span> thì tốt hơn — mình nghĩ vậy.</p>
+<div class="grammar-note"><span class="pattern">〜ておく／〜ほうがいい</span><strong>〜ておく</strong> = làm trước để đó → 準備しておく = chuẩn bị sẵn. <br><strong>〜ほうがいい</strong> = nên làm… hơn (khuyên bảo). <br><strong>〜と思います</strong> = mình nghĩ rằng… — làm lời khuyên thành ý kiến cá nhân; な là cảm thán nhẹ. <br><strong>Động từ:</strong> 準備して = te-form của 準備する (する → して). <br><span style="color:var(--purple,#5b4bbd);font-weight:600">準 — Hán Việt: Chuẩn · 備 — Hán Việt: Bị · 方 — Hán Việt: Phương</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">思 — Hán Việt: Tư</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 50</span>
+<p class="ja jp">ちなみにコンセントと、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s050.mp3')">▶</button></p>
+<p class="ro romaji">Chinamini konsento to,</p>
+<p class="vi">Nhân tiện, <span class="vocab-hl">ổ cắm điện</span></p>
+<div class="grammar-note"><span class="pattern">ちなみに</span><strong>ちなみに</strong> = nhân tiện — chuyển sang một chủ đề <em>phụ</em> liên quan (ổ cắm điện). <br><strong>Trợ từ:</strong> と (to) = và — liệt kê, nối "コンセント" với "USBポート" ở câu 51. <br>関連: ちなみに thường đi kèm dấu phẩy, mở cung chuyển ý.
+<span style="color:var(--purple,#5b4bbd);font-weight:600">関 — Hán Việt: Quan</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 51</span>
+<p class="ja jp">あとUSBポートもありませんでした。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s051.mp3')">▶</button></p>
+<p class="ro romaji">Ato yūesubī pōto mo arimasen deshita.</p>
+<p class="vi">với cả cổng USB cũng không có.</p>
+<div class="grammar-note"><span class="pattern">〜ありませんでした</span><strong>ありませんでした</strong> = quá khứ phủ định lịch sự của ある (ある → ありませんでした = <em>đã không có</em>). <br><strong>Trợ từ:</strong> も (mo) = cũng — cộng thêm vào điều đã nói ở câu 50 (ổ cắm không có, USB <em>cũng</em> không có); あと = thêm vào nữa, tiếp nối danh sách. <br>Cổng USB (USBポート) — từ vay của tiếng Anh "USB port".</div>
+</div>
+
+<div class="callout tip"><div class="ct">Đọc lại như thế nào?</div><div class="cb">
+<p>Bước 1: đọc <strong>romaji</strong> cho trôi chảy. Bước 2: nhìn <strong>JA</strong>, đọc theo furigana — không nhìn romaji. Bước 3: chỉ nhìn JA, tự đoán nghĩa rồi so với dòng Việt. Mỗi câu nghe ▶ 2–3 lần là nhớ.</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     03 — TỪ VỰNG
+     ============================================================ -->
+<section class="card" id="s3">
+<h2><span class="num">03</span> 3. Từ vựng — 10 từ</h2>
+<p class="small">Lấy từ chính 17 câu trên. Đọc kana thành tiếng, rồi đọc câu ví dụ trong cột cuối.</p>
+
+<table class="data">
+<thead>
+<tr><th style="width:15%">Kanji / Từ</th><th style="width:14%">Kana</th><th style="width:12%">Romaji</th><th style="width:17%">Hán Việt</th><th style="width:16%">Nghĩa (VI)</th><th style="width:26%">Trong câu vlog</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>事前準備</strong></td><td>じぜんじゅんび</td><td>jizenjunbi</td><td class="hv">Sự Tiền Chuẩn Bị</td><td>Chuẩn bị từ trước</td><td class="jp">グアムの事前準備は… — việc chuẩn bị trước cho Guam</td></tr>
+<tr><td><strong>無料</strong></td><td>むりょう</td><td>muryō</td><td class="hv">Vô Liệu</td><td>Miễn phí</td><td class="jp">無料で申請できる — đăng ký miễn phí được</td></tr>
+<tr><td><strong>申請</strong></td><td>しんせい</td><td>shinsei</td><td class="hv">Thân Thỉnh</td><td>Đăng ký, nộp đơn</td><td class="jp">無料で申請できるGuam-CNMI ETAと…</td></tr>
+<tr><td><strong>税関申告書</strong></td><td>ぜいかんしんこくしょ</td><td>zeikan shinkokusho</td><td class="hv">Thuế Quan Thân Cáo Thư</td><td>Tờ khai hải quan</td><td class="jp">グアムデジタル税関申告書を事前に用意…</td></tr>
+<tr><td><strong>用意</strong></td><td>ようい</td><td>yōi</td><td class="hv">Dụng Ý</td><td>Chuẩn bị, sắp sẵn</td><td class="jp">事前に用意しておきます — chuẩn bị trước</td></tr>
+<tr><td><strong>言語</strong></td><td>げんご</td><td>gengo</td><td class="hv">Ngôn Ngữ</td><td>Ngôn ngữ</td><td class="jp">何回違う言語に設定しても…</td></tr>
+<tr><td><strong>映画</strong></td><td>えいが</td><td>eiga</td><td class="hv">Ánh Họa</td><td>Bộ phim</td><td class="jp">中国語でしか映画が流れなかったので…</td></tr>
+<tr><td><strong>上映時間</strong></td><td>じょうえいじかん</td><td>jōeijikan</td><td class="hv">Thượng Ánh Thời Gian</td><td>Giờ chiếu phim</td><td class="jp">映画の上映時間が決まっているみたいで…</td></tr>
+<tr><td><strong>コンセント</strong></td><td>こんせんと</td><td>konsento</td><td class="hv">—</td><td>Ổ cắm điện</td><td class="jp">コンセントと、あとUSBポートもありませんでした。</td></tr>
+<tr><td><strong>ダウンロード</strong></td><td>ダウンロード</td><td>daunrōdo</td><td class="hv">—</td><td>Tải về (download)</td><td class="jp">動画をダウンロードするなど…</td></tr>
+</tbody>
+</table>
+<div class="grammar-note" style="margin-top:12px">
+<strong>Hán Việt (漢越) — đọc theo Hán ngữ, tra từng chữ để nhớ gốc Hán:</strong><br>
+<span class="jp">曇り</span> = Đà — <em>trời nhiều mây</em> · <span class="jp">雲</span> = Vân — <em>mây</em> · <span class="jp">抜</span> = Bạt — <em>thoát ra, xuyên qua (qua mây)</em> · <span class="jp">後</span> = Hậu — <em>sau, phần sau</em> · <span class="jp">楽</span> = Lạc — <em>vui, thú vị (mong chờ)</em> · <span class="jp">事前準備</span> = Sự Tiền Chuẩn Bị — <em>chuẩn bị từ trước</em><br>
+<span class="jp">必要</span> = Tất Yếu — <em>cần thiết</em> · <span class="jp">無料</span> = Vô Liệu — <em>miễn phí</em> · <span class="jp">申請</span> = Thân Thỉnh — <em>đăng ký, nộp đơn</em> · <span class="jp">税関申告書</span> = Thuế Quan Thân Cáo Thư — <em>tờ khai hải quan</em> · <span class="jp">事前</span> = Sự Tiền — <em>từ trước</em> · <span class="jp">用意</span> = Dụng Ý — <em>chuẩn bị, sắp sẵn</em><br>
+<span class="jp">何回</span> = Hà Hồi — <em>bao nhiêu lần</em> · <span class="jp">違</span> = Vi — <em>khác, sai (khác đi)</em> · <span class="jp">言語</span> = Ngôn Ngữ — <em>ngôn ngữ</em> · <span class="jp">設定</span> = Thiết Định — <em>cài đặt, thiết đặt</em> · <span class="jp">中国語</span> = Trung Quốc Ngữ — <em>tiếng Trung</em> · <span class="jp">映画</span> = Ánh Họa — <em>bộ phim</em><br>
+<span class="jp">流</span> = Lưu — <em>chạy, phát (phân phát phim)</em> · <span class="jp">上映時間</span> = Thượng Ánh Thời Gian — <em>giờ chiếu phim</em> · <span class="jp">決</span> = Quyết — <em>quyết định, cố định (đã định)</em> · <span class="jp">自分</span> = Tự Phần — <em>bản thân, mình</em> · <span class="jp">見</span> = Kiến — <em>xem, nhìn</em> · <span class="jp">動画</span> = Động Họa — <em>video</em><br>
+<span class="jp">準備</span> = Chuẩn Bị — <em>chuẩn bị</em> · <span class="jp">方</span> = Phương — <em>hướng, cách (〜ほうがいい: nên… hơn)</em>
+</div>
+</section>
+
+<!-- ============================================================
+     04 — BÀI TẬP
+     ============================================================ -->
+<section class="card" id="s4">
+<h2><span class="num">04</span> 4. Bài tập — 5 câu</h2>
+<p class="small">Làm hết rồi mới bấm <em>Xem đáp án</em>. Các dạng: điền kana, nối romaji, chọn nghĩa, sắp xếp từ.</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Câu 1</span> Điền kana: グアムの事〈 <span class="blank">&nbsp;</span> 〉準備は、ESTAは必要ないので…（事前準備 — chuẩn bị từ trước）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: ぜん → グアムの事<strong>ぜん</strong>準備は…</p>
+<p>Romaji: <span class="romaji">guamu no jizenjunbi wa…</span> — <span class="jp">事前準備</span> = じぜんじゅんび (事=じ · 前=ぜん · 準備=じゅんび). Chỗ trống điền âm đọc của chữ 前 → ぜん. Nghĩa VI: "Về việc chuẩn bị trước cho Guam thì không cần ESTA."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Câu 2</span> Điền kana: 無料で〈 <span class="blank">&nbsp;</span> 〉ができる Guam-CNMI ETAと…（申請 — đăng ký, nộp đơn）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: しんせい → 無料で<strong>しんせい</strong>ができる…</p>
+<p>Romaji: <span class="romaji">muryō de shinsei dekiru…</span> — <span class="jp">無料</span> = むりょう (miễn phí), <span class="jp">申請</span> = しんせい (đăng ký/nộp đơn). Nghĩa VI: "Đăng ký Guam-CNMI ETA miễn phí được…"</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Câu 3</span> Romaji nào khớp câu JA? <span class="romaji">jibun no timingu de miru koto ga dekinai n desu ne.</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">自分のタイミングで見ることができないんですね</span></li>
+<li><span class="opt">B.</span> <span class="jp">映画の上映時間が決まっているみたいで</span></li>
+<li><span class="opt">C.</span> <span class="jp">準備しておく方がいいなと思います</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="romaji">jibun no timingu</span> = 自分のタイミング (lúc mình muốn), <span class="romaji">miru koto ga dekinai</span> = 見ることができない (không thể xem — phủ định), <span class="romaji">n desu ne</span> = んですね (nhấn mạnh, mời đồng cảm). Nghĩa VI: "Nên không thể xem vào lúc mình muốn."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Câu 4</span> <span class="jp">無料（むりょう）</span> có nghĩa gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Có tính phí</li>
+<li><span class="opt">B.</span> Miễn phí</li>
+<li><span class="opt">C.</span> Rất đắt</li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p><span class="jp">無料</span> (むりょう) = miễn phí — Romaji: <span class="romaji">muryō</span>. Đối lập: <span class="jp">有料（ゆうりょう）</span> = có phí (<span class="romaji">yūryō</span>). Trong vlog: Guam-CNMI ETA <span class="jp">無料で申請できる</span> — đăng ký miễn phí.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Câu 5</span> Ghép thành câu JA đúng:</div>
+<div class="tokrow"><span class="tok">事前に</span><span class="tok">税関申告書を</span><span class="tok">用意しておきます</span></div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: 税関申告書を事前に用意しておきます</p>
+<p>Romaji: <span class="romaji">zeikan shinkokusho o jizen ni yōi shite okimasu.</span> — <span class="jp">〜を</span> = tân ngữ, <span class="jp">事前に</span> = từ trước, <span class="jp">〜ておく</span> = làm trước để đó (chuẩn bị sẵn). Nghĩa VI: "Chuẩn bị sẵn tờ khai hải quan từ trước."</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Chấm nhanh</div><div class="cb">
+<p>Điền kana /2 · Nối romaji /1 · Nghĩa /1 · Sắp xếp /1 → tổng /5. Sai ở điền kana → ôn lại âm <span class="kana">ぜ・しん・じゅん</span> trong mục 03.</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     05 — ĐOÁN HIỂU
+     ============================================================ -->
+<section class="card" id="s5">
+<h2><span class="num">05</span> 5. Đoán hiểu — 2 câu hỏi tiếng Việt</h2>
+<p class="small">Trả lời bằng tiếng Việt dựa trên 17 câu vừa đọc, rồi mở đáp án kiểm tra.</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Q1</span> Vì sao người nói cuối cùng chỉ xem bản đồ đường bay trên máy bay?</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Vì màn hình giải trí khó dùng: dù đã đổi ngôn ngữ bao nhiêu lần thì phim vẫn chỉ phát bằng tiếng Trung, nên chỉ còn xem bản đồ đường bay (フライトマップだけを見ていました).</p>
+<p>Câu gốc: <span class="jp">このモニターが少し使いづらくて、何回違う言語に設定しても、中国語でしか映画が流れなかったので、フライトマップだけを見ていました。</span></p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Q2</span> Trước khi bay, người nói đã chuẩn bị những gì cho việc nhập cảnh Guam? Vì sao?</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Chuẩn bị 2 thứ: (1) Guam-CNMI ETA — đăng ký miễn phí, vì không cần ESTA; (2) tờ khai hải quan số Guam (グアムデジタル税関申告書) — chuẩn bị sẵn từ trước.</p>
+<p>Câu gốc: <span class="jp">ESTAは必要ないなので、無料で申請できるGuam-CNMI ETAと、あとはグアムデジタル税関申告書を事前に用意しておきます。</span> — mẫu <span class="jp">〜ておく</span> = làm trước để đó.</p>
+</div></details>
+</div>
+</section>
+
+<!-- ============================================================
+     FOOTER — prev / next
+     ============================================================ -->
+<nav class="pager">
+<a class="prev" href="bai_02.html"><span class="dir">← Bài trước</span><span class="ttl">Bài 02 — Đến sân bay &amp; làm thủ tục</span></a>
+<a class="next" href="bai_04.html"><span class="dir">Bài tiếp theo →</span><span class="ttl">Bài 4 — Bữa ăn &amp; hạ cánh Guam (nhẹ)</span></a>
+<a class="home" href="index.html"><span class="dir">📚 Về trang tổng quan</span><span class="ttl">Danh sách bài — Guam Travel Vlog</span></a>
+</nav>
+
+<footer class="end">Japanese Vlog Lesson · Bài 03 / nhẹ — VI: Cảnh chờ &amp; chuẩn bị trước khi bay · Câu 35–51</footer>
+
+</div>
+<script>
+var _au=null;
+function playSeg(btn,id){
+  if(_au){_au.pause();document.querySelectorAll(".play-btn.playing").forEach(function(b){b.classList.remove("playing");b.textContent="▶";});}
+  if(btn.classList.contains("playing")){_au=null;return;}
+  _au=new Audio("audio/"+id);
+  _au.onended=function(){btn.classList.remove("playing");btn.textContent="▶";};
+  btn.classList.add("playing");btn.textContent="⏸";
+  _au.play();
+}
+</script>
+</body>
+</html>

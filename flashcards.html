@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcard từ vựng — Guam Travel Vlog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 860px; margin: 0 auto; padding: 28px 22px 60px; }
+
+/* ===== Hero ===== */
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 30px 32px 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+.hero .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 { font-size: 32px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; font-weight: 700; }
+.hero p.lead { margin: 0; font-size: 15.5px; opacity: .94; max-width: 640px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; align-items: center; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.mode-toggle { display: inline-flex; background: rgba(0,0,0,.18); border: 1px solid rgba(255,255,255,.28); border-radius: 999px; padding: 3px; gap: 3px; }
+.mode-btn {
+  border: 0; background: transparent; color: rgba(255,255,255,.85);
+  font: inherit; font-size: 13px; font-weight: 600;
+  padding: 4px 14px; border-radius: 999px; cursor: pointer;
+}
+.mode-btn.active { background: #fff; color: var(--accent-2); }
+.chip-btn {
+  background: rgba(255,255,255,.16);
+  border: 1px solid rgba(255,255,255,.28);
+  color: #fff;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font: inherit; font-size: 13px; font-weight: 600;
+  cursor: pointer;
+}
+.chip-btn:hover { background: rgba(255,255,255,.28); }
+
+/* ===== Progress ===== */
+.progress-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 20px;
+  margin-bottom: 22px;
+}
+.progress-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14.5px; }
+.progress-row strong { color: var(--green); font-size: 17px; }
+.progress-track { height: 8px; background: var(--paper-2); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin-top: 10px; }
+.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2f8f5f, var(--green)); border-radius: 999px; transition: width .35s ease; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.filter-btn {
+  font: inherit; font-size: 13.5px; font-weight: 600;
+  background: var(--paper-2); color: var(--muted);
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 5px 14px; cursor: pointer;
+}
+.filter-btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.filter-btn .cnt { font-family: var(--mono); font-size: 11.5px; opacity: .75; margin-left: 4px; }
+
+/* ===== Stage & flip card ===== */
+.stage { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 6px 0 4px; }
+.nav-arrow {
+  flex: 0 0 auto;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 20px; line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: background .15s ease, transform .15s ease;
+}
+.nav-arrow:hover { background: var(--accent-soft); transform: scale(1.06); }
+.nav-arrow:disabled { opacity: .35; cursor: default; transform: none; }
+.flip-scene { width: 360px; height: 224px; perspective: 1300px; flex: 0 0 auto; }
+.flip-card {
+  position: relative; width: 100%; height: 100%;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform .5s ease;
+  outline: none;
+}
+.flip-card.flipped { transform: rotateY(180deg); }
+.flip-card:focus-visible .face { box-shadow: 0 0 0 3px var(--accent); }
+.face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 18px 20px;
+  overflow: hidden;
+}
+.face.back { transform: rotateY(180deg); background: var(--paper-2); }
+.face .ja-big {
+  font-family: var(--jp);
+  font-size: clamp(26px, 7vw, 40px);
+  font-weight: 700;
+  line-height: 1.3;
+  word-break: break-word;
+}
+.face .kana-line { font-family: var(--jp); font-size: 16px; color: var(--muted); margin-top: 6px; }
+.face .romaji-line { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin-top: 3px; letter-spacing: .02em; }
+.face .vi-big { font-size: clamp(20px, 5vw, 27px); font-weight: 700; line-height: 1.4; word-break: break-word; }
+.face .hint-flip { position: absolute; bottom: 9px; left: 0; right: 0; font-size: 11.5px; color: var(--muted); opacity: .8; }
+.face .side-label {
+  position: absolute; top: 9px; left: 0; right: 0;
+  font-size: 11px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--accent);
+}
+.back-content { display: flex; flex-direction: column; gap: 8px; max-height: 100%; overflow-y: auto; padding-top: 12px; }
+.back-content .ex-ja {
+  font-family: var(--jp); font-size: 14.5px; line-height: 1.85;
+  background: var(--paper); border: 1px solid var(--line);
+  border-radius: 8px; padding: 7px 10px; word-break: break-word;
+}
+.back-content .ex-vi { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+.back-content .word-ref { font-family: var(--jp); font-size: 15px; font-weight: 700; color: var(--accent); }
+.back-content .word-ref .kana { font-weight: 400; font-size: 12.5px; color: var(--muted); margin-left: 6px; }
+
+/* ===== Answer buttons ===== */
+.answer-row { display: flex; gap: 14px; justify-content: center; margin-top: 20px; }
+.answer {
+  font: inherit; font-size: 15.5px; font-weight: 700;
+  border-radius: 12px; padding: 13px 26px; cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: transform .12s ease, filter .12s ease;
+}
+.answer:hover { transform: translateY(-1px); filter: brightness(1.05); }
+.answer:active { transform: translateY(0); }
+.answer.no { background: var(--red-soft); color: var(--red); border-color: var(--red); }
+.answer.yes { background: var(--green-soft); color: var(--green); border-color: var(--green); }
+.answer:disabled { opacity: .4; cursor: default; transform: none; }
+
+.kbd-hint { text-align: center; margin: 16px 0 0; font-size: 13px; color: var(--muted); }
+kbd {
+  font-family: var(--mono); font-size: 11.5px;
+  background: var(--paper); border: 1px solid var(--line);
+  border-bottom-width: 2px; border-radius: 5px;
+  padding: 1px 6px; margin: 0 2px; color: var(--ink);
+}
+
+/* ===== Summary ===== */
+.summary {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 36px 28px;
+  text-align: center;
+  margin-top: 8px;
+}
+.summary h2 { font-size: 26px; margin: 0 0 10px; }
+.summary p { font-size: 17px; margin: 0 0 6px; }
+.summary p .num { font-family: var(--mono); font-weight: 700; color: var(--accent); }
+.summary .sub { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+.summary-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.hidden { display: none !important; }
+
+footer.end { text-align: center; color: var(--muted); font-size: 13.5px; margin-top: 34px; }
+footer.end a { color: var(--accent); font-weight: 600; text-decoration: none; }
+footer.end a:hover { text-decoration: underline; }
+
+/* ===== Responsive ===== */
+@media (max-width: 560px) {
+  .page { padding: 18px 14px 48px; }
+  .hero { padding: 22px 20px 18px; border-radius: 14px; }
+  .hero h1 { font-size: 25px; }
+  .stage { gap: 8px; }
+  .flip-scene { width: min(360px, calc(100vw - 110px)); height: 224px; }
+  .nav-arrow { width: 40px; height: 40px; font-size: 17px; }
+  .answer { padding: 12px 16px; font-size: 14.5px; flex: 1; }
+  .answer-row { gap: 10px; }
+  .progress-card { padding: 14px 15px; }
+}
+@media (max-width: 380px) {
+  .flip-scene { width: calc(100vw - 96px); height: 216px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div class="eyebrow">Japanese Vlog · Guam Travel</div>
+    <h1>Flashcard từ vựng — Guam</h1>
+    <p class="lead">Nhìn mặt trước, tự đoán nghĩa rồi bấm thẻ (hoặc <kbd style="background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.4);color:#fff">Space</kbd>) để lật xem đáp án. Đánh dấu Đã nhớ / Chưa nhớ để lọc ôn tập.</p>
+    <div class="chips">
+      <span class="chip" id="chipCount">… thẻ</span>
+      <div class="mode-toggle" role="group" aria-label="Hướng lật">
+        <button type="button" class="mode-btn active" data-mode="ja2vi">JA → VI</button>
+        <button type="button" class="mode-btn" data-mode="vi2ja">VI → JA</button>
+      </div>
+      <button type="button" class="chip-btn" id="btnShuffle" title="Trộn thẻ (S)">🔀 Trộn</button>
+      <button type="button" class="chip-btn" id="btnReset" title="Đặt lại toàn bộ">↺ Đặt lại</button>
+    </div>
+  </header>
+
+  <section class="progress-card" id="progressCard">
+    <div class="progress-row">
+      <span>Đã nhớ <strong id="knownCount">0</strong> / <span id="totalCount">0</span></span>
+      <span id="posLabel" class="chip" style="background:var(--paper-2);color:var(--muted);border:1px solid var(--line)">1 / 1</span>
+    </div>
+    <div class="progress-track" role="progressbar" aria-label="Tiến độ ghi nhớ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Lọc thẻ">
+      <button type="button" class="filter-btn active" data-filter="all">Tất cả <span class="cnt" id="cntAll"></span></button>
+      <button type="button" class="filter-btn" data-filter="unknown">Chưa nhớ <span class="cnt" id="cntUnknown"></span></button>
+      <button type="button" class="filter-btn" data-filter="known">Đã nhớ <span class="cnt" id="cntKnown"></span></button>
+    </div>
+  </section>
+
+  <div id="studyArea">
+    <div class="stage">
+      <button type="button" class="nav-arrow" id="btnPrev" aria-label="Thẻ trước">←</button>
+      <div class="flip-scene">
+        <div class="flip-card" id="flipCard" role="button" tabindex="0" aria-label="Lật thẻ, bấm Space">
+          <div class="face front" id="faceFront"></div>
+          <div class="face back" id="faceBack"></div>
+        </div>
+      </div>
+      <button type="button" class="nav-arrow" id="btnNext" aria-label="Thẻ sau">→</button>
+    </div>
+
+    <div class="answer-row">
+      <button type="button" class="answer no" id="btnUnknown">❌ Chưa nhớ</button>
+      <button type="button" class="answer yes" id="btnKnown">✅ Đã nhớ</button>
+    </div>
+
+    <p class="kbd-hint"><kbd>Space</kbd> lật · <kbd>←</kbd><kbd>→</kbd> di chuyển · <kbd>1</kbd> chưa nhớ · <kbd>2</kbd> đã nhớ · <kbd>S</kbd> trộn</p>
+  </div>
+
+  <div class="summary hidden" id="summary" aria-live="polite">
+    <h2>🎉 Xong một lượt!</h2>
+    <p id="summaryText"></p>
+    <p class="sub" id="summarySub"></p>
+    <div class="summary-actions">
+      <button type="button" class="answer yes" id="btnRestartAll">↺ Ôn lại từ đầu</button>
+      <button type="button" class="answer no" id="btnReviewUnknown">🎯 Chỉ ôn từ chưa nhớ</button>
+    </div>
+  </div>
+
+  <footer class="end">
+    <a href="index.html">← Về trang chính — Guam Travel Vlog</a>
+  </footer>
+</div>
+
+<script>
+const CARDS=[{"ja":"成田空港","kana":"なりたくうこう","romaji":"narita kūkō","vi":"Sân bay Narita","ex":"成田空港までは成田エクスプレスで向かいます。","exVi":"Tôi đi tới sân bay Narita bằng tàu Narita Express."},{"ja":"空港","kana":"くうこう","romaji":"kūkō","vi":"Sân bay","ex":"いつも空港に行く時はスカイライナーとどちらでいくか迷っちゃうんですけど。","exVi":"Mỗi khi tới sân bay thì cứ phân vân không biết đi Skyliner hay nào."},{"ja":"成田エクスプレス","kana":"なりたえくすぷれす","romaji":"narita ekusupuresu","vi":"Tàu Narita Express","ex":"成田エクスプレスはチケレス割35%があったので、スカイライナーよりも安くてこっちを選びました。","exVi":"Narita Express có giảm giá vé 35%, rẻ hơn Skyliner nên tôi chọn bên này."},{"ja":"スカイライナー","kana":"すかいらいなー","romaji":"sukaīrainā","vi":"Tàu Skyliner","ex":"スカイライナーの方が特急の乗車時間が短いので、もっと乗りたいのに！！","exVi":"Skyliner đi đặc tốc nhanh hơn nên tôi lại càng muốn đi nó hơn nữa!!"},{"ja":"常夏","kana":"とこなつ","romaji":"tokonatsu","vi":"Mùa hè (nắng) quanh năm","ex":"常夏の島・グアムに初めて行きます。","exVi":"Tôi lần đầu tới hòn đảo mùa hè quanh năm — Guam."},{"ja":"島","kana":"しま","romaji":"shima","vi":"Hòn đảo","ex":"常夏の島・グアムに初めて行きます。","exVi":"Lần đầu tới hòn đảo Guam nắng quanh năm."},{"ja":"泊","kana":"ぱく","romaji":"paku","vi":"Số đêm (3泊 = 3 đêm)","ex":"3泊4日、どんな旅になるか行ってきま〜す！","exVi":"3 đêm 4 ngày, chuyến đi sẽ thế nào đây — tôi đi đây!"},{"ja":"日","kana":"にち","romaji":"nichi","vi":"Số ngày — 4日 = よっか (yokka)","ex":"3泊4日、どんな旅になるか行ってきま〜す！","exVi":"3 đêm 4 ngày — chuyến đi sẽ ra sao nhỉ!"},{"ja":"特急","kana":"とっきゅう","romaji":"tokkyū","vi":"Tàu đặc tốc","ex":"スカイライナーの方が特急の乗車時間が短いので…","exVi":"Skyliner có thời gian đi đặc tốc ngắn hơn nên…"},{"ja":"乗車","kana":"じょうしゃ","romaji":"jōsha","vi":"Việc lên tàu/xe","ex":"スカイライナーの方が特急の乗車時間が短いので…","exVi":"Thời gian ngồi tàu đặc tốc của Skyliner ngắn hơn…"},{"ja":"割","kana":"わり","romaji":"wari","vi":"Tỷ lệ giảm giá (割35% = giảm 35%)","ex":"チケレス割35%があったので…","exVi":"Vì có giảm giá vé tới 35%…"},{"ja":"安い","kana":"やすい","romaji":"yasui","vi":"Rẻ","ex":"基本的にはユナイテッド航空の方が安いので…","exVi":"Về cơ bản thì United Airlines rẻ hơn nên…"},{"ja":"速い","kana":"はやい","romaji":"hayai","vi":"Nhanh","ex":"速いのはメリットでしかないので難しいところです。","exVi":"Nhanh thì chỉ là điểm cộng thôi, đúng là lựa chọn khó."},{"ja":"到着","kana":"とうちゃく","romaji":"touchaku","vi":"Đến nơi","ex":"さあ、成田空港駅に到着しました。","exVi":"Và rồi, tôi đã tới ga sân bay Narita."},{"ja":"迷う","kana":"まよう","romaji":"mayō","vi":"Phân vân, do dự","ex":"スカイライナーとどちらでいくか迷っちゃうんですけど。","exVi":"Cứ phân vân không biết đi Skyliner hay cái nào."},{"ja":"国際線","kana":"こくさいせん","romaji":"kokusaisen","vi":"Chuyến bay quốc tế","ex":"久しぶりの国際線。","exVi":"Lâu rồi mới đi chuyến bay quốc tế."},{"ja":"不安","kana":"ふあん","romaji":"fuan","vi":"Lo lắng, bất an","ex":"不安なので3時間前には空港に着くように移動しています。","exVi":"Vì lo lắng nên tôi sắp xếp tới sân bay trước 3 tiếng."},{"ja":"チェックイン","kana":"ちぇっくいん","romaji":"chekkuin","vi":"Làm thủ tục (check-in)","ex":"チェックインと保安検査も無事に終えて、マクドナルドで時間を潰します。","exVi":"Xong check-in và soi an ninh an toàn, rồi giết thời gian ở McDonald's."},{"ja":"保安検査","kana":"ぼあんけんさ","romaji":"boan kensa","vi":"Soi an ninh","ex":"チェックインと保安検査も無事に終えて…","exVi":"Xong check-in và soi an ninh một cách suôn sẻ…"},{"ja":"ターミナル","kana":"たーみなる","romaji":"tāminaru","vi":"Nhà ga / nhà ga (terminal)","ex":"第1ターミナル南ウィングから出発です。","exVi":"Khởi hành từ Wing Nam của Terminal 1."},{"ja":"出発","kana":"しゅっぱつ","romaji":"shuppatsu","vi":"Khởi hành","ex":"さあ、出発です！！","exVi":"Nào, khởi hành thôi!!"},{"ja":"直行便","kana":"ちょっこうびん","romaji":"chokkōbin","vi":"Chuyến bay thẳng","ex":"グアムまでの直行便というと、JALかユナイテッド航空のどちらかかなと…","exVi":"Chuyến bay thẳng tới Guam thì là JAL hoặc United Airlines…"},{"ja":"セール","kana":"せーる","romaji":"sēru","vi":"Đợt khuyến mãi (sale)","ex":"JALはセールなどを狙って買うのが良いのかなと思います。","exVi":"Mình nghĩ JAL thì nên đợi khuyến mãi mà mua sẽ tốt hơn."},{"ja":"時間を潰す","kana":"じかんをつぶす","romaji":"jikan o tsubusu","vi":"Giết thời gian","ex":"マクドナルドで時間を潰します。","exVi":"Giết thời gian ở McDonald's."},{"ja":"座席","kana":"ざせき","romaji":"zaseki","vi":"Ghế ngồi","ex":"座席幅は若干狭めに感じました。","exVi":"Chiều rộng ghế ngồi hơi bị hẹp."},{"ja":"幅","kana":"はば","romaji":"haba","vi":"Chiều rộng","ex":"座席幅は若干狭めに感じました。","exVi":"Chiều rộng chỗ ngồi hơi hẹp một chút."},{"ja":"狭い","kana":"せまい","romaji":"semai","vi":"Chật, hẹp","ex":"座席幅は若干狭めに感じました。でも3時間半のフライトなので全く問題ありません。","exVi":"Ghế hơi hẹp. Nhưng chuyến bay chỉ 3 tiếng rưỡi nên hoàn toàn ổn."},{"ja":"フライト","kana":"ふらいと","romaji":"furaito","vi":"Chuyến bay (máy bay)","ex":"3時間半のフライトなので全く問題ありません。","exVi":"Bay có 3 tiếng rưỡi nên không có vấn đề gì."},{"ja":"曇り","kana":"くもり","romaji":"kumori","vi":"Trời nhiều mây, âm u","ex":"今日は曇りなので、雲を抜けた後が楽しみですね。","exVi":"Hôm nay trời nhiều mây, nên háo hức chờ lúc xuyên qua mây quá."},{"ja":"事前準備","kana":"じぜんじゅんび","romaji":"jizenjunbi","vi":"Chuẩn bị từ trước","ex":"グアムの事前準備は、ESTAは必要ないので…","exVi":"Về việc chuẩn bị trước cho Guam — không cần ESTA nên…"},{"ja":"申請","kana":"しんせい","romaji":"shinsei","vi":"Việc đăng ký, nộp đơn","ex":"無料で申請ができるGuam-CNMI ETAと…","exVi":"ETA Guam-CNMI có thể đăng ký miễn phí và…"},{"ja":"無料","kana":"むりょう","romaji":"muryō","vi":"Miễn phí","ex":"ESTAは必要ないので無料で申請ができるGuam-CNMI ETAと…","exVi":"Không cần ESTA nên có thể xin ETA Guam-CNMI miễn phí…"},{"ja":"税関申告書","kana":"ぜいかんしんこくしょ","romaji":"zeikan shinkokusho","vi":"Tờ khai hải quan","ex":"あとはグアムデジタル税関申告書を事前に用意しておきます。","exVi":"Rồi còn chuẩn bị sẵn tờ khai hải quan số của Guam nữa."},{"ja":"映画","kana":"えいが","romaji":"eiga","vi":"Bộ phim","ex":"中国語でしか映画が流れなかったので、フライトマップだけを見ていました。","exVi":"Chỉ phát phim tiếng Trung nên chỉ còn xem bản đồ chuyến bay."},{"ja":"言語","kana":"げんご","romaji":"gengo","vi":"Ngôn ngữ","ex":"何回違う言語に設定しても、中国語でしか映画が流れなかったので…","exVi":"Dù cài đặt ngôn ngữ khác bao nhiêu lần thì vẫn chỉ chiếu phim tiếng Trung…"},{"ja":"コンセント","kana":"こんせんと","romaji":"konsento","vi":"Ổ cắm điện","ex":"ちなみにコンセントとあとUSBポートもありませんでした。","exVi":"Nhân tiện, không có ổ cắm lẫn cổng USB nữa."},{"ja":"機内食","kana":"きないしょく","romaji":"kinaishoku","vi":"Bữa ăn trên máy bay","ex":"フライト時間が短いのですが機内食が出てきます。","exVi":"Chuyến bay ngắn nhưng vẫn có bữa ăn trên máy bay."},{"ja":"チキン","kana":"ちきん","romaji":"chikin","vi":"Thịt gà","ex":"今回はパスタorチキンと聞かれました。私はチキン。","exVi":"Lần này được hỏi mì Ý hay gà. Tôi chọn gà."},{"ja":"サラダ","kana":"さらだ","romaji":"sarada","vi":"Món salad","ex":"サラダは若干味が濃い（辛い）ですが美味しいです。","exVi":"Salad hơi đậm vị (cay) một chút nhưng ngon."},{"ja":"飲み物","kana":"のみもの","romaji":"nomimono","vi":"Đồ uống","ex":"レモネードやDr.pepperなど海外路線ならではの飲み物があります。","exVi":"Có lemonade, Dr.Pepper — những đồ uống riêng của đường bay quốc tế."},{"ja":"時差","kana":"じさ","romaji":"jisa","vi":"Chênh lệch múi giờ","ex":"時差は1時間で、日本の方が遅いです。","exVi":"Chênh lệch 1 tiếng, bên Nhật muộn hơn."},{"ja":"車窓","kana":"しゃそう","romaji":"shasō","vi":"Cửa sổ (chỗ ngắm cảnh)","ex":"私は鉄道旅で車窓が好きなので、飛行機ではその楽しみがないのが残念です。","exVi":"Tôi thích ngắm cảnh qua cửa sổ tàu hỏa nên trên máy bay không có niềm vui đó thật đáng tiếc."},{"ja":"大地","kana":"だいち","romaji":"daichi","vi":"Mặt đất, đất liền","ex":"グアムの大地が見えてきました。あっという間に到着です。","exVi":"Đã thấy mặt đất Guam. Một loáng là tới nơi."},{"ja":"緑","kana":"みどり","romaji":"midori","vi":"Màu xanh (lá cây)","ex":"このもりもりの濃い緑と赤っぽい土がよく見えます。","exVi":"Thấy rõ màu xanh đậm rậm rạp và đất đỏ hồng."},{"ja":"招待","kana":"しょうたい","romaji":"shōtai","vi":"Sự mời, tiếp đón","ex":"今回はロッテホテルグアムさんにご招待いただきました。","exVi":"Lần này tôi được khách sạn Lotte Guam mời."},{"ja":"階","kana":"かい","romaji":"kai","vi":"Tầng lầu (18階 = tầng 18)","ex":"タワーウィング18階、オーシャンフロントビューのお部屋です。","exVi":"Phòng view biển ở tầng 18, tháp Wing."},{"ja":"絶景","kana":"ぜっけい","romaji":"zekkei","vi":"Phong cảnh tuyệt đẹp","ex":"窓から見える絶景に大興奮です！","exVi":"Hào hứng lắm với tuyệt cảnh nhìn từ cửa sổ!"},{"ja":"洗面所","kana":"せんめんじょ","romaji":"senmenjo","vi":"Phòng rửa mặt","ex":"洗面所もとっても綺麗で、西洋風なのでバスタブとシャワーが別々にあります。","exVi":"Phòng rửa mặt cũng rất sạch đẹp; vì kiểu phương Tây nên bồn tắm và vòi sen tách riêng."},{"ja":"綺麗","kana":"きれい","romaji":"kirei","vi":"Đẹp, sạch sẽ","ex":"洗面所もとっても綺麗で…","exVi":"Phòng rửa mặt cũng đẹp lắm…"},{"ja":"西洋風","kana":"せいようふう","romaji":"seiyōfū","vi":"Phong cách phương Tây","ex":"西洋風なので、バスタブとシャワーが別々にあります。","exVi":"Vì là kiểu phương Tây nên bồn tắm và vòi sen tách biệt."},{"ja":"バスタブ","kana":"ばすたぶ","romaji":"basutabu","vi":"Bồn tắm","ex":"西洋風なので、バスタブとシャワーが別々にあります。","exVi":"Kiểu phương Tây nên bồn tắm và vòi sen riêng nhau."},{"ja":"シャワー","kana":"しゃわー","romaji":"shawā","vi":"Vòi sen","ex":"バスタブとシャワーが別々にあります。","exVi":"Bồn tắm và vòi sen tách riêng."},{"ja":"アメニティ","kana":"あめにてぃ","romaji":"ameniti","vi":"Đồ dùng tiện nghi","ex":"歯ブラシにシャンプーリンス、ボディソープなどアメニティも充実。","exVi":"Bàn chải, dầu xả, sữa tắm… đồ tiện nghi cũng đầy đủ."},{"ja":"ウェルカムドリンク","kana":"うぇるかむどりんく","romaji":"werukamu dorinku","vi":"Đồ uống chào mừng","ex":"ウェルカムドリンクでなんとワインとマカロンがありました！","exVi":"Đồ uống chào mừng mà có cả rượu vang và macaron!"},{"ja":"ジム","kana":"じむ","romaji":"jimu","vi":"Phòng tập gym","ex":"ホテル内には24時間使えるジムやランドリールームもあります。","exVi":"Trong khách sạn có gym dùng 24 giờ và phòng giặt nữa."},{"ja":"ラウンジ","kana":"らうんじ","romaji":"raunji","vi":"Sảnh (lounge)","ex":"ホテル内のラウンジでご飯を食べます。","exVi":"Ăn cơm ở lounge trong khách sạn."},{"ja":"夕焼け","kana":"ゆうやけ","romaji":"yūyake","vi":"Bầu trời hoàng hôn","ex":"こんなに綺麗な夕焼けを見ることができました！","exVi":"Được nhìn bầu trời hoàng hôn đẹp đến vậy!"},{"ja":"看板","kana":"かんばん","romaji":"kanban","vi":"Biển hiệu","ex":"日本語で書いてある看板も多いです。","exVi":"Nhiều biển hiệu viết bằng tiếng Nhật."},{"ja":"ビュッフェ","kana":"びゅっぷえ","romaji":"byuppe","vi":"Bữa tự chọn (buffet)","ex":"まずは朝のビュッフェから。朝からたくさんの種類があって迷います。","exVi":"Bắt đầu từ bữa sáng buffet. Sáng đã nhiều loại rồi, chọn không xuể."},{"ja":"水着","kana":"みずぎ","romaji":"mizugi","vi":"Đồ bơi","ex":"ではさっそく水着に着替えて…インフィニティプールです！！","exVi":"Vậy đổi ngay đồ bơi nào… Đây là hồ bơi vô cực!!"},{"ja":"インフィニティプール","kana":"いんふにてぃぷーる","romaji":"infiniti pūru","vi":"Hồ bơi vô cực","ex":"インフィニティプールです！！すっごく綺麗ですよね。","exVi":"Đây là hồ bơi vô cực!! Đẹp lắm đúng không."},{"ja":"泳ぐ","kana":"およぐ","romaji":"oyogu","vi":"Bơi","ex":"海を見ながら泳げるのが本当に最高でした。","exVi":"Được bơi trong khi ngắm biển thật sự tuyệt nhất."},{"ja":"レンタル","kana":"れんたる","romaji":"rentaru","vi":"Cho thuê / đi thuê","ex":"海にはレンタル屋さんもあります。ホテル宿泊者は10%オフで利用できるそうです。","exVi":"Biển cũng có quán cho thuê. Khách lưu trú được giảm 10%."},{"ja":"緊張","kana":"きんちょう","romaji":"kinchō","vi":"Bị hồi hộp, lo lắng","ex":"監視員さんのいない海で泳ぐのはなんだか緊張しちゃいました。","exVi":"Bơi ở biển không có người canh gác thấy hồi hộp sao sao ấy."},{"ja":"赤い","kana":"あかい","romaji":"akai","vi":"Màu đỏ","ex":"「赤いシャトルバス」の公式サイトから券を購入して、運転手さんに見せるだけです。","exVi":"Mua vé từ web chính thức \"xe buýt đỏ\", rồi đưa cho tài xế xem là xong."},{"ja":"盛りだくさん","kana":"もりだくさん","romaji":"moridakusan","vi":"Đầy đủ, phong phú","ex":"盛りだくさんの海の幸とお肉。空の変化を楽しみながらの食事はいつも以上に美味しく感じます。","exVi":"Hải sản và thịt đầy ắp. Ăn trong khi ngắm mây đổi trời còn ngon hơn thường ngày."},{"ja":"ショッピングセンター","kana":"しょっぴんぐせんたー","romaji":"shoppingu sentā","vi":"Trung tâm thương mại","ex":"大型ショッピングセンターのマイクロネシアモールに来ました。","exVi":"Đã tới trung tâm thương mại lớn Micronesia Mall."},{"ja":"注文","kana":"ちゅうもん","romaji":"chūmon","vi":"Việc đặt món","ex":"注文がめちゃくちゃ緊張したんですけど、カタコトの英語でも理解してくれました。","exVi":"Đặt món hồi hộp lắm, nhưng nói bập bẹ tiếng Anh họ vẫn hiểu."},{"ja":"名前","kana":"なまえ","romaji":"namae","vi":"Tên","ex":"受け取り時に名前を呼んでくださるのですが…","exVi":"Lúc nhận đồ họ gọi tên mình cơ mà…"},{"ja":"ウィンドウショッピング","kana":"うぃんどうしょっぴんぐ","romaji":"windō shoppingu","vi":"Ngắm đồ qua cửa sổ (window shopping)","ex":"ウィンドウショッピングを楽しんで、トロリーバスで帰ります。","exVi":"Thỏa thích ngắm đồ rồi về bằng trolley bus."},{"ja":"運転手","kana":"うんてんしゅ","romaji":"untenshu","vi":"Tài xế","ex":"乗り方は簡単で、公式サイトから券を購入して運転手さんに見せるだけです。","exVi":"Cách đi rất dễ: mua vé trên web rồi đưa tài xế xem là xong."},{"ja":"公式サイト","kana":"こうしきさいと","romaji":"kōshiki saito","vi":"Trang web chính thức","ex":"「赤いシャトルバス」の公式サイトから券を購入して…","exVi":"Mua vé từ trang web chính thức \"xe buýt đỏ\"…"},{"ja":"シャトルバス","kana":"しゃとるばす","romaji":"shatoru basu","vi":"Xe buýt shuttle","ex":"「赤いシャトルバス」の公式サイトから券を購入して…","exVi":"Mua vé cho \"xe buýt shuttle đỏ\" từ trang web chính thức…"},{"ja":"虹","kana":"にじ","romaji":"niji","vi":"Cầu vồng","ex":"こんなに綺麗に半円を描いている虹は初めてみました。","exVi":"Lần đầu thấy cầu vồng vẽ hình bán nguyệt đẹp như vậy."},{"ja":"散歩","kana":"さんぽ","romaji":"sanpo","vi":"Đi dạo","ex":"ホテル前のビーチを散歩。今は6時なんですけど、朝から泳いでるおじいさんもいました。","exVi":"Đi dạo bãi biển trước khách sạn. Mới 6 giờ sáng mà đã có ông cụ bơi rồi."},{"ja":"観光","kana":"かんこう","romaji":"kankō","vi":"Tham quan, du lịch","ex":"今日は1日観光に出かけます。","exVi":"Hôm nay đi tham quan cả ngày."},{"ja":"目的地","kana":"もくてきち","romaji":"mokutekichi","vi":"Điểm đến","ex":"目的地まで40分歩くことにしました。","exVi":"Quyết định đi bộ 40 phút tới điểm đến."},{"ja":"バス停","kana":"ばすてい","romaji":"basutei","vi":"Trạm xe buýt","ex":"バス停で困っている人がいた時、運転手さんが真っ先に日本語で話しかけているのを見ると…","exVi":"Khi thấy người ở trạm xe buýt gặp khó, tài xế liền nói tiếng Nhật trước nhất…"},{"ja":"アウトレット","kana":"あうとれっと","romaji":"autoreto","vi":"Khu outlet (mua sắm)","ex":"グアムプレミアアウトレットまで行きます。","exVi":"Đi tới Guam Premium Outlet."},{"ja":"配車","kana":"はいしゃ","romaji":"haisha","vi":"Việc gọi xe (qua app)","ex":"ここから配車アプリ「STROLL」を使います。Uberみたいな感じです。","exVi":"Từ đây dùng app gọi xe STROLL. Giống kiểu Uber vậy."},{"ja":"観光地","kana":"かんこうち","romaji":"kankōchi","vi":"Điểm du lịch","ex":"グアムといえば日本人に人気の観光地というイメージでしたが…","exVi":"Về Guam thì mình vẫn có ấn tượng là điểm du lịch nổi tiếng với người Nhật…"},{"ja":"要塞","kana":"ようさい","romaji":"yōsai","vi":"Pháo đài","ex":"ここはサンタ・アグエダ砦。スペイン統治時代の要塞跡です。","exVi":"Đây là pháo đài Santa Agueda — di tích pháo đài thời Tây Ban Nha trị vì."},{"ja":"遺跡","kana":"いせき","romaji":"iseki","vi":"Di tích cổ","ex":"こちらの積み木みたいな石像は『ラッテ・ストーン』。古代チャモロ人によって作られた遺跡ですが…","exVi":"Tượng đá xếp chồng như khối gỗ này là \"Latte Stone\" — di tích do người Chamorro cổ tạo ra…"},{"ja":"大聖堂","kana":"だいせいどう","romaji":"daiseidō","vi":"Nhà thờ lớn","ex":"そこからまた歩いてハガニア大聖堂へ。","exVi":"Từ đó lại đi bộ tới nhà thờ lớn Hagatna."},{"ja":"教会","kana":"きょうかい","romaji":"kyōkai","vi":"Nhà thờ","ex":"グアムで初めてのカトリック教会として建てられた一番大きな教会。","exVi":"Nhà thờ lớn nhất, được xây như nhà thờ Công giáo đầu tiên của Guam."},{"ja":"寄付","kana":"きふ","romaji":"kifu","vi":"Tiền quyên góp","ex":"注意事項：帽子を脱いで、ビジターの方は$2の寄付をする。","exVi":"Lưu ý: cởi nón ra, khách tham quan quyên góp 2 USD."},{"ja":"お寿司","kana":"おすし","romaji":"osushi","vi":"Món sushi","ex":"いろんなアレンジのお寿司や、山盛りのカニ。野菜もお肉もお魚も！たくさん揃っていてパレード状態。","exVi":"Nhiều sushi biến tấu, cua đầy đĩa. Rau, thịt, cá đủ cả — như một cuộc diễu hành đồ ăn!"},{"ja":"夜景","kana":"やけい","romaji":"yakei","vi":"Phong cảnh đêm","ex":"夜景を見ながらのプールで旅の締めくくり。","exVi":"Khép lại chuyến đi bằng hồ bơi trong khi ngắm phong cảnh đêm."},{"ja":"座席幅","kana":"ざせきはば","romaji":"zaseki haba","vi":"Chiều rộng ghế ngồi"},{"ja":"潰す","kana":"つぶす","romaji":"tsubusu","vi":"Giết (thời gian), nghiền nát"},{"ja":"用意","kana":"ようい","romaji":"yōi","vi":"Chuẩn bị, sắp sẵn","ex":"事前に用意しておきます"},{"ja":"上映時間","kana":"じょうえいじかん","romaji":"jōeijikan","vi":"Giờ chiếu phim","ex":"映画の上映時間が決まっているみたいで…"},{"ja":"ダウンロード","kana":"ダウンロード","romaji":"daunrōdo","vi":"Tải về (download)","ex":"動画をダウンロードするなど…"},{"ja":"独特","kana":"どくとく","romaji":"dokutoku","vi":"Đặc biệt, riêng biệt (không giống ai)"},{"ja":"路線","kana":"ろせん","romaji":"rosen","vi":"Tuyến (bay)"},{"ja":"残念","kana":"ざんねん","romaji":"zannen","vi":"Đáng tiếc"},{"ja":"建物","kana":"たてもの","romaji":"tatemono","vi":"tòa nhà, nhà cửa","ex":"建物よりも木々のほうが"},{"ja":"景色","kana":"けしき","romaji":"keshiki","vi":"phong cảnh, cảnh quan","ex":"整えられた景色という感じが"},{"ja":"木々","kana":"きぎ","romaji":"kigi","vi":"cây cối (nhiều cây)","ex":"木々のほうが目立っていて"},{"ja":"目立つ","kana":"めだつ","romaji":"medatsu","vi":"nổi bật, dễ thấy","ex":"木々のほうが目立っていて"},{"ja":"鮮やかさ","kana":"あざやかさ","romaji":"azayakasa","vi":"độ rực rỡ, tươi sáng (của màu)","ex":"色の鮮やかさからも"},{"ja":"鉄道","kana":"てつどう","romaji":"tetsudō","vi":"đường sắt, tàu hỏa","ex":"ここに鉄道が走っていれば"},{"ja":"手続き","kana":"てつづき","romaji":"tetsuzuki","vi":"thủ tục (hành chính)","ex":"出国手続きを終えるまでに"},{"ja":"部屋","kana":"へや","romaji":"heya","vi":"phòng"},{"ja":"天井","kana":"てんじょう","romaji":"tenjō","vi":"trần nhà"},{"ja":"充実","kana":"じゅうじつ","romaji":"jūjitsu","vi":"đầy đủ, phong phú"},{"ja":"慣れる","kana":"なれる","romaji":"nareru","vi":"quen dần"},{"ja":"手洗い","kana":"てあらい","romaji":"tearai","vi":"nhà vệ sinh"},{"ja":"冷蔵庫","kana":"れいぞうこ","romaji":"reizōko","vi":"tủ lạnh"},{"ja":"ランドリールーム","kana":"らんどりーるーむ","romaji":"randorī rūmu","vi":"phòng giặt"},{"ja":"キッズルーム","kana":"きっずるーむ","romaji":"kizzu rūmu","vi":"phòng trẻ em"},{"ja":"家族連れ","kana":"かぞくづれ","romaji":"kazoku-zure","vi":"gia đình có con nhỏ"},{"ja":"飲み放題","kana":"のみほうだい","romaji":"nomihōdai","vi":"uống thỏa thích (miễn phí)"},{"ja":"営業","kana":"えいぎょう","romaji":"eigyō","vi":"việc kinh doanh, mở cửa buôn bán","ex":"営業しているのか"},{"ja":"信号","kana":"しんごう","romaji":"shingō","vi":"đèn giao thông","ex":"信号変わらないですよね"},{"ja":"施設","kana":"しせつ","romaji":"shisetsu","vi":"cơ sở, tiện ích","ex":"ご飯屋さんも入っている施設"},{"ja":"遊園地","kana":"ゆうえんち","romaji":"yūenchi","vi":"công viên vui chơi","ex":"タガダ遊園地"},{"ja":"予定","kana":"よてい","romaji":"yotei","vi":"dự định, kế hoạch","ex":"プールに入る予定なので"},{"ja":"社員旅行","kana":"しゃいんりょこう","romaji":"shain ryokō","vi":"chuyến đi của công ty","ex":"多分社員旅行なんですかね？"},{"ja":"ギラギラ","kana":"ぎらぎら","romaji":"giragira","vi":"lấp lánh, chói lóa (âm thanh/ánh sáng)","ex":"このギラギラ感がやっぱり"},{"ja":"目覚め","kana":"めざめ","romaji":"mezame","vi":"Sự tỉnh giấc, thức dậy"},{"ja":"種類","kana":"しゅるい","romaji":"shurui","vi":"Loại, chủng loại (món ăn)"},{"ja":"迷います","kana":"まよいます","romaji":"mayoimasu","vi":"Phân vân, do dự (không biết chọn gì)"},{"ja":"着替えて","kana":"きがえて","romaji":"kigaete","vi":"Thay (quần áo)"},{"ja":"気持ちいい","kana":"きもちいい","romaji":"kimochi ii","vi":"Dễ chịu, sướng, thích thú"},{"ja":"監視員","kana":"かんしいん","romaji":"kanshīn","vi":"Nhân viên cứu hộ (ở bể/biển)"},{"ja":"最高","kana":"さいこう","romaji":"saikō","vi":"Tuyệt vời, đỉnh nhất"},{"ja":"暑い","kana":"あつい","romaji":"atsui","vi":"nóng (thời tiết)"},{"ja":"買いすぎ","kana":"かいすぎ","romaji":"kaisugi","vi":"mua quá nhiều (買う＋すぎ)"},{"ja":"レンタル屋","kana":"れんたるや","romaji":"rentaru-ya","vi":"quán cho thuê đồ"},{"ja":"宿泊者","kana":"しゅくはくしゃ","romaji":"shukuhakusha","vi":"khách lưu trú (khách ở hotel)"},{"ja":"利用","kana":"りよう","romaji":"riyou","vi":"sử dụng, dùng (dịch vụ)"},{"ja":"感覚","kana":"かんかく","romaji":"kankaku","vi":"cảm giác"},{"ja":"魚","kana":"さかな","romaji":"sakana","vi":"cá"},{"ja":"休憩","kana":"きゅうけい","romaji":"kyūkei","vi":"nghỉ ngơi"},{"ja":"地元","kana":"じもと","romaji":"jimoto","vi":"địa phương"},{"ja":"容器","kana":"ようき","romaji":"yōki","vi":"Hộp, khối đựng"},{"ja":"ご当地","kana":"ごとうち","romaji":"gotōchi","vi":"Đặc sản địa phương"},{"ja":"ささみ","kana":"ささみ","romaji":"sasami","vi":"Ức/philê gà nạc"},{"ja":"カタコト","kana":"かたこと","romaji":"katakoto","vi":"Bập bẹ (nói tiếng nước ngoài)"},{"ja":"受け取り","kana":"うけとり","romaji":"uketori","vi":"Việc nhận đồ"},{"ja":"トロリーバス","kana":"とろりーばす","romaji":"tororī basu","vi":"Xe buýt trolley (xe buýt có dây điện)"},{"ja":"電車","kana":"でんしゃ","romaji":"densha","vi":"Tàu điện"},{"ja":"吊り革","kana":"つりかわ","romaji":"tsurikawa","vi":"Tay nắm treo (trên xe/tàu)"},{"ja":"券","kana":"けん","romaji":"ken","vi":"Vé"},{"ja":"携帯","kana":"けいたい","romaji":"keitai","vi":"Điện thoại di động"},{"ja":"椅子","kana":"いす","romaji":"isu","vi":"Ghế"},{"ja":"サンセット","kana":"さんせっと","romaji":"sansetto","vi":"Hoàng hôn (sunset)"},{"ja":"海の幸","kana":"うみのさち","romaji":"umi no sachi","vi":"Hải sản (\"may mắn của biển\")"},{"ja":"以上","kana":"いじょう","romaji":"ijō","vi":"Trở lên, hơn (mức bình thường)"},{"ja":"雨上がり","kana":"あめあがり","romaji":"ameagari","vi":"Sau khi mưa tạnh"},{"ja":"ダウンタウン","kana":"だうんたうん","romaji":"dauntaun","vi":"Khu trung tâm (downtown)"},{"ja":"警察署","kana":"けいさつしょ","romaji":"keisatsusho","vi":"Đồn/ty cảnh sát"},{"ja":"アサイー","kana":"あさいー","romaji":"asaī","vi":"Acai (trái cây/đồ bowl)"},{"ja":"円安","kana":"えんやす","romaji":"en-yasu","vi":"Đồng yen yếu"},{"ja":"廃止","kana":"はいし","romaji":"haishi","vi":"Hủy bỏ, bãi bỏ"},{"ja":"レンタカー","kana":"れんたかー","romaji":"rentakā","vi":"Xe thuê (rent-a-car)"},{"ja":"砦","kana":"とりで","romaji":"toride","vi":"pháo đài","ex":"サンタ・アグエダ砦"},{"ja":"要塞跡","kana":"ようさいあと","romaji":"yōsai ato","vi":"di tích pháo đài","ex":"要塞跡です"},{"ja":"大砲","kana":"たいほう","romaji":"taihō","vi":"đại bác","ex":"レプリカの大砲"},{"ja":"往復","kana":"おうふく","romaji":"ōfuku","vi":"khứ hồi, hai chiều","ex":"10分の道を往復6000円"},{"ja":"出費","kana":"しゅっぴ","romaji":"shuppi","vi":"khoản chi tiêu","ex":"結構大きな出費になりました"},{"ja":"円高","kana":"えんだか","romaji":"endaka","vi":"đồng yên mạnh (tỷ giá cao)","ex":"円高だったら…"},{"ja":"チャモロ","kana":"ちゃもろ","romaji":"chamoro","vi":"người Chamoro (dân bản địa Guam)","ex":"古代チャモロ人"},{"ja":"夕飯","kana":"ゆうはん","romaji":"yūhan","vi":"bữa tối"},{"ja":"戯れる","kana":"たわむれる","romaji":"tawamureru","vi":"chơi đùa, nô đùa"},{"ja":"山盛り","kana":"やまもり","romaji":"yamamori","vi":"đầy ắp (đĩa chất cao như núi)"},{"ja":"揃う","kana":"そろう","romaji":"sorou","vi":"có đủ, đầy đủ"},{"ja":"頬張る","kana":"ほおばる","romaji":"hōbaru","vi":"nhồi thức ăn vào miệng, ăn ngấu nghiến"},{"ja":"味付け","kana":"あじつけ","romaji":"ajitsuke","vi":"cách nêm nếm, gia vị"},{"ja":"締めくくり","kana":"しめくくり","romaji":"shimekukuri","vi":"sự khép lại, đoạn kết"},{"ja":"高評価","kana":"こうひょうか","romaji":"kōhyōka","vi":"lượt thích, đánh giá cao"},{"ja":"登録","kana":"とうろく","romaji":"tōroku","vi":"sự đăng ký"}];
+(function () {
+  "use strict";
+
+  var mode = "ja2vi";                 // ja2vi: front=JA, back=VI | vi2ja: front=VI, back=JA
+  var known = new Set();              // indices marked "đã nhớ"
+  var filter = "all";                 // all | unknown | known
+  var queue = [];                     // card indices in current queue
+  var pos = 0;
+  var flipped = false;
+  var viewed = 0;                     // cards flipped at least once this session-ish
+
+  var flipCard = document.getElementById("flipCard");
+  var faceFront = document.getElementById("faceFront");
+  var faceBack = document.getElementById("faceBack");
+  var knownCountEl = document.getElementById("knownCount");
+  var totalCountEl = document.getElementById("totalCount");
+  var posLabel = document.getElementById("posLabel");
+  var progressFill = document.getElementById("progressFill");
+  var progressBar = document.getElementById("progressBar");
+  var studyArea = document.getElementById("studyArea");
+  var summary = document.getElementById("summary");
+  var summaryText = document.getElementById("summaryText");
+  var summarySub = document.getElementById("summarySub");
+  var btnPrev = document.getElementById("btnPrev");
+  var btnNext = document.getElementById("btnNext");
+  var btnUnknown = document.getElementById("btnUnknown");
+  var btnKnown = document.getElementById("btnKnown");
+
+  document.getElementById("chipCount").textContent = CARDS.length + " thẻ";
+  totalCountEl.textContent = CARDS.length;
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+
+  function buildQueue() {
+    queue = [];
+    for (var i = 0; i < CARDS.length; i++) {
+      if (filter === "all") queue.push(i);
+      else if (filter === "unknown" && !known.has(i)) queue.push(i);
+      else if (filter === "known" && known.has(i)) queue.push(i);
+    }
+  }
+
+  function atEnd() {
+    return queue.length === 0 || pos >= queue.length;
+  }
+
+  function jaSideHTML(c) {
+    return '<span class="side-label">Tiếng Nhật</span>' +
+      '<div class="ja-big">' + esc(c.ja) + "</div>" +
+      (c.kana ? '<div class="kana-line">' + esc(c.kana) + "</div>" : "") +
+      (c.romaji ? '<div class="romaji-line">' + esc(c.romaji) + "</div>" : "") +
+      '<div class="hint-flip">Bấm để lật →</div>';
+  }
+
+  function viSideHTML(c) {
+    return '<span class="side-label">Tiếng Việt</span>' +
+      '<div class="vi-big">' + esc(c.vi) + "</div>" +
+      '<div class="hint-flip">Bấm để lật →</div>';
+  }
+
+  function backSideHTML(frontIsJA, c) {
+    var label = frontIsJA ? "Đáp án — Tiếng Việt" : "Đáp án — Tiếng Nhật";
+    var head;
+    if (frontIsJA) {
+      head = '<div class="vi-big" style="font-size:21px">' + esc(c.vi) + "</div>";
+    } else {
+      head = '<div class="word-ref">' + esc(c.ja) +
+        (c.kana ? '<span class="kana">' + esc(c.kana) + "</span>" : "") + "</div>" +
+        (c.romaji ? '<div class="romaji-line" style="margin-top:2px">' + esc(c.romaji) + "</div>" : "");
+    }
+    var ex = "";
+    if (c.ex) {
+      ex = '<div class="ex-ja">' + esc(c.ex) + "</div>" +
+        (c.exVi ? '<div class="ex-vi">' + esc(c.exVi) + "</div>" : "");
+    }
+    return '<span class="side-label">' + label + "</span>" +
+      '<div class="back-content">' + head + ex + "</div>" +
+      '<div class="hint-flip">Bấm để lật ↩</div>';
+  }
+
+  function renderCard() {
+    if (atEnd()) { showSummary(); return; }
+    hideSummary();
+    var c = CARDS[queue[pos]];
+    var frontIsJA = mode === "ja2vi";
+    faceFront.innerHTML = frontIsJA ? jaSideHTML(c) : viSideHTML(c);
+    faceBack.innerHTML = backSideHTML(frontIsJA, c);
+    flipCard.classList.toggle("flipped", flipped);
+    flipCard.setAttribute("aria-label",
+      (flipped ? "Đang xem đáp án" : "Thẻ đang giấu đáp án") + ", bấm Space để lật");
+    btnPrev.disabled = pos <= 0;
+    btnNext.disabled = pos >= queue.length - 1;
+    btnUnknown.disabled = false;
+    btnKnown.disabled = false;
+    updateHUD();
+  }
+
+  function updateHUD() {
+    knownCountEl.textContent = known.size;
+    var pct = CARDS.length ? Math.round((known.size / CARDS.length) * 100) : 0;
+    progressFill.style.width = pct + "%";
+    progressBar.setAttribute("aria-valuenow", String(pct));
+    var shown = atEnd() ? queue.length : pos + 1;
+    posLabel.textContent = shown + " / " + queue.length;
+    document.getElementById("cntAll").textContent = CARDS.length;
+    document.getElementById("cntUnknown").textContent = CARDS.length - known.size;
+    document.getElementById("cntKnown").textContent = known.size;
+    btnPrev.disabled = pos <= 0;
+    btnNext.disabled = pos >= queue.length - 1;
+  }
+
+  function showSummary() {
+    studyArea.classList.add("hidden");
+    summary.classList.remove("hidden");
+    summaryText.innerHTML = "Đã lật <span class=\"num\">" + queue.length +
+      "</span> từ · Đã nhớ <span class=\"num\">" + known.size + "</span> / <span class=\"num\">" +
+      CARDS.length + "</span>";
+    var left = CARDS.length - known.size;
+    summarySub.textContent = left > 0
+      ? "Còn " + left + " từ chưa nhớ — tiếp tục ôn nhé!"
+      : "Tuyệt vời, bạn đã nhớ hết " + CARDS.length + " từ!";
+    btnPrev.disabled = false;
+    btnNext.disabled = true;
+    btnUnknown.disabled = true;
+    btnKnown.disabled = true;
+    posLabel.textContent = queue.length + " / " + queue.length;
+  }
+
+  function hideSummary() {
+    summary.classList.add("hidden");
+    studyArea.classList.remove("hidden");
+  }
+
+  function flip() {
+    if (atEnd()) return;
+    flipped = !flipped;
+    flipCard.classList.toggle("flipped", flipped);
+    if (flipped) {
+      viewed++;
+      flipCard.setAttribute("aria-label", "Đang xem đáp án, bấm Space để lật lại");
+    } else {
+      flipCard.setAttribute("aria-label", "Thẻ đang giấu đáp án, bấm Space để lật");
+    }
+  }
+
+  function go(delta) {
+    if (atEnd()) {
+      // allow stepping back from summary with prev
+      if (delta < 0 && queue.length > 0) {
+        pos = queue.length - 1;
+        flipped = false;
+        renderCard();
+      }
+      return;
+    }
+    var nextPos = pos + delta;
+    if (nextPos < 0) nextPos = 0;
+    if (nextPos > queue.length - 1) nextPos = queue.length - 1;
+    if (nextPos === pos && delta > 0) return;
+    pos = nextPos;
+    flipped = false;
+    renderCard();
+  }
+
+  function mark(isKnown) {
+    if (atEnd()) return;
+    var idx = queue[pos];
+    if (isKnown) known.add(idx); else known.delete(idx);
+
+    var leavesFilter =
+      (filter === "unknown" && isKnown) ||
+      (filter === "known" && !isKnown);
+
+    if (leavesFilter) {
+      queue.splice(pos, 1);
+      if (pos > queue.length) pos = queue.length;
+    } else {
+      pos++;
+    }
+    flipped = false;
+    if (atEnd()) showSummary();
+    else renderCard();
+    updateHUD();
+  }
+
+  function applyFilter(f) {
+    filter = f;
+    document.querySelectorAll(".filter-btn").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-filter") === f);
+    });
+    buildQueue();
+    pos = 0;
+    flipped = false;
+    renderCard();
+  }
+
+  function doShuffle() {
+    shuffle(queue);
+    pos = 0;
+    flipped = false;
+    renderCard();
+  }
+
+  function doReset() {
+    known.clear();
+    viewed = 0;
+    filter = "all";
+    document.querySelectorAll(".filter-btn").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-filter") === "all");
+    });
+    buildQueue();
+    pos = 0;
+    flipped = false;
+    renderCard();
+  }
+
+  function setMode(m) {
+    mode = m;
+    document.querySelectorAll(".mode-btn").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-mode") === m);
+    });
+    flipped = false;
+    renderCard();
+  }
+
+  // --- events ---
+  flipCard.addEventListener("click", flip);
+  flipCard.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); flip(); }
+  });
+  btnPrev.addEventListener("click", function () { go(-1); });
+  btnNext.addEventListener("click", function () { go(1); });
+  btnUnknown.addEventListener("click", function () { mark(false); });
+  btnKnown.addEventListener("click", function () { mark(true); });
+  document.getElementById("btnShuffle").addEventListener("click", doShuffle);
+  document.getElementById("btnReset").addEventListener("click", doReset);
+  document.getElementById("btnRestartAll").addEventListener("click", function () {
+    filter = "all";
+    document.querySelectorAll(".filter-btn").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-filter") === "all");
+    });
+    buildQueue();
+    pos = 0; flipped = false;
+    renderCard();
+  });
+  document.getElementById("btnReviewUnknown").addEventListener("click", function () {
+    applyFilter("unknown");
+  });
+  document.querySelectorAll(".filter-btn").forEach(function (b) {
+    b.addEventListener("click", function () { applyFilter(b.getAttribute("data-filter")); });
+  });
+  document.querySelectorAll(".mode-btn").forEach(function (b) {
+    b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); });
+  });
+
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.key === " " || e.code === "Space") {
+      e.preventDefault();
+      flip();
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault(); go(-1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault(); go(1);
+    } else if (e.key === "1") {
+      mark(false);
+    } else if (e.key === "2") {
+      mark(true);
+    } else if (e.key === "s" || e.key === "S") {
+      doShuffle();
+    }
+  });
+
+  // --- swipe (touch) ---
+  var touchX = 0, touchY = 0, swiped = false;
+  flipCard.addEventListener("touchstart", function (e) {
+    if (!e.touches.length) return;
+    touchX = e.touches[0].clientX;
+    touchY = e.touches[0].clientY;
+    swiped = false;
+  }, { passive: true });
+  flipCard.addEventListener("touchend", function (e) {
+    if (!e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    var dy = e.changedTouches[0].clientY - touchY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+      swiped = true;
+      if (dx < 0) go(1); else go(-1);
+    }
+  }, { passive: true });
+  flipCard.addEventListener("click", function (e) {
+    if (swiped) { e.stopPropagation(); e.preventDefault(); swiped = false; }
+  }, true);
+
+  // --- init ---
+  buildQueue();
+  renderCard();
+})();
+</script>
+</body>
+</html>

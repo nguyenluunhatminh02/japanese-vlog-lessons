@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 02 — Đến sân bay &amp; làm thủ tục</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --hl: #fff4c8;
+  --hl-line: #e8c65a;
+  --code-bg: #111a26;
+  --code-fg: #e6edf5;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --jp-serif: "Noto Serif JP", "Hiragino Mincho", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --hl: #4a4216;
+    --hl-line: #a58b2e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 22px 80px;
+}
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.hero .badge-level {
+  display: inline-block;
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+h3 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+h4 { font-family: "Space Grotesk", sans-serif; font-size: 15px; margin: 18px 0 6px; }
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+.callout.tip { border-left-color: var(--purple); background: var(--purple-soft); }
+table.data { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.2px; background: var(--paper); }
+table.data th { text-align: left; background: var(--paper-2); border-bottom: 2px solid var(--line); padding: 8px 10px; font-size: 13px; letter-spacing: .01em; }
+table.data td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data td.hv { color: var(--purple, #5b4bbd); font-weight: 600; white-space: nowrap; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.badge.good { background: var(--green-soft); color: var(--green); }
+.badge.warn { background: var(--amber-soft); color: var(--amber); }
+.badge.soft { background: var(--accent-soft); color: var(--accent); }
+.badge.muted { background: var(--paper-2); color: var(--muted); }
+.badge.level { background: var(--purple-soft); color: var(--purple); }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+/* ===== Japanese-specific ===== */
+.jp { font-family: var(--jp); }
+.jp-serif { font-family: var(--jp-serif); }
+ruby { ruby-align: center; }
+rt {
+  font-family: var(--jp);
+  font-size: .55em;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+.kana { font-family: var(--jp); }
+/* Romaji: italic + muted + letter-spacing */
+.romaji {
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: .9em;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+.jp-sent {
+  font-family: var(--jp);
+  font-size: 1.12em;
+  line-height: 2.0;
+  margin: 4px 0;
+}
+/* New vocab highlight */
+.vocab-hl {
+  background: var(--hl);
+  border-bottom: 2px solid var(--hl-line);
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+/* ===== Lesson sentence block ===== */
+.line-block {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+.line-block .line-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.line-block .ja {
+  font-family: var(--jp);
+  font-size: 1.18em;
+  line-height: 2.05;
+  margin: 6px 0 2px;
+}
+.line-block .ro { margin: 2px 0; }
+.line-block .vi {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+/* ===== Grammar note per sentence ===== */
+.grammar-note {
+  background: var(--paper);
+  border: 1px dashed var(--accent);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+.grammar-note .gn-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 6px;
+  display: block;
+}
+.grammar-note .gn-pattern {
+  font-family: var(--jp);
+  font-weight: 700;
+  color: var(--accent-2);
+  background: var(--accent-soft);
+  border-radius: 4px;
+  padding: 1px 7px;
+  margin-right: 4px;
+  font-size: 13px;
+}
+.grammar-note .gn-label {
+  font-weight: 700;
+  color: var(--ink);
+  margin-right: 4px;
+}
+.grammar-note ul { margin: 4px 0 0; padding-left: 18px; }
+.grammar-note li { margin: 3px 0; font-size: 13px; }
+.grammar-note li .jp { font-weight: 600; color: var(--accent-2); }
+.seg-title {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin: 20px 0 6px;
+  color: var(--accent);
+}
+
+/* ===== Hiragana grid ===== */
+.kana-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+.kana-cell {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 10px 12px;
+  text-align: center;
+  transition: border-color .15s, transform .15s;
+}
+.kana-cell:hover { border-color: var(--accent); transform: translateY(-2px); }
+.kana-cell .glyph {
+  font-family: var(--jp);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.15;
+  display: block;
+}
+.kana-cell .ro {
+  display: block;
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: .08em;
+  margin-top: 4px;
+}
+.kana-cell .ex {
+  display: block;
+  font-family: var(--jp);
+  font-size: 13.5px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--line);
+}
+.kana-cell .ex small {
+  display: block;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* Grammar cards */
+.grammar-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  padding: 18px 20px;
+  margin: 14px 0;
+}
+.grammar-card .pattern {
+  font-family: var(--jp);
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+}
+.grammar-card .example {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0;
+}
+.grammar-card .example .ja {
+  font-family: var(--jp);
+  font-size: 1.08em;
+  line-height: 1.9;
+}
+.grammar-card .example .vi { font-size: 13.5px; color: var(--muted); }
+
+/* Question blocks */
+.question {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+.question .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.question .q-text { font-weight: 600; margin-bottom: 8px; }
+.question .q-text .jp-sent { font-weight: 500; }
+.choices { list-style: none; margin: 8px 0 0; padding: 0; }
+.choices li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.choices li .opt {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.choices li .jp { font-size: 1.02em; }
+.blank {
+  display: inline-block;
+  min-width: 90px;
+  border-bottom: 2px dashed var(--accent);
+  text-align: center;
+  font-family: var(--jp);
+  padding: 0 6px;
+}
+/* Answer reveal (details) */
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+details.answer .body ul { margin: 6px 0; }
+details.answer .body ul li { margin: 3px 0; }
+
+/* Prev / next navigation */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.pager a {
+  flex: 1 1 220px;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pager a .dir { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a .ttl { font-weight: 600; color: var(--accent); display: block; margin-top: 2px; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; flex: 1 1 100%; }
+
+/* ===== Audio play button ===== */
+.play-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:8px; border:none; border-radius:50%; background:var(--accent,#c94b3f); color:#fff; font-size:13px; cursor:pointer; vertical-align:middle; transition:transform .1s; }
+.play-btn:hover{transform:scale(1.15)}
+.play-btn.playing{background:#1f6a43}
+
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 26px; }
+  .card { padding: 20px 16px; }
+  .kana-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  .kana-cell .glyph { font-size: 36px; }
+  .choices li { flex-wrap: wrap; }
+}
+
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<header class="hero">
+<div class="eyebrow">Japanese Vlog Lesson · Bài 002 / 006 · Guam Travel Vlog</div>
+<span class="badge-level">🎓 Bài nhẹ — Đọc &amp; Nghe</span>
+<h1>Bài 02 — Đến sân bay &amp; làm thủ tục</h1>
+<p class="lead">段2 trong vlog Guam: しおねる tới <span class="jp">成田空港駅</span>, chọn hãng bay, làm check-in, và lên máy bay Boeing 737-800. 18 câu JA ngắn với audio thật — bấm ▶ để nghe!</p>
+<div class="chips">
+<span class="chip">Cue <strong>17–34</strong> / 34</span>
+<span class="chip">Thời lượng: <strong>1:13</strong> (48.1s → 122.0s)</span>
+<span class="chip">🔊 Audio thật từ video (s017–s034)</span>
+<span class="chip">18 câu · Từ vựng: 10 · Bài tập: 5</span>
+</div>
+<div class="callout tip" style="margin-top:16px;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);"><div class="ct" style="color:#fff;">📖 Thứ tự đọc</div><div class="cb"><p style="color:rgba(255,255,255,.92);">Nhìn <strong>JA</strong> (chữ Nhật + furigana) → đọc <em>romaji</em> → đối chiếu <strong>nghĩa Việt</strong> → bấm ▶ nghe audio thật. Đọc mỗi câu 2–3 lần trước khi sang câu tiếp theo.</p></div></div>
+</header>
+
+<!-- ============================================================
+     01 — MỤC TIÊU
+     ============================================================ -->
+<section class="card" id="s1">
+<h2><span class="num">01</span> 1. Mục tiêu bài học</h2>
+<ul class="checklist">
+<li>Đọc hiểu được <strong>18 câu JA</strong> từ đoạn vlog giữa (cue 17–34): tới sân bay, chọn hãng, check-in, lên máy bay.</li>
+<li>Ghi nhớ <strong>10 từ vựng mới</strong> quanh chủ đề sân bay &amp; bay: <span class="jp">到着・国際線・不安・出発・直行便・チェックイン・座席・フライト…</span></li>
+<li>Nắm <strong>2 cấu trúc hay gặp</strong>: <span class="jp">〜ようにしています</span> (thói quen sắp xếp) và <span class="jp">〜と思います</span> (nói ý kiến).</li>
+<li>Nghe audio thật từng câu, khớp JA ↔ nghĩa ↔ phát âm.</li>
+</ul>
+<div class="callout note"><div class="ct">Cách dùng file này</div><div class="cb">
+<p>Bài này <strong>nhẹ hơn bài chính</strong> — chỉ có: Mục tiêu → Bài học (18 câu có nút ▶) → Từ vựng → Bài tập → Đoán hiểu. Không có phần hiragana/grid. Làm xong đọc lại mỗi câu 2 lần rồi sang <a href="bai_03.html">Bài 03</a>.</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     02 — BÀI HỌC
+     ============================================================ -->
+<section class="card" id="s2">
+<h2><span class="num">02</span> 2. Bài học — 18 câu từ vlog</h2>
+<p class="small">Mỗi câu: <strong>JA + furigana</strong> (nút ▶ nghe audio) → <em>romaji</em> → <strong>nghĩa Việt</strong>. Từ mới tô vàng <span class="vocab-hl">như thế này</span>.</p>
+
+<div class="seg-title">CẢNH 1 · Tới sân bay (cue 17–19)</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 1 · cue 17</span>
+<p class="ja jp">さあ、<ruby>成田空港駅<rt>なりたくうこうえき</rt></ruby>に<span class="vocab-hl">到着</span>しました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s017.mp3')">▶</button></p>
+<p class="ro romaji">Sā, Narita Kūkō-eki ni tōchaku shimashita.</p>
+<p class="vi">Và rồi — <span class="vocab-hl">đã tới</span> ga Sân bay Narita!</p>
+<div class="grammar-note">
+<span class="gn-title">Ngữ pháp</span>
+<span class="gn-pattern">Nに到着しました</span> <span class="gn-label">— đã tới N</span>
+<ul>
+<li><span class="jp">に</span> — trợ từ chỉ điểm đến (destination)</li>
+<li><span class="jp">到着する</span> → <span class="jp">到着しました</span> — động từ nhóm 3, chia thể lịch sự quá khứ (masu-form)</li>
+<li><span class="jp">さあ</span> — thán từ "và rồi / nào"</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">到 — Hán Việt: Đáo</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">着 — Hán Việt: Trước</span>
+   <span style="color:var(--purple,#5b4bbd);font-weight:600">成 — Hán Việt: Thành</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">港 — Hán Việt: Cảng</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">田 — Hán Việt: Điền</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">空 — Hán Việt: Không</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">駅 — Hán Việt: Dịch</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 2 · cue 18</span>
+<p class="ja jp"><ruby>久<rt>ひさ</rt></ruby>しぶりの<ruby>国際線<rt>こくさいせん</rt></ruby>。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s018.mp3')">▶</button></p>
+<p class="ro romaji">Hisashiburi no kokusaisen.</p>
+<p class="vi">Lâu lắm rồi mới lại đi <span class="vocab-hl">chuyến bay quốc tế</span>.</p>
+<div class="grammar-note">
+<span class="gn-title">Ngữ pháp</span>
+<span class="gn-pattern">久しぶりのN</span> <span class="gn-label">— N sau một thời gian dài</span>
+<ul>
+<li><span class="jp">の</span> — trợ từ nối danh từ; câu elliptical (bỏ 〜です), chỉ nêu chủ đề</li>
+<li><span class="jp">久しぶり</span> — "lâu lắm rồi" (na-adj, dạng trần)</li>
+<li><span class="jp">国際線</span> — chuyến bay quốc tế (từ khoá bài)</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">久 — Hán Việt: Cửu</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">国 — Hán Việt: Quốc</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">際 — Hán Việt: Tế</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">線 — Hán Việt: Tuyến</span>
+</div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 3 · cue 19</span>
+<p class="ja jp"><ruby>不安<rt>ふあん</rt></ruby>なので、<ruby>3時間前<rt>さんじかんまえ</rt></ruby>には<ruby>空港<rt>くうこう</rt></ruby>に<ruby>着<rt>つ</rt></ruby>くように<ruby>移動<rt>いどう</rt></ruby>しています。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s019.mp3')">▶</button></p>
+<p class="ro romaji">Fuan na node, sanjikan mae ni wa kūkō ni tsuku yō ni idō shite imasu.</p>
+<p class="vi">Vì hay <span class="vocab-hl">lo lắng</span> nên mình luôn sắp xếp để đến <span class="vocab-hl">sân bay</span> trước 3 tiếng.</p>
+<div class="grammar-note">
+<span class="gn-title">Ngữ pháp</span>
+<span class="gn-pattern">〜ので、〜ようにしています</span> <span class="gn-label">— vì… nên luôn duy trì làm V</span>
+<ul>
+<li><span class="jp">ので</span> — nguyên nhân "bởi vì" (mềm hơn から)</li>
+<li><span class="jp">3時間前には</span> — に nhấn thời điểm; は so sánh với các lúc khác</li>
+<li><span class="jp">空港に着くように</span> — mẫu <span class="jp">〜ようにV</span>: biến "tới sân bay" thành mục đích cần duy trì</li>
+<li><span class="jp">〜ようにしています</span> — luôn chủ động sắp xếp để làm V (thói quen có chủ đích)</li>
+<li><span class="jp">不安</span> — na-adj "lo lắng"; nối ので dạng <span class="jp">〜なので</span></li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">着 — Hán Việt: Trước</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">時 — Hán Việt: Thời</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">間 — Hán Việt: Gian</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">前 — Hán Việt: Tiền</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">空 — Hán Việt: Không</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">港 — Hán Việt: Cảng</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">安 — Hán Việt: An</span>
+   <span style="color:var(--purple,#5b4bbd);font-weight:600">不 — Hán Việt: Bất</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">動 — Hán Việt: Động</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">移 — Hán Việt: Di</span></div>
+</div>
+
+<div class="seg-title">CẢNH 2 · Chọn hãng bay (cue 20–26)</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 4 · cue 20</span>
+<p class="ja jp">今回はユナイテッド<ruby>航空<rt>こうくう</rt></ruby>を使ってグアムまで<ruby>行<rt>い</rt></ruby>きます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s020.mp3')">▶</button></p>
+<p class="ro romaji">Konkai wa Yunaiteddo kōkū o tsukatte Guam made ikimasu.</p>
+<p class="vi">Lần này mình dùng <span class="vocab-hl">United Airlines</span> để bay tới Guam.</p>
+<div class="grammar-note">
+<span class="gn-title">Ngữ pháp</span>
+<span class="gn-pattern">Nを使って〜ます</span> <span class="gn-label">— dùng N để làm V</span>
+<ul>
+<li><span class="jp">を</span> — tân ngữ trực tiếp của 航空を使って</li>
+<li><span class="jp">使って</span> — thể て của 使う; nối tiếp "dùng … rồi đi tiếp"</li>
+<li><span class="jp">グアムまで</span> — まで "tới" (giới hạn điểm đến)</li>
+<li><span class="jp">今回は</span> — は đánh dấu chủ đề "lần này"</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">航 — Hán Việt: Hàng</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">使 — Hán Việt: Sử</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">今 — Hán Việt: Kim</span>
+   <span style="color:var(--purple,#5b4bbd);font-weight:600">回 — Hán Việt: Hồi</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">空 — Hán Việt: Không</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">行 — Hán Việt: Hành</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 5 · cue 21</span>
+<p class="ja jp"><ruby>第1<rt>だいいち</rt></ruby>ターミナル<ruby>南<rt>みなみ</rt></ruby>ウィングから<ruby>出発<rt>しゅっぱつ</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s021.mp3')">▶</button></p>
+<p class="ro romaji">Daiichi tāminaru minami uingu kara shuppatsu desu.</p>
+<p class="vi">Khởi hành từ <span class="vocab-hl">Terminal 1</span>, cánh Nam.</p>
+<div class="grammar-note">
+<span class="gn-title">Ngữ pháp</span>
+<span class="gn-pattern">Nから出発です</span> <span class="gn-label">— khởi hành từ N</span>
+<ul>
+<li><span class="jp">から</span> — "từ" (chỉ xuất phát điểm)</li>
+<li><span class="jp">出発です</span> — cụm danh từ + です (câu elliptical, không có động từ)</li>
+<li><span class="jp">第1ターミナル</span> (だいいちターミナル) — Terminal 1; <span class="jp">南ウィング</span> — cánh Nam</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">出 — Hán Việt: Xuất</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">発 — Hán Việt: Phát</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">第 — Hán Việt: Đệ</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">南 — Hán Việt: Nam</span>
+</div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 6 · cue 22</span>
+<p class="ja jp">グアムまでの<ruby>直行便<rt>ちょっこうびん</rt></ruby>というと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s022.mp3')">▶</button></p>
+<p class="ro romaji">Guamu made no chokkōbin to iu to,</p>
+<p class="vi">Nói về <span class="vocab-hl">chuyến bay thẳng</span> tới Guam thì…</p>
+<div class="grammar-note">
+<span class="gn-title">Ngữ pháp</span>
+<span class="gn-pattern">〜というと</span> <span class="gn-label">— nói về N thì…</span>
+<ul>
+<li><span class="jp">というと</span> — "nếu nói đến / nói về…" (mở đầu chủ đề để tiếp lời)</li>
+<li><span class="jp">グアムまでの</span> — まで "tới", の nối với danh từ 直行便</li>
+<li>Câu ngắt quãng (ellipsis), nối tiếp ở câu sau</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">直 — Hán Việt: Trực</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">行 — Hán Việt: Hành</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">便 — Hán Việt: Tiện</span>
+</div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 7 · cue 23</span>
+<p class="ja jp">JALかユナイテッド<ruby>航空<rt>こうくう</rt></ruby>のどちらかかなと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s023.mp3')">▶</button></p>
+<p class="ro romaji">JAL ka Yunaiteddo kōkū no dochira ka na to,</p>
+<p class="vi">…là JAL hay United đây nhỉ…</p>
+<div class="grammar-note">
+<span class="gn-title">Ngữ pháp</span>
+<span class="gn-pattern">AかBか</span> <span class="gn-label">— A hay B</span>
+<ul>
+<li><span class="jp">か</span> — "hoặc" (nối hai lựa chọn: JALか ユナイテッド航空)</li>
+<li><span class="jp">どちらか</span> — "một trong hai" (どちら = cái nào, lịch sự)</li>
+<li><span class="jp">かな</span> — "hay nhỉ" (suy đoán nhẹ nhàng)</li>
+<li><span class="jp">と</span> — dẫn lời suy nghĩ, nối tiếp sang câu 8</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">航 — Hán Việt: Hàng</span>
+   <span style="color:var(--purple,#5b4bbd);font-weight:600">空 — Hán Việt: Không</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 8 · cue 24</span>
+<p class="ja jp"><ruby>私<rt>わたし</rt></ruby>は<ruby>思<rt>おも</rt></ruby>ってるんですけど。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s024.mp3')">▶</button></p>
+<p class="ro romaji">Watashi wa omotterun desu kedo.</p>
+<p class="vi">…mình nghĩ vậy (mà…).</p>
+<div class="grammar-note">
+<span class="gn-title">Ngữ pháp</span>
+<span class="gn-pattern">〜ている + けど</span> <span class="gn-label">— mình đang nghĩ… nhưng mà</span>
+<ul>
+<li><span class="jp">思ってる</span> — nói tắt của 思っています (体言止め nói thường, のだ tone)</li>
+<li><span class="jp">けど</span> — "mà / nhưng mà" — giữ lời còn dang dở, nhường câu sau</li>
+<li><span class="jp">は</span> — chủ đề "còn mình thì…"</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">思 — Hán Việt: Tư</span>
+   <span style="color:var(--purple,#5b4bbd);font-weight:600">私 — Hán Việt: Tư</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 9 · cue 25</span>
+<p class="ja jp"><ruby>基本的<rt>きほんてき</rt></ruby>にはユナイテッド<ruby>航空<rt>こうくう</rt></ruby>の<ruby>方<rt>ほう</rt></ruby>が<ruby>安<rt>やす</rt></ruby>いので<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s025.mp3')">▶</button></p>
+<p class="ro romaji">Kihonteki ni wa Yunaiteddo kōkū no hō ga yasui node,</p>
+<p class="vi">Về cơ bản United <span class="vocab-hl">rẻ hơn</span>, nên…</p>
+<div class="grammar-note">
+<span class="gn-title">Ngữ pháp</span>
+<span class="gn-pattern">AはBより〜い / の方が〜い</span> <span class="gn-label">— A thì B… hơn</span>
+<ul>
+<li><span class="jp">の方が</span> — "hơn (cái đó)" — so sánh: Unitedの方が安い (rẻ hơn)</li>
+<li><span class="jp">ので</span> — nguyên nhân "nên", nối tiếp câu 10</li>
+<li><span class="jp">基本的には</span> — に + は: "về cơ bản (thì)"</li>
+<li><span class="jp">安い</span> — i-adj "rẻ"</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">安 — Hán Việt: An</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">方 — Hán Việt: Phương</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">基 — Hán Việt: Cơ</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">本 — Hán Việt: Bản</span>
+   <span style="color:var(--purple,#5b4bbd);font-weight:600">的 — Hán Việt: Đích</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">空 — Hán Việt: Không</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">航 — Hán Việt: Hàng</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 10 · cue 26</span>
+<p class="ja jp">JALはセールなどを<ruby>狙<rt>ねら</rt></ruby>って<ruby>買<rt>か</rt></ruby>うのが<ruby>良<rt>よ</rt></ruby>いのかなと思います。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s026.mp3')">▶</button></p>
+<p class="ro romaji">JAL wa sēru nado o neratte kau no ga ii ka na to omoimasu.</p>
+<p class="vi">…mình nghĩ mua JAL vào đợt <span class="vocab-hl">khuyến mãi (sale)</span> thì sẽ tốt hơn chăng.</p>
+<div class="grammar-note">
+<span class="gn-title">Ngữ pháp</span>
+<span class="gn-pattern">〜のが良い + と思います</span> <span class="gn-label">— tôi nghĩ làm V thì tốt</span>
+<ul>
+<li><span class="jp">〜の</span> — chuyển cụm 狙って買う thành danh từ ("việc mua khi săn sale")</li>
+<li><span class="jp">が</span> — chủ ngữ của predicate: 狙うのが良い</li>
+<li><span class="jp">〜て買う</span> — "mua khi săn được"; <span class="jp">など</span> — "và những thứ tương tự"</li>
+<li><span class="jp">かな</span> — "hay nhỉ" + <span class="jp">と思います</span> — "tôi nghĩ rằng…" (ý kiến lịch sự)</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">思 — Hán Việt: Tư</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">狙 — Hán Việt: Tư</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">買 — Hán Việt: Mại</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">良 — Hán Việt: Lương</span>
+</div>
+</div>
+
+<div class="seg-title">CẢNH 3 · Check-in &amp; soi an ninh (cue 27–30)</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 11 · cue 27</span>
+<p class="ja jp">チェックインと<ruby>保安検査<rt>ぼあんけんさ</rt></ruby>も<ruby>無事<rt>ぶじ</rt></ruby>に<ruby>終<rt>お</rt></ruby>えて<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s027.mp3')">▶</button></p>
+<p class="ro romaji">Chekkuin to boan kensa mo buji ni oete,</p>
+<p class="vi">Xong <span class="vocab-hl">làm thủ tục</span> và <span class="vocab-hl">soi an ninh</span> suôn sẻ, rồi…</p>
+<div class="grammar-note">
+<span class="gn-title">Ngữ pháp</span>
+<span class="gn-pattern">NをVて、…</span> <span class="gn-label">— làm V xong rồi tiếp…</span>
+<ul>
+<li><span class="jp">と…も</span> — と nối hai việc; も nhấn "cả hai việc đó (đều)"</li>
+<li><span class="jp">無事に</span> — に nối tính từ na-adj 無事 (suôn sẻ) với động từ</li>
+<li><span class="jp">終えて</span> — thể て của 終える ("xong việc"), nối tiếp câu 12</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">無 — Hán Việt: Vô</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">事 — Hán Việt: Sự</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">終 — Hán Việt: Chung</span>
+   <span style="color:var(--purple,#5b4bbd);font-weight:600">保 — Hán Việt: Bảo</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">安 — Hán Việt: An</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">査 — Hán Việt: Tra</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">検 — Hán Việt: Kiểm</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 12 · cue 28</span>
+<p class="ja jp">マクドナルドで<ruby>時間<rt>じかん</rt></ruby>を<ruby>潰<rt>つぶ</rt></ruby>します。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s028.mp3')">▶</button></p>
+<p class="ro romaji">Makudonarudo de jikan o tsubushimasu.</p>
+<p class="vi">…ngồi ở McDonald's <span class="vocab-hl">giết thời gian</span>.</p>
+<div class="grammar-note">
+<span class="gn-title">Ngữ pháp</span>
+<span class="gn-pattern">Nで時間を潰す</span> <span class="gn-label">— giết thời gian ở N</span>
+<ul>
+<li><span class="jp">で</span> — "ở / tại" (nơi làm việc: マクドナルドで)</li>
+<li><span class="jp">を</span> — tân ngữ của 潰す: 時間を潰す (idiom "giết thời gian")</li>
+<li><span class="jp">潰します</span> — masu-form của 潰す (nhóm 1)</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">時 — Hán Việt: Thời</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">間 — Hán Việt: Gian</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">潰 — Hán Việt: Hội</span>
+</div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 13 · cue 29</span>
+<p class="ja jp">チェックインは<ruby>日本語<rt>にほんご</rt></ruby>で<ruby>話<rt>はな</rt></ruby>しかけてくださったので<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s029.mp3')">▶</button></p>
+<p class="ro romaji">Chekkuin wa nihongo de hanashikete kudasatta node,</p>
+<p class="vi">Bên check-in <span class="vocab-hl">nói tiếng Nhật</span> với mình nên…</p>
+<div class="grammar-note">
+<span class="gn-title">Ngữ pháp</span>
+<span class="gn-pattern">〜てくださった + ので</span> <span class="gn-label">— (người ta) đã làm V cho mình, nên…</span>
+<ul>
+<li><span class="jp">話しかけてくださった</span> — thể quá khứ lịch sự của <span class="jp">〜てくださる</span> (người khác làm ơn làm V cho mình)</li>
+<li><span class="jp">日本語で</span> — で "bằng" (ngôn ngữ: bằng tiếng Nhật)</li>
+<li><span class="jp">ので</span> — nguyên nhân "nên", nối tiếp câu 14</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">話 — Hán Việt: Thoại</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">日 — Hán Việt: Nhật</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">語 — Hán Việt: Ngữ</span>
+   <span style="color:var(--purple,#5b4bbd);font-weight:600">本 — Hán Việt: Bản</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 14 · cue 30</span>
+<p class="ja jp"><ruby>問題<rt>もんだい</rt></ruby>なくできました！<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s030.mp3')">▶</button></p>
+<p class="ro romaji">Mondai naku dekimashita!</p>
+<p class="vi">…làm việc suôn sẻ luôn!</p>
+<div class="grammar-note">
+<span class="gn-title">Ngữ pháp</span>
+<span class="gn-pattern">Nなく + できました</span> <span class="gn-label">— không có N (vấn đề) nên xong việc</span>
+<ul>
+<li><span class="jp">問題なく</span> — なし (không có) → なく (trạng từ); "không có vấn đề"</li>
+<li><span class="jp">できました</span> — quá khứ lịch sự của できる ("có thể làm / xong việc")</li>
+<li>Câu ngắn, không có chủ ngữ rõ (ngầm hiểu "mình")</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">問 — Hán Việt: Vấn</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">題 — Hán Việt: Đề</span>
+</div>
+</div>
+
+<div class="seg-title">CẢNH 4 · Lên máy bay &amp; cất cánh (cue 31–34)</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 15 · cue 31</span>
+<p class="ja jp">今回<ruby>御世話<rt>おせわ</rt></ruby>になるボーイング737-800。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s031.mp3')">▶</button></p>
+<p class="ro romaji">Konkai osewa ni naru Bōingu 737-800.</p>
+<p class="vi">Chuyến này mình sẽ đi Boeing 737-800.</p>
+<div class="grammar-note">
+<span class="gn-title">Ngữ pháp</span>
+<span class="gn-pattern">お世話になる</span> <span class="gn-label">— được chăm sóc / đi (máy bay)</span>
+<ul>
+<li><span class="jp">御世話になる</span> — idiom "được ai đó chăm sóc / giúp đỡ"; ở đây dùng nghĩa bóng "sẽ đi (máy bay)"</li>
+<li><span class="jp">に</span> — trợ từ chỉ mục đích / đối tượng</li>
+<li><span class="jp">なる</span> — "trở thành"; câu elliptical (bỏ です ở cuối)</li>
+<li><span class="jp">今回</span> — "lần này" (thời gian)</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">御 — Hán Việt: Ngự</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">世 — Hán Việt: Thế</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">今 — Hán Việt: Kim</span>
+   <span style="color:var(--purple,#5b4bbd);font-weight:600">回 — Hán Việt: Hồi</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">話 — Hán Việt: Thoại</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 16 · cue 32</span>
+<p class="ja jp"><ruby>座席<rt>ざせき</rt></ruby><ruby>幅<rt>はば</rt></ruby>は<ruby>若干<rt>じゃっかん</rt></ruby><ruby>狭<rt>せま</rt></ruby>めに<ruby>感<rt>かん</rt></ruby>じました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s032.mp3')">▶</button></p>
+<p class="ro romaji">Zaseki haba wa jakkan semame ni kanjimashita.</p>
+<p class="vi"><span class="vocab-hl">Chiều rộng ghế ngồi</span> hơi bị chật một chút.</p>
+<div class="grammar-note">
+<span class="gn-title">Ngữ pháp</span>
+<span class="gn-pattern">Nは〜めに感じました</span> <span class="gn-label">— N cảm thấy hơi…</span>
+<ul>
+<li><span class="jp">は</span> — chủ đề "chiều rộng ghế ngồi"</li>
+<li><span class="jp">若干</span> — "hơi / một chút" (trạng từ)</li>
+<li><span class="jp">狭めに</span> — 狭い (hẹp) → 狭め (danh từ hóa) + に (trạng từ hóa): "hơi hẹp"</li>
+<li><span class="jp">感じました</span> — quá khứ lịch sự của 感じる ("cảm thấy")</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">若 — Hán Việt: Nhược</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">干 — Hán Việt: Can</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">狭 — Hán Việt: Hiệp</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">感 — Hán Việt: Cảm</span>
+   <span style="color:var(--purple,#5b4bbd);font-weight:600">席 — Hán Việt: Tịch</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">幅 — Hán Việt: Phúc</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">座 — Hán Việt: Tọa</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 17 · cue 33</span>
+<p class="ja jp">でも<ruby>3時間半<rt>さんじかんはん</rt></ruby>のフライトなので<ruby>全<rt>まった</rt></ruby>く<ruby>問題<rt>もんだい</rt></ruby>ありません。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s033.mp3')">▶</button></p>
+<p class="ro romaji">Demo sanjikanhan no furaito na node, mattaku mondai arimasen.</p>
+<p class="vi">Nhưng mà <span class="vocab-hl">chuyến bay</span> có 3,5 tiếng nên không sao cả.</p>
+<div class="grammar-note">
+<span class="gn-title">Ngữ pháp</span>
+<span class="gn-pattern">Nなので + 問題ありません</span> <span class="gn-label">— vì là N nên không có vấn đề</span>
+<ul>
+<li><span class="jp">なので</span> — na-adj / danh từ + な + ので: "vì là…" (nguyên nhân)</li>
+<li><span class="jp">全く</span> — "hoàn toàn / chút nào" (trạng từ nhấn mạnh phủ định)</li>
+<li><span class="jp">問題ありません</span> — 問題 (vấn đề) + ありません (không có): "không có vấn đề"</li>
+<li><span class="jp">でも</span> — "nhưng mà" (liên từ đối lập)</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">問 — Hán Việt: Vấn</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">題 — Hán Việt: Đề</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">全 — Hán Việt: Toàn</span>
+   <span style="color:var(--purple,#5b4bbd);font-weight:600">半 — Hán Việt: Bán</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">時 — Hán Việt: Thời</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">間 — Hán Việt: Gian</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 18 · cue 34</span>
+<p class="ja jp">さあ、<ruby>出発<rt>しゅっぱつ</rt></ruby>です！！<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s034.mp3')">▶</button></p>
+<p class="ro romaji">Sā, shuppatsu desu!!</p>
+<p class="vi">Và thôi, <span class="vocab-hl">khởi hành</span> nào!!</p>
+<div class="grammar-note">
+<span class="gn-title">Ngữ pháp</span>
+<span class="gn-pattern">さあ、Nです！！</span> <span class="gn-label">— nào, đến N rồi!!</span>
+<ul>
+<li><span class="jp">さあ</span> — thán từ "nào / và rồi" (bắt đầu hành động)</li>
+<li><span class="jp">出発です</span> — 出発 (khởi hành) + です: "đến lúc khởi hành" (câu danh từ)</li>
+<li>Câu ngắn gọn, hào hứng — kết thúc đoạn vlog chuẩn bị bay</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">出 — Hán Việt: Xuất</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">発 — Hán Việt: Phát</span>
+</div>
+</div>
+
+<div class="callout note"><div class="ct">Đọc lại như thế nào?</div><div class="cb">
+<p>Bước 1: đọc <strong>romaji</strong> (dòng in nghiêng) cho trôi chảy. Bước 2: nhìn <strong>JA</strong>, đọc theo furigana — không nhìn romaji. Bước 3: chỉ nhìn JA, tự đoán nghĩa rồi so với dòng Việt. Lặp lại mỗi câu 3 lần là đủ.</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     03 — TỪ VỰNG
+     ============================================================ -->
+<section class="card" id="s3">
+<h2><span class="num">03</span> 3. Từ vựng — Vocabulary (10 từ)</h2>
+<p class="small">10 từ mới chính của đoạn này. Cột kana đọc theo chữ cái hiragana — chính là bài tập đọc của bạn.</p>
+
+<table class="data">
+<thead>
+<tr><th style="width:16%">漢字 / Từ</th><th style="width:14%">Kana</th><th style="width:14%">Romaji</th><th style="width:18%">Hán Việt</th><th style="width:38%">Nghĩa VI</th></tr>
+</thead>
+<tbody>
+<tr><td class="jp"><ruby>到着<rt>とうちゃく</rt></ruby></td><td class="kana">とうちゃく</td><td class="romaji">tōchaku</td><td class="hv">Đáo Trước</td><td>Đến nơi, tới nơi</td></tr>
+<tr><td class="jp"><ruby>国際線<rt>こくさいせん</rt></ruby></td><td class="kana">こくさいせん</td><td class="romaji">kokusaisen</td><td class="hv">Quốc Tế Tuyến</td><td>Chuyến bay quốc tế</td></tr>
+<tr><td class="jp"><ruby>不安<rt>ふあん</rt></ruby></td><td class="kana">ふあん</td><td class="romaji">fuan</td><td class="hv">Bất An</td><td>Lo lắng, bất an</td></tr>
+<tr><td class="jp"><ruby>出発<rt>しゅっぱつ</rt></ruby></td><td class="kana">しゅっぱつ</td><td class="romaji">shuppatsu</td><td class="hv">Xuất Phát</td><td>Khởi hành, cất cánh</td></tr>
+<tr><td class="jp"><ruby>直行便<rt>ちょっこうびん</rt></ruby></td><td class="kana">ちょっこうびん</td><td class="romaji">chokkōbin</td><td class="hv">Trực Hành Tiện</td><td>Chuyến bay thẳng</td></tr>
+<tr><td class="jp">チェックイン</td><td class="kana">ちぇっくいん</td><td class="romaji">chekkuin</td><td class="hv">—</td><td>Làm thủ tục (check-in)</td></tr>
+<tr><td class="jp"><ruby>保安検査<rt>ぼあんけんさ</rt></ruby></td><td class="kana">ぼあんけんさ</td><td class="romaji">boan kensa</td><td class="hv">Bảo An Kiểm Tra</td><td>Soi an ninh</td></tr>
+<tr><td class="jp"><ruby>座席<rt>ざせき</rt></ruby><ruby>幅<rt>はば</rt></ruby></td><td class="kana">ざせきはば</td><td class="romaji">zaseki haba</td><td class="hv">Tọa Tịch Phúc</td><td>Chiều rộng ghế ngồi</td></tr>
+<tr><td class="jp">フライト</td><td class="kana">ふらいと</td><td class="romaji">furaito</td><td class="hv">—</td><td>Chuyến bay (máy bay)</td></tr>
+<tr><td class="jp"><ruby>潰<rt>つぶ</rt></ruby>す</td><td class="kana">つぶす</td><td class="romaji">tsubusu</td><td class="hv">Hội</td><td>Giết (thời gian), nghiền nát</td></tr>
+</tbody>
+</table>
+
+<div class="grammar-note" style="margin-top:12px">
+<strong>Hán Việt (漢越) — đọc theo Hán ngữ, tra từng chữ để nhớ gốc Hán:</strong><br>
+<span class="jp">成田空港駅</span> = Thành Điền Không Cảng Dịch — <em>Ga Sân bay Narita</em> · <span class="jp">久</span> = Cửu — <em>Lâu lắm rồi (久しぶり)</em> · <span class="jp">国際線</span> = Quốc Tế Tuyến — <em>Chuyến bay quốc tế</em> · <span class="jp">不安</span> = Bất An — <em>Lo lắng, bất an</em> · <span class="jp">空港</span> = Không Cảng — <em>Sân bay</em> · <span class="jp">着</span> = Trước — <em>Tới, đến (着く — tới sân bay)</em><br>
+<span class="jp">移動</span> = Di Động — <em>Di chuyển</em> · <span class="jp">ユナイテッド航空</span> = Hàng Không — <em>United Airlines (hãng bay)</em> · <span class="jp">行</span> = Hành — <em>Đi (行きます — sẽ bay tới)</em> · <span class="jp">第1</span> = Đệ Nhất — <em>Thứ nhất (Terminal 1)</em> · <span class="jp">南</span> = Nam — <em>Phía nam (cánh Nam)</em> · <span class="jp">出発</span> = Xuất Phát — <em>Khởi hành</em><br>
+<span class="jp">直行便</span> = Trực Hành Tiện — <em>Chuyến bay thẳng</em> · <span class="jp">私</span> = Tư — <em>Tôi</em> · <span class="jp">思</span> = Tư — <em>Nghĩ (思ってる — mình nghĩ vậy)</em> · <span class="jp">基本的</span> = Cơ Bản Đích — <em>Về cơ bản</em> · <span class="jp">方</span> = Phương — <em>Bên/cái (の方が — [United] rẻ hơn)</em> · <span class="jp">安</span> = An — <em>Rẻ (安い)</em><br>
+<span class="jp">狙</span> = Tư — <em>Săn, nhắm (狙って — săn sale)</em> · <span class="jp">買</span> = Mại — <em>Mua</em> · <span class="jp">良</span> = Lương — <em>Tốt (良い)</em> · <span class="jp">保安検査</span> = Bảo An Kiểm Tra — <em>Soi an ninh</em> · <span class="jp">無事</span> = Vô Sự — <em>Suôn sẻ, bình an</em> · <span class="jp">終</span> = Chung — <em>Xong (終えて — xong việc)</em><br>
+<span class="jp">時間</span> = Thời Gian — <em>Thời gian (trong 3時間前/3時間半 — trước 3 tiếng / 3,5 tiếng)</em> · <span class="jp">潰</span> = Hội — <em>Giết (時間を潰す — giết thời gian)</em> · <span class="jp">日本語</span> = Nhật Bản Ngữ — <em>Tiếng Nhật</em> · <span class="jp">話</span> = Thoại — <em>Nói, bắt chuyện (話しかける)</em> · <span class="jp">問題</span> = Vấn Đề — <em>Vấn đề</em> · <span class="jp">御世話</span> = Ngự Thế Thoại — <em>Được chăm sóc (お世話になる — được đi [máy bay])</em><br>
+<span class="jp">座席</span> = Tọa Tịch — <em>Ghế ngồi</em> · <span class="jp">幅</span> = Phúc — <em>Chiều rộng</em> · <span class="jp">若干</span> = Nhược Can — <em>Hơi, một chút</em> · <span class="jp">狭</span> = Hiệp — <em>Hẹp (狭め — hơi hẹp)</em> · <span class="jp">感</span> = Cảm — <em>Cảm thấy (感じました)</em> · <span class="jp">全</span> = Toàn — <em>Hoàn toàn (全く問題ありません)</em>
+</div>
+
+<div class="callout warn"><div class="ct">Từ vựng highlight trong bài</div><div class="cb">
+<p><span class="jp">到着・国際線・不安・出発・直行便・チェックイン・保安検査・座席・フライト・潰す</span> — 10 từ này được đánh dấu vàng. Đọc lại mỗi câu 2 lần: lần 1 nhìn romaji, lần 2 thử nhìn JA mà đọc!</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     04 — BÀI TẬP
+     ============================================================ -->
+<section class="card" id="s4">
+<h2><span class="num">04</span> 4. Bài tập — Exercises (5 câu)</h2>
+<p class="small">Chọn đáp án đúng rồi bấm <em>Xem đáp án</em> để so sánh.</p>
+
+<div class="question">
+<span class="q-no">Q1</span>
+<span class="q-text">Điền kana thiếu: <span class="jp">不安なので、3時間前には<span class="blank">くうこう</span>に着くように移動しています</span></span>
+<ul class="choices">
+<li><span class="opt">A.</span><span class="jp">こうこう</span></li>
+<li><span class="opt">B.</span><span class="jp">くうこう</span></li>
+<li><span class="opt">C.</span><span class="jp">くうこうう</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">Đáp án: B — くうこう (空港 = sân bay)</p>
+<p>Phân biệt <span class="kana">こう</span> (甲/高) vs <span class="kana">くう</span> (空). <span class="jp">空港</span> = くうこう, đọc "kūkō".</p>
+</div></details>
+</div>
+
+<div class="question">
+<span class="q-no">Q2</span>
+<span class="q-text">Từ <span class="jp">チェックイン</span> nghĩa là gì?</span>
+<ul class="choices">
+<li><span class="opt">A.</span><span>Soi an ninh</span></li>
+<li><span class="opt">B.</span><span>Làm thủ tục (check-in)</span></li>
+<li><span class="opt">C.</span><span>Lên máy bay</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">Đáp án: B — làm thủ tục (check-in)</p>
+<p>Soi an ninh là <span class="jp">保安検査</span> (ぼあんけんさ). Lên máy bay là <span class="jp">搭乗</span> (とうじょう).</p>
+</div></details>
+</div>
+
+<div class="question">
+<span class="q-no">Q3</span>
+<span class="q-text">Sắp xếp đúng thứ tự: <span class="jp">出発 / ターミナル / 南 / 第1 / です</span></span>
+<ul class="choices">
+<li><span class="opt">A.</span><span class="jp">第1南ターミナル出発です</span></li>
+<li><span class="opt">B.</span><span class="jp">第1ターミナル南ウィングから出発です</span></li>
+<li><span class="opt">C.</span><span class="jp">南第1ターミナルから出発です</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">Đáp án: B — 第1ターミナル南ウィングから出発です</p>
+<p>Nhớ: <span class="jp">第1ターミナル</span> (Terminal 1) + <span class="jp">南ウィング</span> (cánh Nam) + <span class="jp">から出発です</span> (khởi hành từ…).</p>
+</div></details>
+</div>
+
+<div class="question">
+<span class="q-no">Q4</span>
+<span class="q-text">Chọn nghĩa đúng của <span class="jp">〜ようにしています</span> trong câu: <span class="jp">不安なので、3時間前には空港に着くように移動しています</span></span>
+<ul class="choices">
+<li><span class="opt">A.</span><span>Đang di chuyển để tới sân bay (hành động ngay lúc này)</span></li>
+<li><span class="opt">B.</span><span>Luôn sắp xếp/duy trì để tới sân bay trước 3 tiếng (thói quen có chủ đích)</span></li>
+<li><span class="opt">C.</span><span>Đã từng tới sân bay trước 3 tiếng rồi</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">Đáp án: B</p>
+<p><span class="jp">〜ようにしています</span> = luôn duy trì/chủ động sắp xếp để làm V (thói quen hoặc kế hoạch có chủ đích), không phải hành động tức thì hay quá khứ đơn thuần.</p>
+</div></details>
+</div>
+
+<div class="question">
+<span class="q-no">Q5</span>
+<span class="q-text">Hãng bay nào しおねる chọn trong chuyến này?</span>
+<ul class="choices">
+<li><span class="opt">A.</span><span>JAL</span></li>
+<li><span class="opt">B.</span><span>ユナイテッド航空 (United Airlines)</span></li>
+<li><span class="opt">C.</span><span>ANA</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">Đáp án: B — ユナイテッド航空 (United Airlines)</p>
+<p>Cô ấy nói: <span class="jp">今回はユナイテッド航空を使ってグアムまで行きます</span>. JAL được nhắc tới như lựa chọn thay thế nếu săn được sale.</p>
+</div></details>
+</div>
+</section>
+
+<!-- ============================================================
+     05 — ĐOÁN HIỂU
+     ============================================================ -->
+<section class="card" id="s5">
+<h2><span class="num">05</span> 5. Đoán hiểu — Comprehension (2 câu)</h2>
+<p class="small">Trả lời bằng tiếng Việt, dựa trên nội dung 18 câu ở mục 02.</p>
+
+<div class="question">
+<span class="q-no">C1</span>
+<span class="q-text">Vì sao しおねる tới sân bay sớm hơn chuyến bay tới 3 tiếng?</span>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p>Cô ấy nói: <span class="jp">不安なので、3時間前には空港に着くように移動しています</span> — vì hay <strong>lo lắng</strong> nên luôn sắp xếp để tới sân bay trước 3 tiếng. Đây là thói quen có chủ đích (<span class="jp">〜ようにしています</span>), không phải lần này mới làm.</p>
+</div></details>
+</div>
+
+<div class="question">
+<span class="q-no">C2</span>
+<span class="q-text">Tại sao しおねる nói ghế trên chuyến bay Boeing 737-800 "không sao cả" dù hơi chật?</span>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p>Cô ấy nhận xét <span class="jp">座席幅は若干狭めに感じました</span> (chiều rộng ghế hơi chật) nhưng ngay sau đó nói: <span class="jp">でも3時間半のフライトなので全く問題ありません</span> — vì chuyến bay chỉ <strong>3,5 tiếng</strong>, thời gian ngắn nên ngồi chật một chút cũng không sao.</p>
+</div></details>
+</div>
+</section>
+
+<!-- ============================================================
+     FOOTER — prev / next
+     ============================================================ -->
+<nav class="pager">
+<a class="prev" href="bai_01.html"><span class="dir">← Bài trước</span><span class="ttl">Bài 01 — Giới thiệu &amp; tàu Narita Express</span></a>
+<a class="next" href="bai_03.html"><span class="dir">Bài tiếp theo →</span><span class="ttl">Bài 03 (nhẹ) — VI: Cảnh chờ &amp; chuẩn bị trước khi bay</span></a>
+<a class="home" href="index.html"><span class="dir">📚 Về trang tổng quan</span><span class="ttl">Danh sách bài học — Guam Travel Vlog</span></a>
+</nav>
+
+<footer class="end">Japanese Vlog Lesson · Bài 002 / 006 — Đến sân bay &amp; làm thủ tục · cue 17–34 · 18 câu có audio</footer>
+
+</div>
+<script>
+var _au=null;
+function playSeg(btn,id){
+  if(_au){_au.pause();document.querySelectorAll(".play-btn.playing").forEach(function(b){b.classList.remove("playing");b.textContent="▶";});}
+  if(btn.classList.contains("playing")){_au=null;return;}
+  _au=new Audio("audio/"+id);
+  _au.onended=function(){btn.classList.remove("playing");btn.textContent="▶";};
+  btn.classList.add("playing");btn.textContent="⏸";
+  _au.play();
+}
+</script>
+</body>
+</html>

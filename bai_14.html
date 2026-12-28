@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 14 — Acai, outlet &amp; gọi xe STROLL (アサイー・アウトレット・STROLL)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --hl: #fff3bf;
+  --hl-ink: #6b4e00;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --hl: #4a3c10;
+    --hl-ink: #ffe9a3;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 960px; margin: 0 auto; padding: 28px 22px 80px; }
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 32px;
+  line-height: 1.22;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.chip.level { background: rgba(255, 235, 150, .22); border-color: rgba(255, 235, 150, .55); }
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+h3 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+.callout.tip { border-left-color: var(--purple); background: var(--purple-soft); }
+table.data { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.2px; background: var(--paper); }
+table.data th { text-align: left; background: var(--paper-2); border-bottom: 2px solid var(--line); padding: 8px 10px; font-size: 13px; }
+table.data td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data td.hv { color: var(--purple, #5b4bbd); font-weight: 600; white-space: nowrap; }
+.badge.level { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--purple-soft); color: var(--purple); border: 1px solid var(--line); }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+.jp { font-family: var(--jp); }
+ruby { ruby-align: center; }
+rt {
+  font-family: var(--jp);
+  font-size: .55em;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+.kana { font-family: var(--jp); }
+.romaji {
+  font-family: var(--mono);
+  font-size: .85em;
+  color: var(--muted);
+  font-style: italic;
+  letter-spacing: .04em;
+}
+.jp-sent {
+  font-family: var(--jp);
+  font-size: 1.1em;
+  line-height: 2.05;
+  margin: 4px 0;
+}
+.vocab-hl {
+  background: var(--hl);
+  color: var(--hl-ink);
+  border-radius: 4px;
+  padding: 0 3px;
+  font-weight: 600;
+}
+.vocab-hl rt { color: inherit; opacity: .75; }
+.sent {
+  border-left: 3px solid var(--accent);
+  background: var(--paper-2);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin: 12px 0;
+}
+.sent .jp-sent { margin: 0 0 2px; }
+.sent .romaji-line { margin: 0 0 2px; }
+.sent .vi-line { margin: 0; font-size: 14px; color: var(--muted); }
+.scene-h {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0 6px;
+}
+.scene-h .tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+}
+.scene-h .ttl { font-weight: 700; font-size: 15.5px; }
+.exercise {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper-2);
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+.exercise .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.exercise .q-text { font-weight: 600; margin-bottom: 6px; }
+.exercise .q-hint { font-size: 13.5px; color: var(--muted); margin-bottom: 4px; }
+.blank {
+  display: inline-block;
+  min-width: 1.6em;
+  border-bottom: 2px solid var(--accent);
+  margin: 0 2px;
+  text-align: center;
+  font-family: var(--jp);
+  color: var(--accent);
+  font-weight: 700;
+}
+.choices { list-style: none; margin: 8px 0 0; padding: 0; }
+.choices li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.choices li .opt {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+details.answer .body ul { margin: 6px 0; }
+details.answer .body ul li { margin: 3px 0; }
+.question {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+.question .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.question .q-text { font-weight: 600; margin-bottom: 8px; }
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.pager a {
+  flex: 1 1 220px;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pager a .dir { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a .ttl { font-weight: 600; color: var(--accent); display: block; margin-top: 2px; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; flex: 1 1 100%; }
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 24px; }
+  .card { padding: 20px 16px; }
+  .choices li { flex-wrap: wrap; }
+}
+.play-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:8px; border:none; border-radius:50%; background:var(--accent,#c94b3f); color:#fff; font-size:13px; cursor:pointer; vertical-align:middle; transition:transform .1s; }
+.play-btn:hover{transform:scale(1.15)}
+.play-btn.playing{background:#1f6a43}
+
+/* Grammar notes */
+.grammar-note {
+  margin: 8px 0 0 0;
+  padding: 10px 14px;
+  background: #fff8e1;
+  border-left: 3px solid #ffa726;
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.grammar-note strong {
+  color: #e65100;
+  font-weight: 600;
+}
+.grammar-note .pattern {
+  font-family: var(--jp);
+  font-size: 14px;
+  color: #bf360c;
+  margin: 2px 0;
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  .grammar-note {
+    background: #2a2520;
+    border-left-color: #ff9800;
+  }
+  .grammar-note strong { color: #ffb74d; }
+  .grammar-note .pattern { color: #ffcc80; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero">
+<div class="eyebrow">Japanese Vlog Guam · Bài 14 / 16 · Cue 242–262</div>
+<h1>Bài 14 — Acai, outlet &amp; gọi xe STROLL<br><span style="font-size:.72em;opacity:.92">アサイー・アウトレット・STROLL</span></h1>
+<p class="lead">Đoạn vlog giới thiệu quán acai, ghé Guam Premier Outlet, rồi dùng app gọi xe <span class="jp">STROLL</span> (giống Uber) để di chuyển — vì xe buýt ở Guam bị hạn chế tuyến. 21 câu ngắn — vừa nghe vừa đọc theo.</p>
+<div class="chips">
+<span class="chip level">Level: <strong>Mới bắt đầu</strong></span>
+<span class="chip">Cue <strong>242–262</strong></span>
+<span class="chip">Thời lượng: <strong>01:10</strong></span>
+<span class="chip">🔊 Audio thật từ video</span>
+<span class="chip">Chủ đề: アサイー・アウトレット・STROLL</span>
+<span class="chip">Từ vựng: 10 · Bài tập: 5</span>
+</div>
+<div class="callout note" style="margin-top:16px;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff">
+<div class="ct" style="color:#fff">Thứ tự đọc</div>
+<div class="cb">
+<p style="margin:0">Mỗi câu có 3 dòng: <strong>JA (có furigana)</strong> → <strong>romaji</strong> → <strong>dịch Việt</strong>. Bấm nút ▶ để nghe audio gốc. Đọc romaji trước, rồi thử nhìn JA đọc lại.</p>
+</div>
+</div>
+</header>
+
+<section class="card" id="s1">
+<h2><span class="num">01</span> 1. Mục tiêu bài học</h2>
+<ul class="checklist">
+<li><strong>Hiểu cách di chuyển ở Guam</strong>: dùng app gọi xe <span class="jp">STROLL</span> (giống Uber) vì xe buýt bị hạn chế tuyến.</li>
+<li><strong>Biết 10 từ vựng mới</strong> về mua sắm và di chuyển: <span class="jp"><span class="vocab-hl">アウトレット</span></span> (outlet), <span class="jp"><span class="vocab-hl">配車</span></span> (gọi xe), <span class="jp"><span class="vocab-hl">レンタカー</span></span> (xe thuê)…</li>
+<li><strong>Đọc theo 21 câu JA</strong> từ cue 242–262, mỗi câu có nút nghe audio thật.</li>
+</ul>
+</section>
+
+<section class="card" id="s2">
+<h2><span class="num">02</span> 2. Bài học — 21 câu từ vlog</h2>
+<p class="small">Đoạn cue 242–262. Đọc JA → romaji → tiếng Việt. Từ mới tô <span class="vocab-hl">vàng</span>.</p>
+
+<div class="scene-h"><span class="tag">A</span><span class="ttl">Lên xe buýt &amp; tới outlet</span></div>
+
+<div class="sent">
+<p class="jp-sent">ではバスに乗って</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s242.mp3')">▶</button>
+<p class="romaji romaji-line">de wa basu ni notte</p>
+<p class="vi-line">Vậy mình lên xe buýt nhé —</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜に乗って</span> — dạng て của <span class="jp">乗る</span> (lên xe/phương tiện), dùng để nối chuỗi hành động: "lên xe buýt rồi…". <span class="jp">で</span> trong <span class="jp">では</span> là trợ từ nhấn mạnh "vậy thì". <span class="jp">に</span> chỉ phương tiện được lên (xe buýt). <span style="color:var(--purple,#5b4bbd);font-weight:600">乗 — Hán Việt: Thừa</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent">グアムプレミア<span class="vocab-hl">アウトレット</span>まで行きます</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s243.mp3')">▶</button>
+<p class="romaji romaji-line">guamu puremia autoreto made ikimasu</p>
+<p class="vi-line">đi tới Guam Premier Outlet.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜まで行きます</span> — <span class="jp">まで</span> = "tới, cho tới" (chỉ giới hạn điểm đến). <span class="jp">行きます</span> (行く) ở dạng kính ngữ ます. Không có <span class="jp">に</span> trước đích khi dùng <span class="jp">まで</span>: <span class="jp">Nまで行きます</span> = "đi tới N". <span style="color:var(--purple,#5b4bbd);font-weight:600">行 — Hán Việt: Hành</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent"><span class="vocab-hl">グアムといえば</span>、<ruby>日本人<rt>にほんじん</rt></ruby>に人気の<span class="vocab-hl"><ruby>観光地<rt>かんこうち</rt></ruby></span>というイメージでしたが</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s244.mp3')">▶</button>
+<p class="romaji romaji-line">guamu to ieba, nihonjin ni ninki no kankōchi to iu imēji deshita ga</p>
+<p class="vi-line">Nói về Guam thì mình vẫn tưởng đó là <span class="vocab-hl">điểm du lịch</span> nổi tiếng với người Nhật, nhưng…</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜といえば</span> — "nói về N thì…" (mở chủ đề). <span class="pattern">〜という〜</span> — "tên gọi/kiểu của N" (イメージ = hình ảnh "là…"). <span class="jp">に</span> chỉ đối tượng yêu thích (日本人<strong>に</strong>人気 = nổi tiếng <em>với</em> người Nhật). <span class="jp">が</span> cuối câu = tương phản "nhưng…" (ngắt ý chờ tiếp). <span style="color:var(--purple,#5b4bbd);font-weight:600">日 — Hán Việt: Nhật · 本 — Hán Việt: Bổn · 人 — Hán Việt: Nhân · 気 — Hán Việt: Khí · 観 — Hán Việt: Quan · 光 — Hán Việt: Quang · 地 — Hán Việt: Địa</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent">最近は<span class="vocab-hl">円安</span>などで</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s245.mp3')">▶</button>
+<p class="romaji romaji-line">saikin wa en-yasu nado de</p>
+<p class="vi-line">dạo này nhờ <span class="vocab-hl">đồng yen yếu</span> v.v…</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜などで</span> — <span class="jp">で</span> chỉ nguyên nhân/chiếu lý "nhờ, vì". <span class="jp">など</span> = "v.v., v.v…" (liệt kê không đầy đủ). <span class="jp">円安</span> (えんやす) = yen yếu — so với <span class="jp">円高</span> (yen mạnh). <span style="color:var(--purple,#5b4bbd);font-weight:600">最 — Hán Việt: Tối · 近 — Hán Việt: Cận · 円 — Hán Việt: Viên · 安 — Hán Việt: An</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent">かなり<ruby>旅行者数<rt>りょこうしゃすう</rt></ruby>としては<ruby>減<rt>へ</rt></ruby>っていると聞いていました</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s246.mp3')">▶</button>
+<p class="romaji romaji-line">Kanari ryokōsha-sū to shite wa hette iru to kiite imashita.</p>
+<p class="vi-line">mình nghe nói <strong>số khách du lịch giảm khá nhiều</strong>.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜と聞いていました</span> — "đã nghe nói là…" (dạng quá khứ ている của 聞く, giữ trạng thái "vẫn còn nghe"). <span class="pattern">〜としては</span> — "với tư cách là N" (đứng dưới góc độ đó). <span class="jp">減っている</span> = đang giảm, trạng thái kéo dài. <span class="jp">かなり</span> = "khá, khá nhiều". <span style="color:var(--purple,#5b4bbd);font-weight:600">旅 — Hán Việt: Lữ · 行 — Hán Việt: Hành · 者 — Hán Việt: Giả · 数 — Hán Việt: Số · 減 — Hán Việt: Giảm · 聞 — Hán Việt: Văn</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent">でもバス<ruby>停<rt>てい</rt></ruby>で<ruby>困<rt>こま</rt></ruby>っている人がいた<ruby>時<rt>とき</rt></ruby></p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s247.mp3')">▶</button>
+<p class="romaji romaji-line">demo basu-tei de komatteiru hito ga ita toki</p>
+<p class="vi-line">Nhưng khi có người ở <span class="vocab-hl">trạm xe buýt</span> đang lúng túng,</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜時</span> — "khi, lúc" (nối mệnh đề đứng trước bằng dạng dictionary/た). <span class="pattern">〜ている人がいた</span> — ている (đang làm)修饰 người + いた (quá khứ của いる). <span class="jp">で</span> chỉ nơi chốn xảy ra (バス<strong>停で</strong>困っている = đang lúng túng <em>tại</em> trạm). <span class="jp">が</span> = chủ ngữ "có người…". <span style="color:var(--purple,#5b4bbd);font-weight:600">停 — Hán Việt: Đình · 困 — Hán Việt: Khốn · 人 — Hán Việt: Nhân · 時 — Hán Việt: Thời</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent"><ruby>運転手<rt>うんてんしゅ</rt></ruby>さんが<ruby>真<rt>ま</rt></ruby>っ先に<ruby>日本語<rt>にほんご</rt></ruby>で話しかけているのを見ると</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s248.mp3')">▶</button>
+<p class="romaji romaji-line">untenshu-san ga massaki ni nihongo de hanashikakete iru no o miru to</p>
+<p class="vi-line">mà thấy <span class="vocab-hl">tài xế</span> <strong>nói tiếng Nhật trước tiên</strong>,</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜のを見ると</span> — "khi nhìn thấy (ai) làm X" (の nominalizes mệnh đề trước 見る). <span class="pattern">話しかけている</span> — ている của 話しかける (đang lên tiếng/chào). <span class="jp">に</span> chỉ đối tượng nói (話しかけ<strong>ている</strong>). <span class="jp">で</span> chỉ phương tiện/ngôn ngữ (日本語<strong>で</strong> = bằng tiếng Nhật). <span class="jp">真っ先に</span> = "trước tiên, đầu tiên". <span style="color:var(--purple,#5b4bbd);font-weight:600">運 — Hán Việt: Vận · 転 — Hán Việt: Chuyển · 手 — Hán Việt: Thủ · 真 — Hán Việt: Chân · 先 — Hán Việt: Tiên · 日 — Hán Việt: Nhật · 本 — Hán Việt: Bổn · 語 — Hán Việt: Ngữ · 話 — Hán Việt: Thoại · 見 — Hán Việt: Kiến</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent">今でも日本人がよく<ruby>訪<rt>おとず</rt></ruby>れているんだなと思いますね</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s249.mp3')">▶</button>
+<p class="romaji romaji-line">ima demo nihonjin ga yoku otozurete irun da na to omoimasu ne</p>
+<p class="vi-line">mình nghĩ: hóa ra giờ đây người Nhật vẫn ghé tới nhiều lắm.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜んだなと〜と思います</span> — <span class="jp">んだ</span> (giải thích/nhận định) + <span class="jp">な</span> (tự cảm thán) + <span class="jp">と</span> (trích dẫn ý nghĩ) + 思う = "mình nghĩ: ôi hóa ra…". <span class="jp">今でも</span> = "ngay cả giờ cũng". <span class="jp">訪れている</span> = ている của 訪れる (vẫn đang ghé tới). <span class="jp">が</span> = chủ ngữ (日本人<strong>が</strong>). <span style="color:var(--purple,#5b4bbd);font-weight:600">今 — Hán Việt: Kim · 日 — Hán Việt: Nhật · 本 — Hán Việt: Bổn · 人 — Hán Việt: Nhân · 訪 — Hán Việt: Phỏng · 思 — Hán Việt: Tư</span></div>
+</div>
+
+<div class="scene-h"><span class="tag">B</span><span class="ttl">Dùng app gọi xe STROLL</span></div>
+
+<div class="sent">
+<p class="jp-sent">アウトレットに<ruby>到着<rt>とうちゃく</rt></ruby>したら</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s250.mp3')">▶</button>
+<p class="romaji romaji-line">autoreto ni tōchaku shitara</p>
+<p class="vi-line">Tới <span class="vocab-hl">outlet</span> rồi,</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜たら</span> — dạng条件 của する → したら: "sau khi làm X" (nhấn mạnh mốc hoàn thành rồi làm bước sau). <span class="jp">に</span> chỉ đích của sự đến (アウトレット<strong>に</strong>到着 = tới outlet). <span class="pattern">到着する</span> = đến nơi (từ Hán). Câu này là nửa đầu, nối tiếp bằng câu sau (ここから…). <span style="color:var(--purple,#5b4bbd);font-weight:600">到 — Hán Việt: Đáo · 着 — Hán Việt: Trước</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent">ここから<span class="vocab-hl"><ruby>配車<rt>はいしゃ</rt></ruby></span>アプリ「STROLL」を使います</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s251.mp3')">▶</button>
+<p class="romaji romaji-line">koko kara haisha apuri "SUTORŌRU" o tsukaimasu</p>
+<p class="vi-line">từ đây tôi dùng app <strong>gọi xe</strong> "STROLL".</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜を使います</span> — "dùng N" (使う → 使います, kính ngữ). <span class="jp">から</span> chỉ điểm xuất phát (ここから = từ đây). <span class="jp">を</span> = trợ từ tân ngữ (app<strong>を</strong>使います). <span class="jp">配車</span> (はいしゃ) = việc gọi xe qua app. <span style="color:var(--purple,#5b4bbd);font-weight:600">配 — Hán Việt: Phối · 車 — Hán Việt: Xa · 使 — Hán Việt: Sứ</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent">Uberみたいな感じです</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s252.mp3')">▶</button>
+<p class="romaji romaji-line">Ūbā mitai na kanji desu</p>
+<p class="vi-line">Cảm giác giống Uber vậy.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜みたいな感じです</span> — <span class="jp">みたいな</span> = dạng quyến thuộc của みたい ("giống như N"), kiểu nói tự nhiên thay cho ような. <span class="jp">感じ</span> = cảm giác. <span class="pattern">〜です</span> = nhận định "là…". Câu trần thuật ngắn gọn kiểu vlog: "Cảm giác giống Uber vậy." <span style="color:var(--purple,#5b4bbd);font-weight:600">感 — Hán Việt: Cảm</span></div>
+</div>
+
+<div class="scene-h"><span class="tag">C</span><span class="ttl">Vì sao cần xe riêng / STROLL</span></div>
+
+<div class="sent">
+<p class="jp-sent">おそらく<span class="vocab-hl">パンデミック</span>の<ruby>影響<rt>えいきょう</rt></ruby>などもあると思うのですが</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s253.mp3')">▶</button>
+<p class="romaji romaji-line">osoraku pandemikku no eikyō nado mo aru to omou no desu ga</p>
+<p class="vi-line">Mình nghĩ cũng do ảnh hưởng của <span class="vocab-hl">đại dịch</span> v.v…</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜もあると思うのですが</span> — <span class="jp">も</span> = "cũng" (liệt kê thêm), <span class="pattern">〜と思う</span> = "mình nghĩ là…", <span class="jp">のですが</span> = "nhưng mà…" (giữ ý mở, chờ nói tiếp). <span class="jp">の</span> nối định ngữ (パンデミックの影響 = ảnh hưởng của đại dịch). <span class="jp">おそらく</span> = "có lẽ". <span style="color:var(--purple,#5b4bbd);font-weight:600">影 — Hán Việt: Ảnh · 響 — Hán Việt: Hưởng · 思 — Hán Việt: Tư</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent">バスが<ruby>基本<rt>きほん</rt></ruby>アウトレットから</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s254.mp3')">▶</button>
+<p class="romaji romaji-line">basu ga kihon autoreto kara</p>
+<p class="vi-line">Về cơ bản, xe buýt chỉ chạy từ outlet…</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜が〜から</span> — <span class="jp">が</span> = chủ ngữ (バス<strong>が</strong> = xe buýt thì…), <span class="jp">から</span> = "từ" (điểm xuất phát). <span class="jp">基本</span> (きほん) = về cơ bản (trạng từ). Câu đang dở, nối tiếp câu sau: chỉ chạy <em>giữa</em> hai chỗ. <span style="color:var(--purple,#5b4bbd);font-weight:600">基 — Hán Việt: Cơ · 本 — Hán Việt: Bổn</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent"><ruby>昨日<rt>きのう</rt></ruby>行ったマイクロネシアモールの<ruby>間<rt>あいだ</rt></ruby>でしか<ruby>走<rt>はし</rt></ruby>ってないんですね</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s255.mp3')">▶</button>
+<p class="romaji romaji-line">kinō itta Maikuroneshia mōru no aida de shika hashittenai n desu ne</p>
+<p class="vi-line">— chỉ chạy trong khoảng giữa outlet và khu Micronesia Mall mà mình đi hôm qua thôi.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜でしか〜ない</span> — "chỉ…tại/trong N" (nhấn mạnh giới hạn). <span class="jp">しか</span> + thể phủ định = "chỉ có…thôi". <span class="pattern">〜の間</span> — "khoảng giữa, trong khoảng". <span class="jp">行った</span> = dạng quá khứ của 行く (đã đi) bổ nghĩa cho モール. <span class="jp">んですね</span> = giải thích + cảm thán "hóa ra là…". <span style="color:var(--purple,#5b4bbd);font-weight:600">昨 — Hán Việt: Tạc · 日 — Hán Việt: Nhật · 行 — Hán Việt: Hành · 間 — Hán Việt: Gian · 走 — Hán Việt: Tẩu</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent">その先の<span class="vocab-hl"><ruby>観光<rt>かんこう</rt></ruby>スポット</span>に行くバスなどは<span class="vocab-hl"><ruby>廃止<rt>はいし</rt></ruby></span>となってしまっています</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s256.mp3')">▶</button>
+<p class="romaji romaji-line">sono saki no kankō supotto ni iku basu nado wa haishi to natte shimatte imasu</p>
+<p class="vi-line">Các chuyến xe buýt tới những <span class="vocab-hl">điểm du lịch</span> phía trước thì <strong>đã bị hủy</strong> rồi.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜など</span> — "v.v., những thứ như…" (liệt kê không đầy đủ). <span class="pattern">〜となってしまっています</span> — <span class="jp">となる</span> = "trở thành" (kết quả), <span class="jp">てしまう</span> = "đã…mất rồi" (tiếc nuối), <span class="jp">ています</span> = trạng thái kéo dài. <span class="jp">に行く</span> = "đi tới N" (に chỉ đích). <span class="jp">その先</span> = "phía trước đó". <span style="color:var(--purple,#5b4bbd);font-weight:600">先 — Hán Việt: Tiên · 観 — Hán Việt: Quan · 光 — Hán Việt: Quang · 行 — Hán Việt: Hành · 廃 — Hán Việt: Phế · 止 — Hán Việt: Chỉ</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent">なので<span class="vocab-hl">レンタカー</span>がないといけないです</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s257.mp3')">▶</button>
+<p class="romaji romaji-line">nanode rentakā ga nai to ikenai desu</p>
+<p class="vi-line">Vì vậy <strong>bắt buộc phải có xe thuê</strong>.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜なので</span> — "vì vậy, do đó" (liên từ chỉ nguyên nhân). <span class="pattern">〜がないといけない</span> — "không có N thì không được" = "bắt buộc phải có N". <span class="jp">レンタカー</span> = xe thuê (rent-a-car). <span class="jp">が</span> = chủ ngữ (xe thuê <strong>thì</strong> phải có).</div>
+</div>
+
+<div class="sent">
+<p class="jp-sent">でも最近はSTROLLがかなり<ruby>普及<rt>ふきゅう</rt></ruby>しているみたいで</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s258.mp3')">▶</button>
+<p class="romaji romaji-line">demo saikin wa SUTORŌRU ga kanari fukyū shite iru mitai de</p>
+<p class="vi-line">Nhưng dạo này STROLL có vẻ <span class="vocab-hl">phổ biến</span> khá…</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜みたいで</span> — "có vẻ như…" (dạng て của みたい, nối câu). <span class="jp">かなり</span> = "khá, khá nhiều" (trạng từ chỉ mức độ). <span class="pattern">普及している</span> — ている của 普及する (đang phổ biến, trạng thái kéo dài). <span class="jp">でも</span> = "nhưng" (đối lập với câu trước). <span style="color:var(--purple,#5b4bbd);font-weight:600">最 — Hán Việt: Tối · 近 — Hán Việt: Cận · 普 — Hán Việt: Phổ · 及 — Hán Việt: Cập</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent">すぐに<span class="vocab-hl"><ruby>配車<rt>はいしゃ</rt></ruby></span>できました</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s259.mp3')">▶</button>
+<p class="romaji romaji-line">sugu ni haisha dekimashita</p>
+<p class="vi-line">gọi xe ngay được luôn.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">すぐに〜できました</span> — "ngay lập tức…đã có thể". <span class="jp">すぐに</span> = "ngay, lập tức" (trạng từ). <span class="pattern">配車できました</span> — できる (có thể) dạng quá khứ できました = "đã gọi xe được". <span class="jp">配車</span> (はいしゃ) = việc gọi xe qua app. <span style="color:var(--purple,#5b4bbd);font-weight:600">配 — Hán Việt: Phối · 車 — Hán Việt: Xa</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent"><ruby>目的地<rt>もくてきち</rt></ruby>もアプリで<ruby>指定<rt>してい</rt></ruby>するので<ruby>安心<rt>あんしん</rt></ruby>です（金額も先に決まります）</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s260.mp3')">▶</button>
+<p class="romaji romaji-line">mokutekichi mo apuri de shitei suru no de anshin desu (kingaku mo saki ni kimarimasu)</p>
+<p class="vi-line"><strong>Điểm đến</strong> cũng chỉ định trên app nên <strong>yên tâm</strong> (số tiền cũng chốt trước).</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜も〜で〜ので</span> — <span class="jp">も</span> = "cũng" (liệt kê thêm), <span class="jp">で</span> = "bằng, trên" (phương tiện), <span class="jp">ので</span> = "vì, nên" (nguyên nhân). <span class="pattern">指定する</span> = chỉ định. <span class="jp">安心</span> (あんしん) = yên tâm. <span class="jp">先に</span> = "trước" (thời gian). <span class="jp">決まります</span> = được quyết định (tự động từ). <span style="color:var(--purple,#5b4bbd);font-weight:600">目 — Hán Việt: Mục · 的 — Hán Việt: Đích · 地 — Hán Việt: Địa · 指 — Hán Việt: Chỉ · 定 — Hán Việt: Định · 安 — Hán Việt: An · 心 — Hán Việt: Tâm · 金 — Hán Việt: Kim · 額 — Hán Việt: Ngạch · 先 — Hán Việt: Tiên · 決 — Hán Việt: Quyết</span></div>
+</div>
+
+<div class="scene-h"><span class="tag">D</span><span class="ttl">Cảnh đẹp từ trên xe</span></div>
+
+<div class="sent">
+<p class="jp-sent">車で10<ruby>分<rt>ぷん</rt></ruby></p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s261.mp3')">▶</button>
+<p class="romaji romaji-line">kuruma de juppun</p>
+<p class="vi-line">Đi xe 10 phút là…</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">車で10分</span> — <span class="jp">で</span> chỉ phương tiện (bằng xe). <span class="jp">10分</span> (じゅっぷん) = 10 phút (đọc đặc biệt: じゅっ + ぷん). Câu này là cụm danh từ chỉ thời gian, nối tiếp câu sau. <span style="color:var(--purple,#5b4bbd);font-weight:600">車 — Hán Việt: Xa · 分 — Hán Việt: Phân</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent">ハガニアの<ruby>街<rt>まち</rt></ruby>とタモン<ruby>湾<rt>わん</rt></ruby>の<span class="vocab-hl"><ruby>絶景<rt>ぜっけい</rt></ruby></span>を一<ruby>望<rt>ぼう</rt></ruby>できます</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s262.mp3')">▶</button>
+<p class="romaji romaji-line">hagania no machi to tamon-wan no zekkei o ichibō dekimasu</p>
+<p class="vi-line">tầm nhìn bao quát cả phố Hagatna và vịnh Tamon — <span class="vocab-hl">cảnh đẹp mê hồn</span>.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">NのNとNのNを一望できます</span> — <span class="jp">の</span> nối các danh từ (phố <strong>của</strong> Hagatna <strong>và</strong> vịnh <strong>của</strong> Tamon). <span class="jp">を</span> = tân ngữ. <span class="pattern">一望できます</span> — できる (có thể) + 一望する (nhìn bao quát) = "có thể ngắm toàn cảnh". <span class="jp">絶景</span> (ぜっけい) = cảnh đẹp tuyệt vời. <span style="color:var(--purple,#5b4bbd);font-weight:600">街 — Hán Việt: Nhai · 湾 — Hán Việt: Loan · 絶 — Hán Việt: Tuyệt · 景 — Hán Việt: Cảnh · 一 — Hán Việt: Nhất · 望 — Hán Việt: Vọng</span></div>
+</div>
+
+<div class="callout good"><div class="ct">Tóm tắt đoạn</div><div class="cb">
+<p>Lên xe buýt tới Guam Premier Outlet → tài xế còn nói tiếng Nhật với khách lúng túng → tới outlet dùng app <strong>STROLL</strong> (giống Uber) → vì xe buýt bị hạn chế tuyến, cần <strong>xe thuê</strong> hoặc STROLL → đi xe 10 phút ngắm cảnh Hagatna &amp; vịnh Tamon.</p>
+</div></div>
+</section>
+
+<section class="card" id="s3">
+<h2><span class="num">03</span> 3. Từ vựng — Vocabulary (10 từ)</h2>
+<p class="small">Chọn từ quan trọng nhất trong đoạn cue 242–262.</p>
+
+<table class="data">
+<thead>
+<tr><th style="width:18%">漢字 / Từ</th><th style="width:16%">Kana</th><th style="width:14%">Romaji</th><th style="width:14%">Hán Việt</th><th style="width:38%">Nghĩa VI</th></tr>
+</thead>
+<tbody>
+<tr><td class="jp">アウトレット</td><td class="kana">あうとれっと</td><td class="romaji">autoreto</td><td class="hv">—</td><td>Khu outlet (mua sắm)</td></tr>
+<tr><td class="jp"><ruby>観光地<rt>かんこうち</rt></ruby></td><td class="kana">かんこうち</td><td class="romaji">kankōchi</td><td class="hv">Quan Quang Địa</td><td>Điểm du lịch</td></tr>
+<tr><td class="jp"><ruby>円安<rt>えんやす</rt></ruby></td><td class="kana">えんやす</td><td class="romaji">en-yasu</td><td class="hv">Viên An</td><td>Đồng yen yếu</td></tr>
+<tr><td class="jp">バス<ruby>停<rt>てい</rt></ruby></td><td class="kana">ばすてい</td><td class="romaji">basutei</td><td class="hv">Đình</td><td>Trạm xe buýt</td></tr>
+<tr><td class="jp"><ruby>運転手<rt>うんてんしゅ</rt></ruby></td><td class="kana">うんてんしゅ</td><td class="romaji">untenshu</td><td class="hv">Vận Chuyển Thủ</td><td>Tài xế</td></tr>
+<tr><td class="jp"><ruby>到着<rt>とうちゃく</rt></ruby></td><td class="kana">とうちゃく</td><td class="romaji">tōchaku</td><td class="hv">Đáo Trước</td><td>Đến nơi</td></tr>
+<tr><td class="jp"><ruby>配車<rt>はいしゃ</rt></ruby></td><td class="kana">はいしゃ</td><td class="romaji">haisha</td><td class="hv">Phối Xa</td><td>Gọi xe (qua app)</td></tr>
+<tr><td class="jp"><ruby>廃止<rt>はいし</rt></ruby></td><td class="kana">はいし</td><td class="romaji">haishi</td><td class="hv">Phế Chỉ</td><td>Hủy bỏ, bãi bỏ</td></tr>
+<tr><td class="jp">レンタカー</td><td class="kana">れんたかー</td><td class="romaji">rentakā</td><td class="hv">—</td><td>Xe thuê (rent-a-car)</td></tr>
+<tr><td class="jp"><ruby>絶景<rt>ぜっけい</rt></ruby></td><td class="kana">ぜっけい</td><td class="romaji">zekkei</td><td class="hv">Tuyệt Cảnh</td><td>Cảnh đẹp tuyệt vời</td></tr>
+</tbody>
+</table>
+<div class="grammar-note" style="margin-top:12px">
+<strong>Hán Việt (漢越) — đọc theo Hán ngữ, tra từng chữ để nhớ gốc Hán:</strong><br>
+<span class="jp">日本人</span> = Nhật Bản Nhân — <em>người Nhật</em> · <span class="jp">観光地</span> = Quan Quang Địa — <em>điểm du lịch</em> · <span class="jp">旅行者数</span> = Lữ Hành Giả Số — <em>số khách du lịch</em> · <span class="jp">減</span> = Giảm — <em>giảm (số lượng)</em> · <span class="jp">停</span> = Đình — <em>trạm, dừng (バス停 = trạm xe buýt)</em> · <span class="jp">困</span> = Khốn — <em>lúng túng, khốn khó</em><br>
+<span class="jp">時</span> = Thời — <em>lúc, khi</em> · <span class="jp">運転手</span> = Vận Chuyển Thủ — <em>tài xế</em> · <span class="jp">真</span> = Chân — <em>thật (真っ先 = trước tiên)</em> · <span class="jp">日本語</span> = Nhật Bản Ngữ — <em>tiếng Nhật</em> · <span class="jp">訪</span> = Phỏng — <em>ghé thăm</em> · <span class="jp">到着</span> = Đáo Trước — <em>đến nơi</em><br>
+<span class="jp">配車</span> = Phối Xa — <em>gọi xe (qua app)</em> · <span class="jp">影響</span> = Ảnh Hưởng — <em>ảnh hưởng</em> · <span class="jp">基本</span> = Cơ Bổn — <em>về cơ bản</em> · <span class="jp">昨日</span> = Tạc Nhật — <em>hôm qua</em> · <span class="jp">間</span> = Gian — <em>giữa, khoảng (〜の間 = ở giữa)</em> · <span class="jp">走</span> = Tẩu — <em>chạy (xe buýt chạy)</em><br>
+<span class="jp">観光</span> = Quan Quang — <em>tham quan, du lịch (スポット = loanword)</em> · <span class="jp">廃止</span> = Phế Chỉ — <em>hủy bỏ, bãi bỏ</em> · <span class="jp">普及</span> = Phổ Cập — <em>phổ biến</em> · <span class="jp">目的地</span> = Mục Đích Địa — <em>điểm đến</em> · <span class="jp">指定</span> = Chỉ Định — <em>chỉ định</em> · <span class="jp">安心</span> = An Tâm — <em>yên tâm</em><br>
+<span class="jp">分</span> = Phân — <em>phút (10分 = 10 phút)</em> · <span class="jp">街</span> = Nhai — <em>phố, đường phố</em> · <span class="jp">湾</span> = Loan — <em>vịnh</em> · <span class="jp">絶景</span> = Tuyệt Cảnh — <em>cảnh đẹp tuyệt vời</em> · <span class="jp">望</span> = Vọng — <em>nhìn bao quát (一望できます = ngắm toàn cảnh)</em>
+</div>
+</section>
+
+<section class="card" id="s4">
+<h2><span class="num">04</span> 4. Bài tập — Exercises (5 câu)</h2>
+<p class="small">Làm xong rồi mới bấm <em>Xem đáp án</em>.</p>
+
+<div class="exercise">
+<div class="q-text"><span class="q-no">B1</span> Điền kana còn thiếu: <span class="jp"><ruby>到着<rt><span class="blank">&nbsp;</span></rt></ruby></span> (đến nơi)</div>
+<div class="q-hint">Gợi ý: と + う + ちゃ + …</div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p><span class="correct">Đáp án:</span> <span class="jp">とう<strong>ちゃく</strong></span> — âm ghép <span class="kana">ちゃ</span> (cha) + <span class="kana">く</span> (ku).</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q-text"><span class="q-no">B2</span> Chọn nghĩa đúng: <span class="jp">配車アプリ「STROLL」を使います</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> Dùng app đặt vé máy bay STROLL.</li>
+<li><span class="opt">B.</span> Dùng app gọi xe STROLL.</li>
+<li><span class="opt">C.</span> Dùng app bản đồ STROLL.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p><span class="correct">Đáp án: B — app gọi xe.</span> <span class="jp">配車</span> (はいしゃ) = việc gọi xe (qua app), giống Uber. Trong vlog: "ここから配車アプリ「STROLL」を使います. Uberみたいな感じです."</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q-text"><span class="q-no">B3</span> Sắp xếp thành câu JA đúng: <em>"Tới outlet rồi, từ đây dùng app gọi xe STROLL."</em></div>
+<div class="q-hint">Thẻ từ: <span class="jp">アウトレットに</span> · <span class="jp">到着したら</span> · <span class="jp">ここから</span> · <span class="jp">配車アプリ「STROLL」を</span> · <span class="jp">使います</span></div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p><span class="correct">アウトレットに<ruby>到着<rt>とうちゃく</rt></ruby>したら、ここから<ruby>配車<rt>はいしゃ</rt></ruby>アプリ「STROLL」を使います</span></p>
+<p class="romaji">autoreto ni tōchaku shitara, koko kara haisha apuri "SUTORŌRU" o tsukaimasu</p>
+<p>Cấu trúc: <span class="jp">〜たら</span> (sau khi làm X) + <span class="jp">ここから</span> (từ đây) + <span class="jp">〜を使います</span> (dùng).</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q-text"><span class="q-no">B4</span> Chọn nghĩa đúng: <span class="jp">なのでレンタカーがないといけないです</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> Vì vậy không cần xe thuê đâu.</li>
+<li><span class="opt">B.</span> Vì vậy bắt buộc phải có xe thuê.</li>
+<li><span class="opt">C.</span> Vì vậy đã thuê xe xong rồi.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p><span class="correct">Đáp án: B.</span> <span class="jp">〜ないといけないです</span> = "bắt buộc phải làm X" (không làm thì không được). <span class="jp">レンタカーがない</span> = "không có xe thuê" → nghĩa đúng: phải có xe thuê.</p>
+</div></details>
+</div>
+
+<div class="exercise">
+<div class="q-text"><span class="q-no">B5</span> Điền kana còn thiếu: <span class="jp"><ruby>絶景<rt><span class="blank">&nbsp;</span></rt></ruby></span> (cảnh đẹp tuyệt vời)</div>
+<div class="q-hint">Gợi ý: ぜ + っ + け + …</div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p><span class="correct">Đáp án:</span> <span class="jp">ぜっ<strong>けい</strong></span> — âm dài <span class="kana">けい</span> (kei), trước <span class="kana">け</span> có <span class="kana">っ</span> (sokuon).</p>
+</div></details>
+</div>
+</section>
+
+<section class="card" id="s5">
+<h2><span class="num">05</span> 5. Đoán hiểu — Comprehension (2 câu)</h2>
+<p class="small">Trả lời theo nội dung vlog, rồi mở đáp án.</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Q1</span> Sau khi tới outlet, Shioneru dùng app nào để gọi xe, và cô so sánh nó với app nào?</div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p><span class="correct">App STROLL, giống Uber.</span> Câu 251–252: "ここから配車アプリ「STROLL」を使います. Uberみたいな感じです." — STROLL là app gọi xe hoạt động tương tự Uber.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Q2</span> Vì sao ở Guam "không có xe thuê thì không được" (レンタカーがないといけない)?</div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p><span class="correct">Vì xe buýt bị hạn chế tuyến.</span> Câu 254–256: xe buýt cơ bản chỉ chạy giữa outlet và Micronesia Mall (nơi Shioneru đi hôm qua); các chuyến tới điểm du lịch phía trước (観光スポット) đã bị <strong>hủy bỏ</strong> (廃止). Nên bắt buộc phải có xe thuê hoặc dùng app STROLL.</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>5/5 bài tập + 2/2 hiểu → sẵn sàng sang Bài 15 · sai 1–2 câu → đọc lại câu tương ứng ở mục 02 · sai ≥3 → ôn lại từ vựng mục 03.</p>
+</div></div>
+</section>
+
+<nav class="pager">
+<a class="prev" href="bai_13.html"><span class="dir">← Bài trước</span><span class="ttl">Bài 13 — Ngày tiếp theo ở Guam</span></a>
+<a class="next" href="bai_15.html"><span class="dir">Bài tiếp theo →</span><span class="ttl">Bài 15 — Tham quan pháo đài &amp; nhà thờ</span></a>
+<a class="home" href="index.html"><span class="dir">📚 Về trang tổng quan</span><span class="ttl">Danh sách bài học tiếng Nhật (Guam Vlog)</span></a>
+</nav>
+
+<footer class="end">Japanese Vlog Guam · Bài 14 / 16 · アサイー・アウトレット・STROLL — Cue 242–262</footer>
+
+</div>
+<script>
+var _au=null;
+function playSeg(btn,id){
+  if(_au){_au.pause();document.querySelectorAll(".play-btn.playing").forEach(function(b){b.classList.remove("playing");b.textContent="▶";});}
+  if(btn.classList.contains("playing")){_au=null;return;}
+  _au=new Audio("audio/"+id);
+  _au.onended=function(){btn.classList.remove("playing");btn.textContent="▶";};
+  btn.classList.add("playing");btn.textContent="⏸";
+  _au.play();
+}
+</script>
+</body>
+</html>

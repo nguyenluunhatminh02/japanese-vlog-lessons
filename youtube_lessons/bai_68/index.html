@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 68 — Meet a 12 year-old patent holder | Asuka Kamiya | TEDxKyoto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --hl: #fff4c8;
+  --hl-line: #e8c65a;
+  --code-bg: #111a26;
+  --code-fg: #e6edf5;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --jp-serif: "Noto Serif JP", "Hiragino Mincho", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --hl: #4a4216;
+    --hl-line: #a58b2e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 22px 80px;
+}
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.hero .badge-level {
+  display: inline-block;
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+h3 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+h4 { font-family: "Space Grotesk", sans-serif; font-size: 15px; margin: 18px 0 6px; }
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+.callout.tip { border-left-color: var(--purple); background: var(--purple-soft); }
+table.data { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.2px; background: var(--paper); }
+table.data th { text-align: left; background: var(--paper-2); border-bottom: 2px solid var(--line); padding: 8px 10px; font-size: 13px; letter-spacing: .01em; }
+table.data td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data td.hv { color: var(--purple, #5b4bbd); font-weight: 600; white-space: nowrap; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.badge.good { background: var(--green-soft); color: var(--green); }
+.badge.warn { background: var(--amber-soft); color: var(--amber); }
+.badge.soft { background: var(--accent-soft); color: var(--accent); }
+.badge.muted { background: var(--paper-2); color: var(--muted); }
+.badge.level { background: var(--purple-soft); color: var(--purple); }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+/* ===== Japanese-specific ===== */
+.jp { font-family: var(--jp); }
+.jp-serif { font-family: var(--jp-serif); }
+ruby { ruby-align: center; }
+rt {
+  font-family: var(--jp);
+  font-size: .55em;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+.kana { font-family: var(--jp); }
+/* Romaji: italic + muted + letter-spacing */
+.romaji {
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: .9em;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+.jp-sent {
+  font-family: var(--jp);
+  font-size: 1.12em;
+  line-height: 2.0;
+  margin: 4px 0;
+}
+/* New vocab highlight */
+.vocab-hl {
+  background: var(--hl);
+  border-bottom: 2px solid var(--hl-line);
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+/* ===== Lesson sentence block ===== */
+.line-block {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+.line-block .line-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.line-block .ja {
+  font-family: var(--jp);
+  font-size: 1.18em;
+  line-height: 2.05;
+  margin: 6px 0 2px;
+}
+.line-block .ro { margin: 2px 0; }
+.line-block .vi {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.seg-title {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin: 20px 0 6px;
+  color: var(--accent);
+}
+
+/* Grammar cards */
+.grammar-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  padding: 18px 20px;
+  margin: 14px 0;
+}
+.grammar-card .pattern {
+  font-family: var(--jp);
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+}
+.grammar-card .example {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0;
+}
+.grammar-card .example .ja {
+  font-family: var(--jp);
+  font-size: 1.08em;
+  line-height: 1.9;
+}
+.grammar-card .example .vi { font-size: 13.5px; color: var(--muted); }
+
+/* Question blocks */
+.question {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+.question .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.question .q-text { font-weight: 600; margin-bottom: 8px; }
+.question .q-text .jp-sent { font-weight: 500; }
+.choices { list-style: none; margin: 8px 0 0; padding: 0; }
+.choices li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.choices li .opt {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.choices li .jp { font-size: 1.02em; }
+.blank {
+  display: inline-block;
+  min-width: 90px;
+  border-bottom: 2px dashed var(--accent);
+  text-align: center;
+  font-family: var(--jp);
+  padding: 0 6px;
+}
+/* Answer reveal (details) */
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+details.answer .body ul { margin: 6px 0; }
+details.answer .body ul li { margin: 3px 0; }
+
+/* Prev / next navigation */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.pager a {
+  flex: 1 1 220px;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pager a .dir { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a .ttl { font-weight: 600; color: var(--accent); display: block; margin-top: 2px; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; flex: 1 1 100%; }
+
+/* ===== Audio play button ===== */
+.play-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:8px; border:none; border-radius:50%; background:var(--accent,#c94b3f); color:#fff; font-size:13px; cursor:pointer; vertical-align:middle; transition:transform .1s; }
+.play-btn:hover{transform:scale(1.15)}
+.play-btn.playing{background:#1f6a43}
+
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 26px; }
+  .card { padding: 20px 16px; }
+  .choices li { flex-wrap: wrap; }
+}
+
+
+/* Grammar notes */
+.grammar-note {
+  margin: 8px 0 0 0;
+  padding: 10px 14px;
+  background: #fff8e1;
+  border-left: 3px solid #ffa726;
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.grammar-note strong {
+  color: #e65100;
+  font-weight: 600;
+}
+.grammar-note .pattern {
+  font-family: var(--jp);
+  font-size: 14px;
+  color: #bf360c;
+  margin: 2px 0;
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  .grammar-note {
+    background: #2a2520;
+    border-left-color: #ff9800;
+  }
+  .grammar-note strong { color: #ffb74d; }
+  .grammar-note .pattern { color: #ffcc80; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero">
+<div class="eyebrow">Japanese TEDx · Bài 68 · Cues 1–59 · Meet a 12 year-old patent holder</div>
+<span class="badge-level">🎓 N2 — 59 khối · 59 câu</span>
+<h1>Bài 68 — Meet a 12 year-old patent holder | Asuka Kamiya | TEDxKyoto</h1>
+<p class="lead">Talk TEDxKyoto của Asuka Kamiya: từ đề tài tự do mùa hè lớp 5 đến <span class="jp">特許</span> (bằng sáng chế) thùng phân loại lon tự động năm 12 tuổi — luyện <strong>nghe–đọc 59 câu nói native tốc độ nhanh</strong>, nắm <span class="jp">〜てみる・〜てしまう・〜ようになる</span> ngay trong câu thật.</p>
+<div class="chips">
+<span class="chip">Cue range: <strong>1–59</strong> (59 câu)</span>
+<span class="chip">Thời lượng: <strong>7:57</strong> (0:00 → 7:57)</span>
+<span class="chip">🔊 Audio s0001–s0059 — mỗi khối 1 nút ▶</span>
+<span class="chip">📖 Thứ tự đọc: JA (có furigana) → romaji → nghĩa VI</span>
+<span class="chip">🎯 Lesson angle: drill nghe mật độ cao — đoạn nói native ngắn, lập luận gọn về sáng chế tuổi teen</span>
+</div>
+</header>
+
+<section class="card" id="s1">
+<h2><span class="num">01</span> 1. Mục tiêu bài học</h2>
+<ul class="checklist">
+<li>Nghe–đọc được <strong>59 câu (59 khối)</strong> của talk TEDxKyoto: chú bé 12 tuổi có bằng sáng chế thùng phân loại lon — nghe audio thật rồi tự đọc lại theo romaji.</li>
+<li>Ghi nhớ <strong>12 từ vựng</strong> quanh phát minh &amp; sáng chế: <span class="jp">特許・発明・分別・空き缶・磁石・実験・成功・失敗・協力・申請・完成…</span></li>
+<li>Nắm <strong>3 mẫu câu</strong> xuất hiện thật trong đoạn này: <span class="jp">〜てみる</span> (thử làm…), <span class="jp">〜てしまう</span> (không chủ đích mà…) và <span class="jp">〜ようになる</span> (trở thành hay làm được…).</li>
+<li><strong>Lesson angle:</strong> đoạn nói native ngắn, nhịp nhanh, lập luận gọn — luyện drill nghe mật độ cao rồi tóm tắt lại quá trình phát minh bằng 3–5 câu tiếng Nhật.</li>
+</ul>
+</section>
+
+<section class="card" id="s2">
+<h2><span class="num">02</span> 2. Bài học — 59 câu (cues 1–59)</h2>
+<p class="small">Mỗi khối: JA (furigana) → romaji → nghĩa VI · bấm ▶ để nghe câu đó.</p>
+
+<div class="line-block">
+<span class="line-tag">Câu 1 · cue 1</span>
+<p class="ja jp"><ruby>翻訳<rt>ほんやく</rt></ruby>: Hiroko Kawano <ruby>校正<rt>こうせい</rt></ruby>: Kyoko Kamura<ruby>皆<rt>みな</rt></ruby>さん この２つの<ruby>缶<rt>かん</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0001.mp3')">▶</button></p>
+<p class="ro romaji">Hon'yaku: Hiroko Kawano. Kōsei: Kyoko Kamura. Minasan, kono futatsu n'\1 kan</p>
+<p class="vi">Bản dịch: Hiroko Kawano — Hiệu đính: Kyoko Kamura. Mọi người, hai cái lon này...</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 2 · cue 2</span>
+<p class="ja jp">どちらがアルミ<ruby>缶<rt>かん</rt></ruby>でどちらがスチール<ruby>缶<rt>かん</rt></ruby>か分かりますか？<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0002.mp3')">▶</button></p>
+<p class="ro romaji">Dochira ga arumi kan de, dochira ga suchīru kan ka wakarimasu ka?</p>
+<p class="vi">Cái nào là lon nhôm, cái nào là lon thép, các bạn phân biệt được không?</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 3 · cue 3</span>
+<p class="ja jp"><ruby>缶<rt>かん</rt></ruby>の<ruby>裏側<rt>うらがわ</rt></ruby>を見ると<ruby>素材<rt>そざい</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>できます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0003.mp3')">▶</button></p>
+<p class="ro romaji">Kan n'\1 uragawa o miru to, sozai o kakunin dekimasu.</p>
+<p class="vi">Nhìn mặt sau lon thì biết được chất liệu.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 4 · cue 4</span>
+<p class="ja jp">しかし<ruby>手<rt>て</rt></ruby>に<ruby>取<rt>と</rt></ruby>ったりマークを<ruby>見<rt>み</rt></ruby>たりしないと分かりません<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0004.mp3')">▶</button></p>
+<p class="ro romaji">Shikashi, te o tottari māku o mitari shinai to wakarimasen.</p>
+<p class="vi">Nhưng nếu không cầm lên hay nhìn ký hiệu thì không nhận ra được.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 5 · cue 5</span>
+<p class="ja jp">私はこの<ruby>空<rt>あ</rt></ruby>き<ruby>缶<rt>かん</rt></ruby>を<ruby>自動<rt>じどう</rt></ruby>で<ruby>分別<rt>ぶんべつ</rt></ruby>する<ruby>空<rt>あ</rt></ruby>き<ruby>缶<rt>かん</rt></ruby><ruby>分別<rt>ぶんべつ</rt></ruby><ruby>箱<rt>ばこ</rt></ruby>を<ruby>小学校<rt>しょうがっこう</rt></ruby>５<ruby>年生<rt>ねんせい</rt></ruby>の<ruby>夏休<rt>なつやす</rt></ruby>みの<ruby>自由研究<rt>じゆうけんきゅう</rt></ruby>で<ruby>発明<rt>はつめい</rt></ruby>し<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0005.mp3')">▶</button></p>
+<p class="ro romaji">Watashi wa kono akikan o jidō de funbetsu suru akikan funbetsubako o shōgakkō go-n'\1nsei n'\1 n'\1tsuyasumi n'\1 jiyūkenkyū de hatsumei shi</p>
+<p class="vi">Mình đã phát minh ra thùng phân loại lon tự động trong đề tài tự do mùa hè năm lớp 5.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 6 · cue 6</span>
+<p class="ja jp">2015<ruby>年<rt>ねん</rt></ruby>8<ruby>月<rt>がつ</rt></ruby> <ruby>日本<rt>にほん</rt></ruby>では<ruby>数<rt>かず</rt></ruby><ruby>少<rt>すく</rt></ruby>ない<ruby>特許<rt>とっきょ</rt></ruby>を<ruby>持<rt>も</rt></ruby>つ<ruby>小学生<rt>しょうがくせい</rt></ruby>になりました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0006.mp3')">▶</button></p>
+<p class="ro romaji">Nisen jūgo-n'\1n hachigatsu, Nihon de wa kazusukunai tokkyo o motsu shōgakusei n'\1 n'\1rimashita.</p>
+<p class="vi">Tháng 8/2015, mình trở thành một trong số rất ít học sinh tiểu học ở Nhật có bằng sáng chế.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 7 · cue 7</span>
+<p class="ja jp">私の<ruby>家<rt>いえ</rt></ruby>では<ruby>誕生日<rt>たんじょうび</rt></ruby>にパパがケーキを<ruby>作<rt>つく</rt></ruby>ってくれていました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0007.mp3')">▶</button></p>
+<p class="ro romaji">Watashi n'\1 ie de wa tanjōbi n'\1 papa ga kēki o tsukutte kurete imashita.</p>
+<p class="vi">Ở nhà mình, nhân sinh nhật bố lại làm bánh kem cho.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 8 · cue 8</span>
+<p class="ja jp"><ruby>手作り<rt>てづくり</rt></ruby>のケーキはめっちゃ<ruby>美味<rt>おい</rt></ruby>しくてとても<ruby>嬉<rt>うれ</rt></ruby>しかったです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0008.mp3')">▶</button></p>
+<p class="ro romaji">Tezukuri n'\1 kēki wa meccha oishikute, totemo ureshikatta desu.</p>
+<p class="vi">Bánh tự làm thì ngon cực, mình vui lắm.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 9 · cue 9</span>
+<p class="ja jp"><ruby>弟<rt>おとうと</rt></ruby>の２<ruby>歳<rt>さい</rt></ruby>の<ruby>誕生日<rt>たんじょうび</rt></ruby>に 私も<ruby>作<rt>つく</rt></ruby>りたいと<ruby>初<rt>はじ</rt></ruby>めて<ruby>作<rt>つく</rt></ruby>ったケーキがこれです<ruby>小学校<rt>しょうがっこう</rt></ruby>１<ruby>年生<rt>ねんせい</rt></ruby>の<ruby>時<rt>とき</rt></ruby>でした<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0009.mp3')">▶</button></p>
+<p class="ro romaji">Otōto n'\1 n'\1-sai n'\1 tanjōbi n'\1, watashi mo tsukuritai to hajimete tsukutta kēki ga kore desu. Shōgakkō ichi-n'\1nsei n'\1 toki deshita.</p>
+<p class="vi">Nhân sinh nhật lên 2 của em trai, mình cũng muốn làm — chiếc bánh đầu tiên mình làm là đây, hồi lớp 1.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 10 · cue 10</span>
+<p class="ja jp"><ruby>今<rt>いま</rt></ruby>では<ruby>家族<rt>かぞく</rt></ruby>や<ruby>友達<rt>ともだち</rt></ruby>に<ruby>色々<rt>いろいろ</rt></ruby>な<ruby>料理<rt>りょうり</rt></ruby>を<ruby>作<rt>つく</rt></ruby>っていますたこ焼き<ruby>炒飯<rt>チャーハン</rt></ruby>や<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0010.mp3')">▶</button></p>
+<p class="ro romaji">Ima de wa kazoku ya tomodachi n'\1 ryōri o tsukutte imasu. Takoyaki, chāhan ya</p>
+<p class="vi">Giờ mình nấu đủ món cho gia đình, bạn bè: takoyaki, cơm chiên...</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 11 · cue 11</span>
+<p class="ja jp">ケーキをこんな<ruby>風<rt>ふう</rt></ruby>にデコレーションしたりしました<ruby>工夫<rt>くふう</rt></ruby>して<ruby>作<rt>つく</rt></ruby>ることが<ruby>大好き<rt>だいすき</rt></ruby>で<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0011.mp3')">▶</button></p>
+<p class="ro romaji">Kēki o konna fū n'\1 dekorēshon shitari shimashita. Kufū shite tsukuru koto ga daisuki de,</p>
+<p class="vi">Trang trí bánh kiểu này nè. Mình mê sáng tạo khi làm lắm.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 12 · cue 12</span>
+<p class="ja jp"><ruby>家族<rt>かぞく</rt></ruby>や<ruby>友達<rt>ともだち</rt></ruby>が<ruby>喜<rt>よろこ</rt></ruby>んでくれるのが<ruby>嬉<rt>うれ</rt></ruby>しいです<ruby>小学校<rt>しょうがっこう</rt></ruby>５<ruby>年生<rt>ねんせい</rt></ruby>の<ruby>夏休<rt>なつやす</rt></ruby>み<ruby>自由研究<rt>じゆうけんきゅう</rt></ruby>の<ruby>宿題<rt>しゅくだい</rt></ruby>を<ruby>何<rt>なん</rt></ruby>にしようかな？</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0012.mp3')">▶</button>
+<p class="ro romaji">Kazoku ya tomodachi ga yorokonde kureru n'\1 ga ureshii desu. Shōgakkō go-n'\1nsei n'\1 n'\1tsuyasumi jiyūkenkyū n'\1 shukudai o n'\1ni n'\1 shiyō kana?</p>
+<p class="vi">Được thấy gia đình, bạn bè vui là mình hạnh phúc. Chuyên đề tự do kỳ nghỉ hè lớp 5 làm gì bây giờ nhỉ?</p></div>
+
+<div class="line-block">
+<span class="line-tag">Câu 13 · cue 13</span>
+<p class="ja jp">と考えていたときにおじいちゃんのことを<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>だ</rt></ruby>しましたスーパーを<ruby>経営<rt>けいえい</rt></ruby>しているおじいちゃんは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0013.mp3')">▶</button></p>
+<p class="ro romaji">to kangaete ita toki n'\1 ojiichan n'\1 koto o omoidashimashita. Sūpā o keiei shite iru ojiichan wa</p>
+<p class="vi">Đang nghĩ vậy thì mình nhớ tới ông nội. Ông nội mình mở siêu thị...</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 14 · cue 14</span>
+<p class="ja jp">いつもゴミ<ruby>箱<rt>ばこ</rt></ruby>から アルミ<ruby>缶<rt>かん</rt></ruby>やスチール<ruby>缶<rt>かん</rt></ruby>などを<ruby>分別<rt>ぶんべつ</rt></ruby>していて<ruby>大変<rt>たいへん</rt></ruby>だなと<ruby>思<rt>おも</rt></ruby>っていました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0014.mp3')">▶</button></p>
+<p class="ro romaji">Itsumo gomibako kara arumi kan ya suchīru kan n'\1do o funbetsu shite ite taihen da n'\1 to omotte imashita.</p>
+<p class="vi">Ông lúc nào cũng phải phân loại lon nhôm, lon thép từ thùng rác — thấy ông vất vả thật.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 15 · cue 15</span>
+<p class="ja jp">なんとか<ruby>簡単<rt>かんたん</rt></ruby>にできる<ruby>方法<rt>ほうほう</rt></ruby>はないかな？と<ruby>思<rt>おも</rt></ruby>い<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0015.mp3')">▶</button></p>
+<p class="ro romaji">Nantoka kantan n'\1 dekiru hōhō wa n'\1i kana? to omoi</p>
+<p class="vi">Có cách nào làm cho dễ được không nhỉ? — mình nghĩ thế.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 16 · cue 16</span>
+<p class="ja jp"><ruby>自由研究<rt>じゆうけんきゅう</rt></ruby>で<ruby>缶<rt>かん</rt></ruby>を<ruby>分別<rt>ぶんべつ</rt></ruby>するものを <ruby>作<rt>つく</rt></ruby>ってみようと<ruby>決<rt>き</rt></ruby>めました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0016.mp3')">▶</button></p>
+<p class="ro romaji">Jiyūkenkyū de kan o funbetsu suru mono o tsukutte miyō to kimemashita.</p>
+<p class="vi">Mình quyết định làm thứ phân loại lon cho đề tài tự do.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 17 · cue 17</span>
+<p class="ja jp">アルミ<ruby>缶<rt>かん</rt></ruby>とスチール<ruby>缶<rt>かん</rt></ruby>を<ruby>分<rt>わ</rt></ruby>けるのにはどうしよう？と考えていたときに<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0017.mp3')">▶</button></p>
+<p class="ro romaji">Arumi kan to suchīru kan o wakeru n'\1 n'\1 wa dō shiyō? to kangaete ita toki n'\1</p>
+<p class="vi">Chia lon nhôm với lon thép thì làm sao nhỉ? — đang nghĩ thế thì...</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 18 · cue 18</span>
+<p class="ja jp"><ruby>小学校<rt>しょうがっこう</rt></ruby>３<ruby>年生<rt>ねんせい</rt></ruby>の <ruby>理科<rt>りか</rt></ruby>の<ruby>実験<rt>じっけん</rt></ruby>を<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>だ</rt></ruby>しました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0018.mp3')">▶</button></p>
+<p class="ro romaji">Shōgakkō san-n'\1nsei n'\1 rika n'\1 jikken o omoidashimashita.</p>
+<p class="vi">Mình nhớ lại bài thí nghiệm khoa học hồi lớp 3.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 19 · cue 19</span>
+<p class="ja jp">それは<ruby>鉄<rt>てつ</rt></ruby>やアルミの<ruby>板<rt>いた</rt></ruby>を<ruby>斜<rt>なな</rt></ruby>めにして <ruby>磁石<rt>じしゃく</rt></ruby>をすべらせる<ruby>実験<rt>じっけん</rt></ruby>でした<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0019.mp3')">▶</button></p>
+<p class="ro romaji">Sore wa tetsu ya arumi n'\1 ita o n'\1name n'\1 shite, jishaku o suberaseru jikken deshita.</p>
+<p class="vi">Đó là thí nghiệm trượt nam châm trên tấm sắt nghiêng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 20 · cue 20</span>
+<p class="ja jp"><ruby>鉄<rt>てつ</rt></ruby>の<ruby>板<rt>いた</rt></ruby>は<ruby>磁石<rt>じしゃく</rt></ruby>がぴったりくっつくのに<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0020.mp3')">▶</button></p>
+<p class="ro romaji">Tetsu n'\1 ita wa jishaku ga pittari kuttsuku n'\1ni</p>
+<p class="vi">Tấm sắt thì nam châm dính khít vào...</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 21 · cue 21</span>
+<p class="ja jp">アルミの<ruby>板<rt>いた</rt></ruby>はピューンと <ruby>磁石<rt>じしゃく</rt></ruby>がすべり台みたいにすべるのが<ruby>面白<rt>おもしろ</rt></ruby>かったな<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0021.mp3')">▶</button></p>
+<p class="ro romaji">Arumi n'\1 ita wa pyūn to jishaku ga suberidai mitai n'\1 suberu n'\1 ga omoshirokatta n'\1.</p>
+<p class="vi">Tấm nhôm thì nam châm trượt vù xuống như cầu trượt — thấy hay ghê.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 22 · cue 22</span>
+<p class="ja jp"><ruby>分別<rt>ぶんべつ</rt></ruby>するのにはこれが<ruby>使<rt>つか</rt></ruby>えるとひらめきましたでは <ruby>磁石<rt>じしゃく</rt></ruby>を<ruby>使<rt>つか</rt></ruby>ってどうすれば<ruby>分別<rt>ぶんべつ</rt></ruby>できるのか？<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0022.mp3')">▶</button></p>
+<p class="ro romaji">Funbetsu suru n'\1 n'\1 wa kore ga tsukaeru to hiramemashita. Dewa, jishaku o tsukatte dō sureba funbetsu dekiru n'\1 ka?</p>
+<p class="vi">Mình lóe ra: cái này dùng để phân loại được! Vậy dùng nam châm thì phân loại thế nào?</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 23 · cue 23</span>
+<p class="ja jp"><ruby>色々<rt>いろいろ</rt></ruby>な<ruby>仕組み<rt>しくみ</rt></ruby>を<ruby>考<rt>かんが</rt></ruby>えました２つやってみたけれど <ruby>上手<rt>うまい</rt></ruby>く<ruby>行<rt>い</rt></ruby>きませんでした<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0023.mp3')">▶</button></p>
+<p class="ro romaji">Ironna shikumi o kangaemashita. Futatsu yatte mita kedo, umaku ikimasen deshita.</p>
+<p class="vi">Nghĩ ra nhiều cơ chế. Thử hai cách nhưng không thành công.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 24 · cue 24</span>
+<p class="ja jp">もやもやしながら 「ああもう<ruby>疲<rt>つか</rt></ruby>れちゃったな」と<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0024.mp3')">▶</button></p>
+<p class="ro romaji">Moyamoya shinagara, "ā, mō tsukarechatta n'\1" to</p>
+<p class="vi">Đang băn khoăn thì “ui, mệt quá rồi...”</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 25 · cue 25</span>
+<p class="ja jp"><ruby>磁石<rt>じしゃく</rt></ruby>を<ruby>付<rt>つ</rt></ruby>けた<ruby>定規<rt>じょうぎ</rt></ruby>でこのようにして<ruby>遊<rt>あそ</rt></ruby>んでいました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0025.mp3')">▶</button></p>
+<p class="ro romaji">Jishaku o tsuketa jōgi de kono yō n'\1 asonde imashita.</p>
+<p class="vi">Mình chơi với cái thước gắn nam châm kiểu này.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 26 · cue 26</span>
+<p class="ja jp"><ruby>磁石<rt>じしゃく</rt></ruby>を<ruby>付<rt>つ</rt></ruby>けた<ruby>定規<rt>じょうぎ</rt></ruby>にくっついた<ruby>缶<rt>かん</rt></ruby>がシュッと<ruby>外<rt>はず</rt></ruby>れたのを<ruby>見<rt>み</rt></ruby>て<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0026.mp3')">▶</button></p>
+<p class="ro romaji">Jishaku o tsuketa jōgi n'\1 kuttsuita kan ga shutto hazureta n'\1 o mite</p>
+<p class="vi">Rồi thấy lon dính vào thước nam châm bật ra cái xoạch...</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 27 · cue 27</span>
+<p class="ja jp">パパが「<ruby>今<rt>いま</rt></ruby>の<ruby>動き<rt>うごき</rt></ruby> <ruby>面白<rt>おもしろ</rt></ruby>いね」と<ruby>言<rt>い</rt></ruby>いましたそれを<ruby>聞<rt>き</rt></ruby>いて「これだ！」と<ruby>思<rt>おも</rt></ruby>い<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0027.mp3')">▶</button></p>
+<p class="ro romaji">Papa ga "ima n'\1 ugoki omoshiroi n'\1" to iimashita. Sore o kiite "kore da!" to omoi</p>
+<p class="vi">Bố bảo “động tác vừa rồi hay đấy”. Nghe vậy mình: “chính là nó!”</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 28 · cue 28</span>
+<p class="ja jp">ゴミ<ruby>箱<rt>ばこ</rt></ruby>の<ruby>仕組み<rt>しくみ</rt></ruby>をひらめきましたそしてその<ruby>仕組み<rt>しくみ</rt></ruby>を<ruby>使<rt>つか</rt></ruby>ってできたのが このゴミ<ruby>箱<rt>ばこ</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0028.mp3')">▶</button></p>
+<p class="ro romaji">Gomibako n'\1 shikumi o hiramemashita. Soshite sono shikumi o tsukatte dekita n'\1 ga kono gomibako desu.</p>
+<p class="vi">Mình bật ra cơ chế thùng rác. Rồi thứ làm nên cái thùng rác này chính là cơ chế đó.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 29 · cue 29</span>
+<p class="ja jp"><ruby>空<rt>あ</rt></ruby>き<ruby>缶<rt>かん</rt></ruby>をここに<ruby>入<rt>い</rt></ruby>れて<ruby>行<rt>い</rt></ruby>きますすると アルミ<ruby>缶<rt>かん</rt></ruby>はこのように<ruby>真下<rt>ました</rt></ruby>に<ruby>落<rt>お</rt></ruby>ちます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0029.mp3')">▶</button></p>
+<p class="ro romaji">Akikan o koko n'\1 irete ikimasu. Suru to, arumi kan wa kono yō n'\1 mashita n'\1 ochimasu.</p>
+<p class="vi">Cho lon vào đây. Thế là lon nhôm rơi thẳng xuống dưới.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 30 · cue 30</span>
+<p class="ja jp">スチール<ruby>缶<rt>かん</rt></ruby>は このように<ruby>右側<rt>みぎがわ</rt></ruby>に<ruby>落<rt>お</rt></ruby>ちますもう<ruby>一<rt>いち</rt></ruby><ruby>度<rt>ど</rt></ruby><ruby>見<rt>み</rt></ruby>たいですか？（<ruby>拍手<rt>はくしゅ</rt></ruby>）ではやってみます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0030.mp3')">▶</button></p>
+<p class="ro romaji">Suchīru kan wa kono yō n'\1 migigawa n'\1 ochimasu. Mō ichido mitai desu ka? (Hakushu) Dewa yatte mimasu.</p>
+<p class="vi">Lon thép thì rơi sang bên phải. Ai muốn xem lại không? (vỗ tay) Được rồi, thử nào.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 31 · cue 31</span>
+<p class="ja jp">アルミ<ruby>缶<rt>かん</rt></ruby>です次にスチール<ruby>缶<rt>かん</rt></ruby>です（<ruby>拍手<rt>はくしゅ</rt></ruby>）アルミ<ruby>缶<rt>かん</rt></ruby>ですスチール<ruby>缶<rt>かん</rt></ruby>です（<ruby>拍手<rt>はくしゅ</rt></ruby>）<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0031.mp3')">▶</button></p>
+<p class="ro romaji">Arumi kan desu. Tsugi n'\1 suchīru kan desu. (Hakushu) Arumi kan desu, suchīru kan desu. (Hakushu)</p>
+<p class="vi">Lon nhôm! Tiếp theo lon thép! (vỗ tay) Lon nhôm! Lon thép! (vỗ tay)</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 32 · cue 32</span>
+<p class="ja jp"><ruby>皆<rt>みな</rt></ruby>さん 「どうしてスチール<ruby>缶<rt>かん</rt></ruby>が<ruby>曲<rt>ま</rt></ruby>がりながら<ruby>落<rt>お</rt></ruby>ちて<ruby>行<rt>い</rt></ruby>くの？」と<ruby>不思議<rt>ふしぎ</rt></ruby>に<ruby>思<rt>おも</rt></ruby>いましたか？<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0032.mp3')">▶</button></p>
+<p class="ro romaji">Minasan, "dōshite suchīru kan ga magarinagara ochite iku n'\1?" to fushigi n'\1 omoimashita ka?</p>
+<p class="vi">Mọi người có thấy lạ “vì sao lon thép rơi vừa cong vừa trôi đi” không?</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 33 · cue 33</span>
+<p class="ja jp">ここが<ruby>一番<rt>いちばん</rt></ruby><ruby>実験<rt>じっけん</rt></ruby>を<ruby>重<rt>かさ</rt></ruby>ね そして<ruby>楽<rt>たの</rt></ruby>しかったところですまずひらめいた<ruby>仕組み<rt>しくみ</rt></ruby>を<ruby>実験<rt>じっけん</rt></ruby>しました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0033.mp3')">▶</button></p>
+<p class="ro romaji">Koko ga ichiban jikken o kasane, soshite tanoshikatta tokoro desu. Mazu hirameta shikumi o jikken shimashita.</p>
+<p class="vi">Đây là chỗ mình làm thí nghiệm nhiều nhất và vui nhất. Trước hết mình thử cơ chế đã nảy ra.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 34 · cue 34</span>
+<p class="ja jp">スチール<ruby>缶<rt>かん</rt></ruby>です次にアルミ<ruby>缶<rt>かん</rt></ruby>ですアルミ<ruby>缶<rt>かん</rt></ruby>ですスチール<ruby>缶<rt>かん</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0034.mp3')">▶</button></p>
+<p class="ro romaji">Suchīru kan desu. Tsugi n'\1 arumi kan desu. Arumi kan desu, suchīru kan desu.</p>
+<p class="vi">Lon thép! Tiếp lon nhôm! Lon nhôm! Lon thép!</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 35 · cue 35</span>
+<p class="ja jp">このように<ruby>筒<rt>つつ</rt></ruby>に<ruby>入<rt>い</rt></ruby>れたアルミ<ruby>缶<rt>かん</rt></ruby>は<ruby>真下<rt>ました</rt></ruby>に<ruby>落<rt>お</rt></ruby>ちますがスチール<ruby>缶<rt>かん</rt></ruby>は<ruby>右側<rt>みぎがわ</rt></ruby>に<ruby>落<rt>お</rt></ruby>ちました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0035.mp3')">▶</button></p>
+<p class="ro romaji">Kono yō n'\1 tsutsu n'\1 ireta arumi kan wa mashita n'\1 ochimasu ga, suchīru kan wa migigawa n'\1 ochimashita.</p>
+<p class="vi">Lon nhôm bỏ vào ống thì rơi thẳng xuống, còn lon thép thì rơi sang phải.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 36 · cue 36</span>
+<p class="ja jp"><ruby>仕組み<rt>しくみ</rt></ruby>が<ruby>成功<rt>せいこう</rt></ruby>したのでこのようなゴミ<ruby>箱<rt>ばこ</rt></ruby>を<ruby>作<rt>つく</rt></ruby>りました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0036.mp3')">▶</button></p>
+<p class="ro romaji">Shikumi ga seikō shita n'\1de, kono yō n'\1 gomibako o tsukurimashita.</p>
+<p class="vi">Cơ chế thành công nên mình đã làm ra chiếc thùng rác như thế này.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 37 · cue 37</span>
+<p class="ja jp">これで<ruby>完成<rt>かんせい</rt></ruby>のはずでしたが<ruby>失敗<rt>しっぱい</rt></ruby>してしまいました<ruby>実験<rt>じっけん</rt></ruby>よりも<ruby>投入口<rt>とうにゅうぐち</rt></ruby>が<ruby>磁石<rt>じしゃく</rt></ruby>から<ruby>遠<rt>とお</rt></ruby>かったので<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0037.mp3')">▶</button></p>
+<p class="ro romaji">Kore de kansei n'\1 hazu deshita ga shippai shite shimaimashita. Jikken yori mo tōnyūguchi ga jishaku kara tōkatta n'\1de,</p>
+<p class="vi">Vậy là xong rồi nhưng lại thất bại. So với thí nghiệm, cửa bỏ lon xa nam châm hơn...</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 38 · cue 38</span>
+<p class="ja jp">スチール<ruby>缶<rt>かん</rt></ruby>も<ruby>真下<rt>ました</rt></ruby>に<ruby>落<rt>お</rt></ruby>ちてしまったのですそこで<ruby>投入口<rt>とうにゅうぐち</rt></ruby>にペラペラした<ruby>板<rt>いた</rt></ruby>を<ruby>付<rt>つ</rt></ruby>けました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0038.mp3')">▶</button></p>
+<p class="ro romaji">Suchīru kan mo mashita n'\1 ochite shimatta n'\1 desu. Sokode tōnyūguchi n'\1 perapera shita ita o tsukemashita.</p>
+<p class="vi">Lon thép cũng rơi thẳng xuống luôn. Thế là mình gắn một tấm mỏng ở cửa bỏ lon.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 39 · cue 39</span>
+<p class="ja jp"><ruby>思<rt>おも</rt></ruby>い<ruby>通<rt>どお</rt></ruby>り<ruby>磁石<rt>じしゃく</rt></ruby>の<ruby>方<rt>ほう</rt></ruby>に行ったのですが<ruby>今度<rt>こんど</rt></ruby>はスチール<ruby>缶<rt>かん</rt></ruby>が<ruby>磁石<rt>じしゃく</rt></ruby>にくっついて<ruby>止<rt>と</rt></ruby>まってしまいました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0039.mp3')">▶</button></p>
+<p class="ro romaji">Omoidōri jishaku n'\1 hō n'\1 itta n'\1 desu ga, kondo wa suchīru kan ga jishaku n'\1 kuttsuite tomatte shimaimashita.</p>
+<p class="vi">Đúng như mong muốn, lon đi về phía nam châm — nhưng lần này lon thép dính nam châm rồi đứng lại luôn.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 40 · cue 40</span>
+<p class="ja jp">そこで<ruby>磁石<rt>じしゃく</rt></ruby>の<ruby>下<rt>した</rt></ruby>にペラペラした<ruby>板<rt>いた</rt></ruby>を<ruby>付<rt>つ</rt></ruby>けました<ruby>投入口<rt>とうにゅうぐち</rt></ruby>に<ruby>付<rt>つ</rt></ruby>けたペラペラした<ruby>板<rt>いた</rt></ruby>の<ruby>切<rt>き</rt></ruby>れ<ruby>端<rt>はし</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0040.mp3')">▶</button></p>
+<p class="ro romaji">Sokode jishaku n'\1 shita n'\1 perapera shita ita o tsukemashita. Tōnyūguchi n'\1 tsuketa perapera shita ita n'\1 kirehashi desu.</p>
+<p class="vi">Thế là mình gắn thêm mảnh giấy mỏng dưới nam châm. Đây là miếng cắt thừa gắn ở cửa nạp.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 41 · cue 41</span>
+<p class="ja jp">そして<ruby>成功<rt>せいこう</rt></ruby>しましたスチール<ruby>缶<rt>かん</rt></ruby>は<ruby>右側<rt>みぎがわ</rt></ruby>に<ruby>落<rt>お</rt></ruby>ちるようになりましたさらに<ruby>精度<rt>せいど</rt></ruby>を<ruby>上<rt>あ</rt></ruby>げるため<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0041.mp3')">▶</button></p>
+<p class="ro romaji">Soshite seikō shimashita. Suchīru kan wa migigawa n'\1 ochiru yō n'\1 n'\1rimashita. Sara n'\1 seido o ageru tame,</p>
+<p class="vi">Và cuối cùng thành công! Lon thép đã rơi sang phải. Để tăng thêm độ chính xác...</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 42 · cue 42</span>
+<p class="ja jp"><ruby>最後<rt>さいご</rt></ruby>に<ruby>付<rt>つ</rt></ruby>けたペラペラした<ruby>板<rt>いた</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さを<ruby>実験<rt>じっけん</rt></ruby>しました１cmから５cmまで<ruby>試<rt>ため</rt></ruby>してみたところ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0042.mp3')">▶</button></p>
+<p class="ro romaji">Saigo n'\1 tsuketa perapera shita ita n'\1 n'\1gasa o jikken shimashita. Ichi senchi kara go senchi made tameshite mita tokoro,</p>
+<p class="vi">Mình thử nghiệm chiều dài mảnh giấy mỏng gắn cuối: từ 1cm đến 5cm...</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 43 · cue 43</span>
+<p class="ja jp">３cmが<ruby>一番<rt>いちばん</rt></ruby>ちょうど<ruby>良<rt>よ</rt></ruby>いことが<ruby>分<rt>わ</rt></ruby>かりました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0043.mp3')">▶</button></p>
+<p class="ro romaji">San senchi ga ichiban chōdo yoi koto ga wakarimashita.</p>
+<p class="vi">Rồi biết được 3cm là vừa nhất.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 44 · cue 44</span>
+<p class="ja jp"><ruby>以前<rt>いぜん</rt></ruby> <ruby>特許<rt>とっきょ</rt></ruby>を<ruby>取<rt>と</rt></ruby>ったことのあるパパがゴミ<ruby>箱<rt>ばこ</rt></ruby>を<ruby>見<rt>み</rt></ruby>て<ruby>動き<rt>うごき</rt></ruby>が<ruby>面白<rt>おもしろ</rt></ruby>くてシンプルなのが<ruby>良<rt>よ</rt></ruby>いと<ruby>思<rt>おも</rt></ruby>い<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0044.mp3')">▶</button></p>
+<p class="ro romaji">Izen tokkyo o totta koto n'\1 aru papa ga gomibako o mite, ugoki ga omoshirokute shinpuru n'\1 n'\1 ga ii to omoi,</p>
+<p class="vi">Bố — người từng lấy được sáng chế — nhìn thùng rác, thấy chuyển động hay mà đơn giản là tốt, nên...</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 45 · cue 45</span>
+<p class="ja jp">「<ruby>明日香<rt>あすか</rt></ruby>もどう？」と<ruby>勧<rt>すす</rt></ruby>めてくれて<ruby>特許<rt>とっきょ</rt></ruby>を<ruby>申請<rt>しんせい</rt></ruby>することになりました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0045.mp3')">▶</button></p>
+<p class="ro romaji">"Asuka mo dō?" to susumete kurete, tokkyo o shinsei suru koto n'\1 n'\1rimashita.</p>
+<p class="vi">Bố rủ “Asuka cũng thử xem sao?” — thế là mình quyết định nộp đơn xin sáng chế.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 46 · cue 46</span>
+<p class="ja jp"><ruby>正直<rt>しょうじき</rt></ruby>その<ruby>時<rt>とき</rt></ruby> <ruby>私<rt>わたし</rt></ruby>は<ruby>特許<rt>とっきょ</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>もよく<ruby>分<rt>わ</rt></ruby>かっていませんでした<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0046.mp3')">▶</button></p>
+<p class="ro romaji">Shōjiki sono toki watashi wa tokkyo n'\1 imi mo yoku wakatte imasen deshita.</p>
+<p class="vi">Thật ra lúc đó mình chưa hiểu rõ ý nghĩa của bằng sáng chế.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 47 · cue 47</span>
+<p class="ja jp"><ruby>夏休<rt>なつやす</rt></ruby>み<ruby>中<rt>ちゅう</rt></ruby>に <ruby>自由研究<rt>じゆうけんきゅう</rt></ruby>を<ruby>終<rt>お</rt></ruby>わらせないとと<ruby>焦<rt>あせ</rt></ruby>った<ruby>時<rt>とき</rt></ruby>もありましたが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0047.mp3')">▶</button></p>
+<p class="ro romaji">Natsuyasumi-chū n'\1 jiyūkenkyū o owarasenai to to asetta toki mo arimashita ga,</p>
+<p class="vi">Cũng có lúc mình lo phải kết thúc đề tài trước khi hết hè...</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 48 · cue 48</span>
+<p class="ja jp"><ruby>思<rt>おも</rt></ruby>いついたアイディアは<ruby>全部<rt>ぜんぶ</rt></ruby>やりました<ruby>特許<rt>とっきょ</rt></ruby>が<ruby>取<rt>と</rt></ruby>れたポイントとなったペラペラした<ruby>板<rt>いた</rt></ruby>もそうです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0048.mp3')">▶</button></p>
+<p class="ro romaji">Omoitsuita aidia wa zenbu yarimashita. Tokkyo ga toreta pointo to n'\1tta perapera shita ita mo sō desu.</p>
+<p class="vi">Ý tưởng nảy ra mình làm hết. Mảnh giấy mỏng — chi tiết quyết định lấy được sáng chế — cũng vậy.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 49 · cue 49</span>
+<p class="ja jp">できなくてもやってみるこれが<ruby>上手<rt>うま</rt></ruby>く<ruby>行<rt>い</rt></ruby>かなくても<ruby>分<rt>わ</rt></ruby>かることがあるとにかくやってみる！<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0049.mp3')">▶</button></p>
+<p class="ro romaji">Dekinakutemo yatte miru. Kore ga umaku ikanakutemo wakaru koto ga aru. Tonikaku yatte miru!</p>
+<p class="vi">Không thành cũng thử. Không suôn sẻ cũng có cái hiểu được. Tóm lại là thử đã!</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 50 · cue 50</span>
+<p class="ja jp">やりゃあなんとかなる！そうして このゴミ<ruby>箱<rt>ばこ</rt></ruby>は<ruby>夏休<rt>なつやす</rt></ruby>みが<ruby>終<rt>お</rt></ruby>わる５<ruby>日<rt>いつか</rt></ruby><ruby>前<rt>まえ</rt></ruby>に<ruby>完成<rt>かんせい</rt></ruby>しました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0050.mp3')">▶</button></p>
+<p class="ro romaji">Yaryā n'\1ntonaru! Sōshite kono gomibako wa n'\1tsuyasumi ga owaru itsuka-mae n'\1 kansei shimashita.</p>
+<p class="vi">Cứ làm là được! Và thùng rác hoàn thành trước kỳ nghỉ hè đúng 5 ngày.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 51 · cue 51</span>
+<p class="ja jp">このゴミ<ruby>箱<rt>ばこ</rt></ruby>は<ruby>思<rt>おも</rt></ruby>いついてからすぐにできた<ruby>訳<rt>わけ</rt></ruby>ではありません<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0051.mp3')">▶</button></p>
+<p class="ro romaji">Kono gomibako wa omoitsuite kara sugu n'\1 dekita wake de wa arimasen.</p>
+<p class="vi">Thùng rác này không phải nghĩ ra là làm ngay được.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 52 · cue 52</span>
+<p class="ja jp"><ruby>私<rt>わたし</rt></ruby>の<ruby>思<rt>おも</rt></ruby>いとひらめきを <ruby>家族<rt>かぞく</rt></ruby>が<ruby>協力<rt>きょうりょく</rt></ruby>して<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>形<rt>かたち</rt></ruby>にしてくれたのでできました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0052.mp3')">▶</button></p>
+<p class="ro romaji">Watashi n'\1 omoi to hirameki o kazoku ga kyōryoku shite issho n'\1 katachi n'\1 shite kureta n'\1de dekimashita.</p>
+<p class="vi">Gia đình cùng hợp tác biến suy nghĩ và ý tưởng thành hình nên mới được.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 53 · cue 53</span>
+<p class="ja jp"><ruby>思<rt>おも</rt></ruby>いついたらママに<ruby>言<rt>い</rt></ruby>ってひらめきを<ruby>頭<rt>あたま</rt></ruby>の<ruby>中<rt>なか</rt></ruby>ではっきりさせました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0053.mp3')">▶</button></p>
+<p class="ro romaji">Omoitsuitara mama n'\1 itte, hirameki o atama n'\1 n'\1ka de hakkiri sasemashita.</p>
+<p class="vi">Nghĩ ra là nói với mẹ, để ý tưởng trong đầu thật rõ ràng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 54 · cue 54</span>
+<p class="ja jp"><ruby>次<rt>つぎ</rt></ruby>にパパと<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>試作<rt>しさく</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ったり<ruby>失敗<rt>しっぱい</rt></ruby>した<ruby>時<rt>とき</rt></ruby>に アイディアを<ruby>出<rt>だ</rt></ruby>し<ruby>合<rt>あ</rt></ruby>ったりして<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0054.mp3')">▶</button></p>
+<p class="ro romaji">Tsugi n'\1 papa to issho n'\1 shisaku o tsukuttari shippai shita toki n'\1 aidia o dashiattari shite</p>
+<p class="vi">Tiếp theo làm thử cùng bố, lúc thất bại thì hai bên cùng đưa ý tưởng ra.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 55 · cue 55</span>
+<p class="ja jp"><ruby>形<rt>かたち</rt></ruby>にして<ruby>行<rt>い</rt></ruby>きました<ruby>私<rt>わたし</rt></ruby>は いつも<ruby>協力<rt>きょうりょく</rt></ruby>してくれる<ruby>家族<rt>かぞく</rt></ruby>が<ruby>大好き<rt>だいすき</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0055.mp3')">▶</button></p>
+<p class="ro romaji">Katachi n'\1 shite ikimashita. Watashi wa itsumo kyōryoku shite kureru kazoku ga daisuki desu.</p>
+<p class="vi">Rồi cứ thế tạo hình. Mình rất yêu gia đình luôn ủng hộ mình.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 56 · cue 56</span>
+<p class="ja jp">こうして<ruby>私<rt>わたし</rt></ruby>は<ruby>特許<rt>とっきょ</rt></ruby>を<ruby>持<rt>も</rt></ruby>つ<ruby>小<rt>ちい</rt></ruby>さな<ruby>発明者<rt>はつめいしゃ</rt></ruby>になりました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0056.mp3')">▶</button></p>
+<p class="ro romaji">Kōshite watashi wa tokkyo o motsu chiisa n'\1 hatsumeiisha n'\1 n'\1rimashita.</p>
+<p class="vi">Và thế mình trở thành nhà phát minh nhỏ có bằng sáng chế.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 57 · cue 57</span>
+<p class="ja jp">きっかけは <ruby>大好き<rt>だいすき</rt></ruby>な<ruby>家族<rt>かぞく</rt></ruby>や<ruby>友達<rt>ともだち</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にありますひらめきは <ruby>遊<rt>あそ</rt></ruby>びの<ruby>中<rt>なか</rt></ruby>にあります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0057.mp3')">▶</button></p>
+<p class="ro romaji">Kikkake wa daisuki n'\1 kazoku ya tomodachi n'\1 n'\1ka n'\1 arimasu. Hirameki wa asobi n'\1 n'\1ka n'\1 arimasu.</p>
+<p class="vi">Cú hích nằm ở gia đình, bạn bè mình yêu. Ý tưởng thì nằm trong trò chơi.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 58 · cue 58</span>
+<p class="ja jp"><ruby>成功<rt>せいこう</rt></ruby>はあきらめた<ruby>頃<rt>ころ</rt></ruby>にやって来ますそして<ruby>皆<rt>みな</rt></ruby>さんひらめいたら <ruby>失敗<rt>しっぱい</rt></ruby>を<ruby>恐<rt>おそ</rt></ruby>れずとにかくやってみる<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0058.mp3')">▶</button></p>
+<p class="ro romaji">Seikō wa akirameta koro n'\1 yatte kimasu. Soshite minasan, hirametara shippai o osorezu tonikaku yatte miru</p>
+<p class="vi">Thành công sẽ tới lúc bạn bỏ cuộc. Và mọi người ơi, khi có ý tưởng thì đừng sợ thất bại, cứ thử đã.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 59 · cue 59</span>
+<p class="ja jp">これが<ruby>一番<rt>いちばん</rt></ruby><ruby>大切<rt>たいせつ</rt></ruby>なことだと<ruby>思<rt>おも</rt></ruby>います（<ruby>拍手<rt>はくしゅ</rt></ruby>）<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0059.mp3')">▶</button></p>
+<p class="ro romaji">Kore ga ichiban taisetsu n'\1 koto da to omoimasu. (Hakushu)</p>
+<p class="vi">Mình nghĩ đó là điều quan trọng nhất. (vỗ tay)</p>
+</div>
+</section>
+
+<section class="card" id="s3">
+<h2><span class="num">03</span> 3. Từ vựng — Vocabulary (12 từ)</h2>
+<p class="small">12 từ rút ra từ 59 câu của đoạn này. Cột cuối ghi câu/cue xuất hiện.</p>
+
+<table class="data">
+<thead>
+<tr><th style="width:16%">漢字 / Từ</th><th style="width:14%">Kana</th><th style="width:14%">Romaji</th><th style="width:18%">Hán Việt</th><th style="width:38%">Nghĩa VI &amp; trong bài</th></tr>
+</thead>
+<tbody>
+<tr><td class="jp">特許</td><td class="kana">とっきょ</td><td class="romaji">tokkyo</td><td class="hv">Đặc Hứa</td><td>Bằng sáng chế — <span class="jp">2015年8月 特許を持つ小学生になりました</span> (cue 6)</td></tr>
+<tr><td class="jp">発明</td><td class="kana">はつめい</td><td class="romaji">hatsumei</td><td class="hv">Phát Minh</td><td>Phát minh — <span class="jp">空き缶分別箱を…発明し</span> (cue 5)</td></tr>
+<tr><td class="jp">分別</td><td class="kana">ぶんべつ</td><td class="romaji">funbetsu</td><td class="hv">Phân Biệt</td><td>Phân loại (rác/lon) — <span class="jp">自動で分別する空き缶分別箱</span> (cue 5)</td></tr>
+<tr><td class="jp">空き缶</td><td class="kana">あきかん</td><td class="romaji">akikan</td><td class="hv">Không Can</td><td>Lon rỗng, lon đã dùng — <span class="jp">この空き缶を自動で分別する</span> (cue 5)</td></tr>
+<tr><td class="jp">磁石</td><td class="kana">じしゃく</td><td class="romaji">jishaku</td><td class="hv">Từ Thạch</td><td>Nam châm — <span class="jp">磁石をすべらせる実験</span> (cue 19)</td></tr>
+<tr><td class="jp">実験</td><td class="kana">じっけん</td><td class="romaji">jikken</td><td class="hv">Thực Nghiệm</td><td>Thí nghiệm — <span class="jp">理科の実験を思い出しました</span> (cue 18)</td></tr>
+<tr><td class="jp">自由研究</td><td class="kana">じゆうけんきゅう</td><td class="romaji">jiyūkenkyū</td><td class="hv">Tự Do Nghiên Cứu</td><td>Đề tài nghiên cứu tự do (bài tập hè) — <span class="jp">小学校５年生の夏休みの自由研究</span> (cue 5, 12)</td></tr>
+<tr><td class="jp">成功</td><td class="kana">せいこう</td><td class="romaji">seikō</td><td class="hv">Thành Công</td><td>Thành công — <span class="jp">仕組みが成功したので</span> (cue 36)</td></tr>
+<tr><td class="jp">失敗</td><td class="kana">しっぱい</td><td class="romaji">shippai</td><td class="hv">Thất Bại</td><td>Thất bại — <span class="jp">失敗してしまいました</span> (cue 37)</td></tr>
+<tr><td class="jp">協力</td><td class="kana">きょうりょく</td><td class="romaji">kyōryoku</td><td class="hv">Hiệp Lực</td><td>Hợp tác — <span class="jp">家族が協力して一緒に形にしてくれた</span> (cue 52)</td></tr>
+<tr><td class="jp">申請</td><td class="kana">しんせい</td><td class="romaji">shinsei</td><td class="hv">Thân Thỉnh</td><td>Nộp đơn (xin sáng chế) — <span class="jp">特許を申請することになりました</span> (cue 45)</td></tr>
+<tr><td class="jp">完成</td><td class="kana">かんせい</td><td class="romaji">kansei</td><td class="hv">Hoàn Thành</td><td>Hoàn thành — <span class="jp">夏休みが終わる５日前に完成しました</span> (cue 50)</td></tr>
+</tbody>
+</table>
+
+<div class="grammar-note" style="margin-top:12px">
+<strong>Hán Việt (漢越) — đọc theo Hán ngữ, tra từng chữ để nhớ gốc Hán:</strong><br>
+<span class="jp">特</span> = Đặc — <em>đặc biệt (特許 = bằng sáng chế)</em> · <span class="jp">許</span> = Hứa — <em>cho phép (特許)</em> · <span class="jp">発</span> = Phát — <em>phát ra (発明)</em> · <span class="jp">明</span> = Minh — <em>sáng (発明 = phát minh)</em> · <span class="jp">分</span> = Phân — <em>chia (分別)</em> · <span class="jp">別</span> = Biệt — <em>tách ra (分別 = phân loại)</em><br>
+<span class="jp">缶</span> = Can — <em>lon (空き缶 = lon rỗng)</em> · <span class="jp">空</span> = Không — <em>rỗng (空き)</em> · <span class="jp">磁</span> = Từ — <em>nam (磁石)</em> · <span class="jp">石</span> = Thạch — <em>đá (磁石 = nam châm)</em> · <span class="jp">実</span> = Thực — <em>thực (実験)</em> · <span class="jp">験</span> = Nghiệm — <em>nghiệm (実験 = thí nghiệm)</em><br>
+<span class="jp">自</span> = Tự — <em>tự (自由研究)</em> · <span class="jp">由</span> = Do — <em>tự do (自由)</em> · <span class="jp">研</span> = Nghiên — <em>nghiên (研究)</em> · <span class="jp">究</span> = Cứu — <em>truy cứu (研究 = nghiên cứu)</em> · <span class="jp">成</span> = Thành — <em>thành (成功)</em> · <span class="jp">功</span> = Công — <em>công (成功 = thành công)</em><br>
+<span class="jp">失</span> = Thất — <em>mất (失敗)</em> · <span class="jp">敗</span> = Bại — <em>thua (失敗 = thất bại)</em> · <span class="jp">協</span> = Hiệp — <em>hợp (協力)</em> · <span class="jp">力</span> = Lực — <em>lực (協力 = hợp tác)</em> · <span class="jp">申</span> = Thân — <em>trình (申請)</em> · <span class="jp">請</span> = Thỉnh — <em>khẩn (申請 = nộp đơn xin)</em><br>
+<span class="jp">完</span> = Hoàn — <em>hoàn (完成)</em> · <span class="jp">小</span> = Tiểu — <em>nhỏ (小学校)</em> · <span class="jp">学</span> = Học — <em>học (小学校 = tiểu học)</em> · <span class="jp">夏</span> = Hạ — <em>hè (夏休み)</em> · <span class="jp">休</span> = Hưu — <em>nghỉ (夏休み = kỳ nghỉ hè)</em> · <span class="jp">年</span> = Niên — <em>năm (年生)</em><br>
+<span class="jp">誕</span> = Đản — <em>sinh (誕生日)</em> · <span class="jp">生</span> = Sinh — <em>sống, sinh (誕生日 = ngày sinh)</em> · <span class="jp">日</span> = Nhật — <em>ngày (誕生日)</em> · <span class="jp">族</span> = Tộc — <em>dòng họ (家族 = gia đình)</em> · <span class="jp">友</span> = Hữu — <em>bạn (友達)</em> · <span class="jp">達</span> = Đạt — <em>nhóm (友達 = bạn bè)</em><br>
+<span class="jp">料</span> = Liêu — <em>liêu lý (料理 = món ăn)</em> · <span class="jp">理</span> = Lý — <em>lý (料理・理科)</em> · <span class="jp">炒</span> = Xảo — <em>xào (炒飯)</em> · <span class="jp">飯</span> = Phạn — <em>cơm (炒飯 = cơm chiên)</em> · <span class="jp">宿</span> = Túc — <em>trú (宿題)</em> · <span class="jp">題</span> = Đề — <em>đề (宿題 = bài tập)</em><br>
+<span class="jp">経</span> = Kinh — <em>kinh (経営)</em> · <span class="jp">営</span> = Doanh — <em>kinh doanh (経営 = điều hành)</em> · <span class="jp">簡</span> = Giản — <em>đơn (簡単)</em> · <span class="jp">単</span> = Đan — <em>đơn (簡単 = dễ)</em> · <span class="jp">方</span> = Phương — <em>phương (方法)</em> · <span class="jp">法</span> = Pháp — <em>pháp (方法 = phương pháp)</em><br>
+<span class="jp">科</span> = Khoa — <em>khoa (理科 = môn khoa học)</em> · <span class="jp">鉄</span> = Thiết — <em>sắt (鉄の板 = tấm sắt)</em> · <span class="jp">板</span> = Bản — <em>tấm (板)</em> · <span class="jp">斜</span> = Tà — <em>xiên (斜め = nghiêng)</em> · <span class="jp">定</span> = Định — <em>định (定規)</em> · <span class="jp">規</span> = Quy — <em>quy tắc (定規 = thước kẻ)</em><br>
+<span class="jp">動</span> = Động — <em>động (動き = cử động)</em> · <span class="jp">変</span> = Biến — <em>biến (大変 = vất vả)</em> · <span class="jp">最</span> = Tối — <em>nhất (最後 = cuối cùng)</em> · <span class="jp">後</span> = Hậu — <em>sau (最後)</em> · <span class="jp">長</span> = Trường — <em>dài (長さ = chiều dài)</em> · <span class="jp">精</span> = Tinh — <em>tinh (精度)</em><br>
+<span class="jp">度</span> = Độ — <em>độ (精度 = độ chính xác)</em> · <span class="jp">以</span> = Dĩ — <em>đã (以前 = trước đây)</em> · <span class="jp">前</span> = Tiền — <em>trước (以前)</em> · <span class="jp">正</span> = Chính — <em>chính (正直 = thật thà)</em> · <span class="jp">直</span> = Trực — <em>trực (正直)</em> · <span class="jp">意</span> = Ý — <em>ý (意味)</em><br>
+<span class="jp">味</span> = Vị — <em>vị (意味 = ý nghĩa)</em> · <span class="jp">全</span> = Toàn — <em>toàn (全部 = hết)</em> · <span class="jp">部</span> = Bộ — <em>bộ (全部)</em> · <span class="jp">形</span> = Hình — <em>hình (形にする = tạo hình)</em> · <span class="jp">頭</span> = Đầu — <em>đầu (頭の中)</em> · <span class="jp">者</span> = Giả — <em>người (発明者 = nhà phát minh)</em><br>
+<span class="jp">大</span> = Đại — <em>lớn (大切 = quan trọng)</em> · <span class="jp">切</span> = Thiết — <em>chặt, quan (大切)</em> · <span class="jp">頃</span> = Khoảnh — <em>lúc (あきらめた頃 = lúc định bỏ)</em> · <span class="jp">拍</span> = Phách — <em>vỗ (拍手 = vỗ tay)</em> · <span class="jp">手</span> = Thủ — <em>tay (拍手)</em> · <span class="jp">不</span> = Bất — <em>phủ định (不思議)</em><br>
+<span class="jp">思</span> = Tư — <em>nghĩ (思う)</em> · <span class="jp">議</span> = Nghị — <em>luận (不思議 = kỳ lạ)</em> · <span class="jp">考</span> = Khảo — <em>suy (考える = suy nghĩ)</em> · <span class="jp">決</span> = Quyết — <em>quyết (決める = quyết định)</em> · <span class="jp">喜</span> = Hỷ — <em>vui (喜ぶ)</em> · <span class="jp">嬉</span> = Hỷ — <em>hạnh (嬉しい = vui)</em><br>
+<span class="jp">美</span> = Mỹ — <em>đẹp (美味しい = ngon)</em> · <span class="jp">初</span> = Sơ — <em>đầu (初めて = lần đầu)</em> · <span class="jp">終</span> = Chung — <em>hết (終わる = kết thúc)</em> · <span class="jp">恐</span> = Khủng — <em>sợ (恐れる)</em> · <span class="jp">試</span> = Thí — <em>thử (試作 = bản thử)</em> · <span class="jp">遊</span> = Du — <em>chơi (遊び)</em><br>
+<span class="jp">好</span> = Hảo — <em>thích (好き)</em> · <span class="jp">家</span> = Gia — <em>nhà (家族)</em> · <span class="jp">訳</span> = Dịch — <em>dịch, lý do (〜わけではありません)</em> · <span class="jp">通</span> = Thông — <em>thông (思い通り = đúng ý)</em> · <span class="jp">曲</span> = Khúc — <em>cong (曲がる)</em> · <span class="jp">投</span> = Đầu — <em>ném (投入口 = cửa nạp)</em><br>
+<span class="jp">入</span> = Nhập — <em>nhập (投入口)</em> · <span class="jp">口</span> = Khẩu — <em>cửa, miệng (投入口)</em> · <span class="jp">右</span> = Hữu — <em>phải (右側)</em> · <span class="jp">側</span> = Trắc — <em>bên (右側 = bên phải)</em> · <span class="jp">真</span> = Chân — <em>thật (真下 = thẳng xuống)</em> · <span class="jp">下</span> = Hạ — <em>dưới (真下)</em><br>
+<span class="jp">中</span> = Trung — <em>trong (中)</em> · <span class="jp">一</span> = Nhất — <em>nhất (一番)</em> · <span class="jp">番</span> = Phiên — <em>lần (一番 = nhất, hơn cả)</em> · <span class="jp">数</span> = Số — <em>số (数少ない = hiếm)</em> · <span class="jp">少</span> = Thiểu — <em>ít (数少ない)</em> · <span class="jp">使</span> = Sứ — <em>dùng (使える = dùng được)</em><br>
+<span class="jp">翻</span> = Phiên — <em>phiên (翻訳 = bản dịch)</em> · <span class="jp">校</span> = Hiệu — <em>trường, hiệu (校正 = hiệu đính)</em> · <span class="jp">確</span> = Khác — <em>chắc (確認)</em> · <span class="jp">認</span> = Nhận — <em>nhận (確認 = xác nhận)</em> · <span class="jp">勧</span> = Quan — <em>khuyên (勧める)</em> · <span class="jp">動</span> = Động — <em>động (動き)</em>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">特 — Hán Việt: Đặc</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">許 — Hán Việt: Hứa</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">発 — Hán Việt: Phát</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">明 — Hán Việt: Minh</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">分 — Hán Việt: Phân</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">別 — Hán Việt: Biệt</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">缶 — Hán Việt: Can</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">空 — Hán Việt: Không</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">磁 — Hán Việt: Từ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">石 — Hán Việt: Thạch</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">実 — Hán Việt: Thực</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">験 — Hán Việt: Nghiệm</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">自 — Hán Việt: Tự</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">由 — Hán Việt: Do</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">研 — Hán Việt: Nghiên</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">究 — Hán Việt: Cứu</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">成 — Hán Việt: Thành</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">功 — Hán Việt: Công</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">失 — Hán Việt: Thất</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">敗 — Hán Việt: Bại</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">協 — Hán Việt: Hiệp</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">力 — Hán Việt: Lực</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">申 — Hán Việt: Thân</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">請 — Hán Việt: Thỉnh</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">完 — Hán Việt: Hoàn</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">小 — Hán Việt: Tiểu</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">学 — Hán Việt: Học</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">夏 — Hán Việt: Hạ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">休 — Hán Việt: Hưu</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">年 — Hán Việt: Niên</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">誕 — Hán Việt: Đản</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">生 — Hán Việt: Sinh</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">日 — Hán Việt: Nhật</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">族 — Hán Việt: Tộc</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">友 — Hán Việt: Hữu</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">達 — Hán Việt: Đạt</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">料 — Hán Việt: Liêu</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">理 — Hán Việt: Lý</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">炒 — Hán Việt: Xảo</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">飯 — Hán Việt: Phạn</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">宿 — Hán Việt: Túc</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">題 — Hán Việt: Đề</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">経 — Hán Việt: Kinh</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">営 — Hán Việt: Doanh</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">簡 — Hán Việt: Giản</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">単 — Hán Việt: Đan</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">方 — Hán Việt: Phương</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">法 — Hán Việt: Pháp</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">科 — Hán Việt: Khoa</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">鉄 — Hán Việt: Thiết</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">板 — Hán Việt: Bản</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">斜 — Hán Việt: Tà</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">定 — Hán Việt: Định</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">規 — Hán Việt: Quy</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">動 — Hán Việt: Động</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">変 — Hán Việt: Biến</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">最 — Hán Việt: Tối</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">後 — Hán Việt: Hậu</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">長 — Hán Việt: Trường</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">精 — Hán Việt: Tinh</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">度 — Hán Việt: Độ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">以 — Hán Việt: Dĩ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">前 — Hán Việt: Tiền</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">正 — Hán Việt: Chính</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">直 — Hán Việt: Trực</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">意 — Hán Việt: Ý</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">味 — Hán Việt: Vị</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">全 — Hán Việt: Toàn</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">部 — Hán Việt: Bộ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">形 — Hán Việt: Hình</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">頭 — Hán Việt: Đầu</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">者 — Hán Việt: Giả</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">大 — Hán Việt: Đại</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">切 — Hán Việt: Thiết</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">頃 — Hán Việt: Khoảnh</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">拍 — Hán Việt: Phách</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">手 — Hán Việt: Thủ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">不 — Hán Việt: Bất</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">思 — Hán Việt: Tư</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">議 — Hán Việt: Nghị</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">考 — Hán Việt: Khảo</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">決 — Hán Việt: Quyết</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">喜 — Hán Việt: Hỷ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">嬉 — Hán Việt: Hỷ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">美 — Hán Việt: Mỹ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">初 — Hán Việt: Sơ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">終 — Hán Việt: Chung</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">恐 — Hán Việt: Khủng</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">試 — Hán Việt: Thí</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">遊 — Hán Việt: Du</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">好 — Hán Việt: Hảo</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">家 — Hán Việt: Gia</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">訳 — Hán Việt: Dịch</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">通 — Hán Việt: Thông</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">曲 — Hán Việt: Khúc</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">投 — Hán Việt: Đầu</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">入 — Hán Việt: Nhập</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">口 — Hán Việt: Khẩu</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">右 — Hán Việt: Hữu</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">側 — Hán Việt: Trắc</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">真 — Hán Việt: Chân</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">下 — Hán Việt: Hạ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">中 — Hán Việt: Trung</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">一 — Hán Việt: Nhất</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">番 — Hán Việt: Phiên</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">数 — Hán Việt: Số</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">少 — Hán Việt: Thiểu</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">使 — Hán Việt: Sứ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">翻 — Hán Việt: Phiên</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">校 — Hán Việt: Hiệu</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">確 — Hán Việt: Khác</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">認 — Hán Việt: Nhận</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">勧 — Hán Việt: Quan</span>
+</div>
+
+<h3>Ngữ pháp trong bài — 3 mẫu xuất hiện thật</h3>
+
+<div class="grammar-note">
+<strong>Mẫu 1: 〜てみる / 〜てみよう (〜te miru) — thử làm… xem sao</strong>
+<span class="pattern">作ってみようと決めました / やってみる！ / やってみます</span>
+Động từ thể <span class="jp">て</span> + <span class="jp">みる</span> = "thử làm xem". Xuất hiện dày ở cue 16: <span class="jp">作ってみようと決めました</span> — "quyết định thử làm"; cue 49–50: <span class="jp">できなくてもやってみる</span> / <span class="jp">とにかくやってみる！</span>; cue 30: <span class="jp">ではやってみます</span>. Hán Việt: <span class="jp">試</span> = Thí — <em>thử (試作 = bản thử)</em>, <span class="jp">見</span> = Kiến — <em>nhìn (〜てみる = làm thử xem)</em>.<br>
+作 — Hán Việt: Tác   決 — Hán Việt: Quyết
+<span style="color:var(--purple,#5b4bbd);font-weight:600">みる — Hán Việt: "thử</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">試 — Hán Việt: Thí</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">見 — Hán Việt: Kiến</span>
+</div>
+
+<div class="grammar-note">
+<strong>Mẫu 2: 〜てしまう (〜te shimau) — việc xảy ra ngoài ý muốn / tiếc nuối</strong>
+<span class="pattern">疲れちゃったな / 失敗してしまいました / 落ちてしまった / 止まってしまいます</span>
+<span class="jp">〜てしまう</span> (rút gọn <span class="jp">〜ちゃう</span>) diễn tả việc xảy ra ngoài ý muốn hoặc tiếc nuối. Cue 24: <span class="jp">「ああもう疲れちゃったな」</span> — "mệt quá rồi"; cue 37: <span class="jp">失敗してしまいました</span> — "đã thất bại mất rồi"; cue 38–39: <span class="jp">落ちてしまった</span> / <span class="jp">止まってしまいました</span>. Hán Việt: <span class="jp">失</span> = Thất — <em>mất (失敗)</em>, <span class="jp">敗</span> = Bại — <em>thua (失敗 = thất bại)</em>, <span class="jp">落</span> = Lạc — <em>rơi (落ちる)</em>.<br>
+止 — Hán Việt: Trí
+<span style="color:var(--purple,#5b4bbd);font-weight:600">失 — Hán Việt: Thất</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">敗 — Hán Việt: Bại</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">落 — Hán Việt: Lạc</span>
+</div>
+
+<div class="grammar-note">
+<strong>Mẫu 3: 〜ようになる (〜yō ni naru) — trở thành, dần làm được</strong>
+<span class="pattern">右側に落ちるようになりました / はっきりさせました</span>
+<span class="jp">〜ようになる</span> = "trở thành (hay) làm được điều trước không làm được". Cue 41: <span class="jp">スチール缶は右側に落ちるようになりました</span> — "lon thép đã rơi sang phải (sau khi gắn mảnh giấy)"; dạng gây-dạng <span class="jp">〜させる</span> ở cue 53: <span class="jp">はっきりさせました</span> — "làm cho (ý tưởng) rõ ràng". Hán Việt: <span class="jp">様</span> = Dương — <em>hình dạng, cách (〜よう = như vậy)</em>, <span class="jp">成</span> = Thành — <em>thành (成功 = thành công)</em>.<br>
+右 — Hán Việt: Hữu   側 — Hán Việt: Trắc   落 — Hán Việt: Lạc   缶 — Hán Việt: Can
+<span style="color:var(--purple,#5b4bbd);font-weight:600">〜ようになる — Hán Việt: "trở</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">様 — Hán Việt: Dương</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">成 — Hán Việt: Thành</span>
+</div>
+</section>
+
+<section class="card" id="s4">
+<h2><span class="num">04</span> 4. Bài tập — Exercises (5 câu)</h2>
+<p class="small">Làm hết rồi mới bấm <em>Xem đáp án</em>. Các dạng: điền kana (2 câu), chọn nghĩa (2 câu), romaji → JA (1 câu).</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B1</span> <strong>Điền kana:</strong> 磁石を〈 <span class="blank">&nbsp;</span> 〉た定規で遊んでいました。（付ける — gắn, gắn vào）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">つ</span></li>
+<li><span class="opt">B.</span> <span class="jp">ち</span></li>
+<li><span class="opt">C.</span> <span class="jp">づ</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — つ (tsu)</p>
+<p><span class="jp">付ける</span> = gắn, gắn vào: 付(つ)ける → thể た → <strong>付けた</strong> (tsuketa). Câu gốc cue 25: <span class="jp">磁石を付けた定規で</span> — "cái thước gắn nam châm". Chữ B <span class="kana">ち</span> tạo「ちた」, chữ C <span class="kana">づ</span> tạo「づた」— cả hai đều không tồn tại với động từ này.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B2</span> <strong>Điền kana:</strong> この空き缶を自動で分〈 <span class="blank">&nbsp;</span> 〉する。（分別 — phân loại）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">べつ</span></li>
+<li><span class="opt">B.</span> <span class="jp">ぺつ</span></li>
+<li><span class="opt">C.</span> <span class="jp">べち</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — べつ (betsu)</p>
+<p><span class="jp">分別</span> đọc <span class="kana">ぶんべつ</span> (funbetsu): 分 = ぶん, 別 = べつ. Ghép「分〈べつ〉する」→ <span class="jp">分別する</span> = phân loại. Chữ B dùng âm <span class="kana">ぺ</span> (dấu dakuten sai chỗ), chữ C <span class="kana">べち</span> không phải âm đọc của 別.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B3</span> <strong>Chọn nghĩa đúng:</strong> ３cmが一番ちょうど良いことが分かりました。<span class="small">(Bạn đang tường thuật lại quá trình thử nghiệm cho bạn.)</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> 3cm là con số đầu tiên mình thử nghiệm.</li>
+<li><span class="opt">B.</span> Sau khi thử từ 1cm đến 5cm, mình biết được 3cm là vừa nhất.</li>
+<li><span class="opt">C.</span> 3cm quá ngắn nên không dùng được.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p>Câu cue 42–43 nối tiếp: <span class="jp">長さを実験しました１cmから５cmまで試してみたところ、３cmが一番ちょうど良いことが分かりました</span> — "thử chiều dài từ 1–5cm thì biết 3cm là vừa nhất". A nhầm vì 1cm mới là mốc đầu; C trái ngược với <span class="jp">一番ちょうど良い</span> (vừa nhất).</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B4</span> <strong>Chọn nghĩa đúng:</strong> できなくてもやってみる。これが上手く行かなくても分かることがある。</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Chỉ thử khi chắc chắn sẽ thành công.</li>
+<li><span class="opt">B.</span> Dù không làm được cũng cứ thử; dù không suôn sẻ vẫn có cái hiểu ra.</li>
+<li><span class="opt">C.</span> Không thành công thì bỏ cuộc ngay.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p>Cue 49: <span class="jp">できなくてもやってみる。これが上手く行かなくても分かることがある。</span> — "Không làm được thì cũng thử. Không suôn sẻ thì cũng có cái hiểu được." <span class="jp">〜ても</span> + <span class="jp">〜てみる</span> = "dù… vẫn thử"; A và C đều đảo ngược tinh thần <span class="jp">とにかくやってみる</span> (tóm lại là thử đã!) của diễn giả.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B5</span> <strong>Chọn JA đúng từ romaji:</strong> <em>"Asuka mo dō? to susumete kurete, tokkyo o shinsei suru koto ni narimashita."</em></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">特許の意味もよく分かっていませんでした。</span></li>
+<li><span class="opt">B.</span> <span class="jp">「明日香もどう？」と勧めてくれて特許を申請することになりました。</span></li>
+<li><span class="opt">C.</span> <span class="jp">特許を持つ小さな発明者になりました。</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p>Câu cue 45 nguyên văn khớp từng cụm: <span class="jp">明日香もどう</span> = "Asuka mo dō?", <span class="jp">勧めてくれて</span> = "susumete kurete", <span class="jp">申請することになりました</span> = "shinsei suru koto ni narimashita". A là cue 46 (chưa hiểu ý nghĩa sáng chế), C là cue 56 (trở thành nhà phát minh).</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>5/5 bài tập → ổn rồi, chuyển sang mục 05 · làm sai 1–2 câu → đọc lại câu tương ứng ở mục 02 rồi làm lại · sai ≥3 → ôn lại 12 từ vựng (mục 03) và 3 grammar-note.</p>
+</div></div>
+</section>
+
+<section class="card" id="s5">
+<h2><span class="num">05</span> 5. Đoán hiểu — Comprehension (2 câu)</h2>
+<p class="small">Trả lời theo nội dung 59 câu ở mục 02. Bấm mở đáp án để đối chiếu.</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H1</span> Asuka phát minh ra thùng phân loại lon trong chuyên đề tự do (自由研究) năm học nào?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Lớp 1 (小学校１年生)</li>
+<li><span class="opt">B.</span> Lớp 3 (小学校３年生)</li>
+<li><span class="opt">C.</span> Lớp 5 (小学校５年生)</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: C — Lớp 5</p>
+<p>Cue 5: <span class="jp">小学校５年生の夏休みの自由研究で発明し</span> — "phát minh trong đề tài tự do mùa hè năm lớp 5". B là bẫy: lớp 3 là lúc làm <span class="jp">理科の実験</span> (cue 18, thí nghiệm nam châm); lớp 1 là lúc làm <span class="jp">初めて作ったケーキ</span> (cue 9).</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H2</span> Bản thử thùng rác đầu tiên thất bại — vì sao lon thép lại rơi thẳng xuống?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Nam châm bị hỏng</li>
+<li><span class="opt">B.</span> Cửa bỏ lon (投入口) cách nam châm quá xa so với thí nghiệm</li>
+<li><span class="opt">C.</span> Asuka bỏ nhầm lon thép vào thùng thường</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p>Cue 37: <span class="jp">実験よりも投入口が磁石から遠かったのでスチール缶も真下に落ちてしまった</span> — "Cửa nạp cách nam châm xa hơn trong thí nghiệm nên lon thép cũng rơi thẳng xuống". Sau đó Asuka gắn <span class="jp">ペラペラした板</span> (mảnh giấy mỏng) ở cửa nạp và dưới nam châm thì mới thành công (cue 38–41).</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>2/2 hiểu → coi như nắm được nội dung talk · sai 1 câu → nghe lại cue tương ứng rồi trả lời lại · sai cả 2 → đọc lại toàn bộ 59 khối (mục 02) trước khi kết thúc bài.</p>
+</div></div>
+</section>
+
+<nav class="pager">
+<a class="home" href="https://nguyenluunhatminh02.github.io/japanese-vlog-lessons/"><span class="dir">📚 Về trang tổng quan</span><span class="ttl">Danh sách bài — Japanese Vlog Lessons</span></a>
+</nav>
+
+</div>
+
+<footer class="end">Japanese TEDx · Bài 68 / cues 1–59 — Meet a 12 year-old patent holder | Asuka Kamiya | TEDxKyoto · Notion-ready HTML</footer>
+
+<script>
+var _au=null;
+function playSeg(btn,id){
+  if(_au){_au.pause();document.querySelectorAll(".play-btn.playing").forEach(function(b){b.classList.remove("playing");b.textContent="▶";});}
+  if(btn.classList.contains("playing")){_au=null;return;}
+  _au=new Audio("audio/"+id);
+  _au.onended=function(){btn.classList.remove("playing");btn.textContent="▶";};
+  btn.classList.add("playing");btn.textContent="⏸";
+  _au.play();
+}
+</script>
+</body>
+</html>
+
+
+
+
+
+

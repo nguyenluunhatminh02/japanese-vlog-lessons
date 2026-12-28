@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 12 — Xe buýt đỏ & BBQ hoàng hôn (赤いバスとサンセットBBQ)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --hl: #fff3bf;
+  --hl-ink: #6b4e00;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --hl: #4a3c10;
+    --hl-ink: #ffe9a3;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 960px; margin: 0 auto; padding: 28px 22px 80px; }
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 32px;
+  line-height: 1.22;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.chip.level { background: rgba(255, 235, 150, .22); border-color: rgba(255, 235, 150, .55); }
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+h3 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+.callout.tip { border-left-color: var(--purple); background: var(--purple-soft); }
+table.data { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.2px; background: var(--paper); }
+table.data th { text-align: left; background: var(--paper-2); border-bottom: 2px solid var(--line); padding: 8px 10px; font-size: 13px; }
+table.data td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data td.hv { color: var(--purple, #5b4bbd); font-weight: 600; white-space: nowrap; }
+.badge.level { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--purple-soft); color: var(--purple); border: 1px solid var(--line); }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+/* ===== Japanese-specific ===== */
+.jp { font-family: var(--jp); }
+ruby { ruby-align: center; }
+rt {
+  font-family: var(--jp);
+  font-size: .55em;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+.kana { font-family: var(--jp); }
+.romaji {
+  font-family: var(--mono);
+  font-size: .85em;
+  color: var(--muted);
+  font-style: italic;
+  letter-spacing: .04em;
+}
+.jp-sent {
+  font-family: var(--jp);
+  font-size: 1.1em;
+  line-height: 2.05;
+  margin: 4px 0;
+}
+.vocab-hl {
+  background: var(--hl);
+  color: var(--hl-ink);
+  border-radius: 4px;
+  padding: 0 3px;
+  font-weight: 600;
+}
+.vocab-hl rt { color: inherit; opacity: .75; }
+
+.sent {
+  border-left: 3px solid var(--accent);
+  background: var(--paper-2);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin: 12px 0;
+}
+.sent .jp-sent { margin: 0 0 2px; }
+.sent .romaji-line { margin: 0 0 2px; }
+.sent .vi-line { margin: 0; font-size: 14px; color: var(--muted); }
+.scene-h {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0 6px;
+}
+.scene-h .tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+}
+.scene-h .ttl { font-weight: 700; font-size: 15.5px; }
+
+/* Exercises */
+.exercise {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper-2);
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+.exercise .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.exercise .q-text { font-weight: 600; margin-bottom: 6px; }
+.exercise .q-hint { font-size: 13.5px; color: var(--muted); margin-bottom: 4px; }
+.blank {
+  display: inline-block;
+  min-width: 1.6em;
+  border-bottom: 2px solid var(--accent);
+  margin: 0 2px;
+  text-align: center;
+  font-family: var(--jp);
+  color: var(--accent);
+  font-weight: 700;
+}
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+  margin: 8px 0;
+  font-family: var(--jp);
+  font-size: 1.02em;
+}
+.match-grid .col-r { font-family: var(--mono); font-style: italic; color: var(--muted); }
+.choices { list-style: none; margin: 8px 0 0; padding: 0; }
+.choices li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.choices li .opt {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+
+/* Answer reveal */
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+details.answer .body ul { margin: 6px 0; }
+details.answer .body ul li { margin: 3px 0; }
+
+/* Comprehension question */
+.question {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+.question .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.question .q-text { font-weight: 600; margin-bottom: 8px; }
+
+/* Pager */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.pager a {
+  flex: 1 1 220px;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pager a .dir { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a .ttl { font-weight: 600; color: var(--accent); display: block; margin-top: 2px; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; flex: 1 1 100%; }
+
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 24px; }
+  .card { padding: 20px 16px; }
+  .match-grid { grid-template-columns: 1fr; }
+  .choices li { flex-wrap: wrap; }
+}
+
+.play-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:8px; border:none; border-radius:50%; background:var(--accent,#c94b3f); color:#fff; font-size:13px; cursor:pointer; vertical-align:middle; transition:transform .1s; }
+.play-btn:hover{transform:scale(1.15)}
+.play-btn.playing{background:#1f6a43}
+
+
+/* Grammar notes */
+.grammar-note {
+  margin: 8px 0 0 0;
+  padding: 10px 14px;
+  background: #fff8e1;
+  border-left: 3px solid #ffa726;
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.grammar-note strong {
+  color: #e65100;
+  font-weight: 600;
+}
+.grammar-note .pattern {
+  font-family: var(--jp);
+  font-size: 14px;
+  color: #bf360c;
+  margin: 2px 0;
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  .grammar-note {
+    background: #2a2520;
+    border-left-color: #ff9800;
+  }
+  .grammar-note strong { color: #ffb74d; }
+  .grammar-note .pattern { color: #ffcc80; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+<div class="eyebrow">Japanese Vlog Guam · Bài 12 / 16 · Cue 200–217</div>
+<h1>Bài 12 — Xe buýt đỏ &amp; BBQ hoàng hôn<br><span style="font-size:.72em;opacity:.92">赤いシャトルバスとサンセットBBQ</span></h1>
+<p class="lead">Đoạn vlog nói về chiếc <span class="jp">赤いシャトルバス</span> (xe buýt đỏ) dễ thương ở Guam, cách mua vé online, và bữa tối BBQ bên hồ bơi lúc hoàng hôn. 18 câu ngắn — vừa nghe vừa đọc theo.</p>
+<div class="chips">
+<span class="chip level">Level: <strong>Mới bắt đầu</strong></span>
+<span class="chip">Cue <strong>200–217</strong></span>
+<span class="chip">Thời lượng: <strong>01:31</strong></span>
+<span class="chip">🔊 Audio thật từ video</span>
+<span class="chip">Chủ đề: 赤いバスとBBQ</span>
+<span class="chip">Từ vựng: 10 · Bài tập: 5</span>
+</div>
+<div class="callout note" style="margin-top:16px;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff">
+<div class="ct" style="color:#fff">Thứ tự đọc</div>
+<div class="cb">
+<p style="margin:0">Mỗi câu có 3 dòng: <strong>JA (có furigana)</strong> → <strong>romaji</strong> → <strong>dịch Việt</strong>. Bấm nút ▶ để nghe audio gốc. Đọc romaji trước, rồi thử nhìn JA đọc lại.</p>
+</div>
+</div>
+</header>
+
+<!-- ================= 1. MỤC TIÊU ================= -->
+<section class="card" id="s1">
+<h2><span class="num">01</span> 1. Mục tiêu bài học</h2>
+<ul class="checklist">
+<li><strong>Hiểu cách đi xe buýt đỏ</strong> ở Guam: mua vé trên trang <span class="jp">公式サイト</span>, chỉ cần đưa tài xế xem, tài xế còn nói được tiếng Nhật.</li>
+<li><strong>Biết 10 từ vựng mới</strong> về giao thông và ăn tối: <span class="jp"><span class="vocab-hl">吊り革</span></span> (tay nắm treo), <span class="jp"><span class="vocab-hl">運転手</span></span> (tài xế), <span class="jp"><span class="vocab-hl">海の幸</span></span> (hải sản)…</li>
+<li><strong>Đọc theo 18 câu JA</strong> từ cue 200–217, mỗi câu có nút nghe audio thật.</li>
+</ul>
+</section>
+
+<!-- ================= 2. BÀI HỌC ================= -->
+<section class="card" id="s2">
+<h2><span class="num">02</span> 2. Bài học — 18 câu từ vlog</h2>
+<p class="small">Đoạn cue 200–217. Đọc JA → romaji → tiếng Việt. Từ mới tô <span class="vocab-hl">vàng</span>.</p>
+
+<!-- SCENE A -->
+<div class="scene-h"><span class="tag">A</span><span class="ttl">Giới thiệu xe buýt đỏ</span></div>
+
+<div class="sent">
+<p class="jp-sent">グアムには<span class="vocab-hl"><ruby>電車<rt>でんしゃ</rt></ruby></span>が<span class="vocab-hl"><ruby>走<rt>はし</rt></ruby>って</span>いないので、<ruby>基本<rt>きほん</rt></ruby>はレンタカーかこのバスで<span class="vocab-hl"><ruby>移動<rt>いどう</rt></ruby></span>となります</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s200.mp3')">▶</button>
+<p class="romaji romaji-line">guamu ni wa densha ga hashitte inai node, kihon wa rentakā ka kono basu de idō to narimasu</p>
+<p class="vi-line">Guam không có tàu điện, nên chủ yếu di chuyển bằng xe thuê hoặc xe buýt này.</p>
+<div class="grammar-note"><span class="pattern">〜ていないので</span><strong>走っていない</strong> = 走る (chạy) → thể phủ định tiếp diễn <strong>〜ていない</strong> ("không có/đang không chạy") — nhấn mạnh trạng thái. <strong>ので (node)</strong> = vì, bởi vì (lịch sự hơn から).<br><strong>Trợ từ:</strong> は (wa) = chủ đề (グアム); が (ga) = chủ ngữ (電車); で (de) = bằng/phương tiện (レンタカーかこのバスで); か = hoặc.<br><strong>Động từ:</strong> 移動となります = 移動する → nối となります (dạng trang trọng của "trở thành").<br><span style="color:var(--purple,#5b4bbd);font-weight:600">走 — Hán Việt: Tẩu</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">電 — Hán Việt: Điện</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">車 — Hán Việt: Xa</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">移 — Hán Việt: Dịch</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">動 — Hán Việt: Động</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">基 — Hán Việt: Cơ</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">本 — Hán Việt: Bổn</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent">かこのバスで<span class="vocab-hl"><ruby>移動<rt>いどう</rt></ruby></span>となります</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s201.mp3')">▶</button>
+<p class="romaji romaji-line">ka kono basu de idō to narimasu</p>
+<p class="vi-line">…hoặc là di chuyển bằng chiếc buýt này.</p>
+<div class="grammar-note"><span class="pattern">〜か</span><strong>レンタカーかこのバス</strong> — <strong>か</strong> nối hai phương án = "hoặc" (xe thuê hoặc xe buýt này); câu bị tách nhỏ theo cue nên nghe như lặp lại ý câu trước.<br><strong>Trợ từ:</strong> で (de) = bằng (phương tiện di chuyển).<br><strong>〜となります</strong> = なる → て形 + ます, cùng mẫu với cue 200 (dạng trang trọng).<br><span style="color:var(--purple,#5b4bbd);font-weight:600"><span style="color:var(--purple,#5b4bbd);font-weight:600">移 — Hán Việt: Dịch</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">動 — Hán Việt: Động</span></span>
+</div>
+</div>
+
+<div class="sent">
+<p class="jp-sent"><span class="vocab-hl"><ruby>吊り革<rt>つりかわ</rt></ruby></span>があって<span class="vocab-hl"><ruby>電車<rt>でんしゃ</rt></ruby></span>みたい</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s202.mp3')">▶</button>
+<p class="romaji romaji-line">tsurikawa ga atte densha mitai</p>
+<p class="vi-line">Có cả tay nắm treo nữa, trông giống tàu điện luôn.</p>
+<div class="grammar-note"><span class="pattern">〜て(い)る/〜てある</span><strong>吊り革があって</strong> = ある + て形 (<strong>〜あって</strong>) — thể て nối tiếp, chỉ sự tồn tại "có sẵn tay nắm treo", rồi chuyển sang ý sau.<br><strong>Trợ từ:</strong> が (ga) = chủ ngữ tồn tại (吊り革が ある).<br><strong>〜みたい</strong> = "giống như…" (thân mật của 〜のようだ); 電車みたい = giống tàu điện.<br><span style="color:var(--purple,#5b4bbd);font-weight:600">革 — Hán Việt: Cách</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">電 — Hán Việt: Điện</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">車 — Hán Việt: Xa</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">吊 — Hán Việt: Điếu</span></div>
+</div>
+
+<!-- SCENE B -->
+<div class="scene-h"><span class="tag">B</span><span class="ttl">Cách đi xe buýt đỏ</span></div>
+
+<div class="sent">
+<p class="jp-sent"><ruby>乗<rt>の</rt></ruby>り<ruby>方<rt>かた</rt></ruby>は<ruby>簡単<rt>かんたん</rt></ruby>で</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s203.mp3')">▶</button>
+<p class="romaji romaji-line">norikata wa kantan de</p>
+<p class="vi-line">Cách đi rất đơn giản —</p>
+<div class="grammar-note"><span class="pattern">〜は〜で</span><strong>乗り方</strong> = 乗る (đi/xe) + <strong>方</strong> (cách) → "cách đi/cách lên xe". <strong>簡単で</strong> = な形容詞 簡単 + で (thể て của だ) — nối tiếp ý với câu sau.<br><strong>Trợ từ:</strong> は (wa) = chủ đề (乗り方は).<br><span style="color:var(--purple,#5b4bbd);font-weight:600">乗 — Hán Việt: Thừa</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">方 — Hán Việt: Phương</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">簡 — Hán Việt: Giản</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">単 — Hán Việt: Đơn</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent">「<span class="vocab-hl"><ruby>赤い<rt>あかい</rt></ruby></span>シャトルバス」の<span class="vocab-hl"><ruby>公式<rt>こうしき</rt></ruby>サイト</span>から<span class="vocab-hl"><ruby>券<rt>けん</rt></ruby></span>を<span class="vocab-hl"><ruby>購入<rt>こうにゅう</rt></ruby></span>して</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s204.mp3')">▶</button>
+<p class="romaji romaji-line">"akai shatoru basu" no kōshiki saito kara ken o kōnyū shite</p>
+<p class="vi-line">mua vé từ trang chính thức của "Xe buýt shuttle đỏ",</p>
+<div class="grammar-note"><span class="pattern">〜から〜て</span><strong>公式サイトから</strong> — <strong>から (kara)</strong> = từ, chỉ xuất phát/nguồn (mua vé <em>từ</em> trang web). <strong>購入して</strong> = 購入する (mua) → て形, nối tiếp với câu "chỉ cần đưa tài xế xem".<br><strong>Trợ từ:</strong> の (no) = định ngữ "của" (シャトルバスの公式サイト); を (o) = tân ngữ (券を購入する).<br><span style="color:var(--purple,#5b4bbd);font-weight:600">公 — Hán Việt: Công</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">式 — Hán Việt: Thức</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">購 — Hán Việt: Cấu</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">入 — Hán Việt: Nhập</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">券 — Hán Việt: Khoán</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">赤 — Hán Việt: Xích</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent"><span class="vocab-hl"><ruby>運転手<rt>うんてんしゅ</rt></ruby></span>さんに<span class="vocab-hl"><ruby>見せる<rt>みせる</rt></ruby></span>だけです</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s205.mp3')">▶</button>
+<p class="romaji romaji-line">untenshu-san ni miseru dake desu</p>
+<p class="vi-line">rồi chỉ cần đưa cho tài xế xem thôi.</p>
+<div class="grammar-note"><span class="pattern">〜だけです</span><strong>見せるだけです</strong> = 見せる (cho xem) + <strong>だけ (dake)</strong> = "chỉ cần… thôi" — nhấn mạnh thao tác rất đơn giản.<br><strong>Trợ từ:</strong> に (ni) = chỉ người nhận ("đưa <em>cho</em> tài xế"); さん = hậu tố tôn kính (運転手さん).<br><span style="color:var(--purple,#5b4bbd);font-weight:600">見 — Hán Việt: Kiến</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">運 — Hán Việt: Vận</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">転 — Hán Việt: Chuyển</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">手 — Hán Việt: Thủ</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent">サイトも<span class="vocab-hl"><ruby>日本語<rt>にほんご</rt></ruby></span>があるのでその<span class="vocab-hl"><ruby>場<rt>ば</rt></ruby></span>でパパっとできました</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s206.mp3')">▶</button>
+<p class="romaji romaji-line">saito mo nihongo ga aru node sono ba de papatto dekimashita</p>
+<p class="vi-line">Trang web có cả tiếng Nhật nên làm xong ngay tại chỗ trong nháy mắt.</p>
+<div class="grammar-note"><span class="pattern">〜も〜があるので</span><strong>サイトも日本語がある</strong> — <strong>も (mo)</strong> = cũng (ngoài trang web thì… cũng có tiếng Nhật). <strong>があるので</strong> = ある + ので → "vì có… nên".<br><strong>Trợ từ:</strong> で (de) = tại (その場で = ngay tại chỗ).<br><strong>Biểu đạt:</strong> <strong>パパっと</strong> = từ tượng thanh "làm nhanh gọn lẹ"; <strong>できました</strong> = できる (làm được/xong) quá khứ lịch sự.<br><span style="color:var(--purple,#5b4bbd);font-weight:600">日 — Hán Việt: Nhật</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">本 — Hán Việt: Bổn</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">語 — Hán Việt: Ngữ</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">場 — Hán Việt: Trường</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent">なんなら<span class="vocab-hl"><ruby>運転手<rt>うんてんしゅ</rt></ruby></span>さんも<span class="vocab-hl"><ruby>日本語<rt>にほんご</rt></ruby></span>で<span class="vocab-hl"><ruby>話<rt>はな</rt></ruby>して</span>ました</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s207.mp3')">▶</button>
+<p class="romaji romaji-line">nannara untenshu-san mo nihongo de hanashitemashita</p>
+<p class="vi-line">Thậm chí tài xế còn nói được tiếng Nhật nữa chứ.</p>
+<div class="grammar-note"><span class="pattern">なんなら〜も</span><strong>なんなら</strong> = "thậm chí là / đến nỗi" — liên kết tăng cường, dẫn tới ví dụ vượt mức mong đợi.<br><strong>Trợ từ:</strong> も (mo) = cũng/thậm chí (運転手さんも); で (de) = bằng (ngôn ngữ: 日本語で話す).<br><strong>Động từ:</strong> 話してました = 話す → て形 + いました (thể て + いる, dạng thân mật của 話していました).<br><span style="color:var(--purple,#5b4bbd);font-weight:600">運 — Hán Việt: Vận</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">転 — Hán Việt: Chuyển</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">手 — Hán Việt: Thủ</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">日 — Hán Việt: Nhật</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">本 — Hán Việt: Bổn</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">語 — Hán Việt: Ngữ</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">話 — Hán Việt: Thoại</span></div>
+</div>
+
+<!-- SCENE C -->
+<div class="scene-h"><span class="tag">C</span><span class="ttl">Chọn ghế mở &amp; cảm giác mạnh</span></div>
+
+<div class="sent">
+<p class="jp-sent">やっぱり<span class="vocab-hl">オープン席</span><span class="vocab-hl"><ruby>選<rt>えら</rt></ruby>んじゃいます</span>よね</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s208.mp3')">▶</button>
+<p class="romaji romaji-line">yappari ōpun-seki eranjaimasu yo ne</p>
+<p class="vi-line">Dĩ nhiên là chọn ghế mở (không mui) rồi, đúng không?</p>
+<div class="grammar-note"><span class="pattern">〜んじゃいます</span><strong>選んじゃいます</strong> = 選ぶ → 選ん + じゃいます — dạng nói gọn của <strong>〜てしまいます</strong> (chọn luôn/âm thầm hoàn thành), thể hiện sự mạnh dạn, dứt khoát.<br><strong>Biểu đạt:</strong> <strong>やっぱり</strong> = "dĩ nhiên / như dự đoán"; <strong>よね</strong> = khẩu khí cầu mong người nghe đồng tình ("đúng không?").<br><span style="color:var(--purple,#5b4bbd);font-weight:600">選 — Hán Việt: Tuyển</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">席 — Hán Việt: Tịch</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent"><ruby>本気<rt>ほんき</rt></ruby>で<span class="vocab-hl"><ruby>落<rt>お</rt></ruby>ちる</span>んじゃないかと<ruby>思<rt>おも</rt></ruby>いました</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s209.mp3')">▶</button>
+<p class="romaji romaji-line">honki de ochiru n ja nai ka to omoimashita</p>
+<p class="vi-line">Mình cứ tưởng thật là sẽ rớt xuống luôn.</p>
+<div class="grammar-note"><span class="pattern">〜んじゃないかと 思いました</span><strong>落ちるんじゃないか</strong> = 落ちる + <strong>んじゃないか</strong> (ngắn của 〜ではないか) — phỏng đoán "có phải là…/sẽ… chăng?". <strong>〜と 思いました</strong> = "đã nghĩ rằng…" (kết nối nội dung suy nghĩ).<br><strong>Trợ từ:</strong> で (de) = trạng thái (本気で = thật sự/nghiêm túc).<br><strong>Ngữ pháp:</strong> 落ちる = động từ loại 1, dạng dictionary (không chia) trước 〜んじゃないか.<br><span style="color:var(--purple,#5b4bbd);font-weight:600">本 — Hán Việt: Bổn</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">気 — Hán Việt: Khí</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">落 — Hán Việt: Lạc</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">思 — Hán Việt: Tư</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent"><span class="vocab-hl"><ruby>携帯<rt>けいたい</rt></ruby></span>とかを<span class="vocab-hl"><ruby>椅子<rt>いす</rt></ruby></span>に<span class="vocab-hl"><ruby>置<rt>お</rt></ruby>いてたら</span></p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s210.mp3')">▶</button>
+<p class="romaji romaji-line">keitai toka o isu ni oitetara</p>
+<p class="vi-line">Nếu mà đặt điện thoại lên ghế,</p>
+<div class="grammar-note"><span class="pattern">〜たら</span><strong>置いてたら</strong> = 置く → 置いて + <strong>たら (tara)</strong> — thể điều kiện "nếu (mà) đặt… thì", nối với câu cảnh báo ở cue 211.<br><strong>Trợ từ:</strong> を (o) = tân ngữ (携帯とかを); に (ni) = nơi đặt (椅子に置く).<br><strong>Biểu đạt:</strong> <strong>〜とか</strong> = "và những thứ như…" (liệt kê nêu ví dụ).<br><span style="color:var(--purple,#5b4bbd);font-weight:600">置 — Hán Việt: Trí</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">携 — Hán Việt: Huề</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">帯 — Hán Việt: Đới</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">椅 — Hán Việt: Ỷ</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">子 — Hán Việt: Tử</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent"><span class="vocab-hl"><ruby>確実<rt>かくじつ</rt></ruby>に</span><span class="vocab-hl"><ruby>放<rt>ほう</rt></ruby>り<ruby>出<rt>だ</rt></ruby>される</span>ので<span class="vocab-hl"><ruby>気<rt>き</rt></ruby></span>をつけてください</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s211.mp3')">▶</button>
+<p class="romaji romaji-line">kakujitsu ni hōridasareru node ki o tsukete kudasai</p>
+<p class="vi-line">thì chắc chắn sẽ bị văng ra ngoài, nên hãy cẩn thận nhé!</p>
+<div class="grammar-note"><span class="pattern">〜られる + ので</span><strong>放り出される</strong> = 放り出す (văng/đẩy ra) → <strong>受身形 (bị động)</strong> 放り出される = "bị văng ra" — chủ thể là đồ vật bị tác động. <strong>ので</strong> = vì, nên nối với lời khuyên.<br><strong>Trợ từ:</strong> に (ni) = trạng thái (確実に = chắc chắn).<br><strong>Cấu trúc:</strong> <strong>気をつけてください</strong> = 気をつける → て形 + ください = "hãy cẩn thận nhé"; を = tân ngữ của 気をつける.<br><span style="color:var(--purple,#5b4bbd);font-weight:600">確 — Hán Việt: Xác</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">実 — Hán Việt: Thực</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">放 — Hán Việt: Phóng</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">出 — Hán Việt: Xuất</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">気 — Hán Việt: Khí</span></div>
+</div>
+
+<!-- SCENE D -->
+<div class="scene-h"><span class="tag">D</span><span class="ttl">BBQ hoàng hôn bên hồ bơi</span></div>
+
+<div class="sent">
+<p class="jp-sent"><span class="vocab-hl"><ruby>夕食<rt>ゆうしょく</rt></ruby></span>はプールサイドで</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s212.mp3')">▶</button>
+<p class="romaji romaji-line">yūshoku wa pūrusaido de</p>
+<p class="vi-line">Bữa tối ở bên hồ bơi —</p>
+<div class="grammar-note"><strong>Trợ từ:</strong> は (wa) = chủ đề (夕食は = "còn bữa tối thì…"); で (de) = tại (nơi diễn ra: プールサイドで = bên hồ bơi).<br>Câu trần ngắn kiểu vlog, chủ đề + địa điểm rồi ngắt nhịp sang câu sau — không có động từ (cấu trúc 〜は〜で treo lửng).<br><span style="color:var(--purple,#5b4bbd);font-weight:600">食 — Hán Việt: Thực</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">夕 — Hán Việt: Tịch</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent"><span class="vocab-hl">サンセットBBQ</span></p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s213.mp3')">▶</button>
+<p class="romaji romaji-line">sansetto BBQ</p>
+<p class="vi-line">BBQ hoàng hôn!</p>
+<div class="grammar-note">Câu trần rất ngắn chỉ gồm <strong>danh từ</strong>: <span class="pattern">サンセットBBQ</span> — <strong>サンセット</strong> (sunset, hoàng hôn) + <strong>BBQ</strong> (viết tắt barbecue).<br>Không có trợ từ/câu đầy đủ — kiểu hô khẩu hiệu, làm nổi bật tên món ăn. <strong>BBQ</strong> đọc theo tiếng Anh "bī bī kyu" (viết tắt, không phiên âm hán tự).</div>
+</div>
+
+<div class="sent">
+<p class="jp-sent"><span class="vocab-hl">盛りだくさん</span>の<span class="vocab-hl"><ruby>海の幸<rt>うみのさち</rt></ruby></span>とお<span class="vocab-hl"><ruby>肉<rt>にく</rt></ruby></span></p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s214.mp3')">▶</button>
+<p class="romaji romaji-line">moridakusan no umi no sachi to oniku</p>
+<p class="vi-line">Hải sản và thịt đầy ắp (moridakusan).</p>
+<div class="grammar-note"><span class="pattern">〜の〜と</span><strong>盛りだくさんの海の幸とお肉</strong> — Câu danh từ (không có động từ), liệt kê đồ ăn.<br><strong>Trợ từ:</strong> の (no) = định ngữ "của/loại" (海の幸 = "sản vật của biển" → hải sản); と (to) = và (nối 海の幸 と お肉).<br><strong>Từ vựng:</strong> <strong>盛りだくさん</strong> = "đầy ắp, no đầy" (từ tượng thanh, thường đứng trước danh từ); お + 肉 = tiền tố お tôn kính trước từ Hán-Nhật.<br><span style="color:var(--purple,#5b4bbd);font-weight:600">盛 — Hán Việt: Thịnh</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">海 — Hán Việt: Hải</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">幸 — Hán Việt: Hạnh</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">肉 — Hán Việt: Nhục</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent"><span class="vocab-hl"><ruby>空<rt>そら</rt></ruby></span>の<span class="vocab-hl"><ruby>変化<rt>へんか</rt></ruby></span>を<span class="vocab-hl"><ruby>楽<rt>たの</rt></ruby>しみながら</span></p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s215.mp3')">▶</button>
+<p class="romaji romaji-line">sora no henka o tanoshimi nagara</p>
+<p class="vi-line">Vừa ngắm bầu trời đổi sắc,</p>
+<div class="grammar-note"><span class="pattern">〜ながら</span><strong>楽しみながら</strong> = 楽しむ (thưởng thức/vui thú) + <strong>ながら (nagara)</strong> = "vừa… vừa…" — làm hai việc cùng lúc.<br><strong>Trợ từ:</strong> を (o) = tân ngữ (空の変化を楽しむ = thưởng thức sự thay đổi của bầu trời); の (no) = định ngữ (空の変化).<br>Câu treo lửng (thể て/ながら) nối sang câu cue 216 — cùng một chuỗi miêu tả bữa ăn.<br><span style="color:var(--purple,#5b4bbd);font-weight:600">楽 — Hán Việt: Lạc</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">空 — Hán Việt: Không</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">変 — Hán Việt: Biến</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">化 — Hán Việt: Hóa</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent"><span class="vocab-hl"><ruby>水<rt>みず</rt></ruby>の<ruby>音<rt>おと</rt></ruby></span>を<span class="vocab-hl"><ruby>聞<rt>き</rt></ruby>きながら</span>の<span class="vocab-hl"><ruby>食事<rt>しょくじ</rt></ruby></span>は</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s216.mp3')">▶</button>
+<p class="romaji romaji-line">mizu no oto o kiki nagara no shokuji wa</p>
+<p class="vi-line">bữa ăn vừa nghe tiếng nước —</p>
+<div class="grammar-note"><span class="pattern">〜ながらの</span><strong>聞きながらの食事</strong> = 聞く + <strong>ながら</strong> (vừa nghe) + <strong>の</strong> → biến cụm "vừa nghe tiếng nước" thành tính từ bổ nghĩa cho 食事.<br><strong>Trợ từ:</strong> を (o) = tân ngữ (水の音を聞く = nghe tiếng nước); は (wa) = chủ đề (食事は = "còn bữa ăn thì…").<br>Đây là câu trung gian: chủ đề + cụm ながら の → chờ câu kết là 感じます ở cue 217.<br><span style="color:var(--purple,#5b4bbd);font-weight:600">聞 — Hán Việt: Văn</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">水 — Hán Việt: Thủy</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">音 — Hán Việt: Âm</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">食 — Hán Việt: Thực</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">事 — Hán Việt: Sự</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent">いつも<span class="vocab-hl"><ruby>以上<rt>いじょう</rt></ruby></span>に<span class="vocab-hl"><ruby>美味<rt>おい</rt></ruby>しく</span><span class="vocab-hl"><ruby>感<rt>かん</rt></ruby>じます</span></p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s217.mp3')">▶</button>
+<p class="romaji romaji-line">itsumo ijō ni oishiku kanjimasu</p>
+<p class="vi-line">thấy ngon hơn bình thường.</p>
+<div class="grammar-note"><span class="pattern">〜以上に</span><strong>いつも以上に</strong> = いつも (mọi ngày) + <strong>以上に (ijō ni)</strong> = "hơn (mức bình thường)" — so sánh với mức thường lệ.<br><strong>Trợ từ:</strong> に (ni) = trạng từ (biến 以上 thành trạng ngữ cho 美味しく).<br><strong>Động từ:</strong> 美味しく感じます = i形容詞 美味い → て形/ trạng từ <strong>美味しく</strong> (ngon) + 感じます (cảm nhận, 助動詞する). Cấu trúc: N以上に Adjく + V.<br><span style="color:var(--purple,#5b4bbd);font-weight:600">以 — Hán Việt: Dĩ</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">上 — Hán Việt: Thượng</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">美 — Hán Việt: Mỹ</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">味 — Hán Việt: Vị</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">感 — Hán Việt: Cảm</span></div>
+</div>
+
+<div class="callout good"><div class="ct">Tóm tắt đoạn</div><div class="cb">
+<p>Guam không có tàu điện → đi xe buýt đỏ (赤いシャトルバス) có tay nắm treo như tàu. Mua vé online trên trang tiếng Nhật, đưa tài xế xem là xong. Chọn ghế mở — cẩn thận kẻo đồ bay mất! Tối BBQ hoàng hôn bên hồ, hải sản và thịt, ngắm trời đổi sắc — ngon hơn mọi ngày.</p>
+</div></div>
+</section>
+
+<!-- ================= 3. TỪ VỰNG ================= -->
+<section class="card" id="s3">
+<h2><span class="num">03</span> 3. Từ vựng — Vocabulary (10 từ)</h2>
+<p class="small">Chọn từ quan trọng nhất trong đoạn cue 200–217.</p>
+
+<table class="data">
+<thead>
+<tr><th style="width:20%">漢字 / Từ</th><th style="width:18%">Kana</th><th style="width:16%">Romaji</th><th style="width:16%">Hán Việt</th><th style="width:30%">Nghĩa VI</th></tr>
+</thead>
+<tbody>
+<tr><td class="jp"><ruby>電車<rt>でんしゃ</rt></ruby></td><td class="kana">でんしゃ</td><td class="romaji">densha</td><td class="hv">Điện Xa</td><td>Tàu điện</td></tr>
+<tr><td class="jp"><ruby>吊り革<rt>つりかわ</rt></ruby></td><td class="kana">つりかわ</td><td class="romaji">tsurikawa</td><td class="hv">Điêu Cách</td><td>Tay nắm treo (trên xe/tàu)</td></tr>
+<tr><td class="jp"><ruby>運転手<rt>うんてんしゅ</rt></ruby></td><td class="kana">うんてんしゅ</td><td class="romaji">untenshu</td><td class="hv">Vận Chuyển Thủ</td><td>Tài xế</td></tr>
+<tr><td class="jp"><ruby>赤い<rt>あかい</rt></ruby></td><td class="kana">あかい</td><td class="romaji">akai</td><td class="hv">Xích</td><td>Màu đỏ</td></tr>
+<tr><td class="jp"><ruby>券<rt>けん</rt></ruby></td><td class="kana">けん</td><td class="romaji">ken</td><td class="hv">Khoán</td><td>Vé</td></tr>
+<tr><td class="jp"><ruby>携帯<rt>けいたい</rt></ruby></td><td class="kana">けいたい</td><td class="romaji">keitai</td><td class="hv">Huề Đới</td><td>Điện thoại di động</td></tr>
+<tr><td class="jp"><ruby>椅子<rt>いす</rt></ruby></td><td class="kana">いす</td><td class="romaji">isu</td><td class="hv">Ỷ Tử</td><td>Ghế</td></tr>
+<tr><td class="jp">サンセット</td><td class="kana">さんせっと</td><td class="romaji">sansetto</td><td class="hv">—</td><td>Hoàng hôn (sunset)</td></tr>
+<tr><td class="jp"><ruby>海の幸<rt>うみのさち</rt></ruby></td><td class="kana">うみのさち</td><td class="romaji">umi no sachi</td><td class="hv">Hải Hạnh</td><td>Hải sản ("may mắn của biển")</td></tr>
+<tr><td class="jp"><ruby>以上<rt>いじょう</rt></ruby></td><td class="kana">いじょう</td><td class="romaji">ijō</td><td class="hv">Dĩ Thượng</td><td>Trở lên, hơn (mức bình thường)</td></tr>
+</tbody>
+</table>
+
+<div class="grammar-note" style="margin-top:12px">
+<strong>Hán Việt (漢越) — đọc theo Hán ngữ, tra từng chữ để nhớ gốc Hán:</strong><br>
+<span class="jp">電車</span> = Điện Xa — <em>tàu điện (Guam không có tàu điện)</em> · <span class="jp">走って</span> = Tẩu — <em>chạy (tàu "không chạy")</em> · <span class="jp">基本</span> = Cơ Bổn — <em>chủ yếu, cơ bản</em> · <span class="jp">移動</span> = Dịch Động — <em>di chuyển</em> · <span class="jp">吊り革</span> = Điêu Cách — <em>tay nắm treo</em> · <span class="jp">乗り方</span> = Thừa Phương — <em>cách đi / cách lên xe</em><br>
+<span class="jp">簡単</span> = Giản Đơn — <em>đơn giản</em> · <span class="jp">赤い</span> = Xích — <em>đỏ (màu đỏ)</em> · <span class="jp">公式</span> = Công Thức — <em>chính thức (trang chính thức)</em> · <span class="jp">券</span> = Khoán — <em>vé (mua vé)</em> · <span class="jp">購入</span> = Cấu Nhập — <em>mua (vé)</em> · <span class="jp">運転手</span> = Vận Chuyển Thủ — <em>tài xế</em><br>
+<span class="jp">見せる</span> = Kiến — <em>cho xem</em> · <span class="jp">日本語</span> = Nhật Bổn Ngữ — <em>tiếng Nhật</em> · <span class="jp">場</span> = Trường — <em>chỗ (その場で = ngay tại chỗ)</em> · <span class="jp">話して</span> = Thoại — <em>nói</em> · <span class="jp">選んじゃいます</span> = Tuyển — <em>chọn (luôn)</em> · <span class="jp">本気</span> = Bổn Khí — <em>thật sự, nghiêm túc</em><br>
+<span class="jp">落</span> = Lạc — <em>rớt, rơi xuống</em> · <span class="jp">思</span> = Tư — <em>nghĩ</em> · <span class="jp">携帯</span> = Huề Đới — <em>điện thoại (di động)</em> · <span class="jp">椅子</span> = Ỷ Tử — <em>ghế</em> · <span class="jp">置いてたら</span> = Trí — <em>đặt (nếu mà đặt…)</em> · <span class="jp">確実</span> = Xác Thực — <em>chắc chắn</em><br>
+<span class="jp">放り出</span> = Phóng Xuất — <em>văng/đẩy ra (bị văng ra)</em> · <span class="jp">気</span> = Khí — <em>sự chú ý (気をつける = cẩn thận)</em> · <span class="jp">夕食</span> = Tịch Thực — <em>bữa tối</em> · <span class="jp">海の幸</span> = Hải Hạnh — <em>hải sản</em> · <span class="jp">肉</span> = Nhục — <em>thịt</em> · <span class="jp">空</span> = Không — <em>bầu trời</em><br>
+<span class="jp">変化</span> = Biến Hóa — <em>sự thay đổi, đổi thay</em> · <span class="jp">楽しみながら</span> = Lạc — <em>vừa thưởng thức, vừa vui thú</em> · <span class="jp">水</span> = Thủy — <em>nước</em> · <span class="jp">音</span> = Âm — <em>tiếng, âm thanh (tiếng nước)</em> · <span class="jp">聞きながら</span> = Văn — <em>vừa nghe</em> · <span class="jp">食事</span> = Thực Sự — <em>bữa ăn</em><br>
+<span class="jp">以上</span> = Dĩ Thượng — <em>hơn (mức bình thường, hơn mọi ngày)</em> · <span class="jp">美味</span> = Mỹ Vị — <em>ngon</em> · <span class="jp">感じます</span> = Cảm — <em>cảm nhận, cảm thấy</em>
+</div>
+</section>
+
+<!-- ================= 4. BÀI TẬP ================= -->
+<section class="card" id="s4">
+<h2><span class="num">04</span> 4. Bài tập — Exercises (5 câu)</h2>
+<p class="small">Làm xong rồi mới bấm <em>Xem đáp án</em>.</p>
+
+<!-- EX 1 -->
+<div class="exercise">
+<div class="q-text"><span class="q-no">B1</span> Điền kana còn thiếu: <span class="jp"><ruby>運転手<rt><span class="blank">&nbsp;</span></rt></ruby></span> (tài xế)</div>
+<div class="q-hint">Gợi ý: う + ん + て + ん + …</div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p><span class="correct">Đáp án:</span> <span class="jp">うんてん<strong>しゅ</strong></span> — chữ <span class="kana">しゅ</span> là âm kép (shi + yu nhỏ).</p>
+</div></details>
+</div>
+
+<!-- EX 2 -->
+<div class="exercise">
+<div class="q-text"><span class="q-no">B2</span> Chọn nghĩa đúng: <span class="jp"><ruby>海の幸<rt>うみのさち</rt></ruby></span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> May mắn trên biển</li>
+<li><span class="opt">B.</span> Hải sản (sản vật từ biển)</li>
+<li><span class="opt">C.</span> Hạnh phúc của biển</li>
+<li><span class="opt">D.</span> Biển xanh</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p><span class="correct">Đáp án: B — hải sản.</span> <span class="jp">幸</span> (sachi) nghĩa gốc là "may mắn/sản vật", nhưng <span class="jp">海の幸</span> là cách nói cổ điển chỉ <strong>hải sản</strong>. Trong vlog: "盛りだくさんの海の幸とお肉" = hải sản và thịt đầy ắp.</p>
+</div></details>
+</div>
+
+<!-- EX 3 -->
+<div class="exercise">
+<div class="q-text"><span class="q-no">B3</span> Nối romaji với JA (ghép ①–④ với a–d)</div>
+<div class="match-grid">
+<span>① <ruby>吊り革<rt>つりかわ</rt></ruby></span><span class="col-r">a. akai</span>
+<span>② <ruby>赤い<rt>あかい</rt></ruby></span><span class="col-r">b. keitai</span>
+<span>③ <ruby>携帯<rt>けいたい</rt></ruby></span><span class="col-r">c. tsurikawa</span>
+<span>④ <ruby>椅子<rt>いす</rt></ruby></span><span class="col-r">d. isu</span>
+</div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<ul>
+<li>① 吊り革 → <span class="correct">c. tsurikawa</span> (tay nắm treo)</li>
+<li>② 赤い → <span class="correct">a. akai</span> (màu đỏ)</li>
+<li>③ 携帯 → <span class="correct">b. keitai</span> (điện thoại)</li>
+<li>④ 椅子 → <span class="correct">d. isu</span> (ghế)</li>
+</ul>
+</div></details>
+</div>
+
+<!-- EX 4 -->
+<div class="exercise">
+<div class="q-text"><span class="q-no">B4</span> Sắp xếp thành câu JA đúng: <em>"Bữa ăn vừa nghe tiếng nước thấy ngon hơn mọi ngày."</em></div>
+<div class="q-hint">Thẻ từ: <span class="jp">以上</span> · <span class="jp">水の音</span> · <span class="jp">聞きながら</span> · <span class="jp">食事</span> · <span class="jp">美味しく</span> · <span class="jp">いつも</span> · <span class="jp">感じます</span></div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p><span class="correct"><ruby>水<rt>みず</rt></ruby>の<ruby>音<rt>おと</rt></ruby>を<ruby>聞<rt>き</rt></ruby>きながらの<ruby>食事<rt>しょくじ</rt></ruby>は、いつも<ruby>以上<rt>いじょう</rt></ruby>に<ruby>美味<rt>おい</rt></ruby>しく<ruby>感<rt>かん</rt></ruby>じます</span></p>
+<p class="romaji">mizu no oto o kiki nagara no shokuji wa, itsumo ijō ni oishiku kanjimasu</p>
+<p>Cấu trúc: <span class="jp">NをVながら</span> (vừa làm N) + <span class="jp">の</span> (liên kết) + <span class="jp">いつも以上に</span> (hơn mọi ngày).</p>
+</div></details>
+</div>
+
+<!-- EX 5 -->
+<div class="exercise">
+<div class="q-text"><span class="q-no">B5</span> Chọn nghĩa đúng: <span class="jp"><ruby>本気<rt>ほんき</rt></ruby>で<ruby>落<rt>お</rt></ruby>ちるんじゃないかと<ruby>思<rt>おも</rt></ruby>いました</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> Mình nghĩ thật sự là sẽ rớt xuống.</li>
+<li><span class="opt">B.</span> Mình không nghĩ sẽ rớt xuống.</li>
+<li><span class="opt">C.</span> Mình muốn thử rớt xuống.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p><span class="correct">Đáp án: A.</span> <span class="jp">本気で</span> = "thật sự/nghiêm túc", <span class="jp">〜んじゃないか</span> = "có phải là…chăng?" (phỏng đoán), <span class="jp">と思いました</span> = "mình đã nghĩ". Câu đầy đủ: "Mình cứ nghĩ thật sự là sẽ rớt xuống mất."</p>
+</div></details>
+</div>
+</section>
+
+<!-- ================= 5. ĐOÁN HIỂU ================= -->
+<section class="card" id="s5">
+<h2><span class="num">05</span> 5. Đoán hiểu — Comprehension (2 câu)</h2>
+<p class="small">Trả lời theo nội dung vlog, rồi mở đáp án.</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Q1</span> Ở Guam, người ta di chuyển bằng phương tiện gì? Mua vé xe buýt đỏ như thế nào?</div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p><span class="correct">Guam không có tàu điện</span> (電車が走っていない), nên chủ yếu đi bằng <strong>xe thuê (renta car)</strong> hoặc <strong>xe buýt đỏ</strong> (赤いシャトルバス). Mua vé trên <strong>trang web chính thức</strong> (公式サイト), trang có cả tiếng Nhật nên làm nhanh, rồi chỉ cần <strong>đưa vé cho tài xế xem</strong> là xong.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Q2</span> Bữa tối BBQ hoàng hôn có gì đặc biệt khiến nhân vật chính thấy ngon hơn mọi ngày?</div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p><span class="correct">Bữa ăn bên hồ bơi</span> (プールサイド), có <strong>hải sản và thịt đầy ắp</strong> (盛りだくさんの海の幸とお肉), vừa <strong>ngắm bầu trời đổi sắc</strong> (空の変化を楽しみながら) vừa <strong>nghe tiếng nước</strong> (水の音を聞きながら) — nên cảm thấy ngon hơn mọi ngày (いつも以上に美味しく感じます).</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>5/5 bài tập + 2/2 hiểu → sẵn sàng sang Bài 13 · sai 1–2 câu → đọc lại câu tương ứng ở mục 02 · sai ≥3 → ôn lại từ vựng mục 03.</p>
+</div></div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<nav class="pager">
+<a class="prev" href="bai_11.html"><span class="dir">← Bài trước</span><span class="ttl">Bài 11 — Canes &amp; chuyến xe buýt về</span></a>
+<a class="next" href="bai_13.html"><span class="dir">Bài tiếp theo →</span><span class="ttl">Bài 13 — Ngày 3: Sáng sớm &amp; trung tâm</span></a>
+<a class="home" href="index.html"><span class="dir">📚 Về trang tổng quan</span><span class="ttl">Danh sách bài học tiếng Nhật (Guam Vlog)</span></a>
+</nav>
+
+<footer class="end">Japanese Vlog Guam · Bài 12 / 16 · 赤いシャトルバスとサンセットBBQ — Cue 200–217</footer>
+
+</div>
+<script>
+var _au=null;
+function playSeg(btn,id){
+  if(_au){_au.pause();document.querySelectorAll(".play-btn.playing").forEach(function(b){b.classList.remove("playing");b.textContent="▶";});}
+  if(btn.classList.contains("playing")){_au=null;return;}
+  _au=new Audio("audio/"+id);
+  _au.onended=function(){btn.classList.remove("playing");btn.textContent="▶";};
+  btn.classList.add("playing");btn.textContent="⏸";
+  _au.play();
+}
+</script>
+</body>
+</html>

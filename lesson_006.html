@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 6 — Ngày 3: Tham quan &amp; tạm biệt (観光とさようなら)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --code-bg: #111a26;
+  --code-fg: #e6edf5;
+  --hl: #fff3bf;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --jp-serif: "Noto Serif JP", "Hiragino Mincho", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --hl: #5b4d1a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 22px 80px;
+}
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+h3 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+h4 { font-family: "Space Grotesk", sans-serif; font-size: 15px; margin: 18px 0 6px; }
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+.callout.tip { border-left-color: var(--purple); background: var(--purple-soft); }
+table.data { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.2px; background: var(--paper); }
+table.data th { text-align: left; background: var(--paper-2); border-bottom: 2px solid var(--line); padding: 8px 10px; font-size: 13px; letter-spacing: .01em; }
+table.data td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.badge.good { background: var(--green-soft); color: var(--green); }
+.badge.warn { background: var(--amber-soft); color: var(--amber); }
+.badge.soft { background: var(--accent-soft); color: var(--accent); }
+.badge.muted { background: var(--paper-2); color: var(--muted); }
+.badge.level { background: var(--purple-soft); color: var(--purple); }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+/* ===== Japanese-specific ===== */
+.jp { font-family: var(--jp); }
+.jp-serif { font-family: var(--jp-serif); }
+ruby { ruby-align: center; }
+rt {
+  font-family: var(--jp);
+  font-size: .55em;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+.kana { font-family: var(--jp); }
+/* Romaji: italic + muted + letter-spacing (yêu cầu bài này) */
+.romaji {
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: .88em;
+  color: var(--muted);
+  letter-spacing: .045em;
+}
+.jp-sent {
+  font-family: var(--jp);
+  font-size: 1.12em;
+  line-height: 2.0;
+  margin: 4px 0;
+}
+/* Highlight từ vựng mới */
+.vocab-hl {
+  background: var(--hl);
+  border-radius: 4px;
+  padding: 0 4px;
+  font-weight: 600;
+}
+/* Hiragana grid */
+.kana-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+.kana-cell {
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  border-radius: 12px;
+  padding: 14px 10px 12px;
+  text-align: center;
+}
+.kana-cell .glyph {
+  font-family: var(--jp);
+  font-size: 44px;
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--accent);
+}
+.kana-cell .r {
+  font-family: var(--mono);
+  font-style: italic;
+  letter-spacing: .06em;
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.kana-cell .ex {
+  font-family: var(--jp);
+  font-size: 14.5px;
+  margin-top: 6px;
+}
+.kana-cell .ex .vi { display: block; font-size: 12px; color: var(--muted); font-family: "Be Vietnam Pro", sans-serif; }
+/* Sentence block (bài học) */
+.scene {
+  border-left: 4px solid var(--accent);
+  background: var(--paper-2);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 18px;
+  margin: 14px 0;
+}
+.scene .scene-t {
+  font-weight: 700;
+  font-size: 14.5px;
+  margin-bottom: 8px;
+  color: var(--accent);
+}
+.line { margin: 12px 0; padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
+.line:last-child { border-bottom: 0; margin-bottom: 2px; padding-bottom: 0; }
+.line .ja { font-family: var(--jp); font-size: 1.15em; line-height: 2.1; }
+.line .ro { margin: 1px 0 2px; }
+.line .vi { font-size: 14.5px; color: var(--muted); }
+/* Grammar cards */
+.grammar-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  padding: 16px 18px;
+  margin: 14px 0;
+}
+.grammar-card .g-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.grammar-card .g-struct {
+  font-family: var(--jp);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  font-size: 1.05em;
+  margin: 4px 0 8px;
+}
+/* Question / exercise */
+.question {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+.question .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.question .q-text { font-weight: 600; margin-bottom: 8px; }
+.choices { list-style: none; margin: 8px 0 0; padding: 0; }
+.choices li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.choices li .opt { font-family: var(--mono); font-weight: 700; color: var(--accent); flex: 0 0 auto; }
+.fill {
+  font-family: var(--jp);
+  font-size: 1.2em;
+  background: var(--paper);
+  border: 1px dashed var(--accent);
+  border-radius: 8px;
+  padding: 4px 14px;
+  display: inline-block;
+  min-width: 48px;
+  text-align: center;
+  color: var(--muted);
+}
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.pager a {
+  flex: 1 1 220px;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pager a .dir { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a .ttl { font-weight: 600; color: var(--accent); display: block; margin-top: 2px; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; flex: 1 1 100%; }
+
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 26px; }
+  .card { padding: 20px 16px; }
+  .kana-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  .choices li { flex-wrap: wrap; }
+}
+
+.play-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:8px; border:none; border-radius:50%; background:var(--accent,#c94b3f); color:#fff; font-size:13px; cursor:pointer; vertical-align:middle; transition:transform .1s; }
+.play-btn:hover{transform:scale(1.15)}
+.play-btn.playing{background:#1f6a43}
+
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<header class="hero">
+<div class="eyebrow">Japanese Vlog Guam · Bài 6 / 6 · Ngày 3</div>
+<h1>Bài 6 — Ngày 3: Tham quan &amp; tạm biệt<br><span style="font-size:.72em;font-weight:500;opacity:.9">3日目：観光とさようなら</span></h1>
+<p class="lead">Buổi sáng cầu vồng sau mưa, đi dạo bãi biển, ăn acai ở quán café địa phương, gọi xe đi tham quan pháo đài — nhà thờ — công viên Latte Stone, rồi bữa buffet cuối cùng và lời tạm biệt vui nhộn của しおねる.</p>
+<div class="chips">
+<span class="chip">Level: <strong>Mới học Hiragana</strong></span>
+<span class="chip">Bài 6 / 6 · Ngày 3 (3日目)</span>
+<span class="chip">Chủ đề: 観光とさようなら (Tham quan &amp; tạm biệt)</span>
+<span class="chip">30 câu tiếng Nhật</span>
+<span class="chip">12 ký tự hiragana luyện tập</span>
+</div>
+<p style="margin-top:14px;font-size:14.5px;opacity:.95">🔊 Mỗi câu có nút ▶ — nghe audio thật từ video</p>
+</header>
+
+<!-- ============================================================
+     01 — MỤC TIÊU
+     ============================================================ -->
+<section class="card" id="s1">
+<h2><span class="num">01</span> 1. Mục tiêu bài học</h2>
+<ul class="checklist">
+<li><strong>Nhận ra 12 ký tự hiragana</strong> quen thuộc qua từ thật của bài: に・じ・さ・ん・ぽ・こ・ば・きょ・しょ・ちゅ・ぜ・っ (tổng ôn — không có kana mới).</li>
+<li><strong>Ghi nhớ 15 từ vựng</strong> về tham quan: 虹 (cầu vồng), 散歩 (đi dạo), 観光 (tham quan), 要塞 (pháo đài), 大聖堂 (nhà thờ lớn)…</li>
+<li><strong>Nắm 3 cấu trúc câu:</strong> 〜といえば / 〜というイメージ (nếu nói về… thì có ấn tượng…), 〜と (mỗi khi… thì…), 〜ので (vì… nên…).</li>
+<li><strong>Đọc hiểu cả đoạn vlog ngày 3</strong> bằng cách ghép romaji — không cần nhìn đáp án khi đọc lại lần 2.</li>
+</ul>
+<div class="callout note"><div class="ct">Cách dùng file này</div><div class="cb">
+<p>Học theo thứ tự: <strong>Hiragana hôm nay → Bài học (đọc từng câu) → Từ vựng → Ngữ pháp → Bài tập → Đoán hiểu</strong>. Mỗi câu JA đều có romaji (chữ nghiêng) và dịch Việt phía dưới — hãy thử đọc JA trước, rồi mới nhìn romaji.</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     02 — HIRAGANA HÔM NAY
+     ============================================================ -->
+<section class="card" id="s2">
+<h2><span class="num">02</span> 2. Hiragana hôm nay — tổng ôn</h2>
+<p class="small">Bài 6 là bài tổng kết: không có kana mới. 12 ký tự dưới đây xuất hiện dày đặc trong câu thật của vlog — hover vào ô để đọc to, rồi xem ví dụ bên dưới.</p>
+
+<div class="kana-grid">
+<div class="kana-cell"><div class="glyph">に</div><div class="r">ni</div><div class="ex">にじ<span class="vi">cầu vồng</span></div></div>
+<div class="kana-cell"><div class="glyph">じ</div><div class="r">ji</div><div class="ex">にじ<span class="vi">cầu vồng (dấu ゛)</span></div></div>
+<div class="kana-cell"><div class="glyph">さ</div><div class="r">sa</div><div class="ex">さんぽ<span class="vi">đi dạo</span></div></div>
+<div class="kana-cell"><div class="glyph">ん</div><div class="r">n</div><div class="ex">さんぽ<span class="vi">âm mũi cuối câu</span></div></div>
+<div class="kana-cell"><div class="glyph">ぽ</div><div class="r">po</div><div class="ex">さんぽ<span class="vi">dấu ◦ (半濁音)</span></div></div>
+<div class="kana-cell"><div class="glyph">こ</div><div class="r">ko</div><div class="ex">かんこう<span class="vi">tham quan</span></div></div>
+<div class="kana-cell"><div class="glyph">ば</div><div class="r">ba</div><div class="ex">ばすてい<span class="vi">trạm xe buýt</span></div></div>
+<div class="kana-cell"><div class="glyph">きょ</div><div class="r">kyo</div><div class="ex">きょうかい<span class="vi">nhà thờ (âm kép)</span></div></div>
+<div class="kana-cell"><div class="glyph">しょ</div><div class="r">sho</div><div class="ex">しょっぴんぐ<span class="vi">mua sắm (âm kép)</span></div></div>
+<div class="kana-cell"><div class="glyph">ちゅ</div><div class="r">chu</div><div class="ex">ちゅうもん<span class="vi">đặt món (âm kép)</span></div></div>
+<div class="kana-cell"><div class="glyph">ぜ</div><div class="r">ze</div><div class="ex">ぜっけい<span class="vi">cảnh đẹp (dấu ゛)</span></div></div>
+<div class="kana-cell"><div class="glyph">っ</div><div class="r">tsu nhỏ</div><div class="ex">ぜっけい<span class="vi">ngưng nhịp ngắn</span></div></div>
+</div>
+
+<div class="callout tip"><div class="ct">Mẹo đọc: âm kép (拗音) &amp; tsu nhỏ (促音)</div><div class="cb">
+<p><strong>きょ・しょ・ちゅ</strong> = 2 ký tự gộp thành 1 âm: đọc nhanh liền mạch (<span class="kana">きょうかい</span> = "kyo-u-kai", không tách "ki-yo"). <strong>っ</strong> không có âm: đọc như ngưng một nhịp ngắn rồi đọc tiếp — <span class="kana">ぜっけい</span> nghe như "ze-(ngưng)-kkei". <strong>ば・ぽ・ぜ</strong> là kana thêm dấu ゛/◦ — nhớ quy tắc: は→ば→ぱ, か→が, さ→ざ, た→だ.</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     03 — BÀI HỌC (main)
+     ============================================================ -->
+<section class="card" id="s3">
+<h2><span class="num">03</span> 3. Bài học — Đọc theo từng câu</h2>
+<p class="small">Toàn bộ transcript ngày 3 (dòng 223–304) đã được cắt thành câu ngắn. Mỗi câu: JA (kèm furigana) → romaji (nghiêng) → dịch Việt. Từ mới được <span class="vocab-hl">highlight vàng</span>.</p>
+
+<div class="scene">
+<div class="scene-t">🌅 Cảnh 1 — Buổi sáng cầu vồng (dòng 223–228)</div>
+
+<div class="line">
+  <div class="ja"><ruby>3日目<rt>みっかめ</rt></ruby>の<ruby>雨上がり<rt>あめあがり</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s218.mp3')">▶</button></div>
+  <div class="ro romaji">Mikkame no amegari no asa desu.</div>
+  <div class="vi">Đây là buổi sáng ngày thứ 3, sau khi mưa đã tạnh.</div>
+</div>
+
+<div class="line">
+  <div class="ja">こんなに<ruby>綺麗<rt>きれい</rt></ruby>に<ruby>半円<rt>はんえん</rt></ruby>を<ruby>描<rt>えが</rt></ruby>いている<span class="vocab-hl"><ruby>虹<rt>にじ</rt></ruby></span>は<ruby>初<rt>はじ</rt></ruby>めてみました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s219.mp3')">▶</button></div>
+  <div class="ro romaji">Konna ni kirei ni han'en o egaiteru niji wa hajimete mimashita.</div>
+  <div class="vi">Lần đầu tiên tôi thấy một <strong>cầu vồng</strong> vẽ đúng hình bán tròn mà đẹp đến thế.</div>
+</div>
+
+<div class="line">
+  <div class="ja"><ruby>ホテル前<rt>ホテルまえ</rt></ruby>のビーチを<span class="vocab-hl"><ruby>散歩<rt>さんぽ</rt></ruby></span>。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s220.mp3')">▶</button></div>
+  <div class="ro romaji">Hoteru mae no bīchi o sanpo.</div>
+  <div class="vi">Đi <strong>dạo</strong> bãi biển ngay trước khách sạn.</div>
+</div>
+
+<div class="line">
+  <div class="ja">今は6<ruby>時<rt>じ</rt></ruby>なんですけど、<ruby>朝<rt>あさ</rt></ruby>から<ruby>泳<rt>およ</rt></ruby>いでるおじいさんもいました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s222.mp3')">▶</button></div>
+  <div class="ro romaji">Ima wa rokuji nandesukedo, asa kara oyoideru ojīsan mo imashita.</div>
+  <div class="vi">Bây giờ mới 6 giờ thôi, mà đã có ông cụ bơi từ sáng rồi.</div>
+</div>
+
+<div class="line">
+  <div class="ja">今日は<ruby>一日<rt>いちにち</rt></ruby><span class="vocab-hl"><ruby>観光<rt>かんこう</rt></ruby></span>に出かけます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s223.mp3')">▶</button></div>
+  <div class="ro romaji">Kyō wa ichinichi kankō ni dekakemasu.</div>
+  <div class="vi">Hôm nay tôi sẽ đi <strong>tham quan</strong> cả ngày.</div>
+</div>
+</div>
+
+<div class="scene">
+<div class="scene-t">🚶 Cảnh 2 — Đi bộ vào phố &amp; quán café (dòng 229–246)</div>
+
+<div class="line">
+  <div class="ja">バスで1<ruby>番<rt>ばん</rt></ruby>早いのが9:40で、<ruby>待<rt>ま</rt></ruby>てなかったので、<span class="vocab-hl"><ruby>目的地<rt>もくてきち</rt></ruby></span>まで40<ruby>分<rt>ぷん</rt></ruby><ruby>歩<rt>ある</rt></ruby>くことにしました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s224.mp3')">▶</button></div>
+  <div class="ro romaji">Basu de ichiban hayai no ga kūji yonjuppun de, matenakatta node, mokutekichi made yonjuppun aruku koto ni shimashita.</div>
+  <div class="vi">Chuyến buýt sớm nhất là 9:40 mà tôi không đợi được, nên quyết định đi bộ 40 phút tới <strong>điểm đến</strong>.</div>
+</div>
+
+<div class="line">
+  <div class="ja">ホテルから<ruby>歩<rt>ある</rt></ruby>いてすぐのところがダウンタウンで、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s226.mp3')">▶</button></div>
+  <div class="ro romaji">Hoteru kara aruite sugu no tokoro ga dauntaun de,</div>
+  <div class="vi">Ngay gần khách sạn đi bộ một cái là tới khu downtown,</div>
+</div>
+
+<div class="line">
+  <div class="ja">ブランドのお<ruby>店<rt>みせ</rt></ruby>とかご<ruby>飯屋<rt>はんや</rt></ruby>さんも<ruby>沢山<rt>たくさん</rt></ruby><ruby>並<rt>なら</rt></ruby>んでいます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s228.mp3')">▶</button></div>
+  <div class="ro romaji">Burando no omise toka gohan-ya-san mo takusan narande imasu.</div>
+  <div class="vi">Các cửa hàng hiệu và quán ăn xếp hàng dài ở đó.</div>
+</div>
+
+<div class="line">
+  <div class="ja">カフェ グッチャに<ruby>到着<rt>とうちゃく</rt></ruby>。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s230.mp3')">▶</button></div>
+  <div class="ro romaji">Kafe Gucha ni tōchaku.</div>
+  <div class="vi">Đã đến quán café Gua'cha.</div>
+</div>
+
+<div class="line">
+  <div class="ja"><ruby>頼<rt>たの</rt></ruby>んだのは、もちろんアサイー！<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s233.mp3')">▶</button></div>
+  <div class="ro romaji">Tanonda no wa, mochiron asaī!</div>
+  <div class="vi">Món tôi gọi dĩ nhiên là acai!</div>
+</div>
+
+<div class="line">
+  <div class="ja">びっくり、すっごく<span class="vocab-hl">おいし</span>かったです！もう毎日食べたいです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s239.mp3')">▶</button></div>
+  <div class="ro romaji">Bikkuri, suggoku oishikatta desu! Mō maini tabetai desu.</div>
+  <div class="vi">Ngạc nhiên quá, <strong>ngon</strong> cực kỳ! Giờ thì muốn ăn mỗi ngày luôn.</div>
+</div>
+</div>
+
+<div class="scene">
+<div class="scene-t">🚌 Cảnh 3 — Xe buýt, app gọi xe &amp; cảnh đẹp (dòng 247–267)</div>
+
+<div class="line">
+  <div class="ja">ではバスに乗って、グアムプレミア<span class="vocab-hl">アウトレット</span>まで行きます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s243.mp3')">▶</button></div>
+  <div class="ro romaji">De wa basu ni notte, guamu puremia autoreto made ikimasu.</div>
+  <div class="vi">Giờ lên xe buýt, đi tới khu Guam Premier Outlet.</div>
+</div>
+
+<div class="line">
+  <div class="ja"><span class="vocab-hl">グアムといえば</span>、<ruby>日本人<rt>にほんじん</rt></ruby>に人気の<span class="vocab-hl"><ruby>観光地<rt>かんこうち</rt></ruby></span>というイメージでしたが、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s244.mp3')">▶</button></div>
+  <div class="ro romaji">Guamu to ieba, nihonjin ni ninki no kankōchi to iu imēji deshita ga,</div>
+  <div class="vi"><strong>Nếu nói về Guam</strong> thì mình vẫn có <strong>ấn tượng</strong> đó là <strong>điểm du lịch</strong> nổi tiếng với người Nhật, nhưng…</div>
+</div>
+
+<div class="line">
+  <div class="ja">バス<ruby>停<rt>てい</rt></ruby>で<ruby>困<rt>こま</rt></ruby>っている人がいた<ruby>時<rt>とき</rt></ruby>、<ruby>運転手<rt>うんてんしゅ</rt></ruby>さんが<ruby>真<rt>ま</rt></ruby>っ先に<ruby>日本語<rt>にほんご</rt></ruby>で話しかけているのを見ると、今でも日本人がよく<ruby>訪<rt>おとず</rt></ruby>れているんだなと思いますね。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s248.mp3')">▶</button></div>
+  <div class="ro romaji">Basu tei de komatteiru hito ga ita toki, untensha-san ga massaki ni nihongo de hanashikaketeru no o miru to, ima demo nihonjin ga yoku otozurete irun da na to omoimasu ne.</div>
+  <div class="vi">Khi thấy có người ở trạm xe buýt đang lúng túng mà tài xế nói tiếng Nhật trước tiên, mình nghĩ: hóa ra giờ đây người Nhật vẫn ghé tới nhiều lắm.</div>
+</div>
+
+<div class="line">
+  <div class="ja">アウトレットに<ruby>到着<rt>とうちゃく</rt></ruby>したら、ここから<span class="vocab-hl"><ruby>配車<rt>はいしゃ</rt></ruby></span>アプリ「STROLL」を使います。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s251.mp3')">▶</button></div>
+  <div class="ro romaji">Autoreto ni tōchaku shitara, koko kara haisha apuri "SUTORŌRU" o tsukaimasu.</div>
+  <div class="vi">Tới outlet rồi, từ đây tôi dùng app <strong>gọi xe</strong> "STROLL".</div>
+</div>
+
+<div class="line">
+  <div class="ja">Uberみたいな感じです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s252.mp3')">▶</button></div>
+  <div class="ro romaji">Ūbā mitai na kanji desu.</div>
+  <div class="vi">Cảm giác giống Uber vậy.</div>
+</div>
+
+<div class="line">
+  <div class="ja">車で10<ruby>分<rt>ぷん</rt></ruby>、ハガニアの<ruby>街<rt>まち</rt></ruby>とタモン<ruby>湾<rt>わん</rt></ruby>の<span class="vocab-hl"><ruby>絶景<rt>ぜっけい</rt></ruby></span>を一<ruby>望<rt>ぼう</rt></ruby>できます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s262.mp3')">▶</button></div>
+  <div class="ro romaji">Kuruma de juppun, Hagania no machi to Tamon-wan no zekkei o ichō dekimasu.</div>
+  <div class="vi">Đi xe 10 phút là có thể <strong>tầm nhìn bao quát</strong> cả phố Hagatna và vịnh Tamon — cảnh đẹp mê hồn.</div>
+</div>
+</div>
+
+<div class="scene">
+<div class="scene-t">🏰 Cảnh 4 — Tham quan: pháo đài, Latte Stone, nhà thờ (dòng 268–282)</div>
+
+<div class="line">
+  <div class="ja">ここはサンタ・アグエダ<ruby>砦<rt>とりで</rt></ruby>。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s263.mp3')">▶</button></div>
+  <div class="ro romaji">Koko wa Santa Agueda toride.</div>
+  <div class="vi">Đây là Pháo đài Santa Agueda.</div>
+</div>
+
+<div class="line">
+  <div class="ja"><ruby>西班牙<rt>スペイン</rt></ruby><ruby>統治<rt>とうち</rt></ruby><ruby>時代<rt>じだい</rt></ruby>の<span class="vocab-hl"><ruby>要塞<rt>ようさい</rt></ruby></span><ruby>跡<rt>あと</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s264.mp3')">▶</button></div>
+  <div class="ro romaji">Supein tōchi jidai no yōsai ato desu.</div>
+  <div class="vi">Đây là di tích <strong>pháo đài</strong> từ thời kỳ thuộc địa Tây Ban Nha.</div>
+</div>
+
+<div class="line">
+  <div class="ja"><ruby>階段<rt>かいだん</rt></ruby>横には「<ruby>空警備隊<rt>くうけいびたい</rt></ruby>」と日本語で<ruby>刻<rt>きざ</rt></ruby>まれています。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s266.mp3')">▶</button></div>
+  <div class="ro romaji">Kaidan yoko ni wa "Kūkeibitai" to nihongo de kizamarete imasu.</div>
+  <div class="vi">Bên cạnh bậc thang có khắc chữ "空警備隊" bằng tiếng Nhật.</div>
+</div>
+
+<div class="line">
+  <div class="ja">歩いて坂を<ruby>下<rt>さが</rt></ruby>って、ラッテ・ストーン<ruby>公園<rt>こうえん</rt></ruby>に来ました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s267.mp3')">▶</button></div>
+  <div class="ro romaji">Aruite saka o sagatte, ratte sutōn kōen ni kimashita.</div>
+  <div class="vi">Đi bộ xuống dốc, tôi tới Công viên Latte Stone.</div>
+</div>
+
+<div class="line">
+  <div class="ja">こちらの<ruby>積<rt>つ</rt></ruby>み<ruby>木<rt>き</rt></ruby>みたいな<ruby>石像<rt>せきぞう</rt></ruby>は「ラッテ・ストーン」。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s268.mp3')">▶</button></div>
+  <div class="ro romaji">Kochira no tsumiki mitai na sekizō wa ratte sutōn.</div>
+  <div class="vi">Tượng đá xếp chồng như khối lego này gọi là "Latte Stone".</div>
+
+</div>
+
+<div class="line">
+  <div class="ja"><ruby>古代<rt>こだい</rt></ruby>チャモロ<ruby>人<rt>じん</rt></ruby>によって作られた<span class="vocab-hl"><ruby>遺跡<rt>いせき</rt></ruby></span>ですが、<ruby>使用用途<rt>しようようと</rt></ruby>とかは<ruby>謎<rt>なぞ</rt></ruby>のままだそうです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s269.mp3')">▶</button></div>
+  <div class="ro romaji">Kodai Chamorojin ni yotte tsukurareta iseki desu ga, shiyō yōto toka wa nazo no mama da sō desu.</div>
+  <div class="vi">Đây là <strong>di tích</strong> do người Chamoro cổ xưa tạo ra, nhưng mục đích sử dụng tới nay vẫn là bí ẩn.</div>
+</div>
+
+<div class="line">
+  <div class="ja">そこからまた歩いてハガニア<span class="vocab-hl"><ruby>大聖堂<rt>だいせいどう</rt></ruby></span>へ。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s272.mp3')">▶</button></div>
+  <div class="ro romaji">Sokkara mata aruite Hagania daiseidō e.</div>
+  <div class="vi">Từ đó đi bộ tiếp tới Nhà thờ lớn Hagatna.</div>
+</div>
+
+<div class="line">
+  <div class="ja"><ruby>注意事項<rt>ちゅういじじょう</rt></ruby>：帽子を<ruby>脱<rt>ぬ</rt></ruby>いで、ビジターの方は$2の<span class="vocab-hl"><ruby>寄付<rt>きふ</rt></ruby></span>をする。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s274.mp3')">▶</button></div>
+  <div class="ro romaji">Chūi jijō: bōshi o nuide, bijitā no kata wa ni doru no kifu o suru.</div>
+  <div class="vi">Lưu ý: cởi mũ ra, khách viếng thăm quyên góp 2 USD.</div>
+</div>
+</div>
+
+<div class="scene">
+<div class="scene-t">🍣 Cảnh 5 — Bữa tối cuối &amp; lời tạm biệt (dòng 294–304)</div>
+
+<div class="line">
+  <div class="ja"><ruby>最後<rt>さいご</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>はビュッフェです。いろんなアレンジのお<span class="vocab-hl"><ruby>寿司<rt>すし</rt></ruby></span>や、<ruby>山盛り<rt>やまもり</rt></ruby>のカニ。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s286.mp3')">▶</button></div>
+  <div class="ro romaji">Saigo no yoru wa byuffe desu. Ironna arenji no osushi ya, yamamori no kani.</div>
+  <div class="vi">Bữa tối cuối là buffet. Sushi biến tấu các kiểu, và cua đầy ắp núi.</div>
+</div>
+
+<div class="line">
+  <div class="ja">ショーを見ながら<ruby>口<rt>くち</rt></ruby>いっぱいに<ruby>頬張<rt>ほおば</rt></ruby>ります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s289.mp3')">▶</button></div>
+  <div class="ro romaji">Shō o minagara kuchi ippai ni hōbarimasu.</div>
+  <div class="vi">Vừa xem show vừa nhồi đầy mồm mà nhai.</div>
+</div>
+
+<div class="line">
+  <div class="ja"><span class="vocab-hl"><ruby>夜景<rt>やけい</rt></ruby></span>を見ながらのプールで<ruby>旅<rt>たび</rt></ruby>の<ruby>締<rt>し</rt></ruby>めくくり。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s291.mp3')">▶</button></div>
+  <div class="ro romaji">Yakei o minagara no pūru de tabi no shimekuri.</div>
+  <div class="vi">Khép lại chuyến đi bằng hồ bơi ngắm <strong>phong cảnh đêm</strong>.</div>
+</div>
+
+<div class="line">
+  <div class="ja">本日も最後まで見てくださり、ありがとうございました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s292.mp3')">▶</button></div>
+  <div class="ro romaji">Honjitsu mo saigo made mite kudasari, arigatō gozaimashita.</div>
+  <div class="vi">Hôm nay cũng cảm ơn mọi người đã xem tới cuối cùng.</div>
+</div>
+
+<div class="line">
+  <div class="ja">よかったら高評価とチャンネル登録よろしくお願いします。またね〜！<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s294.mp3')">▶</button></div>
+  <div class="ro romaji">Yokattara kōhyōka to channeru tōroku yoroshiku onegaishimasu. Mata ne~!</div>
+  <div class="vi">Nếu được thì cho mình like và đăng ký kênh nhé. Hẹn gặp lại~!</div>
+</div>
+</div>
+
+<div class="callout good"><div class="ct">Đọc lại không cần romaji</div><div class="cb">
+<p>Bước 2: quay lại mục 03, đọc JA <strong>to</strong>, chỉ nhìn romaji khi thật sự bí. Bạn sẽ ngạc nhiên vì phần lớn câu đã đọc được — đó là bằng chứng hiragana của bạn đã vững!</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     04 — TỪ VỰNG
+     ============================================================ -->
+<section class="card" id="s4">
+<h2><span class="num">04</span> 4. Từ vựng — Vocabulary</h2>
+<p class="small">15 từ của bài 6 (theo plan). Đọc cột Kana to thành tiếng trước, rồi nhớ nghĩa Việt.</p>
+
+<table class="data">
+<thead>
+<tr><th style="width:18%">漢字</th><th style="width:18%">Kana</th><th style="width:20%">Romaji</th><th style="width:44%">Nghĩa VI</th></tr>
+</thead>
+<tbody>
+<tr><td class="jp"><ruby>虹<rt>にじ</rt></ruby></td><td class="kana">にじ</td><td class="romaji">niji</td><td>cầu vồng</td></tr>
+<tr><td class="jp"><ruby>散歩<rt>さんぽ</rt></ruby></td><td class="kana">さんぽ</td><td class="romaji">sanpo</td><td>đi dạo (không có mục đích gì)</td></tr>
+<tr><td class="jp"><ruby>観光<rt>かんこう</rt></ruby></td><td class="kana">かんこう</td><td class="romaji">kankō</td><td>tham quan, du lịch</td></tr>
+<tr><td class="jp"><ruby>目的地<rt>もくてきち</rt></ruby></td><td class="kana">もくてきち</td><td class="romaji">mokutekichi</td><td>điểm đến</td></tr>
+<tr><td class="jp"><ruby>バス停<rt>ばすてい</rt></ruby></td><td class="kana">ばすてい</td><td class="romaji">basutei</td><td>trạm xe buýt</td></tr>
+<tr><td class="jp">アウトレット</td><td class="kana">あうとれっと</td><td class="romaji">autoreto</td><td>khu outlet (mua sắm)</td></tr>
+<tr><td class="jp"><ruby>配車<rt>はいしゃ</rt></ruby></td><td class="kana">はいしゃ</td><td class="romaji">haisha</td><td>việc gọi xe (qua app)</td></tr>
+<tr><td class="jp"><ruby>観光地<rt>かんこうち</rt></ruby></td><td class="kana">かんこうち</td><td class="romaji">kankōchi</td><td>điểm du lịch</td></tr>
+<tr><td class="jp"><ruby>要塞<rt>ようさい</rt></ruby></td><td class="kana">ようさい</td><td class="romaji">yōsai</td><td>pháo đài</td></tr>
+<tr><td class="jp"><ruby>遺跡<rt>いせき</rt></ruby></td><td class="kana">いせき</td><td class="romaji">iseki</td><td>di tích cổ</td></tr>
+<tr><td class="jp"><ruby>大聖堂<rt>だいせいどう</rt></ruby></td><td class="kana">だいせいどう</td><td class="romaji">daiseidō</td><td>nhà thờ lớn</td></tr>
+<tr><td class="jp"><ruby>教会<rt>きょうかい</rt></ruby></td><td class="kana">きょうかい</td><td class="romaji">kyōkai</td><td>nhà thờ (Kitô giáo)</td></tr>
+<tr><td class="jp"><ruby>寄付<rt>きふ</rt></ruby></td><td class="kana">きふ</td><td class="romaji">kifu</td><td>tiền quyên góp</td></tr>
+<tr><td class="jp">お<ruby>寿司<rt>すし</rt></ruby></td><td class="kana">おすし</td><td class="romaji">osushi</td><td>món sushi</td></tr>
+<tr><td class="jp"><ruby>夜景<rt>やけい</rt></ruby></td><td class="kana">やけい</td><td class="romaji">yakei</td><td>phong cảnh đêm</td></tr>
+</tbody>
+</table>
+</section>
+
+<!-- ============================================================
+     05 — NGỮ PHÁP
+     ============================================================ -->
+<section class="card" id="s5">
+<h2><span class="num">05</span> 5. Ngữ pháp — Grammar</h2>
+
+<div class="grammar-card">
+<div class="g-title">① 〜といえば / 〜というイメージです</div>
+<div class="g-struct">Nといえば …というイメージ（が）あります</div>
+<p><strong>Giải thích VI:</strong> <span class="jp">〜といえば</span> = "nếu nói về N thì…"; <span class="jp">〜というイメージ</span> = "hình ảnh/ấn tượng rằng…". Dùng khi bạn chia sẻ <strong>ấn tượng sẵn có</strong> về một thứ, thường đi kèm "nhưng mà…" ở phía sau để đón thực tế khác.</p>
+<ul>
+<li><span class="jp-sent">グアムといえば、日本人に人気の観光地というイメージでしたが…</span><br>
+<span class="romaji">Guamu to ieba, nihonjin ni ninki no kankōchi to iu imēji deshita ga…</span><br>
+<span class="small">→ Về Guam thì mình vẫn có ấn tượng là điểm du lịch nổi tiếng với người Nhật, nhưng… (rồi kể thực tế: tài xế vẫn nói tiếng Nhật với du khách).</span></li>
+<li><span class="jp-sent">グアムといえば、初めての海外旅行のイメージが強いですが、実際はもっと日常的でした。</span><br>
+<span class="romaji">Guamu to ieba, hajimete no kaigai ryokō no imēji ga tsuyoi desu ga, jitsu wa motto nichijōteki deshita.</span><br>
+<em class="small">→ (Câu luyện tập) Nói về Guam thì mình từng gắn với ấn tượng "nước ngoài chuyến đầu tiên", nhưng thực ra đời thường hơn nhiều.</em></li>
+</ul>
+</div>
+
+<div class="grammar-card">
+<div class="g-title">② 〜と (điều kiện tự nhiên: "mỗi khi… thì…")</div>
+<div class="g-struct">V辞書形／Vた形 + と、…</div>
+<p><strong>Giải thích VI:</strong> <span class="jp">〜と</span> nối một hành động <strong>tự động xảy ra kết quả</strong> khi điều kiện được thỏa — "hễ làm V là…". Không phải ý chí của người nói, mà là quan sát thấy quy luật. (Khác 〜たら: có thể dùng cho mệnh lệnh/ý chí.)</p>
+<ul>
+<li><span class="jp-sent">運転手さんが真っ先に日本語で話しかけているのを見ると、今でも日本人がよく訪れているんだなと思いますね。</span><br>
+<span class="romaji">Untenshu-san ga massaki ni nihongo de hanashikaketeru no o miru to, ima demo nihonjin ga yoku otozurete irun da na to omoimasu ne.</span><br>
+<span class="small">→ Hễ thấy tài xế lên tiếng tiếng Nhật trước tiên là mình nghĩ: hóa ra giờ người Nhật vẫn ghé đây nhiều.</span></li>
+<li><span class="jp-sent">バス停で困っている人がいると、つい声をかけてしまいます。</span><br>
+<span class="romaji">Basu tei de komatteiru hito ga iru to, tsui koe o kakete shimaimasu.</span><br>
+<em class="small">→ (Câu luyện tập) Hễ thấy ai ở trạm xe buýt lúng túng là mình lại vô thức lên tiếng trước.</em></li>
+</ul>
+</div>
+
+<div class="grammar-card">
+<div class="g-title">③ 〜ので (vì… nên…)</div>
+<div class="g-struct">V/Na + ので、V ました</div>
+<p><strong>Giải thích VI:</strong> <span class="jp">〜ので</span> = vì (nguyên nhân khách quan, nhẹ và lịch sự hơn <span class="jp">から</span>). Nối với kết quả ở vế sau — thường là việc đã làm/xảy ra (〜ました / 〜ました).</p>
+<ul>
+<li><span class="jp-sent">バスで1番早いのが9:40で、待てなかったので、目的地まで40分歩くことにしました。</span><br>
+<span class="romaji">Basu de ichiban hayai no ga kūji yonjuppun de, matenakatta node, mokutekichi made yonjuppun aruku koto ni shimashita.</span><br>
+<span class="small">→ Vì chuyến buýt sớm nhất 9:40 mà không đợi được, nên tôi quyết định đi bộ 40 phút tới điểm đến.</span></li>
+<li><span class="jp-sent">本場の味を確かめたかったので、事前に日本でアサイーを食べてからきました。</span><br>
+<span class="romaji">Honba no aji o tashikametakatta node, jizen ni nihon de asai o tabete kara kimashita.</span><br>
+<span class="small">→ Vì muốn nếm đúng vị gốc nên mình đã ăn acai ở Nhật trước khi sang (để còn so sánh).</span></li>
+</ul>
+</div>
+</section>
+
+<!-- ============================================================
+     06 — BÀI TẬP
+     ============================================================ -->
+<section class="card" id="s6">
+<h2><span class="num">06</span> 6. Bài tập — Exercises</h2>
+<p class="small">7 câu. Làm xong mỗi câu hãy bấm <strong>Xem đáp án</strong> để tự chấm.</p>
+
+<!-- E1 -->
+<div class="question">
+<div class="q-text"><span class="q-no">E1</span> Điền kana còn thiếu: 虹 = に<span class="fill">＿</span></div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p>✅ <span class="correct">じ</span> → <span class="jp">にじ</span> <span class="romaji">niji</span> = cầu vồng. Ký tự じ là に thêm dấu ゛ (dakuten).</p>
+</div></details>
+</div>
+
+<!-- E2 -->
+<div class="question">
+<div class="q-text"><span class="q-no">E2</span> Điền kana còn thiếu: 観光 = かん<span class="fill">＿＿</span></div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p>✅ <span class="correct">こう</span> → <span class="jp">かんこう</span> <span class="romaji">kankō</span> = tham quan. Lưu ý âm dài ō viết bằng う ở đây (かんこう).</p>
+</div></details>
+</div>
+
+<!-- E3 -->
+<div class="question">
+<div class="q-text"><span class="q-no">E3</span> Điền kana nhỏ (促音): ぜ<span class="fill">＿</span>けい = 絶景 (cảnh đẹp)</div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p>✅ <span class="correct">っ</span> (tsu nhỏ) → <span class="jp">ぜっけい</span> <span class="romaji">zekkei</span> = cảnh đẹp tuyệt vời. っ không phát âm, chỉ ngưng nhịp ngắn trước け.</p>
+</div></details>
+</div>
+
+<!-- E4 -->
+<div class="question">
+<div class="q-text"><span class="q-no">E4</span> Nối romaji với từ JA đúng:</div>
+<ul class="choices">
+<li><span class="opt">1.</span> <span class="romaji">sanpo</span> → <span class="fill">＿＿＿＿</span></li>
+<li><span class="opt">2.</span> <span class="romaji">mokutekichi</span> → <span class="fill">＿＿＿＿</span></li>
+<li><span class="opt">3.</span> <span class="romaji">yōsai</span> → <span class="fill">＿＿＿＿</span></li>
+<li><span class="opt">4.</span> <span class="romaji">kyōkai</span> → <span class="fill">＿＿＿＿</span></li>
+</ul>
+<p class="small">Gợi ý: 散歩 · 目的地 · 要塞 · 教会</p>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<ul>
+<li>1 → <span class="correct">散歩</span> <span class="jp">さんぽ</span> — đi dạo</li>
+<li>2 → <span class="correct">目的地</span> <span class="jp">もくてきち</span> — điểm đến</li>
+<li>3 → <span class="correct">要塞</span> <span class="jp">ようさい</span> — pháo đài</li>
+<li>4 → <span class="correct">教会</span> <span class="jp">きょうかい</span> — nhà thờ</li>
+</ul>
+</div></details>
+</div>
+
+<!-- E5 -->
+<div class="question">
+<div class="q-text"><span class="q-no">E5</span> Chọn nghĩa Việt đúng cho <span class="jp">アウトレット</span> (autoreto):</div>
+<ul class="choices">
+<li><span class="opt">A.</span> trạm xe buýt</li>
+<li><span class="opt">B.</span> khu outlet (mua sắm)</li>
+<li><span class="opt">C.</span> pháo đài</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p>✅ <span class="correct">B — khu outlet (mua sắm)</span>. <span class="jp">バス停</span> = trạm xe buýt, <span class="jp">要塞</span> = pháo đài — hai từ này cũng có trong bài, đừng nhầm!</p>
+</div></details>
+</div>
+
+<!-- E6 -->
+<div class="question">
+<div class="q-text"><span class="q-no">E6</span> Chọn từ JA đúng nghĩa "nhà thờ lớn":</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">バス停</span></li>
+<li><span class="opt">B.</span> <span class="jp">大聖堂</span></li>
+<li><span class="opt">C.</span> <span class="jp">遺跡</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p>✅ <span class="correct">B — 大聖堂</span> <span class="jp">だいせいどう</span> = nhà thờ lớn (Hagatna Cathedral). C: 遺跡 = di tích cổ (Latte Stone).</p>
+</div></details>
+</div>
+
+<!-- E7 -->
+<div class="question">
+<div class="q-text"><span class="q-no">E7</span> Sắp xếp thành câu có nghĩa: <span class="jp">今日 / 観光 / 一日 / 出かけます</span></div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p>✅ <span class="correct">今日は一日観光に出かけます。</span><br>
+<span class="romaji">Kyō wa ichinichi kankō ni dekakemasu.</span> — Hôm nay đi tham quan cả ngày.<br>
+Thứ tự: 今日は (chủ đề) → 一日 (mốc thời gian) → 観光に (điểm đến/phạm vi) → 出かけます (động từ chính).</p>
+</div></details>
+</div>
+</section>
+
+<!-- ============================================================
+     07 — ĐOÁN HIỂU
+     ============================================================ -->
+<section class="card" id="s7">
+<h2><span class="num">07</span> 7. Đoán hiểu vlog — Comprehension</h2>
+<p class="small">3 câu hỏi tiếng Việt về nội dung vlog ngày 3. Bấm mở đáp án sau khi tự trả lời.</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Q1</span> Vì sao しおねる phải đi bộ 40 phút tới điểm đến?</div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p>✅ <span class="correct">Vì chuyến buýt sớm nhất là 9:40 mà cô không đợi được</span> → "バスで1番早いのが9:40で、待てなかったので、目的地まで40分歩くことにしました".</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Q2</span> Ba điểm tham quan chính trong ngày hôm đó là gì?</div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p>✅ <span class="correct">① Pháo đài Santa Agueda (サンタ・アグエダ砦 / 要塞跡) → ② Công viên Latte Stone (ラッテ・ストーン公園) → ③ Nhà thờ lớn Hagatna (ハガニア大聖堂)</span>.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Q3</span> App "STROLL" dùng để làm gì, và vì sao cần tới nó?</div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p>✅ <span class="correct">Dùng để gọi xe (giống Uber)</span>. Nguyên nhân: các tuyến buýt cơ bản chỉ chạy giữa outlet và Micronesia Mall — <strong>không có buýt</strong> đi tới các điểm tham quan xa hơn, nên bắt buộc phải gọi xe riêng.</p>
+</div></details>
+</div>
+</section>
+
+<!-- ============================================================
+     FOOTER — prev / next
+     ============================================================ -->
+<nav class="pager">
+<a class="prev" href="lesson_005.html"><span class="dir">← Bài trước</span><span class="ttl">Bài 5 — Ngày 2: Bể bơi, mua sắm &amp; xe buýt</span></a>
+<a class="next" href="index.html"><span class="dir">Về trang tổng quan →</span><span class="ttl">Xong khóa 6 bài — Về trang chủ</span></a>
+<a class="home" href="index.html"><span class="dir">🏠 Trang chủ</span><span class="ttl">Danh sách bài học</span></a>
+</nav>
+
+<footer class="end">Japanese Vlog Guam · Bài 6 / 6 · Ngày 3: 観光とさようなら — Notion-ready HTML</footer>
+
+</div>
+<script>
+var _au=null;
+function playSeg(btn,id){
+  if(_au){_au.pause();document.querySelectorAll(".play-btn.playing").forEach(function(b){b.classList.remove("playing");b.textContent="▶";});}
+  if(btn.classList.contains("playing")){_au=null;return;}
+  _au=new Audio("audio/"+id);
+  _au.onended=function(){btn.classList.remove("playing");btn.textContent="▶";};
+  btn.classList.add("playing");btn.textContent="⏸";
+  _au.play();
+}
+</script>
+</body>
+</html>

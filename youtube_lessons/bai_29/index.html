@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 29 — NHK NEWS WEB EASY　栗（くり）についてのニュース</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --hl: #fff4c8;
+  --hl-line: #e8c65a;
+  --code-bg: #111a26;
+  --code-fg: #e6edf5;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --jp-serif: "Noto Serif JP", "Hiragino Mincho", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --hl: #4a4216;
+    --hl-line: #a58b2e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 22px 80px;
+}
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.hero .badge-level {
+  display: inline-block;
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+h3 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+h4 { font-family: "Space Grotesk", sans-serif; font-size: 15px; margin: 18px 0 6px; }
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+.callout.tip { border-left-color: var(--purple); background: var(--purple-soft); }
+table.data { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.2px; background: var(--paper); }
+table.data th { text-align: left; background: var(--paper-2); border-bottom: 2px solid var(--line); padding: 8px 10px; font-size: 13px; letter-spacing: .01em; }
+table.data td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data td.hv { color: var(--purple, #5b4bbd); font-weight: 600; white-space: nowrap; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.badge.good { background: var(--green-soft); color: var(--green); }
+.badge.warn { background: var(--amber-soft); color: var(--amber); }
+.badge.soft { background: var(--accent-soft); color: var(--accent); }
+.badge.muted { background: var(--paper-2); color: var(--muted); }
+.badge.level { background: var(--purple-soft); color: var(--purple); }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+/* ===== Japanese-specific ===== */
+.jp { font-family: var(--jp); }
+.jp-serif { font-family: var(--jp-serif); }
+ruby { ruby-align: center; }
+rt {
+  font-family: var(--jp);
+  font-size: .55em;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+.kana { font-family: var(--jp); }
+/* Romaji: italic + muted + letter-spacing */
+.romaji {
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: .9em;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+.jp-sent {
+  font-family: var(--jp);
+  font-size: 1.12em;
+  line-height: 2.0;
+  margin: 4px 0;
+}
+/* New vocab highlight */
+.vocab-hl {
+  background: var(--hl);
+  border-bottom: 2px solid var(--hl-line);
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+/* ===== Lesson sentence block ===== */
+.line-block {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+.line-block .line-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.line-block .ja {
+  font-family: var(--jp);
+  font-size: 1.18em;
+  line-height: 2.05;
+  margin: 6px 0 2px;
+}
+.line-block .ro { margin: 2px 0; }
+.line-block .vi {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.seg-title {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin: 20px 0 6px;
+  color: var(--accent);
+}
+
+/* Grammar cards */
+.grammar-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  padding: 18px 20px;
+  margin: 14px 0;
+}
+.grammar-card .pattern {
+  font-family: var(--jp);
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+}
+.grammar-card .example {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0;
+}
+.grammar-card .example .ja {
+  font-family: var(--jp);
+  font-size: 1.08em;
+  line-height: 1.9;
+}
+.grammar-card .example .vi { font-size: 13.5px; color: var(--muted); }
+
+/* Question blocks */
+.question {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+.question .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.question .q-text { font-weight: 600; margin-bottom: 8px; }
+.question .q-text .jp-sent { font-weight: 500; }
+.choices { list-style: none; margin: 8px 0 0; padding: 0; }
+.choices li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.choices li .opt {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.choices li .jp { font-size: 1.02em; }
+.blank {
+  display: inline-block;
+  min-width: 90px;
+  border-bottom: 2px dashed var(--accent);
+  text-align: center;
+  font-family: var(--jp);
+  padding: 0 6px;
+}
+/* Answer reveal (details) */
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+details.answer .body ul { margin: 6px 0; }
+details.answer .body ul li { margin: 3px 0; }
+
+/* Prev / next navigation */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.pager a {
+  flex: 1 1 220px;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pager a .dir { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a .ttl { font-weight: 600; color: var(--accent); display: block; margin-top: 2px; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; flex: 1 1 100%; }
+
+/* ===== Audio play button ===== */
+.play-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:8px; border:none; border-radius:50%; background:var(--accent,#c94b3f); color:#fff; font-size:13px; cursor:pointer; vertical-align:middle; transition:transform .1s; }
+.play-btn:hover{transform:scale(1.15)}
+.play-btn.playing{background:#1f6a43}
+
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 26px; }
+  .card { padding: 20px 16px; }
+  .choices li { flex-wrap: wrap; }
+}
+
+
+/* Grammar notes */
+.grammar-note {
+  margin: 8px 0 0 0;
+  padding: 10px 14px;
+  background: #fff8e1;
+  border-left: 3px solid #ffa726;
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.grammar-note strong {
+  color: #e65100;
+  font-weight: 600;
+}
+.grammar-note .pattern {
+  font-family: var(--jp);
+  font-size: 14px;
+  color: #bf360c;
+  margin: 2px 0;
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  .grammar-note {
+    background: #2a2520;
+    border-left-color: #ff9800;
+  }
+  .grammar-note strong { color: #ffb74d; }
+  .grammar-note .pattern { color: #ffcc80; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<header class="hero">
+<div class="eyebrow">NHK NEWS WEB EASY · Bài 29 · Cues 1–43 · Tin tức hạt dẻ</div>
+<span class="badge-level">🎓 N3 — 43 khối · 43 câu</span>
+<h1>Bài 29 — NHK NEWS WEB EASY　栗（くり）についてのニュース</h1>
+<p class="lead">Bài đọc tin tức <span class="jp">NHK NEWS WEB EASY</span> về mùa thu hoạch <span class="jp">丹波くり</span> (hạt dẻ Tanba) ở <span class="jp">京都府福知山市</span> — ôn từ vựng nông nghiệp, địa danh và mẫu câu <span class="jp">〜ため / 〜始める / 〜てください</span> ngay trong câu thật.</p>
+<div class="chips">
+<span class="chip">Cue range: <strong>1–43</strong> (43 câu)</span>
+<span class="chip">Chủ đề: <strong>Nông nghiệp &amp; Ẩm thực mùa thu</strong></span>
+<span class="chip">🔊 Audio s0001–s0043 — mỗi khối 1 nút ▶</span>
+<span class="chip">📖 Thứ tự đọc: JA (có furigana) → romaji → nghĩa VI</span>
+</div>
+</header>
+
+<!-- ============================================================
+     01 — MỤC TIÊU
+     ============================================================ -->
+<section class="card" id="s1">
+<h2><span class="num">01</span> 1. Mục tiêu bài học</h2>
+<ul class="checklist">
+<li>Nghe–đọc được <strong>43 câu (43 khối)</strong> của bản tin NHK NEWS WEB EASY về hạt dẻ Tanba: tin chính, mục ことばの説明, phần hỏi–đáp và lời kết — nghe audio thật rồi tự đọc lại theo romaji.</li>
+<li>Ghi nhớ <strong>10 từ vựng</strong> quanh chủ đề nông nghiệp &amp; mùa thu: <span class="jp">栗・農家・畑・実・押さえる・秋・味・観光・旬・丹波</span></li>
+<li>Nắm <strong>3 mẫu câu</strong> xuất hiện thật trong đoạn này: <span class="jp">〜ため</span> (vì…), <span class="jp">〜始める</span> (bắt đầu…) và <span class="jp">〜てください</span> (hãy…).</li>
+</ul>
+</section>
+
+<!-- ============================================================
+     02 — BÀI HỌC (cues 1–43)
+     ============================================================ -->
+<section class="card" id="s2">
+<h2><span class="num">02</span> 2. Bài học — Transcript (43 câu)</h2>
+<div class="line-block">
+<span class="line-tag">Câu 1 · cue 1</span>
+<p class="ja jp">NHK WEB EASYニュースを<ruby>読<rt>よ</rt></ruby>みます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0001.mp3')">▶</button></p>
+<p class="ro romaji">NHK WEB Ījī nyūsu o yomimasu.</p>
+<p class="vi">Chúng ta sẽ đọc tin tức NHK WEB EASY.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 2 · cue 2</span>
+<p class="ja jp">NHK WEB EASYやさしい<ruby>日本語<rt>にほんご</rt></ruby>で<ruby>書<rt>か</rt></ruby>いたニュースです。<ruby>京都<rt>きょうと</rt></ruby> <ruby>丹波<rt>たんば</rt></ruby>のくりがとれ<ruby>始<rt>はじ</rt></ruby>めた<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0002.mp3')">▶</button></p>
+<p class="ro romaji">NHK WEB Ījī yasashii nihongo de kaita nyūsu desu. Kyōto Tanba no kuri ga torehajimeta.</p>
+<p class="vi">NHK WEB EASY là tin tức viết bằng tiếng Nhật dễ hiểu. Hạt dẻ Tanba ở Kyoto đã bắt đầu thu hoạch.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 3 · cue 3</span>
+<p class="ja jp"><ruby>京都府<rt>きょうとふ</rt></ruby><ruby>福知山市<rt>ふくちやまし</rt></ruby>で、<ruby>秋<rt>あき</rt></ruby>においしい「<ruby>丹波<rt>たんば</rt></ruby>くり」がとれています。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0003.mp3')">▶</button></p>
+<p class="ro romaji">Kyōto-fu Fukuchiyama-shi de, aki ni oishii "Tanba kuri" ga torete imasu.</p>
+<p class="vi">Ở thành phố Fukuchiyama, tỉnh Kyoto, hạt dẻ Tanba ngon vào mùa thu đang được thu hoạch.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 4 · cue 4</span>
+<p class="ja jp"><ruby>農家<rt>のうか</rt></ruby>の<ruby>畑<rt>はたけ</rt></ruby>では、<ruby>茶色<rt>ちゃいろ</rt></ruby>になったイガが<ruby>下<rt>した</rt></ruby>に<ruby>落<rt>お</rt></ruby>ちています。イガが<ruby>割<rt>わ</rt></ruby>れた<ruby>間<rt>あいだ</rt></ruby>から、くりの<ruby>実<rt>み</rt></ruby>が<ruby>見<rt>み</rt></ruby>えます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0004.mp3')">▶</button></p>
+<p class="ro romaji">Nōka no hatake de wa, chairo ni natta iga ga shita ni ochite imasu. Iga ga wareta aida kara, kuri no mi ga miemasu.</p>
+<p class="vi">Ở ruộng của nông dân, vỏ hạt dẻ (iga) đã chuyển màu nâu rơi xuống đất. Từ khe vỏ nứt, ta thấy được hạt bên trong.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 5 · cue 5</span>
+<p class="ja jp"><ruby>農家<rt>のうか</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>足<rt>あし</rt></ruby>で<ruby>押<rt>おさ</rt></ruby>さえて、<ruby>上手<rt>じょうず</rt></ruby>に<ruby>実<rt>み</rt></ruby>を<ruby>出<rt>だ</rt></ruby>していました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0005.mp3')">▶</button></p>
+<p class="ro romaji">Nōka no hito ga ashi de osaete, jōzu ni mi o dashite imashita.</p>
+<p class="vi">Người nông dân dùng chân giữ và lấy hạt ra một cách khéo léo.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 6 · cue 6</span>
+<p class="ja jp"><ruby>農家<rt>のうか</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は「<ruby>今年<rt>ことし</rt></ruby>は<ruby>暑<rt>あつ</rt></ruby>くて<ruby>雨<rt>あめ</rt></ruby>が<ruby>少<rt>すく</rt></ruby>なかったため<ruby>実<rt>み</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>し<ruby>小<rt>ちい</rt></ruby>さいですが、よくできました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0006.mp3')">▶</button></p>
+<p class="ro romaji">Nōka no hito wa "kotoshi wa atsukute ame ga sukunakatta tame mi wa sukoshi chiisai desu ga, yoku dekimashita.</p>
+<p class="vi">Người nông dân nói: "Năm nay trời nóng, ít mưa nên hạt hơi nhỏ, nhưng cũng được việc.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 7 · cue 7</span>
+<p class="ja jp">750kgぐらいとれそうです」と<ruby>話<rt>はなし</rt></ruby>しました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0007.mp3')">▶</button></p>
+<p class="ro romaji">750 kg gurai toresō desu" to hanashimashita.</p>
+<p class="vi">Khoảng 750kg", ông ấy đã nói vậy.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 8 · cue 8</span>
+<p class="ja jp">そして、「<ruby>甘<rt>あま</rt></ruby>いくりごはんがいちばんいいと<ruby>思<rt>おも</rt></ruby>います。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0008.mp3')">▶</button></p>
+<p class="ro romaji">Soshite, "amai kuri-gohan ga ichiban ii to omoimasu.</p>
+<p class="vi">Và, "Cơm hạt dẻ ngọt là ngon nhất, tôi nghĩ.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 9 · cue 9</span>
+<p class="ja jp">ぜひ<ruby>秋<rt>あき</rt></ruby>の<ruby>味<rt>あじ</rt></ruby>を<ruby>楽<rt>たの</rt></ruby>しんでください」と<ruby>話<rt>はなし</rt></ruby>していました。ことばの<ruby>説明<rt>せつめい</rt></ruby><ruby>京都府<rt>きょうとふ</rt></ruby><ruby>福知山市<rt>ふくちやまし</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0009.mp3')">▶</button></p>
+<p class="ro romaji">Zehi aki no aji o tanoshinde kudasai" to hanashite imashita. Kotoba no setsumei Kyōto-fu Fukuchiyama-shi</p>
+<p class="vi">"Hãy thưởng thức hương vị mùa thu", ông ấy đã nói vậy. Giải thích từ ngữ: Tỉnh Kyoto, thành phố Fukuchiyama</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 10 · cue 10</span>
+<p class="ja jp"><ruby>国<rt>くに</rt></ruby>や<ruby>県<rt>けん</rt></ruby>、<ruby>町<rt>まち</rt></ruby>、<ruby>場所<rt>ばしょ</rt></ruby>などの<ruby>名前<rt>なまえ</rt></ruby><ruby>地名<rt>ちめい</rt></ruby>です。<ruby>丹波<rt>たんば</rt></ruby><ruby>昔<rt>むかし</rt></ruby>の<ruby>国<rt>くに</rt></ruby>の<ruby>名<rt>な</rt></ruby>の<ruby>一<rt>ひと</rt></ruby>つ。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0010.mp3')">▶</button></p>
+<p class="ro romaji">Kuni ya ken, machi, basho nado no namae chimei desu. Tanba mukashi no kuni no na no hitotsu.</p>
+<p class="vi">Là tên gọi của quốc gia, tỉnh, thị trấn, địa điểm... gọi chung là địa danh. Tanba là một tên quốc gia thời xưa.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 11 · cue 11</span>
+<p class="ja jp"><ruby>今<rt>いま</rt></ruby>の<ruby>京都府<rt>きょうとふ</rt></ruby>から<ruby>兵庫県<rt>ひょうごけん</rt></ruby>にかけての<ruby>辺<rt>あた</rt></ruby>り。<ruby>丹波<rt>たんば</rt></ruby>（たんば）<ruby>昔<rt>むかし</rt></ruby>の<ruby>国<rt>くに</rt></ruby>の<ruby>名<rt>な</rt></ruby>の1つ。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0011.mp3')">▶</button></p>
+<p class="ro romaji">Ima no Kyōto-fu kara Hyōgo-ken ni kakete no atari. Tanba (tanba) mukashi no kuni no na no hitotsu.</p>
+<p class="vi">Khu vực trải từ tỉnh Kyoto đến tỉnh Hyōgo ngày nay. Tanba là một tên quốc gia thời xưa.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 12 · cue 12</span>
+<p class="ja jp"><ruby>現在<rt>げんざい</rt></ruby>の<ruby>京都府<rt>きょうとふ</rt></ruby>から<ruby>兵庫県<rt>ひょうごけん</rt></ruby>にかけての<ruby>辺<rt>あた</rt></ruby>り。<ruby>他<rt>ほか</rt></ruby>に、<ruby>丹波<rt>たんば</rt></ruby>の<ruby>黒豆<rt>くろまめ</rt></ruby>、いも、キノコなども<ruby>有名<rt>ゆうめい</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0012.mp3')">▶</button></p>
+<p class="ro romaji">Genzai no Kyōto-fu kara Hyōgo-ken ni kakete no atari. Hoka ni, Tanba no kuromame, imo, kinoko nado mo yūmei desu.</p>
+<p class="vi">Khu vực trải từ tỉnh Kyoto đến tỉnh Hyōgo ngày nay. Ngoài ra, đậu đen Tanba, khoai tây, nấm... cũng nổi tiếng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 13 · cue 13</span>
+<p class="ja jp"><ruby>栗<rt>くり</rt></ruby>（くり）<ruby>野山<rt>のやま</rt></ruby>に<ruby>生<rt>は</rt></ruby>え、また、<ruby>栽培<rt>さいばい</rt></ruby>もする<ruby>木<rt>き</rt></ruby>。<ruby>六月<rt>ろくがつ</rt></ruby>ごろ、うす<ruby>黄色<rt>きいろ</rt></ruby>の<ruby>花<rt>はな</rt></ruby>がふさのように<ruby>咲<rt>さ</rt></ruby>く。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0013.mp3')">▶</button></p>
+<p class="ro romaji">Kuri (kuri) noyama ni hae, mata, saibai mo suru ki. Rokugatsu goro, usuiro no hana ga fusa no yō ni saku.</p>
+<p class="vi">Hạt dẻ (kuri) mọc ở núi đồi, cũng được trồng. Khoảng tháng 6, hoa màu vàng nhạt nở thành chùm.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 14 · cue 14</span>
+<p class="ja jp"><ruby>秋<rt>あき</rt></ruby>、いがに<ruby>包<rt>くる</rt></ruby>まれた<ruby>茶色<rt>ちゃいろ</rt></ruby>の<ruby>実<rt>み</rt></ruby>がなる。<ruby>実<rt>み</rt></ruby>は、<ruby>焼<rt>や</rt></ruby>いたりして<ruby>食<rt>た</rt></ruby>べる。<ruby>栗<rt>くり</rt></ruby>（くり）<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0014.mp3')">▶</button></p>
+<p class="ro romaji">Aki, iga ni kurumareta chairo no mi ga naru. Mi wa, yaitari shite taberu. Kuri (kuri)</p>
+<p class="vi">Mùa thu, quả màu nâu được bọc trong vỏ gai (iga). Quả được nướng rồi ăn. Hạt dẻ (kuri)</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 15 · cue 15</span>
+<p class="ja jp"><ruby>秋<rt>あき</rt></ruby>にとれる<ruby>木<rt>き</rt></ruby>の<ruby>実<rt>み</rt></ruby>です。<ruby>焼<rt>や</rt></ruby>き<ruby>栗<rt>くり</rt></ruby>、<ruby>栗<rt>くり</rt></ruby>ごはん、モンブランケーキなど、<ruby>色<rt>いろ</rt></ruby>々な<ruby>食<rt>た</rt></ruby>べ<ruby>方<rt>かた</rt></ruby>があります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0015.mp3')">▶</button></p>
+<p class="ro romaji">Aki ni toreru ki no mi desu. Yakiguri, kuri-gohan, monburan kēki nado, iro-iro na tabekata ga arimasu.</p>
+<p class="vi">Là quả của cây thu hoạch mùa thu. Có nhiều cách ăn như hạt dẻ nướng, cơm hạt dẻ, bánh Mont Blanc...</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 16 · cue 16</span>
+<p class="ja jp"><ruby>取<rt>と</rt></ruby>れる1）はなれて<ruby>落<rt>お</rt></ruby>ちる。2）つかれなどが、なくなる。3）その<ruby>状態<rt>じょうたい</rt></ruby>になる。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0016.mp3')">▶</button></p>
+<p class="ro romaji">Toreru 1) hanarete ochiru. 2) tsukare nado ga, nakunaru. 3) sono jōtai ni naru.</p>
+<p class="vi">"Toreru": 1) rơi ra, tách khỏi. 2) mệt mỏi, lo lắng... biến mất. 3) trở thành trạng thái đó.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 17 · cue 17</span>
+<p class="ja jp">4）<ruby>取<rt>と</rt></ruby>ることができる5）そう<ruby>考<rt>かんが</rt></ruby>えられる6）<ruby>作物<rt>さくもつ</rt></ruby>などが<ruby>得<rt>え</rt></ruby>られる。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0017.mp3')">▶</button></p>
+<p class="ro romaji">4) Toru koto ga dekiru 5) sō kangaerareru 6) sakumotsu nado ga erareru.</p>
+<p class="vi">4) Có thể lấy được. 5) Có thể nghĩ như vậy. 6) Thu hoạch được mùa màng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 18 · cue 18</span>
+<p class="ja jp"><ruby>今回<rt>こんかい</rt></ruby>の<ruby>取<rt>と</rt></ruby>れるは、6<ruby>番<rt>ばん</rt></ruby>の<ruby>作物<rt>さくもつ</rt></ruby>などが<ruby>得<rt>え</rt></ruby>られるという<ruby>意味<rt>いみ</rt></ruby>です。<ruby>取<rt>と</rt></ruby>れる（とれる）<ruby>農家<rt>のうか</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0018.mp3')">▶</button></p>
+<p class="ro romaji">Konkai no toreru wa, 6-ban no sakumotsu nado ga erareru to iu imi desu. Toreru (toreru) nōka</p>
+<p class="vi">"Toreru" lần này nghĩa là được thu hoạch mùa màng (nghĩa 6). Toreru (toreru) — Nông gia</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 19 · cue 19</span>
+<p class="ja jp"><ruby>農業<rt>のうぎょう</rt></ruby>で<ruby>暮<rt>く</rt></ruby>らしを<ruby>立<rt>た</rt></ruby>てている<ruby>家<rt>いえ</rt></ruby>。また、その<ruby>建物<rt>たてもの</rt></ruby>。<ruby>農家<rt>のうか</rt></ruby>（のうか）<ruby>畑<rt>はたけ</rt></ruby>1）<ruby>野菜<rt>やさい</rt></ruby>や<ruby>穀物<rt>こくもつ</rt></ruby>などを<ruby>作<rt>つく</rt></ruby>る<ruby>土地<rt>とち</rt></ruby>。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0019.mp3')">▶</button></p>
+<p class="ro romaji">Nōgyō de kurashi o tatete iru ie. Mata, sono tatemono. Nōka (nōka) hatake 1) yasai ya kokumotsu nado o tsukuru tochi.</p>
+<p class="vi">Gia đình sống bằng nông nghiệp. Cũng là chính ngôi nhà đó. Nông gia (nōka) Ruộng 1) Đất trồng rau, ngũ cốc...</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 20 · cue 20</span>
+<p class="ja jp">2）<ruby>専門<rt>せんもん</rt></ruby>とする<ruby>分野<rt>ぶんや</rt></ruby>。ここでの<ruby>意味<rt>いみ</rt></ruby>は、1）<ruby>野菜<rt>やさい</rt></ruby>や<ruby>穀物<rt>こくもつ</rt></ruby>などを<ruby>作<rt>つく</rt></ruby>る<ruby>土地<rt>とち</rt></ruby>です。<ruby>畑<rt>はたけ</rt></ruby>（はたけ）<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0020.mp3')">▶</button></p>
+<p class="ro romaji">2) Senmon to suru bunya. Koko de no imi wa, 1) yasai ya kokumotsu nado o tsukuru tochi desu. Hatake (hatake)</p>
+<p class="vi">2) Lĩnh vực chuyên môn. Nghĩa ở đây là 1) Đất trồng rau, ngũ cốc. Ruộng (hatake)</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 21 · cue 21</span>
+<p class="ja jp">この<ruby>土地<rt>とち</rt></ruby>のことです。いが1）クリの<ruby>実<rt>み</rt></ruby>を<ruby>包<rt>くる</rt></ruby>んでいる<ruby>外側<rt>そとがわ</rt></ruby>の<ruby>皮<rt>かわ</rt></ruby>。たくさんのとげがある。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0021.mp3')">▶</button></p>
+<p class="ro romaji">Kono tochi no koto desu. Iga 1) kuri no mi o kurunde iru sotogawa no kawa. Takusan no toge ga aru.</p>
+<p class="vi">Là đất này. Iga 1) Vỏ ngoài bao bọc hạt dẻ. Có rất nhiều gai.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 22 · cue 22</span>
+<p class="ja jp">これのことです。イガとげのある<ruby>皮<rt>かわ</rt></ruby>の<ruby>部分<rt>ぶぶん</rt></ruby>です。この<ruby>部分<rt>ぶぶん</rt></ruby>です。<ruby>実<rt>み</rt></ruby>（み）<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0022.mp3')">▶</button></p>
+<p class="ro romaji">Kore no koto desu. Iga toge no aru kawa no bubun desu. Kono bubun desu. Mi (mi)</p>
+<p class="vi">Là cái này. Iga là phần vỏ có gai. Là phần này. Quả (mi)</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 23 · cue 23</span>
+<p class="ja jp">1）<ruby>花<rt>はな</rt></ruby>が<ruby>終<rt>お</rt></ruby>わったあとにできるもの。<ruby>中<rt>なか</rt></ruby>に<ruby>種<rt>たね</rt></ruby>がある。2）<ruby>植物<rt>しょくぶつ</rt></ruby>の<ruby>種<rt>たね</rt></ruby>。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0023.mp3')">▶</button></p>
+<p class="ro romaji">1) Hana ga owatta ato ni dekiru mono. Naka ni tane ga aru. 2) Shokubutsu no tane.</p>
+<p class="vi">1) Thứ hình thành sau khi hoa tàn. Bên trong có hạt. 2) Hạt của thực vật.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 24 · cue 24</span>
+<p class="ja jp">３）みそ<ruby>汁<rt>しる</rt></ruby>などの<ruby>中<rt>なか</rt></ruby>に<ruby>入<rt>い</rt></ruby>れる、<ruby>野菜<rt>やさい</rt></ruby>・<ruby>肉<rt>にく</rt></ruby>など。4）<ruby>中身<rt>なかみ</rt></ruby>。<ruby>内容<rt>ないよう</rt></ruby>。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0024.mp3')">▶</button></p>
+<p class="ro romaji">3) Misoshiru nado no naka ni ireru, yasai · niku nado. 4) Nakami. Naiyō.</p>
+<p class="vi">3) Rau, thịt... cho vào súp miso. 4) Nội dung bên trong. Nội dung.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 25 · cue 25</span>
+<p class="ja jp">1<ruby>番<rt>ばん</rt></ruby>の<ruby>花<rt>はな</rt></ruby>が<ruby>終<rt>お</rt></ruby>わったあとにできるもの。<ruby>中<rt>なか</rt></ruby>に<ruby>種<rt>たね</rt></ruby>があるは、このイガを<ruby>含<rt>ふく</rt></ruby>めた<ruby>全体<rt>ぜんたい</rt></ruby>ですね。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0025.mp3')">▶</button></p>
+<p class="ro romaji">1-ban no hana ga owatta ato ni dekiru mono. Naka ni tane ga aru wa, kono iga o fukumeta zentai desu ne.</p>
+<p class="vi">"Thứ hình thành sau khi hoa tàn ở nghĩa 1, có hạt bên trong" chính là toàn bộ kể cả vỏ gai này.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 26 · cue 26</span>
+<p class="ja jp">1<ruby>番<rt>ばん</rt></ruby>はこれです。そして、2）<ruby>植物<rt>しょくぶつ</rt></ruby>の<ruby>種<rt>たね</rt></ruby>。これが中のくりです。<ruby>食<rt>た</rt></ruby>べられる<ruby>部分<rt>ぶぶん</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0026.mp3')">▶</button></p>
+<p class="ro romaji">1-ban wa kore desu. Soshite, 2) shokubutsu no tane. Kore ga naka no kuri desu. Taberareru bubun no imi desu.</p>
+<p class="vi">Nghĩa 1 là cái này. Và, 2) hạt của thực vật. Đây là hạt dẻ bên trong. Là nghĩa của phần ăn được.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 27 · cue 27</span>
+<p class="ja jp"><ruby>実<rt>み</rt></ruby>というと<ruby>両方<rt>りょうほう</rt></ruby><ruby>表<rt>あらわ</rt></ruby>します。<ruby>実<rt>み</rt></ruby>（み）<ruby>説明<rt>せつめい</rt></ruby>1）の<ruby>部分<rt>ぶぶん</rt></ruby><ruby>説明<rt>せつめい</rt></ruby>2）の<ruby>部分<rt>ぶぶん</rt></ruby><ruby>実<rt>み</rt></ruby>（み）です。<ruby>押<rt>おさ</rt></ruby>さえる<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0027.mp3')">▶</button></p>
+<p class="ro romaji">Mi to iu to ryōhō arawashimasu. Mi (mi) setsumei 1) no bubun setsumei 2) no bubun mi (mi) desu. osaeru</p>
+<p class="vi">Nói "mi" thì biểu thị cả hai. Quả (mi) — giải thích 1) phần, giải thích 2) phần — là quả (mi). Osaeru</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 28 · cue 28</span>
+<p class="ja jp">1）おしつけて<ruby>動<rt>うご</rt></ruby>かないようにする2）ふさぐ。3）<ruby>大事<rt>だいじ</rt></ruby>な<ruby>点<rt>てん</rt></ruby>をとらえる4）つかまえる<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0028.mp3')">▶</button></p>
+<p class="ro romaji">1) Oshitsukete ugokanai yō ni suru 2) fusagu. 3) Daiji na ten o toraeru 4) tsukamaeru</p>
+<p class="vi">1) Nhấn giữ để không cử động. 2) Che lấp. 3) Nắm bắt điểm quan trọng. 4) Bắt, giữ</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 29 · cue 29</span>
+<p class="ja jp">ここでの<ruby>意味<rt>いみ</rt></ruby>は、1）のおしつけて<ruby>動<rt>うご</rt></ruby>かないようにするです。<ruby>押<rt>おさ</rt></ruby>さえる（おさえる）<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0029.mp3')">▶</button></p>
+<p class="ro romaji">Koko de no imi wa, 1) no oshitsukete ugokanai yō ni suru desu. Osaeru (osaeru)</p>
+<p class="vi">Nghĩa ở đây là "1) nhấn giữ để không cử động". Osaeru (osaeru)</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 30 · cue 30</span>
+<p class="ja jp"><ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えてくださいしつもん１このニュースは、<ruby>何<rt>なに</rt></ruby>の<ruby>実<rt>み</rt></ruby>について<ruby>書<rt>か</rt></ruby>かれていますか？ヒントこたえ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0030.mp3')">▶</button></p>
+<p class="ro romaji">Shitsumon ni kotaete kudasai shitsumon 1 kono nyūsu wa, nani no mi ni tsuite kakarete imasu ka? hinto kotae</p>
+<p class="vi">Hãy trả lời câu hỏi. Câu hỏi 1: Tin tức này viết về quả gì? Gợi ý, đáp án</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 31 · cue 31</span>
+<p class="ja jp"><ruby>栗<rt>くり</rt></ruby>（くり）です。しつもん２<ruby>農家<rt>のうか</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は、<ruby>今年<rt>ことし</rt></ruby>の<ruby>栗<rt>くり</rt></ruby>は<ruby>大<rt>おお</rt></ruby>きいと<ruby>言<rt>い</rt></ruby>いましたか？こたえいいえ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0031.mp3')">▶</button></p>
+<p class="ro romaji">Kuri (kuri) desu. Shitsumon 2 nōka no hito wa, kotoshi no kuri wa ōkii to iimashita ka? kotae iie</p>
+<p class="vi">Là hạt dẻ (kuri). Câu hỏi 2: Người nông dân có nói hạt dẻ năm nay to không? Đáp án: Không</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 32 · cue 32</span>
+<p class="ja jp">こたえの<ruby>説明<rt>せつめい</rt></ruby>しつもん1）このニュースは、<ruby>何<rt>なに</rt></ruby>の<ruby>実<rt>み</rt></ruby>について<ruby>書<rt>か</rt></ruby>かれていますか？<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0032.mp3')">▶</button></p>
+<p class="ro romaji">Kotae no setsumei shitsumon 1) kono nyūsu wa, nani no mi ni tsuite kakarete imasu ka?</p>
+<p class="vi">Giải thích đáp án. Câu hỏi 1: Tin tức này viết về quả gì?</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 33 · cue 33</span>
+<p class="ja jp">タイトルにも<ruby>書<rt>か</rt></ruby>かれている<ruby>通<rt>とお</rt></ruby>り（です）。<ruby>京都<rt>きょうと</rt></ruby> <ruby>丹波<rt>たんば</rt></ruby>のくりがとれ<ruby>始<rt>はじ</rt></ruby>めたくりについての<ruby>お話<rt>はなし</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0033.mp3')">▶</button></p>
+<p class="ro romaji">Taitoru ni mo kakarete tōri (desu). Kyōto Tanba no kuri ga torehajimeta kuri ni tsuite ohanashi desu.</p>
+<p class="vi">Đúng như đã viết trên tiêu đề. Là câu chuyện về hạt dẻ Tanba Kyoto bắt đầu thu hoạch.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 34 · cue 34</span>
+<p class="ja jp">「<ruby>丹波<rt>たんば</rt></ruby>くり」がとれています。<ruby>全部<rt>ぜんぶ</rt></ruby>くりについての<ruby>お話<rt>はなし</rt></ruby>でした。しつもん2）<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0034.mp3')">▶</button></p>
+<p class="ro romaji">"Tanba kuri" ga torete imasu. Zenbu kuri ni tsuite ohanashi deshita. Shitsumon 2)</p>
+<p class="vi">"Hạt dẻ Tanba" đang được thu hoạch. Toàn bộ là câu chuyện về hạt dẻ. Câu hỏi 2)</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 35 · cue 35</span>
+<p class="ja jp"><ruby>農家<rt>のうか</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は、<ruby>今年<rt>ことし</rt></ruby>の<ruby>栗<rt>くり</rt></ruby>は<ruby>大<rt>おお</rt></ruby>きいと<ruby>言<rt>い</rt></ruby>いましたか？<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0035.mp3')">▶</button></p>
+<p class="ro romaji">Nōka no hito wa, kotoshi no kuri wa ōkii to iimashita ka?</p>
+<p class="vi">Người nông dân có nói hạt dẻ năm nay to không?</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 36 · cue 36</span>
+<p class="ja jp"><ruby>農家<rt>のうか</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は「<ruby>今年<rt>ことし</rt></ruby>は<ruby>暑<rt>あつ</rt></ruby>くて<ruby>雨<rt>あめ</rt></ruby>が<ruby>少<rt>すく</rt></ruby>なかったため<ruby>実<rt>み</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>し<ruby>小<rt>ちい</rt></ruby>さいです」と<ruby>言<rt>い</rt></ruby>っています。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0036.mp3')">▶</button></p>
+<p class="ro romaji">Nōka no hito wa "kotoshi wa atsukute ame ga sukunakatta tame mi wa sukoshi chiisai desu" to itte imasu.</p>
+<p class="vi">Người nông dân nói "Năm nay trời nóng, ít mưa nên hạt hơi nhỏ."</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 37 · cue 37</span>
+<p class="ja jp"><ruby>小<rt>ちい</rt></ruby>さいんですね。そのため、こたえはいいえです。まとめ まめちゃんの<ruby>意見<rt>いけん</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0037.mp3')">▶</button></p>
+<p class="ro romaji">Chiisai n desu ne. Sono tame, kotae wa iie desu. Matome mame-chan no iken</p>
+<p class="vi">Nhỏ nhỉ. Vì vậy, đáp án là không. Phần tổng kết, ý kiến của Mame-chan</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 38 · cue 38</span>
+<p class="ja jp"><ruby>秋<rt>あき</rt></ruby>は、おいしい<ruby>野菜<rt>やさい</rt></ruby>やフルーツが<ruby>取<rt>と</rt></ruby>れる<ruby>季節<rt>きせつ</rt></ruby>です。<ruby>私<rt>わたし</rt></ruby>も<ruby>栗<rt>くり</rt></ruby>は<ruby>大<rt>だい</rt></ruby>好きです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0038.mp3')">▶</button></p>
+<p class="ro romaji">Aki wa, oishii yasai ya furūtsu ga toreru kisetsu desu. Watashi mo kuri wa daisuki desu.</p>
+<p class="vi">Mùa thu là mùa thu hoạch rau và trái cây ngon. Tôi cũng rất thích hạt dẻ.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 39 · cue 39</span>
+<p class="ja jp"><ruby>秋<rt>あき</rt></ruby>は、<ruby>暑<rt>あつ</rt></ruby><ruby>過<rt>す</rt></ruby>ぎず、<ruby>寒<rt>さむ</rt></ruby><ruby>過<rt>す</rt></ruby>ぎず、<ruby>過<rt>す</rt></ruby>ごしやすい<ruby>季節<rt>きせつ</rt></ruby>でもあります。<ruby>観光<rt>かんこう</rt></ruby>にもおすすめの<ruby>季節<rt>きせつ</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0039.mp3')">▶</button></p>
+<p class="ro romaji">Aki wa, atsugizu, samugizu, sugoshiyasui kisetsu demo arimasu. Kankō ni mo osusume no kisetsu desu.</p>
+<p class="vi">Mùa thu không quá nóng, không quá lạnh, cũng là mùa dễ chịu. Cũng là mùa nên đi du lịch.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 40 · cue 40</span>
+<p class="ja jp"><ruby>秋<rt>あき</rt></ruby>に<ruby>日本<rt>にほん</rt></ruby>に<ruby>来<rt>き</rt></ruby>たら、ぜひ、<ruby>日本<rt>にほん</rt></ruby>の<ruby>旬<rt>しゅん</rt></ruby>の<ruby>食材<rt>しょくざい</rt></ruby>（その<ruby>季節<rt>きせつ</rt></ruby>の<ruby>食<rt>た</rt></ruby>べ<ruby>物<rt>もの</rt></ruby>）を<ruby>食<rt>た</rt></ruby>べてみてくださいね。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0040.mp3')">▶</button></p>
+<p class="ro romaji">Aki ni Nihon ni kitara, zehi, Nihon no shun no shokuzai (sono kisetsu no tabemono) o tabete mite kudasai ne.</p>
+<p class="vi">Nếu đến Nhật vào mùa thu, hãy thử ăn thực phẩm đúng mùa (đồ ăn theo mùa) của Nhật nhé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 41 · cue 41</span>
+<p class="ja jp"><ruby>気<rt>き</rt></ruby>になるニュースを<ruby>読<rt>よ</rt></ruby>んで、ボキャブラリーを<ruby>増<rt>ふ</rt></ruby>やそう<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0041.mp3')">▶</button></p>
+<p class="ro romaji">Ki ni naru nyūsu o yonde, bokyaburarī o fuyasō</p>
+<p class="vi">Đọc tin tức bạn quan tâm và tăng vốn từ vựng lên nào</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 42 · cue 42</span>
+<p class="ja jp">NHK WEB EASYニュースは、このようにたくさんのニュースを<ruby>読<rt>よ</rt></ruby>むことができます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0042.mp3')">▶</button></p>
+<p class="ro romaji">NHK WEB Ījī nyūsu wa, kono yō ni takusan no nyūsu o yomu koto ga dekimasu.</p>
+<p class="vi">Tin tức NHK WEB EASY có thể đọc được rất nhiều tin như thế này.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 43 · cue 43</span>
+<p class="ja jp">では、<ruby>今日<rt>きょう</rt></ruby>はこの<ruby>辺<rt>へん</rt></ruby>で。またね！<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0043.mp3')">▶</button></p>
+<p class="ro romaji">Dewa, kyō wa kono hen de. Mata ne!</p>
+<p class="vi">Vậy hôm nay đến đây thôi. Hẹn gặp lại!</p>
+</div>
+
+<h3>Ghi chú ngữ pháp — Grammar notes</h3>
+
+<div class="grammar-note">
+<strong>〜ため (vì, do — nguyên nhân):</strong> Nối sau thể từ/danh từ để chỉ lý do dẫn đến kết quả.<br>
+<span class="pattern">今年は<ruby>暑<rt>あつ</rt></ruby>くて<ruby>雨<rt>あめ</rt></ruby>が<ruby>少<rt>すく</rt></ruby>なかった<em>ため</em><ruby>実<rt>み</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>し<ruby>小<rt>ちい</rt></ruby>さいです。</span>
+Xuất hiện ở cue 6 và cue 36. HV: <span class="jp">雨</span> = Vũ — <em>mưa</em> · <span class="jp">暑</span> = Thử — <em>nóng</em> · <span class="jp">小</span> = Tiểu — <em>nhỏ</em>. Lưu ý: <span class="jp">〜ため</span> mang sắc thái trang trọng, thường đi với vế kết quả ở dạng khẳng định (như câu trên).
+<span style="color:var(--purple,#5b4bbd);font-weight:600">今 — Hán Việt: Kim</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">年 — Hán Việt: Niên</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">少 — Hán Việt: Thiểu</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">実 — Hán Việt: Thực</span>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">小 — Hán Việt: Tiểu</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">暑 — Hán Việt: Thử</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">雨 — Hán Việt: Vũ</span>
+</div>
+
+<div class="grammar-note">
+<strong>〜始める (bắt đầu làm gì):</strong> Động từ thể ます bỏ ます +始める, chỉ việc bắt đầu một hành động.<br>
+<span class="pattern"><ruby>京都<rt>きょうと</rt></ruby> <ruby>丹波<rt>たんば</rt></ruby>のくりがとれ<em>始めた</em></span>
+Xuất hiện ở cue 2 (và cue 33). HV: <span class="jp">取</span> = Thủ — <em>lấy, thu (取れる)</em> · <span class="jp">始</span> = Thủy — <em>khởi đầu (始める)</em>. So sánh: <span class="jp">取り始める</span> (bắt đầu thu hoạch) vs <span class="jp">取れる</span> (có thể thu hoạch — mẫu nghĩa 6 ở cue 17–18).
+<span style="color:var(--purple,#5b4bbd);font-weight:600">京 — Hán Việt: Kinh</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">都 — Hán Việt: Đô</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">丹 — Hán Việt: Đan</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">波 — Hán Việt: Ba</span>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">取 — Hán Việt: Thủ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">始 — Hán Việt: Thủy</span>
+</div>
+
+<div class="grammar-note">
+<strong>〜てください (hãy làm gì — yêu cầu/nhờ vả):</strong> Động từ thể て + ください.<br>
+<span class="pattern"><ruby>秋<rt>あき</rt></ruby>の<ruby>味<rt>あじ</rt></ruby>を<ruby>楽<rt>たの</rt></ruby>しん<em>でください</em> ／ <ruby>食<rt>た</rt></ruby>べてみて<em>ください</em>ね</span>
+Xuất hiện ở cue 9 và cue 40. HV: <span class="jp">楽</span> = Lạc — <em>thưởng thức (楽しむ)</em> · <span class="jp">旬</span> = Tuần — <em>đúng mùa</em>. Dạng <span class="jp">〜てみてください</span> (cue 40) mềm hơn: "hãy thử làm xem".
+<span style="color:var(--purple,#5b4bbd);font-weight:600">秋 — Hán Việt: Thu</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">味 — Hán Việt: Vị</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">食 — Hán Việt: Thực</span>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">旬 — Hán Việt: Tuần</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">楽 — Hán Việt: Lạc</span>
+</div>
+</section>
+
+<!-- ============================================================
+     03 — TỪ VỰNG
+     ============================================================ -->
+<section class="card" id="s3">
+<h2><span class="num">03</span> 3. Từ vựng — Vocabulary (10 từ)</h2>
+<p class="small">10 từ rút ra từ 43 câu của bản tin này. Cột cuối ghi câu/cue xuất hiện.</p>
+
+<table class="data">
+<thead>
+<tr><th style="width:16%">漢字 / Từ</th><th style="width:14%">Kana</th><th style="width:14%">Romaji</th><th style="width:18%">Hán Việt</th><th style="width:38%">Nghĩa VI &amp; trong bài</th></tr>
+</thead>
+<tbody>
+<tr><td class="jp">栗</td><td class="kana">くり</td><td class="romaji">kuri</td><td class="hv">Lật</td><td>Hạt dẻ — <span class="jp">丹波くりがとれ始めた</span> (cue 2)</td></tr>
+<tr><td class="jp">農家</td><td class="kana">のうか</td><td class="romaji">nōka</td><td class="hv">Nông Gia</td><td>Nông dân, gia đình nông nghiệp — <span class="jp">農家の畑では</span> (cue 4)</td></tr>
+<tr><td class="jp">畑</td><td class="kana">はたけ</td><td class="romaji">hatake</td><td class="hv">Phấn</td><td>Ruộng, đất trồng trọt — <span class="jp">農家の畑では</span> (cue 4)</td></tr>
+<tr><td class="jp">実</td><td class="kana">み</td><td class="romaji">mi</td><td class="hv">Thực</td><td>Quả, hạt — <span class="jp">くりの実が見えます</span> (cue 4)</td></tr>
+<tr><td class="jp">押さえる</td><td class="kana">おさえる</td><td class="romaji">osaeru</td><td class="hv">Áp</td><td>Nhấn giữ, giữ chặt — <span class="jp">足で押さえて</span> (cue 5)</td></tr>
+<tr><td class="jp">秋</td><td class="kana">あき</td><td class="romaji">aki</td><td class="hv">Thu</td><td>Mùa thu — <span class="jp">秋においしい「丹波くり」</span> (cue 3)</td></tr>
+<tr><td class="jp">味</td><td class="kana">あじ</td><td class="romaji">aji</td><td class="hv">Vị</td><td>Hương vị — <span class="jp">秋の味を楽しんでください</span> (cue 9)</td></tr>
+<tr><td class="jp">観光</td><td class="kana">かんこう</td><td class="romaji">kankō</td><td class="hv">Quan Quang</td><td>Du lịch, tham quan — <span class="jp">観光にもおすすめの季節です</span> (cue 39)</td></tr>
+<tr><td class="jp">旬</td><td class="kana">しゅん</td><td class="romaji">shun</td><td class="hv">Tuần</td><td>Đúng mùa, mùa vụ — <span class="jp">日本の旬の食材</span> (cue 40)</td></tr>
+<tr><td class="jp">丹波</td><td class="kana">たんば</td><td class="romaji">tanba</td><td class="hv">Đan Ba</td><td>Tên vùng đất cũ (Kyoto–Hyōgo) — <span class="jp">丹波くり</span> (cue 2)</td></tr>
+</tbody>
+</table>
+
+<div class="grammar-note" style="margin-top:12px">
+<strong>Hán Việt (漢越) — đọc theo Hán ngữ, tra từng chữ để nhớ gốc Hán:</strong><br>
+<span class="jp">栗</span> = Lật — <em>hạt dẻ (くり)</em> · <span class="jp">農</span> = Nông — <em>nông nghiệp (農業)</em> · <span class="jp">家</span> = Gia — <em>nhà, gia đình (農家)</em> · <span class="jp">畑</span> = Phấn — <em>ruộng (はたけ)</em> · <span class="jp">実</span> = Thực — <em>quả, hạt (み)</em><br>
+<span class="jp">押</span> = Áp — <em>nhấn, giữ (押さえる)</em> · <span class="jp">秋</span> = Thu — <em>mùa thu (あき)</em> · <span class="jp">味</span> = Vị — <em>hương vị (あじ)</em> · <span class="jp">観光</span> = Quan Quang — <em>du lịch (かんこう)</em> · <span class="jp">旬</span> = Tuần — <em>đúng mùa (しゅん)</em><br>
+<span class="jp">丹</span> = Đan — <em>màu đỏ; 丹波 = tên vùng đất</em> · <span class="jp">波</span> = Ba — <em>sóng</em> · <span class="jp">京都</span> = Kinh Đô — <em>Kyoto</em> · <span class="jp">福</span> = Phúc — <em>may mắn (福知山)</em> · <span class="jp">知</span> = Tri — <em>biết</em> · <span class="jp">山</span> = Sơn — <em>núi</em><br>
+<span class="jp">雨</span> = Vũ — <em>mưa (雨が少なかった)</em> · <span class="jp">暑</span> = Thử — <em>nóng (暑くて)</em> · <span class="jp">小</span> = Tiểu — <em>nhỏ (小さい)</em> · <span class="jp">甘</span> = Cam — <em>ngọt (甘い)</em> · <span class="jp">黒</span> = Hắc — <em>đen (黒豆)</em> · <span class="jp">豆</span> = Đậu — <em>đậu (黒豆)</em><br>
+<span class="jp">野</span> = Dã — <em>đồng hoang (野山)</em> · <span class="jp">花</span> = Hoa — <em>hoa (花が咲く)</em> · <span class="jp">黄</span> = Hoàng — <em>vàng (黄色)</em> · <span class="jp">茶</span> = Trà — <em>nâu (茶色)</em> · <span class="jp">足</span> = Túc — <em>chân (足で押さえて)</em> · <span class="jp">動</span> = Động — <em>cử động (動かない)</em><br>
+<span class="jp">菜</span> = Thái — <em>rau (野菜)</em> · <span class="jp">穀</span> = Cốc — <em>ngũ cốc (穀物)</em> · <span class="jp">皮</span> = Bì — <em>vỏ (外側の皮)</em> · <span class="jp">種</span> = Chủng — <em>hạt giống (植物の種)</em> · <span class="jp">質問</span> = Chất Vấn — <em>câu hỏi</em> · <span class="jp">説明</span> = Thuyết Minh — <em>giải thích</em>
+</div>
+</section>
+
+<!-- ============================================================
+     04 — BÀI TẬP
+     ============================================================ -->
+<section class="card" id="s4">
+<h2><span class="num">04</span> 4. Bài tập — Exercises (5 câu)</h2>
+<p class="small">Làm hết rồi mới bấm <em>Xem đáp án</em>. Các dạng: điền kana (2 câu), chọn nghĩa (2 câu), romaji → JA (1 câu).</p>
+
+<!-- EX 1 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B1</span> <strong>Điền kana:</strong> 〈 <span class="blank">&nbsp;</span> 〉色になったイガが下に落ちています。（茶色 — màu nâu）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">ちゃいろ</span></li>
+<li><span class="opt">B.</span> <span class="jp">ちゃくいろ</span></li>
+<li><span class="opt">C.</span> <span class="jp">ちゃしろ</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — ちゃいろ (chairo)</p>
+<p><span class="jp">茶色</span> đọc <span class="kana">ちゃいろ</span> (茶 = cha + 色 = iro), nghĩa là "màu nâu". Chữ B <span class="kana">ちゃくいろ</span> trộn đọc âm ら của茶 (chaku) — sai; chữ C <span class="kana">ちゃしろ</span> không tồn tại. Câu gốc (cue 4): <span class="jp">茶色になったイガが下に落ちています。</span></p>
+</div></details>
+</div>
+
+<!-- EX 2 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B2</span> <strong>Điền kana cho từ được bold:</strong> 農家の人が足で〈 <span class="blank">&nbsp;</span> 〉さえて、上手に実を出していました。（おさえる — nhấn giữ）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">おさ</span></li>
+<li><span class="opt">B.</span> <span class="jp">おし</span></li>
+<li><span class="opt">C.</span> <span class="jp">あさ</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — おさ (osa)</p>
+<p><span class="jp">押さえる</span> (おさえる) = nhấn giữ, ghìm lại: 押 + さ + る → ghép <span class="jp">足で押さえて</span> = あしでおさえて. Chữ B tạo「おしさえて」, chữ C tạo「あさえて」— đều không phải từ ngữ này. Câu gốc (cue 5).</p>
+</div></details>
+</div>
+
+<!-- EX 3 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B3</span> <strong>Chọn nghĩa đúng:</strong> <span class="jp-sent">今年は暑くて雨が少なかったため実は少し小さいです。</span><span class="small">(Bạn đang giải thích cho một người bạn.)</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> Năm nay nóng và ít mưa, vì vậy hạt hơi nhỏ.</li>
+<li><span class="opt">B.</span> Năm nay nóng nhưng mưa nhiều, nên hạt to.</li>
+<li><span class="opt">C.</span> Năm nay lạnh và ít mưa, nên hạt rất to.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p>Mẫu <strong>〜ため</strong> = "vì, do (kết quả)": <span class="jp">暑くて雨が少なかったため</span> = "vì nóng và ít mưa" → <span class="jp">実は少し小さい</span> = "hạt hơi nhỏ". B đảo ngược (nhiều mưa → to); C sai cả vế (lạnh, to). Câu gốc (cue 36, nói lại nội dung cue 6).</p>
+</div></details>
+</div>
+
+<!-- EX 4 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B4</span> <strong>Chọn nghĩa đúng:</strong> <span class="jp-sent">秋に日本に来たら、ぜひ、日本の旬の食材を食べてみてくださいね。</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> Nếu đến Nhật vào mùa thu, hãy thử ăn đồ ăn đúng mùa của Nhật.</li>
+<li><span class="opt">B.</span> Nếu đến Nhật vào mùa thu, đừng ăn đồ ăn đúng mùa.</li>
+<li><span class="opt">C.</span> Mùa thu ở Nhật không có đồ ăn đúng mùa.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="jp">〜たら</span> = "nếu, khi"; <span class="jp">旬の食材</span> = đồ ăn đúng mùa; <span class="jp">〜てみてください</span> = "hãy thử làm xem". B/C phủ định đúng thứ đang được khuyến khích. Câu gốc (cue 40).</p>
+</div></details>
+</div>
+
+<!-- EX 5 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B5</span> <strong>Chọn JA đúng từ romaji:</strong> <em>"Zehi aki no aji o tanoshinde kudasai."</em></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">ぜひ秋の味を楽しんでください。</span></li>
+<li><span class="opt">B.</span> <span class="jp">ぜひ秋の味を教えください。</span></li>
+<li><span class="opt">C.</span> <span class="jp">ぜひ秋の実を食べください。</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — ぜひ秋の味を楽しんでください。</p>
+<p><span class="jp">楽しむ</span> = tanoshimu (thưởng thức); <span class="jp">味</span> = aji (vị); <span class="jp">ぜひ</span> = zehi (hãy, nhất định). B dùng <span class="jp">教える</span> (oshieru — dạy), C đổi味 → 実 (mi — quả). Câu gốc (cue 9).</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>5/5 bài tập → chuyển sang bài đọc NHK tiếp theo · làm sai 1–2 câu → đọc lại câu tương ứng ở mục 02 rồi làm lại · sai ≥3 → ôn lại 10 từ vựng (mục 03).</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     05 — ĐOÁN HIỂU
+     ============================================================ -->
+<section class="card" id="s5">
+<h2><span class="num">05</span> 5. Đoán hiểu — Comprehension (2 câu)</h2>
+<p class="small">Trả lời theo nội dung 43 câu ở mục 02. Bấm mở đáp án để đối chiếu.</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H1</span> Bản tin này nói về quả gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Hạt dẻ (栗 / くり)</li>
+<li><span class="opt">B.</span> Nấm (キノコ)</li>
+<li><span class="opt">C.</span> Đậu đen (黒豆)</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — Hạt dẻ (くり)</p>
+<p>Câu hỏi 1 (cue 31–33) tự trả lời: <span class="jp">栗（くり）です…京都 丹波のくりがとれ始めたくりについてのお話です。</span> — Toàn bộ tin nói về <span class="jp">丹波くり</span>. Nấm và đậu đen chỉ xuất hiện trong mục ことばの説明 (cue 12) như ví dụ đặc sản khác.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H2</span> Theo người nông dân, hạt dẻ năm nay to hay nhỏ?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Rất to (大きいです)</li>
+<li><span class="opt">B.</span> Hơi nhỏ (少し小さいです)</li>
+<li><span class="opt">C.</span> Không nhắc đến kích thước</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B — Hơi nhỏ</p>
+<p>Cue 36 nguyên văn: <span class="jp">今年は暑くて雨が少なかったため実は少し小さいです</span> — "Năm nay trời nóng, ít mưa nên hạt hơi nhỏ"; câu trả lời câu hỏi 2 (cue 31) là <span class="jp">こたえいいえ</span> (không to). Vì vậy đáp án là B.</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>2/2 hiểu → đọc lại toàn bộ 43 khối cho trôi chảy · sai 1 câu → nghe lại cue tương ứng rồi trả lời lại · sai cả 2 → đọc lại mục 02 trước khi học bài mới.</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     FOOTER — home only
+     ============================================================ -->
+<nav class="pager">
+<a class="home" href="https://nguyenluunhatminh02.github.io/japanese-vlog-lessons/"><span class="dir">📚 Về trang tổng quan</span><span class="ttl">Danh sách bài — Japanese Vlog Lessons</span></a>
+</nav>
+
+<footer class="end">NHK NEWS WEB EASY · Bài 29 / cues 1–43 — 栗（くり）についてのニュース · Notion-ready HTML</footer>
+
+</div>
+<script>
+var _au=null;
+function playSeg(btn,id){
+  if(_au){_au.pause();document.querySelectorAll(".play-btn.playing").forEach(function(b){b.classList.remove("playing");b.textContent="▶";});}
+  if(btn.classList.contains("playing")){_au=null;return;}
+  _au=new Audio("audio/"+id);
+  _au.onended=function(){btn.classList.remove("playing");btn.textContent="▶";};
+  btn.classList.add("playing");btn.textContent="⏸";
+  _au.play();
+}
+</script>
+</body>
+</html>

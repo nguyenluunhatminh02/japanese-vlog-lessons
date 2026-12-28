@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 46 — 短編映画「おめでとう、ありがとう。 」完全版（映画祭グランプリ受賞）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --hl: #fff4c8;
+  --hl-line: #e8c65a;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --jp-serif: "Noto Serif JP", "Hiragino Mincho", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --hl: #4a4216;
+    --hl-line: #a58b2e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 960px; margin: 0 auto; padding: 28px 22px 80px; }
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.hero .badge-level {
+  display: inline-block;
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+h3 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+table.data { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.2px; background: var(--paper); }
+table.data th { text-align: left; background: var(--paper-2); border-bottom: 2px solid var(--line); padding: 8px 10px; font-size: 13px; letter-spacing: .01em; }
+table.data td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data td.hv { color: var(--purple, #5b4bbd); font-weight: 600; white-space: nowrap; }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+.jp { font-family: var(--jp); }
+ruby { ruby-align: center; }
+rt {
+  font-family: var(--jp);
+  font-size: .55em;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+.kana { font-family: var(--jp); }
+.romaji {
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: .9em;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+.line-block {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+.line-block .line-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.line-block .ja {
+  font-family: var(--jp);
+  font-size: 1.18em;
+  line-height: 2.05;
+  margin: 6px 0 2px;
+}
+.line-block .ro { margin: 2px 0; }
+.line-block .vi {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.question {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+.question .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.question .q-text { font-weight: 600; margin-bottom: 8px; }
+.choices { list-style: none; margin: 8px 0 0; padding: 0; }
+.choices li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.choices li .opt {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.choices li .jp { font-size: 1.02em; }
+.blank {
+  display: inline-block;
+  min-width: 90px;
+  border-bottom: 2px dashed var(--accent);
+  text-align: center;
+  font-family: var(--jp);
+  padding: 0 6px;
+}
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.pager a {
+  flex: 1 1 100%;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  color: var(--ink);
+  text-align: center;
+  transition: border-color .15s, transform .15s;
+}
+.pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pager a .dir { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a .ttl { font-weight: 600; color: var(--accent); display: block; margin-top: 2px; }
+.play-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:8px; border:none; border-radius:50%; background:var(--accent,#c94b3f); color:#fff; font-size:13px; cursor:pointer; vertical-align:middle; transition:transform .1s; }
+.play-btn:hover{transform:scale(1.15)}
+.play-btn.playing{background:#1f6a43}
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 26px; }
+  .card { padding: 20px 16px; }
+  .choices li { flex-wrap: wrap; }
+}
+.grammar-note {
+  margin: 8px 0 0 0;
+  padding: 10px 14px;
+  background: #fff8e1;
+  border-left: 3px solid #ffa726;
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.grammar-note strong { color: #e65100; font-weight: 600; }
+.grammar-note .pattern {
+  font-family: var(--jp);
+  font-size: 14px;
+  color: #bf360c;
+  margin: 2px 0;
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  .grammar-note { background: #2a2520; border-left-color: #ff9800; }
+  .grammar-note strong { color: #ffb74d; }
+  .grammar-note .pattern { color: #ffcc80; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero">
+<div class="eyebrow">Japanese Short Film · Bài 46 · Cues 1–37 · おめでとう、ありがとう。</div>
+<span class="badge-level">🎓 N2 — 37 khối · 37 câu</span>
+<h1>Bài 46 — 短編映画「おめでとう、ありがとう。 」完全版（映画祭グランプリ受賞）</h1>
+<p class="lead">Phim ngắn đoạt giải liên hoan: người con gái và người cha đã ly hôn chỉ liên lạc qua email ngắn gọn với hai câu <span class="jp">「おめでとう」</span> và <span class="jp">「ありがとう」</span> — ôn ngữ pháp <span class="jp">〜と伝える / 〜んだと思う / 〜ように</span> ngay trong lời thoại cảm động.</p>
+<div class="chips">
+<span class="chip">Cue range: <strong>1–37</strong> (37 câu)</span>
+<span class="chip">Thời lượng: <strong>06:09</strong> (0:00 → 6:09)</span>
+<span class="chip">🔊 Audio s0001–s0037 — mỗi khối 1 nút ▶</span>
+<span class="chip">📖 Thứ tự đọc: JA (có furigana) → romaji → nghĩa VI</span>
+</div>
+</header>
+
+<section class="card" id="s1">
+<h2><span class="num">01</span> 1. Mục tiêu bài học</h2>
+<ul class="checklist">
+<li>Nghe–đọc được <strong>37 câu (37 khối)</strong> của phim ngắn về mối quan hệ cha con qua email: lời chúc mừng, cảm ơn và sự xa cách — nghe audio thật rồi tự đọc lại theo romaji.</li>
+<li>Ghi nhớ <strong>10 từ vựng</strong> quanh chủ đề gia đình &amp; liên lạc: <span class="jp">返事・秘密・離婚・連絡・受験・合格・父親・間柄・報告・家庭…</span></li>
+<li>Nắm <strong>3 mẫu câu</strong> xuất hiện thật trong đoạn này: <span class="jp">〜と伝える</span> (truyền đạt rằng…), <span class="jp">〜んだと思う</span> (nghĩ rằng…) và <span class="jp">〜ように</span> (để có thể…).</li>
+</ul>
+</section>
+
+<section class="card" id="s2">
+<h2><span class="num">02</span> 2. Bài học — Cues 1–37</h2>
+<p class="small">37 khối lời thoại của phim ngắn. Mỗi khối: JA (furigana) → romaji → nghĩa Việt, kèm nút ▶ nghe audio.</p>
+
+<div class="line-block">
+<span class="line-tag">Câu 1 · cue 1</span>
+<p class="ja jp">「あの<ruby>人<rt>ひと</rt></ruby>から、またメールが<ruby>来<rt>き</rt></ruby>た」「<ruby>彼女<rt>かのじょ</rt></ruby>から<ruby>返事<rt>へんじ</rt></ruby>が<ruby>来<rt>き</rt></ruby>た」「<ruby>仕事<rt>しごと</rt></ruby>で<ruby>私<rt>わたし</rt></ruby>の<ruby>企画<rt>きかく</rt></ruby>が<ruby>通<rt>とお</rt></ruby>りました」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0001.mp3')">▶</button></p>
+<p class="ro romaji">"Ano hito kara, mata mēru ga kita." "Kanojo kara henji ga kita." "Shigoto de watashi no kikaku ga tōrimashita."</p>
+<p class="vi">"Lại có email từ người ấy", "Cô ấy đã trả lời", "Dự án của tôi ở công việc đã được thông qua".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 2 · cue 2</span>
+<p class="ja jp">「おめでとう」「ありがとう」「<ruby>昇進<rt>しょうしん</rt></ruby>して<ruby>肩書<rt>かたが</rt></ruby>きが<ruby>課長<rt>かちょう</rt></ruby>になりました」「あめでとう」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0002.mp3')">▶</button></p>
+<p class="ro romaji">"Omedetō." "Arigatō." "Shōshin shite katagaki ga kachō ni narimashita." "Omedetō."</p>
+<p class="vi">"Chúc mừng", "Cảm ơn", "Tôi được thăng chức, chức danh giờ là trưởng phòng", "Chúc mừng".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 3 · cue 3</span>
+<p class="ja jp">「ありがとう」「あの<ruby>人<rt>ひと</rt></ruby>には、 <ruby>良<rt>よ</rt></ruby>いことがあったときだけメールを<ruby>送<rt>おく</rt></ruby>る」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0003.mp3')">▶</button></p>
+<p class="ro romaji">"Arigatō." "Ano hito ni wa, yoi koto ga atta toki dake mēru o okuru."</p>
+<p class="vi">"Cảm ơn", "Với người ấy, tôi chỉ gửi email khi có chuyện vui".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 4 · cue 4</span>
+<p class="ja jp">「<ruby>彼女<rt>かのじょ</rt></ruby>にはおめでとうとだけ<ruby>伝<rt>つた</rt></ruby>える」「<ruby>私<rt>わたし</rt></ruby>は、<ruby>彼女<rt>かのじょ</rt></ruby>がどこで<ruby>生活<rt>せいかつ</rt></ruby>しているのか<ruby>知<rt>し</rt></ruby>らない」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0004.mp3')">▶</button></p>
+<p class="ro romaji">"Kanojo ni wa omedetō to dake tsutaeru." "Watashi wa, kanojo ga doko de seikatsu shite iru no ka shiranai."</p>
+<p class="vi">"Với cô ấy tôi chỉ nói mỗi câu chúc mừng", "Tôi không biết cô ấy đang sống ở đâu".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 5 · cue 5</span>
+<p class="ja jp">「<ruby>母<rt>かあ</rt></ruby>さんには<ruby>言<rt>い</rt></ruby>えない、<ruby>秘密<rt>ひみつ</rt></ruby>のメール<ruby>相手<rt>あいて</rt></ruby>」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0005.mp3')">▶</button></p>
+<p class="ro romaji">"Kāsan ni wa ienai, himitsu no mēru aite."</p>
+<p class="vi">"Người nhận email bí mật mà không thể nói với mẹ".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 6 · cue 6</span>
+<p class="ja jp">「<ruby>余計<rt>よけい</rt></ruby>なことは<ruby>言<rt>い</rt></ruby>わない、いつのまにか<ruby>二人<rt>ふたり</rt></ruby>だけのルール」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0006.mp3')">▶</button></p>
+<p class="ro romaji">"Yokei na koto wa iwanai, itsunomanika futari dake no rūru."</p>
+<p class="vi">"Không nói những chuyện thừa, dần thành quy tắc riêng của hai người".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 7 · cue 7</span>
+<p class="ja jp">「あの<ruby>人<rt>ひと</rt></ruby>が、<ruby>母<rt>かあ</rt></ruby>さんと<ruby>離婚<rt>りこん</rt></ruby>して<ruby>家<rt>いえ</rt></ruby>を<ruby>出<rt>で</rt></ruby>て<ruby>行<rt>い</rt></ruby>った<ruby>日<rt>ひ</rt></ruby>、8<ruby>歳<rt>さい</rt></ruby>の<ruby>私<rt>わたし</rt></ruby>にメモを<ruby>渡<rt>わた</rt></ruby>した。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0007.mp3')">▶</button></p>
+<p class="ro romaji">"Ano hito ga, kāsan to rikon shite ie o dete itta hi, hassai no watashi ni memo o watashita."</p>
+<p class="vi">"Ngày người ấy ly hôn với mẹ và rời khỏi nhà, đã đưa tôi — lúc đó 8 tuổi — một mẩu giấy nhớ."</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 8 · cue 8</span>
+<p class="ja jp">”<ruby>何<rt>なに</rt></ruby>かあれば<ruby>必<rt>かなら</rt></ruby>ず<ruby>連絡<rt>れんらく</rt></ruby>してほしい”<ruby>初<rt>はじ</rt></ruby>めて<ruby>携帯<rt>けいたい</rt></ruby>を<ruby>持<rt>も</rt></ruby>った<ruby>日<rt>ひ</rt></ruby>、 <ruby>何<rt>なに</rt></ruby>を<ruby>言<rt>い</rt></ruby>えばいいか<ruby>分<rt>わか</rt></ruby>からないから、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0008.mp3')">▶</button></p>
+<p class="ro romaji">"Nanika areba kanarazu renraku shite hoshii" hajimete keitai o motta hi, nani o ieba ii ka wakaranai kara,</p>
+<p class="vi">"Nếu có gì nhất định hãy liên lạc" — ngày đầu có điện thoại, vì không biết nói gì nên...</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 9 · cue 9</span>
+<p class="ja jp"><ruby>一言<rt>ひとこと</rt></ruby>だけ<ruby>送<rt>おく</rt></ruby>った。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0009.mp3')">▶</button></p>
+<p class="ro romaji">Hitokoto dake okutta.</p>
+<p class="vi">tôi chỉ gửi một câu ngắn.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 10 · cue 10</span>
+<p class="ja jp"><ruby>絶対<rt>ぜったい</rt></ruby>に、<ruby>繋<rt>つな</rt></ruby>がらないと<ruby>思<rt>おも</rt></ruby>ってた」「まさか、<ruby>彼女<rt>かのじょ</rt></ruby>からメールが<ruby>来<rt>く</rt></ruby>ると<ruby>思<rt>おも</rt></ruby>わなかった。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0010.mp3')">▶</button></p>
+<p class="ro romaji">"Zettai ni, tsunagaranai to omotteta." "Masaka, kanojo kara mēru ga kuru to omowanakatta."</p>
+<p class="vi">"Tôi đã nghĩ chắc chắn sẽ không liên lạc được", "Không ngờ lại nhận được email từ cô ấy".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 11 · cue 11</span>
+<p class="ja jp"><ruby>何<rt>なに</rt></ruby>を<ruby>言<rt>い</rt></ruby>えばいいか<ruby>分<rt>わか</rt></ruby>からないから、 <ruby>一言<rt>ひとこと</rt></ruby>だけ<ruby>送<rt>おく</rt></ruby>った」「アドレスが<ruby>生<rt>い</rt></ruby>きてたのにも<ruby>驚<rt>おどろ</rt></ruby>いた。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0011.mp3')">▶</button></p>
+<p class="ro romaji">"Nani o ieba ii ka wakaranai kara, hitokoto dake okutta." "Adoresu ga ikiteta no ni mo odorita."</p>
+<p class="vi">"Vì không biết nói gì nên chỉ gửi một câu", "Cũng bất ngờ vì địa chỉ email vẫn còn hoạt động".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 12 · cue 12</span>
+<p class="ja jp"><ruby>返事<rt>へんじ</rt></ruby>が<ruby>来<rt>き</rt></ruby>たのにも。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0012.mp3')">▶</button></p>
+<p class="ro romaji">Henji ga kita no ni mo.</p>
+<p class="vi">Và cả việc cô ấy đã trả lời.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 13 · cue 13</span>
+<p class="ja jp">だから… ありがとう、と<ruby>言<rt>い</rt></ruby>った」「<ruby>彼女<rt>かのじょ</rt></ruby>からは、<ruby>年<rt>ねん</rt></ruby>に2<ruby>回<rt>かい</rt></ruby>か3<ruby>回<rt>かい</rt></ruby>メールが<ruby>来<rt>き</rt></ruby>た」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0013.mp3')">▶</button></p>
+<p class="ro romaji">"Dakara... arigatō, to itta." "Kanojo kara wa, nen ni nikai ka sankai mēru ga kita."</p>
+<p class="vi">"Vì vậy... tôi đã nói cảm ơn", "Từ cô ấy, mỗi năm tôi nhận được 2–3 lần email".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 14 · cue 14</span>
+<p class="ja jp">「──<ruby>運動会<rt>うんどうかい</rt></ruby>のリレーで1<ruby>番<rt>ばん</rt></ruby>になりました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0014.mp3')">▶</button></p>
+<p class="ro romaji">"──Undōkai no rirē de ichiban ni narimashita."</p>
+<p class="vi">"──Tôi về nhất phần chạy tiếp sức ở hội thao".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 15 · cue 15</span>
+<p class="ja jp">──<ruby>高校<rt>こうこう</rt></ruby>の<ruby>受験<rt>じゅけん</rt></ruby><ruby>合格<rt>ごうかく</rt></ruby>しました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0015.mp3')">▶</button></p>
+<p class="ro romaji">"──Kōkō no jukken gōkaku shimashita."</p>
+<p class="vi">"──Tôi đỗ kỳ thi vào cao trung".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 16 · cue 16</span>
+<p class="ja jp">──<ruby>陸上部<rt>りくじょうぶ</rt></ruby>の<ruby>都大会<rt>とたいかい</rt></ruby>に<ruby>出<rt>で</rt></ruby>ました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0016.mp3')">▶</button></p>
+<p class="ro romaji">"──Rikujōbu no totaikai ni demashita."</p>
+<p class="vi">"──Tôi được thi đấu ở giải cấp thành phố với đội điền kinh".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 17 · cue 17</span>
+<p class="ja jp">──<ruby>今日<rt>きょう</rt></ruby>から<ruby>高校<rt>こうこう</rt></ruby>2<ruby>年<rt>ねん</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0017.mp3')">▶</button></p>
+<p class="ro romaji">"──Kyō kara kōkō ni-nen desu."</p>
+<p class="vi">"──Từ hôm nay tôi lên lớp 11".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 18 · cue 18</span>
+<p class="ja jp">──<ruby>大学<rt>だいがく</rt></ruby> <ruby>受験<rt>じゅけん</rt></ruby><ruby>合格<rt>ごうかく</rt></ruby>しました……」「<ruby>私<rt>わたし</rt></ruby>は、どうしてあの<ruby>人<rt>ひと</rt></ruby>にメールしてるんだろう」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0018.mp3')">▶</button></p>
+<p class="ro romaji">"──Daigaku jukken gōkaku shimashita......" "Watashi wa, dōshite ano hito ni mēru shiterun darō."</p>
+<p class="vi">"──Tôi đỗ đại học...", "Sao tôi vẫn đang gửi email cho người ấy nhỉ".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 19 · cue 19</span>
+<p class="ja jp">「どうして<ruby>彼女<rt>かのじょ</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>にメールを<ruby>送<rt>おく</rt></ruby>ってくれるんだろう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0019.mp3')">▶</button></p>
+<p class="ro romaji">"Dōshite kanojo wa watashi ni mēru o okutte kurerun darō."</p>
+<p class="vi">"Sao cô ấy lại gửi email cho tôi chứ".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 20 · cue 20</span>
+<p class="ja jp">もう<ruby>父親<rt>ちちおや</rt></ruby>とは<ruby>言<rt>い</rt></ruby>えないほど<ruby>遠<rt>とお</rt></ruby>い<ruby>間柄<rt>あいだがら</rt></ruby>なのに」「SNSを<ruby>始<rt>はじ</rt></ruby>めて<ruby>分<rt>わか</rt></ruby>かった。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0020.mp3')">▶</button></p>
+<p class="ro romaji">"Mō chichioya to wa ienai hodo tōi aidagara na no ni." "SNS o hajimete wakatta."</p>
+<p class="vi">"Đã xa cách đến mức không thể coi là cha con nữa", "Tôi nhận ra khi bắt đầu dùng SNS".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 21 · cue 21</span>
+<p class="ja jp">いいねを<ruby>押<rt>お</rt></ruby>されたら<ruby>嬉<rt>うれ</rt></ruby>しい、 <ruby>押<rt>お</rt></ruby>されなければドキドキする。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0021.mp3')">▶</button></p>
+<p class="ro romaji">"Iine o osaretara ureshii, osarenakereba dokidoki suru."</p>
+<p class="vi">"Được thả tim thì vui, không được thì hồi hộp".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 22 · cue 22</span>
+<p class="ja jp">あの<ruby>人<rt>ひと</rt></ruby>は<ruby>違<rt>ちが</rt></ruby>う。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0022.mp3')">▶</button></p>
+<p class="ro romaji">"Ano hito wa chigau."</p>
+<p class="vi">"Người ấy thì khác".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 23 · cue 23</span>
+<p class="ja jp"><ruby>私<rt>わたし</rt></ruby>が<ruby>何<rt>なに</rt></ruby>か<ruby>言<rt>い</rt></ruby>えば、<ruby>絶対<rt>ぜったい</rt></ruby>におめでとうと<ruby>返事<rt>へんじ</rt></ruby>をくれる。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0023.mp3')">▶</button></p>
+<p class="ro romaji">"Watashi ga nanika ieba, zettai ni omedetō to henji o kureru."</p>
+<p class="vi">"Hễ tôi nói gì, chắc chắn sẽ được đáp lại bằng câu chúc mừng".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 24 · cue 24</span>
+<p class="ja jp"><ruby>答<rt>こた</rt></ruby>えてくれる」「おめでとうと<ruby>言<rt>い</rt></ruby>えるのは<ruby>学生<rt>がくせい</rt></ruby>の<ruby>時<rt>とき</rt></ruby>だけだ。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0024.mp3')">▶</button></p>
+<p class="ro romaji">"Kotaete kureru." "Omedetō to ieru no wa gakusei no toki dake da."</p>
+<p class="vi">"Người ấy sẽ đáp lại". "Câu chúc mừng chỉ nói được khi còn đi học".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 25 · cue 25</span>
+<p class="ja jp"><ruby>社会<rt>しゃかい</rt></ruby>に<ruby>出<rt>で</rt></ruby>れば<ruby>成長<rt>せいちょう</rt></ruby>したことを<ruby>誰<rt>だれ</rt></ruby>かに<ruby>褒<rt>ほう</rt></ruby>めてもらうことはない」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0025.mp3')">▶</button></p>
+<p class="ro romaji">"Shakai ni dereba seichō shita koto o dareka ni homete morau koto wa nai."</p>
+<p class="vi">"Ra đời rồi sẽ chẳng ai khen những điều mình đã trưởng thành đâu".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 26 · cue 26</span>
+<p class="ja jp">「<ruby>私<rt>わたし</rt></ruby>はそれでも<ruby>何<rt>なに</rt></ruby>かいいことがあればあの<ruby>人<rt>ひと</rt></ruby>に<ruby>報告<rt>ほうこく</rt></ruby>した。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0026.mp3')">▶</button></p>
+<p class="ro romaji">"Watashi wa soredemo nanika ii koto ga areba ano hito ni hōkoku shita."</p>
+<p class="vi">"Dù vậy, mỗi khi có chuyện tốt tôi vẫn báo cho người ấy".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 27 · cue 27</span>
+<p class="ja jp">「あの<ruby>人<rt>ひと</rt></ruby>も、<ruby>無理矢理<rt>むりやり</rt></ruby>にでも<ruby>理由<rt>りゆう</rt></ruby>を<ruby>見<rt>み</rt></ruby>つけて メールして くれたんだと<ruby>思<rt>おも</rt></ruby>う。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0027.mp3')">▶</button></p>
+<p class="ro romaji">"Ano hito mo, muriyari ni demo riyū o mitsukete mēru shite kureta n da to omō."</p>
+<p class="vi">"Tôi nghĩ người ấy cũng đã cố tìm lý do dù gượng ép để gửi email cho tôi".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 28 · cue 28</span>
+<p class="ja jp"><ruby>私<rt>わたし</rt></ruby>がおめでとうと<ruby>言<rt>い</rt></ruby>えるように。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0028.mp3')">▶</button></p>
+<p class="ro romaji">"Watashi ga omedetō to ieru yō ni."</p>
+<p class="vi">"Để tôi có thể nói được câu chúc mừng".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 29 · cue 29</span>
+<p class="ja jp">だけど……」「ある<ruby>時<rt>とき</rt></ruby>、お<ruby>互<rt>たが</rt></ruby>いに<ruby>報告<rt>ほうこく</rt></ruby>することがなくなってしまった」「ある<ruby>時<rt>とき</rt></ruby>、<ruby>世界<rt>せかい</rt></ruby>は……<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0029.mp3')">▶</button></p>
+<p class="ro romaji">"Dakedō..." "Aru toki, otagai ni hōkoku suru koto ga nakunatte shimatta." "Aru toki, sekai wa......"</p>
+<p class="vi">"Nhưng rồi...", "Đến lúc hai người chẳng còn gì để báo cáo", "Rồi một ngày, thế giới..."</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 30 · cue 30</span>
+<p class="ja jp"><ruby>私<rt>わたし</rt></ruby>たちの<ruby>生活<rt>せいかつ</rt></ruby>は……<ruby>止<rt>と</rt></ruby>まってしまった」「<ruby>今日<rt>きょう</rt></ruby>、<ruby>久<rt>ひさ</rt></ruby>しぶりにあの<ruby>人<rt>ひと</rt></ruby>にメールを<ruby>送<rt>おく</rt></ruby>る。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0030.mp3')">▶</button></p>
+<p class="ro romaji">"Watashitachi no seikatsu wa...... tomatte shimatta." "Kyō, hisashiburi ni ano hito ni mēru o okuru."</p>
+<p class="vi">"Cuộc sống của chúng tôi... đã dừng lại", "Hôm nay, sau bao lâu tôi lại gửi email cho người ấy".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 31 · cue 31</span>
+<p class="ja jp">「いつもと<ruby>同<rt>おな</rt></ruby>じ”おめでとう”と<ruby>返事<rt>へんじ</rt></ruby>がきて、 <ruby>私<rt>わたし</rt></ruby>は”ありがとう”と<ruby>返<rt>かえ</rt></ruby>す。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0031.mp3')">▶</button></p>
+<p class="ro romaji">"Itsumo to onaji omedetō to henji ga kite, watashi wa arigatō to kaesu."</p>
+<p class="vi">"Vẫn nhận được câu 'chúc mừng' như mọi khi, và tôi đáp lại 'cảm ơn'."</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 32 · cue 32</span>
+<p class="ja jp">それで、 あの<ruby>人<rt>ひと</rt></ruby>とのやりとりは<ruby>終<rt>お</rt></ruby>わってしまう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0032.mp3')">▶</button></p>
+<p class="ro romaji">"Sore de, ano hito to no yaritori wa owatte shimau."</p>
+<p class="vi">"Thế là cuộc trao đổi với người ấy khép lại".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 33 · cue 33</span>
+<p class="ja jp">そんな<ruby>気<rt>き</rt></ruby>がする」「いつか、 この<ruby>日<rt>ひ</rt></ruby>が<ruby>来<rt>く</rt></ruby>るとわかってた。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0033.mp3')">▶</button></p>
+<p class="ro romaji">"Sonna ki ga suru." "Itsuka, kono hi ga kuru to wakatteta."</p>
+<p class="vi">"Có cảm giác như vậy", "Tôi đã biết ngày này rồi sẽ đến".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 34 · cue 34</span>
+<p class="ja jp"><ruby>私<rt>わたし</rt></ruby>は<ruby>父親<rt>ちちおや</rt></ruby>とは<ruby>言<rt>い</rt></ruby>えないが、「<ruby>彼女<rt>かのじょ</rt></ruby>は<ruby>親<rt>おや</rt></ruby>から<ruby>離<rt>はな</rt></ruby>れて、 <ruby>自分<rt>じぶん</rt></ruby>の<ruby>家庭<rt>かてい</rt></ruby>を<ruby>築<rt>きず</rt></ruby>く<ruby>時<rt>とき</rt></ruby>が<ruby>来<rt>き</rt></ruby>たんだ」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0034.mp3')">▶</button></p>
+<p class="ro romaji">"Watashi wa chichioya to wa ienai ga, kanojo wa oya kara hanarete, jibun no katei o kizuku toki ga kita n da."</p>
+<p class="vi">"Tôi không thể nói là cha con nữa", "Nhưng con gái đã rời cha mẹ, đến lúc tự xây gia đình riêng".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 35 · cue 35</span>
+<p class="ja jp">「”おめでとう”、”ありがとう”。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0035.mp3')">▶</button></p>
+<p class="ro romaji">"Omedetō", "arigatō."</p>
+<p class="vi">"Chúc mừng", "cảm ơn".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 36 · cue 36</span>
+<p class="ja jp">それ<ruby>以外<rt>いがい</rt></ruby>に<ruby>私<rt>わたし</rt></ruby>たちをつなぐ<ruby>言葉<rt>ことば</rt></ruby>はないから」もしもしはい…<ruby>久<rt>ひさ</rt></ruby>しぶり、ですうん、<ruby>元気<rt>げんき</rt></ruby>だよ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0036.mp3')">▶</button></p>
+<p class="ro romaji">"Sore igai ni watashitachi o tsunagu kotoba wa nai kara." Moshi moshi, hai... hisashiburi, desu, un, genki da yo.</p>
+<p class="vi">"Không còn từ nào khác nối chúng tôi". Alo, vâng, lâu rồi không gặp, ừ, mình khỏe mà.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 37 · cue 37</span>
+<p class="ja jp">おめでとうありがとう<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0037.mp3')">▶</button></p>
+<p class="ro romaji">"Omedetō. Arigatō."</p>
+<p class="vi">"Chúc mừng. Cảm ơn".</p>
+</div>
+
+
+<h3>Ngữ pháp trong đoạn</h3>
+<div class="grammar-note">
+<strong>Mẫu 1: 〜と伝える / 〜と言う</strong> — “truyền đạt rằng…”, nói với ai đó nội dung cụ thể.
+<span class="pattern">彼女にはおめでとうとだけ伝える。</span>
+→ “Với cô ấy, tôi chỉ truyền đạt mỗi câu chúc mừng.” <span class="jp">伝</span> = <strong>Truyền</strong> — truyền đạt; <span class="jp">言</span> = <strong>Ngôn</strong> — nói (言う). Trợ từ <span class="jp">と</span> đánh dấu nội dung được truyền, <span class="jp">だけ</span> giới hạn “chỉ mỗi”.
+<span style="color:var(--purple,#5b4bbd);font-weight:600">彼 — Hán Việt: Bỉ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">女 — Hán Việt: Nữ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">伝 — Hán Việt: Truyền</span>
+</div>
+<div class="grammar-note">
+<strong>Mẫu 2: 〜んだと思う</strong> — “nghĩ rằng…”, diễn tả suy luận của người nói.
+<span class="pattern">あの人も、無理矢理にでも理由を見つけて メールして くれたんだと思う。</span>
+→ “Tôi nghĩ người ấy cũng đã cố tìm lý do để gửi email cho tôi.” <span class="jp">思</span> = <strong>Tư</strong> — nghĩ (思う); <span class="jp">無理</span> = <strong>Vô Lý</strong> — vô lý, gượng; <span class="jp">理由</span> = <strong>Lý Do</strong> — lý do.
+<span style="color:var(--purple,#5b4bbd);font-weight:600">人 — Hán Việt: Nhân</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">無 — Hán Việt: Vô</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">理 — Hán Việt: Lý</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">矢 — Hán Việt: Thỉ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">由 — Hán Việt: Do</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">見 — Hán Việt: Kiến</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">思 — Hán Việt: Tư</span>
+</div>
+<div class="grammar-note">
+<strong>Mẫu 3: 〜ように</strong> — “để có thể…”, chỉ mục đích mong muốn (khác 〜ために ở chỗ là trạng thái mong đạt được).
+<span class="pattern">私がおめでとうと言えるように。</span>
+→ “Để tôi có thể nói được câu chúc mừng.” <span class="jp">様</span> = <strong>Dạng</strong> — hình dạng, trạng thái (ように = theo kiểu đó).
+<span style="color:var(--purple,#5b4bbd);font-weight:600">私 — Hán Việt: Tư</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">言 — Hán Việt: Ngôn</span>
+</div>
+
+</section>
+
+<section class="card" id="s3">
+<h2><span class="num">03</span> 3. Từ vựng — Vocabulary (10 từ)</h2>
+<p class="small">10 từ rút ra từ 37 câu của phim ngắn. Cột cuối ghi cue xuất hiện.</p>
+<table class="data">
+<thead>
+<tr><th style="width:16%">漢字 / Từ</th><th style="width:14%">Kana</th><th style="width:14%">Romaji</th><th style="width:18%">Hán Việt</th><th style="width:38%">Nghĩa VI &amp; trong bài</th></tr>
+</thead>
+<tbody>
+<tr><td class="jp">返事</td><td class="kana">へんじ</td><td class="romaji">henji</td><td class="hv">Phản Sự</td><td>Câu trả lời, hồi âm — 「彼女から返事が来た」(cue 1)</td></tr>
+<tr><td class="jp">秘密</td><td class="kana">ひみつ</td><td class="romaji">himitsu</td><td class="hv">Bí Mật</td><td>Bí mật — 「秘密のメール相手」(cue 5)</td></tr>
+<tr><td class="jp">離婚</td><td class="kana">りこん</td><td class="romaji">rikon</td><td class="hv">Ly Hôn</td><td>Ly hôn — 「母さんと離婚して」(cue 7)</td></tr>
+<tr><td class="jp">連絡</td><td class="kana">れんらく</td><td class="romaji">renraku</td><td class="hv">Liên Lạc</td><td>Liên lạc — 「必ず連絡してほしい」(cue 8)</td></tr>
+<tr><td class="jp">受験</td><td class="kana">じゅけん</td><td class="romaji">juken</td><td class="hv">Thụ Nghiệm</td><td>Kỳ thi vào trường — 「高校の受験」(cue 15)</td></tr>
+<tr><td class="jp">合格</td><td class="kana">ごうかく</td><td class="romaji">gōkaku</td><td class="hv">Hợp Cách</td><td>Đỗ, đậu (kỳ thi) — 「受験合格しました」(cue 15)</td></tr>
+<tr><td class="jp">父親</td><td class="kana">ちちおや</td><td class="romaji">chichioya</td><td class="hv">Phụ Thân</td><td>Cha — 「もう父親とは言えない」(cue 20)</td></tr>
+<tr><td class="jp">間柄</td><td class="kana">あいだがら</td><td class="romaji">aidagara</td><td class="hv">Gian Bính</td><td>Mối quan hệ — 「遠い間柄なのに」(cue 20)</td></tr>
+<tr><td class="jp">報告</td><td class="kana">ほうこく</td><td class="romaji">hōkoku</td><td class="hv">Báo Cáo</td><td>Báo tin, báo cáo — 「報告することがなくなってしまった」(cue 29)</td></tr>
+<tr><td class="jp">家庭</td><td class="kana">かてい</td><td class="romaji">katei</td><td class="hv">Gia Đình</td><td>Gia đình — 「自分の家庭を築く」(cue 34)</td></tr>
+</tbody>
+</table>
+<div class="grammar-note" style="margin-top:12px">
+<strong>Hán Việt (漢越) — đọc theo Hán ngữ, tra từng chữ để nhớ gốc Hán:</strong><br>
+<span class="jp">返事</span> = Phản Sự — <em>câu trả lời</em> · <span class="jp">秘密</span> = Bí Mật — <em>bí mật</em> · <span class="jp">離婚</span> = Ly Hôn — <em>ly hôn</em> · <span class="jp">連絡</span> = Liên Lạc — <em>liên lạc</em> · <span class="jp">受験</span> = Thụ Nghiệm — <em>thi cử</em><br>
+<span class="jp">合格</span> = Hợp Cách — <em>đỗ, đậu</em> · <span class="jp">父親</span> = Phụ Thân — <em>cha</em> · <span class="jp">間柄</span> = Gian Bính — <em>mối quan hệ</em> · <span class="jp">報告</span> = Báo Cáo — <em>báo cáo</em> · <span class="jp">家庭</span> = Gia Đình — <em>gia đình</em><br>
+<span class="jp">昇進</span> = Thăng Tiến — <em>thăng chức</em> · <span class="jp">肩書</span> = Kiên Thư — <em>chức danh (肩書き)</em> · <span class="jp">課長</span> = Khoa Trưởng — <em>trưởng phòng</em> · <span class="jp">企画</span> = Kế Hoạch — <em>dự án</em> · <span class="jp">一言</span> = Nhất Ngôn — <em>một câu</em><br>
+<span class="jp">絶対</span> = Tuyệt Đối — <em>tuyệt đối</em> · <span class="jp">運動会</span> = Vận Động Hội — <em>hội thao</em> · <span class="jp">陸上部</span> = Lục Thượng Bộ — <em>CLB điền kinh</em> · <span class="jp">成長</span> = Thành Trưởng — <em>trưởng thành</em> · <span class="jp">社会</span> = Xã Hội — <em>xã hội</em><br>
+<span class="jp">大学</span> = Đại Học — <em>đại học</em> · <span class="jp">世界</span> = Thế Giới — <em>thế giới</em> · <span class="jp">今日</span> = Kim Nhật — <em>Hôm nay</em> · <span class="jp">伝</span> = Truyền — <em>truyền đạt (伝える)</em> · <span class="jp">思</span> = Tư — <em>nghĩ (思う)</em><br>
+<span class="jp">様</span> = Dạng — <em>trạng thái (ように)</em> · <span class="jp">築</span> = Trúc — <em>xây (築く)</em> · <span class="jp">余計</span> = Dư Kế — <em>thừa thãi</em> · <span class="jp">無理</span> = Vô Lý — <em>vô lý, gượng</em> · <span class="jp">理由</span> = Lý Do — <em>lý do</em>
+</div>
+</section>
+
+
+<section class="card" id="s4">
+<h2><span class="num">04</span> 4. Bài tập — Exercises (5 câu)</h2>
+<p class="small">Làm hết rồi mới bấm <em>Xem đáp án</em>. Các dạng: điền kana (2 câu), chọn nghĩa (2 câu), romaji → JA (1 câu).</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B1</span> <strong>Điền kana:</strong> 彼女から〈 <span class="blank">&nbsp;</span> 〉が来た。（返事 — câu trả lời）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">へんじ</span></li>
+<li><span class="opt">B.</span> <span class="jp">かえじ</span></li>
+<li><span class="opt">C.</span> <span class="jp">ほんじ</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — へんじ (henji)</p>
+<p><span class="jp">返事</span> đọc <span class="kana">へんじ</span> (へ + ん + じ), nghĩa là “câu trả lời”. Chữ B <span class="kana">かえじ</span> lấy từ cách đọc かえ.る của 返 nhưng trong 返事 bắt buộc đọc へん. Mẫu: <span class="jp">返事が来る</span> = nhận được hồi âm (cue 1).</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B2</span> <strong>Điền kana:</strong> 8歳の〈 <span class="blank">&nbsp;</span> 〉にメモを渡した。（私 — tôi）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">わたし</span></li>
+<li><span class="opt">B.</span> <span class="jp">わだし</span></li>
+<li><span class="opt">C.</span> <span class="jp">わたしん</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — わたし (watashi)</p>
+<p><span class="jp">私</span> đọc <span class="kana">わたし</span> (わ + た + し). Chữ B <span class="kana">わだし</span> sai vì た (ta) chứ không phải だ (da); chữ C thêm ん là không có thật. Câu gốc ở cue 7: <span class="jp">8歳の私にメモを渡した。</span></p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B3</span> <strong>Chọn nghĩa đúng:</strong> あの人には、良いことがあったときだけメールを送る。</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Tôi chỉ gửi email cho người ấy khi có chuyện vui.</li>
+<li><span class="opt">B.</span> Tôi gửi email cho người ấy mỗi ngày.</li>
+<li><span class="opt">C.</span> Người ấy chỉ gửi email cho tôi khi có chuyện vui.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="jp">〜ときだけ</span> = “chỉ khi…”. <span class="jp">あの人には</span> = “cho người ấy” (hướng gửi là tới người ấy), chủ ngữ ngầm là “tôi”. B sai vì không có 毎日; C đảo ngược hướng gửi — muốn nói người ấy gửi thì phải là <span class="jp">あの人からは</span>.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B4</span> <strong>Chọn nghĩa đúng:</strong> 彼女にはおめでとうとだけ伝える。</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Tôi nói với cô ấy rất nhiều lời chúc mừng.</li>
+<li><span class="opt">B.</span> Với cô ấy, tôi chỉ truyền đạt mỗi câu “chúc mừng”.</li>
+<li><span class="opt">C.</span> Cô ấy chỉ nói cảm ơn với tôi.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p><span class="jp">〜とだけ</span> = “chỉ với…” (giới hạn nội dung). <span class="jp">伝える</span> = truyền đạt, nói. A trái ngược với だけ; C đảo chủ ngữ (phải là <span class="jp">彼女は</span> mới đúng hướng).</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B5</span> <strong>Chọn JA đúng từ romaji:</strong> <em>"Hitokoto dake okutta."</em></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">一言だけ送った。</span></li>
+<li><span class="opt">B.</span> <span class="jp">二言だけ送った。</span></li>
+<li><span class="opt">C.</span> <span class="jp">一言だけもらった。</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — 一言だけ送った。</p>
+<p><span class="jp">一言</span> đọc <span class="kana">ひとこと</span> = “một câu”; <span class="jp">送った</span> = okutta = “đã gửi”. B sai vì 二言 đọc ふたこと (futakoto); C sai vì もらった = moratta = “đã nhận”, không phải “gửi”. Câu gốc ở cue 9.</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>5/5 bài tập → chuyển sang bài tiếp theo trong danh sách bài · làm sai 1–2 câu → đọc lại câu tương ứng ở mục 02 rồi làm lại · sai ≥3 → ôn lại 10 từ vựng (mục 03).</p>
+</div></div>
+</section>
+
+
+<section class="card" id="s5">
+<h2><span class="num">05</span> 5. Đoán hiểu — Comprehension (2 câu)</h2>
+<p class="small">Trả lời theo nội dung 37 câu ở mục 02. Bấm mở đáp án để đối chiếu.</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H1</span> Người con gái chỉ gửi email cho cha khi nào?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Mỗi ngày</li>
+<li><span class="opt">B.</span> Khi có chuyện vui (hội thao, thi đỗ, thăng chức...)</li>
+<li><span class="opt">C.</span> Khi cần tiền</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B — Khi có chuyện vui</p>
+<p>Cue 3: <span class="jp">あの人には、良いことがあったときだけメールを送る。</span> — “Với người ấy, tôi chỉ gửi email khi có chuyện vui.” Các mốc cụ thể: về nhất hội thao (cue 14), đỗ cao trung (cue 15), thi điền kinh (cue 16), đỗ đại học (cue 18).</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H2</span> Hai câu duy nhất nối liền cha và con gái trong phim là gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> 「おめでとう」 và 「ありがとう」</li>
+<li><span class="opt">B.</span> 「さようなら」 và 「ごめんね」</li>
+<li><span class="opt">C.</span> 「大好き」 và 「会いたい」</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — 「おめでとう」 và 「ありがとう」</p>
+<p>Cue 35–36: <span class="jp">「"おめでとう"、"ありがとう"。それ以外に私たちをつなぐ言葉はないから」</span> — “Không còn từ nào khác nối chúng tôi.” Xuyên suốt phim hai người chỉ trao đổi đúng hai câu này.</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>2/2 hiểu → sang bài tiếp theo · sai 1 câu → nghe lại cue tương ứng rồi trả lời lại · sai cả 2 → đọc lại toàn bộ 37 khối (mục 02) trước khi qua bài mới.</p>
+</div></div>
+</section>
+
+
+<nav class="pager">
+<a class="home" href="https://nguyenluunhatminh02.github.io/japanese-vlog-lessons/"><span class="dir">📚 Về trang tổng quan</span><span class="ttl">Danh sách bài — Japanese Vlog Lessons</span></a>
+</nav>
+
+<footer class="end">Japanese Short Film · Bài 46 / cues 1–37 — 短編映画「おめでとう、ありがとう。」· Notion-ready HTML</footer>
+
+</div>
+<script>
+var _au=null;
+function playSeg(btn,id){
+  if(_au){_au.pause();document.querySelectorAll(".play-btn.playing").forEach(function(b){b.classList.remove("playing");b.textContent="▶";});}
+  if(btn.classList.contains("playing")){_au=null;return;}
+  _au=new Audio("audio/"+id);
+  _au.onended=function(){btn.classList.remove("playing");btn.textContent="▶";};
+  btn.classList.add("playing");btn.textContent="⏸";
+  _au.play();
+}
+</script>
+</body>
+</html>

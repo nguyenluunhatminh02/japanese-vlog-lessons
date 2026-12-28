@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 22 — 日本の産業革命 (明治時代)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --hl: #fff4c8;
+  --hl-line: #e8c65a;
+  --code-bg: #111a26;
+  --code-fg: #e6edf5;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --jp-serif: "Noto Serif JP", "Hiragino Mincho", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --hl: #4a4216;
+    --hl-line: #a58b2e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 22px 80px;
+}
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.hero .badge-level {
+  display: inline-block;
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+h3 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+h4 { font-family: "Space Grotesk", sans-serif; font-size: 15px; margin: 18px 0 6px; }
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+.callout.tip { border-left-color: var(--purple); background: var(--purple-soft); }
+table.data { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.2px; background: var(--paper); }
+table.data th { text-align: left; background: var(--paper-2); border-bottom: 2px solid var(--line); padding: 8px 10px; font-size: 13px; letter-spacing: .01em; }
+table.data td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data td.hv { color: var(--purple, #5b4bbd); font-weight: 600; white-space: nowrap; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.badge.good { background: var(--green-soft); color: var(--green); }
+.badge.warn { background: var(--amber-soft); color: var(--amber); }
+.badge.soft { background: var(--accent-soft); color: var(--accent); }
+.badge.muted { background: var(--paper-2); color: var(--muted); }
+.badge.level { background: var(--purple-soft); color: var(--purple); }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+/* ===== Japanese-specific ===== */
+.jp { font-family: var(--jp); }
+.jp-serif { font-family: var(--jp-serif); }
+ruby { ruby-align: center; }
+rt {
+  font-family: var(--jp);
+  font-size: .55em;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+.kana { font-family: var(--jp); }
+/* Romaji: italic + muted + letter-spacing */
+.romaji {
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: .9em;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+.jp-sent {
+  font-family: var(--jp);
+  font-size: 1.12em;
+  line-height: 2.0;
+  margin: 4px 0;
+}
+/* New vocab highlight */
+.vocab-hl {
+  background: var(--hl);
+  border-bottom: 2px solid var(--hl-line);
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+/* ===== Lesson sentence block ===== */
+.line-block {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+.line-block .line-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.line-block .ja {
+  font-family: var(--jp);
+  font-size: 1.18em;
+  line-height: 2.05;
+  margin: 6px 0 2px;
+}
+.line-block .ro { margin: 2px 0; }
+.line-block .vi {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.seg-title {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin: 20px 0 6px;
+  color: var(--accent);
+}
+
+/* Grammar cards */
+.grammar-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  padding: 18px 20px;
+  margin: 14px 0;
+}
+.grammar-card .pattern {
+  font-family: var(--jp);
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+}
+.grammar-card .example {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0;
+}
+.grammar-card .example .ja {
+  font-family: var(--jp);
+  font-size: 1.08em;
+  line-height: 1.9;
+}
+.grammar-card .example .vi { font-size: 13.5px; color: var(--muted); }
+
+/* Question blocks */
+.question {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+.question .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.question .q-text { font-weight: 600; margin-bottom: 8px; }
+.question .q-text .jp-sent { font-weight: 500; }
+.choices { list-style: none; margin: 8px 0 0; padding: 0; }
+.choices li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.choices li .opt {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.choices li .jp { font-size: 1.02em; }
+.blank {
+  display: inline-block;
+  min-width: 90px;
+  border-bottom: 2px dashed var(--accent);
+  text-align: center;
+  font-family: var(--jp);
+  padding: 0 6px;
+}
+/* Answer reveal (details) */
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+details.answer .body ul { margin: 6px 0; }
+details.answer .body ul li { margin: 3px 0; }
+
+/* Prev / next navigation */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.pager a {
+  flex: 1 1 220px;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pager a .dir { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a .ttl { font-weight: 600; color: var(--accent); display: block; margin-top: 2px; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; flex: 1 1 100%; }
+
+/* ===== Audio play button ===== */
+.play-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:8px; border:none; border-radius:50%; background:var(--accent,#c94b3f); color:#fff; font-size:13px; cursor:pointer; vertical-align:middle; transition:transform .1s; }
+.play-btn:hover{transform:scale(1.15)}
+.play-btn.playing{background:#1f6a43}
+
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 26px; }
+  .card { padding: 20px 16px; }
+  .choices li { flex-wrap: wrap; }
+}
+
+
+/* Grammar notes */
+.grammar-note {
+  margin: 8px 0 0 0;
+  padding: 10px 14px;
+  background: #fff8e1;
+  border-left: 3px solid #ffa726;
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.grammar-note strong {
+  color: #e65100;
+  font-weight: 600;
+}
+.grammar-note .pattern {
+  font-family: var(--jp);
+  font-size: 14px;
+  color: #bf360c;
+  margin: 2px 0;
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  .grammar-note {
+    background: #2a2520;
+    border-left-color: #ff9800;
+  }
+  .grammar-note strong { color: #ffb74d; }
+  .grammar-note .pattern { color: #ffcc80; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="hero">
+<div class="eyebrow">Japanese YouTube · Bài 22 · Cues 1–145 · 【明治時代】227 日本の産業革命と社会運動【日本史】</div>
+<span class="badge-level">🎓 N1 — 145 khối · 145 câu</span>
+<h1>Bài 22 — 日本の産業革命 (明治時代)</h1>
+<p class="lead">Bài giảng lịch sử Nhật thời Minh Trị: từ định nghĩa <span class="jp">産業革命</span>, hai ngành <span class="jp">紡績</span> (bị đả kích) và <span class="jp">製糸</span> (hưng thịnh nhờ mở cửa), <span class="jp">大阪紡績会社</span> &amp; <span class="jp">八幡製鉄所</span>, đường sắt <span class="jp">新橋–横浜</span>, rồi mặt tối xã hội: lao động trẻ em, vụ <span class="jp">足尾銅山鉱毒事件</span>, <span class="jp">田中正造</span> <span class="jp">直訴</span>, <span class="jp">日鉄機関方ストライキ</span>, <span class="jp">高野房太郎</span> &amp; công đoàn <span class="jp">矯正会</span>, chốt bằng <span class="jp">普通選挙運動</span> và <span class="jp">社会主義運動</span> — ôn N1 với mẫu <span class="jp">〜ていく / 〜ようになる / 〜によって</span>.</p>
+<div class="chips">
+<span class="chip">Cue range: <strong>1–145</strong> (145 câu)</span>
+<span class="chip">⏱ Thời lượng: <strong>13:58</strong> (0:00 → 13:58)</span>
+<span class="chip">🔊 Audio s1001–s1145 — mỗi khối 1 nút ▶</span>
+<span class="chip">📖 Thứ tự đọc: JA (có furigana) → romaji → nghĩa VI</span>
+</div>
+</header>
+<section class="card" id="s1">
+<h2><span class="num">01</span> 1. Mục tiêu bài học</h2>
+<ul class="checklist">
+<li>Nghe–đọc được <strong>145 câu (145 khối)</strong> bài giảng lịch sử Nhật Minh Trị về cách mạng công nghiệp &amp; các phong trào xã hội — nghe audio thật rồi tự đọc lại theo romaji.</li>
+<li>Ghi nhớ <strong>12 từ vựng</strong> lịch sử — kinh tế: <span class="jp">産業革命・紡績・製糸・貿易・兵器・鉄道・労働者・公害・鉱毒・直訴・労働組合・普通選挙</span>.</li>
+<li>Nắm <strong>3 mẫu câu</strong> xuất hiện thật trong bài: <span class="jp">〜ていく</span> (tiếp diễn theo thời gian), <span class="jp">〜ようになる</span> (trở nên…), <span class="jp">〜によって</span> (bởi/do…).</li>
+</ul>
+</section>
+<section class="card" id="s2">
+<h2><span class="num">02</span> 2. Bài học — 145 câu</h2>
+<div class="line-block">
+<span class="line-tag">Câu 1 · cue 1</span>
+<p class="ja jp">はいどうもみなさんこんにちは<ruby>今回<rt>こんかい</rt></ruby>は<ruby>日本<rt>にっぽん</rt></ruby>の<ruby>産業<rt>さんぎょう</rt></ruby><ruby>革命<rt>かくめい</rt></ruby>について<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1001.mp3')">▶</button></p>
+<p class="ro romaji">Hai dō mo mina san konnichiwa konkai wa nippon no sangyō kakumei ni tsui te</p>
+<p class="vi">Vâng, xin chào mọi người. Lần này mình sẽ nói về cách mạng công nghiệp của Nhật.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 2 · cue 2</span>
+<p class="ja jp">お<ruby>話<rt>はな</rt></ruby>していきます<ruby>当時<rt>とうじ</rt></ruby><ruby>開国<rt>かいこく</rt></ruby>した<ruby>影響<rt>えいきょう</rt></ruby>で<ruby>日本<rt>にっぽん</rt></ruby>でも<ruby>産業<rt>さんぎょう</rt></ruby><ruby>革命<rt>かくめい</rt></ruby>が<ruby>急速<rt>きゅうそく</rt></ruby>に<ruby>進行<rt>しんこう</rt></ruby>し<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1002.mp3')">▶</button></p>
+<p class="ro romaji">O hanashi te iki masu tōji kaikoku shi ta eikyō de nippon de mo sangyō kakumei ga kyūsoku ni shinkō shi</p>
+<p class="vi">…tiếp đó, do ảnh hưởng của việc mở cửa quốc gia khi đó, cách mạng công nghiệp tại Nhật cũng tiến triển nhanh chóng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 3 · cue 3</span>
+<p class="ja jp"><ruby>資本<rt>しほん</rt></ruby><ruby>主義<rt>しゅぎ</rt></ruby><ruby>経済<rt>けいざい</rt></ruby>が<ruby>浸透<rt>しんとう</rt></ruby>していきますこうして<ruby>日本<rt>にっぽん</rt></ruby>でも<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1003.mp3')">▶</button></p>
+<p class="ro romaji">Shihon shugi keizai ga shintō shi te iki masu kō shi te nippon de mo</p>
+<p class="vi">Chủ nghĩa tư bản dần thấm vào. Và như vậy, ở Nhật…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 4 · cue 4</span>
+<p class="ja jp"><ruby>労働<rt>ろうどう</rt></ruby><ruby>問題<rt>もんだい</rt></ruby>や<ruby>公害<rt>こうがい</rt></ruby><ruby>問題<rt>もんだい</rt></ruby>といった<ruby>社会<rt>しゃかい</rt></ruby><ruby>問題<rt>もんだい</rt></ruby>が<ruby>起<rt>お</rt></ruby>きていくのです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1004.mp3')">▶</button></p>
+<p class="ro romaji">Rōdō mondai ya kōgai mondai to itta shakai mondai ga oki te iku no desu</p>
+<p class="vi">các vấn đề xã hội như vấn đề lao động và vấn đề ô nhiễm công nghiệp cũng nảy sinh.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 5 · cue 5</span>
+<p class="ja jp">ということで<ruby>今回<rt>こんかい</rt></ruby>の<ruby>動画<rt>どうが</rt></ruby>では<ruby>日本<rt>にっぽん</rt></ruby>の<ruby>産業<rt>さんぎょう</rt></ruby><ruby>革命<rt>かくめい</rt></ruby>の<ruby>様子<rt>ようす</rt></ruby>を<ruby>見<rt>み</rt></ruby>ていきましょう<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1005.mp3')">▶</button></p>
+<p class="ro romaji">To iu koto de konkai no dōga de wa nippon no sangyō kakumei no yōsu o mi te iki mashō</p>
+<p class="vi">Vậy nên, trong video lần này hãy cùng xem tình hình cách mạng công nghiệp của Nhật nhé.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 6 · cue 6</span>
+<p class="ja jp">そもそも<ruby>産業<rt>さんぎょう</rt></ruby><ruby>革命<rt>かくめい</rt></ruby>とは<ruby>何<rt>なん</rt></ruby>なのかというところから<ruby>話<rt>はなし</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めましょう<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1006.mp3')">▶</button></p>
+<p class="ro romaji">Somosomo sangyō kakumei to wa nan na no ka to iu tokoro kara hanashi o hajime mashō</p>
+<p class="vi">Trước hết, hãy bắt đầu từ việc cách mạng công nghiệp là gì đã.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 7 · cue 7</span>
+<p class="ja jp"><ruby>産業<rt>さんぎょう</rt></ruby><ruby>革命<rt>かくめい</rt></ruby>というのは<ruby>手<rt>て</rt></ruby><ruby>作業<rt>さぎょう</rt></ruby>で<ruby>物<rt>もの</rt></ruby>を<ruby>作<rt>つく</rt></ruby>っていた<ruby>状態<rt>じょうたい</rt></ruby>から<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1007.mp3')">▶</button></p>
+<p class="ro romaji">Sangyō kakumei to iu no wa te sagyō de mono o tsukutte i ta jōtai kara</p>
+<p class="vi">Cách mạng công nghiệp là sự thay đổi trong ngành công nghiệp khi chuyển từ trạng thái làm đồ bằng tay…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 8 · cue 8</span>
+<p class="ja jp"><ruby>機械<rt>きかい</rt></ruby>で<ruby>物<rt>もの</rt></ruby>を<ruby>作<rt>つく</rt></ruby>る<ruby>状態<rt>じょうたい</rt></ruby>に<ruby>移<rt>うつ</rt></ruby>る<ruby>時<rt>とき</rt></ruby>の<ruby>産業<rt>さんぎょう</rt></ruby><ruby>上<rt>じょう</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>のことです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1008.mp3')">▶</button></p>
+<p class="ro romaji">Kikai de mono o tsukuru jōtai ni utsuru toki no sangyō jō no henka no koto desu</p>
+<p class="vi">…sang trạng thái làm đồ bằng máy móc.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 9 · cue 9</span>
+<p class="ja jp"><ruby>例<rt>たと</rt></ruby>えば<ruby>手<rt>て</rt></ruby>で<ruby>糸<rt>いと</rt></ruby>を<ruby>作<rt>つく</rt></ruby>っていた<ruby>時<rt>とき</rt></ruby>と<ruby>工場<rt>こうじょう</rt></ruby>で<ruby>機械<rt>きかい</rt></ruby>を<ruby>使<rt>つか</rt></ruby>い<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1009.mp3')">▶</button></p>
+<p class="ro romaji">Tatoeba te de ito o tsukutte i ta toki to kōjō de kikai o tsukai</p>
+<p class="vi">Ví dụ, hãy hình dung lúc trước kéo sợi bằng tay, và khi ở nhà máy dùng máy móc…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 10 · cue 10</span>
+<p class="ja jp"><ruby>糸<rt>いと</rt></ruby>を<ruby>作<rt>つく</rt></ruby>るようになった<ruby>時<rt>とき</rt></ruby>を<ruby>思<rt>おも</rt></ruby>い<ruby>浮<rt>う</rt></ruby>かべてみてください<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1010.mp3')">▶</button></p>
+<p class="ro romaji">Ito o tsukuru yō ni natta toki o omoiukabe te mi te kudasai</p>
+<p class="vi">…để kéo sợi — thử nghĩ như vậy xem.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 11 · cue 11</span>
+<p class="ja jp"><ruby>機械<rt>きかい</rt></ruby>の<ruby>方<rt>ほう</rt></ruby>が<ruby>大量<rt>たいりょう</rt></ruby><ruby>生産<rt>せいさん</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>えると<ruby>思<rt>おも</rt></ruby>いますこのような<ruby>変化<rt>へんか</rt></ruby>が<ruby>日本<rt>にっぽん</rt></ruby>で<ruby>起<rt>お</rt></ruby>きた<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1011.mp3')">▶</button></p>
+<p class="ro romaji">Kikai no hō ga tairyō seisan o okonaeru to omoi masu kono yō na henka ga nippon de oki ta</p>
+<p class="vi">Máy móc có thể sản xuất hàng loạt hơn đấy. Sự thay đổi như vậy diễn ra ở Nhật…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 12 · cue 12</span>
+<p class="ja jp">のが<ruby>明治<rt>めいじ</rt></ruby><ruby>時代<rt>じだい</rt></ruby>のことでした<ruby>中<rt>なか</rt></ruby>でも<ruby>最<rt>もっと</rt></ruby>も<ruby>早<rt>はや</rt></ruby>く<ruby>発展<rt>はってん</rt></ruby>を<ruby>初<rt>はじ</rt></ruby>めたのは<ruby>紡績<rt>ぼうせき</rt></ruby><ruby>業<rt>ぎょう</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1012.mp3')">▶</button></p>
+<p class="ro romaji">No ga meiji jidai no koto deshi ta naka de mo mottomo hayaku hatten o hajime ta no wa bōseki gyō desu</p>
+<p class="vi">…chính là vào thời Minh Trị. Trong đó, ngành phát triển sớm nhất là ngành kéo sợi bông.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 13 · cue 13</span>
+<p class="ja jp"><ruby>紡績<rt>ぼうせき</rt></ruby><ruby>業<rt>ぎょう</rt></ruby>というのは<ruby>綿<rt>めん</rt></ruby>を<ruby>栽培<rt>さいばい</rt></ruby>して<ruby>綿花<rt>めんか</rt></ruby>を<ruby>取<rt>と</rt></ruby>りその<ruby>綿花<rt>めんか</rt></ruby>を<ruby>糸<rt>いと</rt></ruby>にする<ruby>作業<rt>さぎょう</rt></ruby>のことです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1013.mp3')">▶</button></p>
+<p class="ro romaji">Bōseki gyō to iu no wa men o saibai shi te menka o tori sono menka o ito ni suru sagyō no koto desu</p>
+<p class="vi">Ngành kéo sợi bông là công việc trồng bông, thu hoạch bông, rồi biến sợi bông đó thành chỉ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 14 · cue 14</span>
+<p class="ja jp"><ruby>日本<rt>にっぽん</rt></ruby>が<ruby>開国<rt>かいこく</rt></ruby>すると<ruby>外国<rt>がいこく</rt></ruby>から<ruby>大量<rt>たいりょう</rt></ruby>に<ruby>綿<rt>めん</rt></ruby><ruby>製品<rt>せいひん</rt></ruby>が<ruby>流<rt>なが</rt></ruby>れ<ruby>込<rt>こ</rt></ruby>んできて<ruby>日本<rt>にっぽん</rt></ruby>に<ruby>昔<rt>むかし</rt></ruby>からあった<ruby>在来<rt>ざいらい</rt></ruby><ruby>綿業<rt>めんぎょう</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1014.mp3')">▶</button></p>
+<p class="ro romaji">Nippon ga kaikoku suru to gaikoku kara tairyō ni men seihin ga nagarekon de ki te nippon ni mukashi kara atta zairai mengyō wa</p>
+<p class="vi">Khi Nhật mở cửa, sản phẩm vải bông từ nước ngoài tràn vào ồ ạt, ngành bông nội địa vốn có từ xưa ở Nhật…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 15 · cue 15</span>
+<p class="ja jp"><ruby>大<rt>だい</rt></ruby><ruby>打撃<rt>だげき</rt></ruby>を<ruby>受<rt>う</rt></ruby>けました<ruby>外国<rt>がいこく</rt></ruby>は<ruby>機械<rt>きかい</rt></ruby>で<ruby>糸<rt>いと</rt></ruby>を<ruby>大量<rt>たいりょう</rt></ruby><ruby>生産<rt>せいさん</rt></ruby>していたので<ruby>日本<rt>にっぽん</rt></ruby>の<ruby>手作<rt>てづく</rt></ruby>りによる<ruby>紡績<rt>ぼうせき</rt></ruby><ruby>業<rt>ぎょう</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1015.mp3')">▶</button></p>
+<p class="ro romaji">Dai dageki o uke mashi ta gaikoku wa kikai de ito o tairyō seisan shi te i ta no de nippon no tezukuri ni yoru bōseki gyō wa</p>
+<p class="vi">…chịu đả kích nặng nề. Nước ngoài sản xuất chỉ bằng máy số lượng lớn, nên ngành kéo sợi bông làm tay của Nhật…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 16 · cue 16</span>
+<p class="ja jp"><ruby>太刀打<rt>たちう</rt></ruby>ちできなかったのですそんな<ruby>紡績<rt>ぼうせき</rt></ruby><ruby>業<rt>ぎょう</rt></ruby>に<ruby>似<rt>に</rt></ruby>ているけど<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1016.mp3')">▶</button></p>
+<p class="ro romaji">Tachiuchi deki nakatta no desu sonna bōseki gyō ni ni te iru kedo</p>
+<p class="vi">…không thể đối chọi được. Có một ngành gần giống nhưng phát triển theo hướng khác…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 17 · cue 17</span>
+<p class="ja jp"><ruby>違<rt>ちが</rt></ruby>った<ruby>形<rt>かたち</rt></ruby>で<ruby>発展<rt>はってん</rt></ruby>した<ruby>産業<rt>さんぎょう</rt></ruby>があります<ruby>製糸<rt>せいし</rt></ruby><ruby>業<rt>ぎょう</rt></ruby>です<ruby>製糸<rt>せいし</rt></ruby><ruby>業<rt>ぎょう</rt></ruby>というのは<ruby>桑<rt>くわ</rt></ruby>の<ruby>木<rt>き</rt></ruby>を<ruby>植<rt>う</rt></ruby>えて<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1017.mp3')">▶</button></p>
+<p class="ro romaji">Chigatta katachi de hatten shi ta sangyō ga ari masu seishi gyō desu seishi gyō to iu no wa kuwa no ki o ue te</p>
+<p class="vi">…là ngành kéo tơ. Ngành kéo tơ là trồng cây dâu…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 18 · cue 18</span>
+<p class="ja jp">それを<ruby>蚕<rt>かいこ</rt></ruby>に<ruby>食<rt>く</rt></ruby>わせその<ruby>蚕<rt>かいこ</rt></ruby>が<ruby>作<rt>つく</rt></ruby>った<ruby>繭<rt>まゆ</rt></ruby>から<ruby>糸<rt>いと</rt></ruby>を<ruby>繰<rt>く</rt></ruby>り<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1018.mp3')">▶</button></p>
+<p class="ro romaji">Sore o kaiko ni kuwa se sono kaiko ga tsukutta mayu kara ito o kuri</p>
+<p class="vi">…cho tằm ăn, rồi lấy tơ từ kén mà tằm tạo ra…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 19 · cue 19</span>
+<p class="ja jp"><ruby>生糸<rt>きいと</rt></ruby>をつくる<ruby>産業<rt>さんぎょう</rt></ruby>のことですこの<ruby>製糸<rt>せいし</rt></ruby><ruby>業<rt>ぎょう</rt></ruby>は<ruby>先<rt>さき</rt></ruby>ほどの<ruby>紡績<rt>ぼうせき</rt></ruby><ruby>業<rt>ぎょう</rt></ruby>とは<ruby>反対<rt>はんたい</rt></ruby>で<ruby>開国<rt>かいこく</rt></ruby>により<ruby>大<rt>だい</rt></ruby><ruby>繁盛<rt>はんじょう</rt></ruby>しました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1019.mp3')">▶</button></p>
+<p class="ro romaji">Kiito o tsukuru sangyō no koto desu kono seishi gyō wa sakihodo no bōseki gyō to wa hantai de kaikoku ni yori dai hanjō shi mashi ta</p>
+<p class="vi">…để làm ra tơ sống. Ngành kéo tơ này thì ngược hẳn với ngành kéo sợi bông — nhờ mở cửa mà hưng thịnh rực rỡ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 20 · cue 20</span>
+<p class="ja jp"><ruby>欧米<rt>おうべい</rt></ruby>の<ruby>国々<rt>くにぐに</rt></ruby>はこの<ruby>生糸<rt>きいと</rt></ruby>を<ruby>欲<rt>ほ</rt></ruby>しがっていたため<ruby>需要<rt>じゅよう</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えて<ruby>日本<rt>にっぽん</rt></ruby>の<ruby>輸出<rt>ゆしゅつ</rt></ruby>の<ruby>稼<rt>かせ</rt></ruby>ぎ<ruby>頭<rt>がしら</rt></ruby>となったからです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1020.mp3')">▶</button></p>
+<p class="ro romaji">Ōbei no kuniguni wa kono kiito o hoshi gatte i ta tame juyō ga fue te nippon no yushutsu no kasegigashira to natta kara desu</p>
+<p class="vi">Các nước Âu Mỹ rất muốn sợi tơ sống này nên nhu cầu tăng, trở thành mặt hàng xuất khẩu kiếm nhiều tiền nhất của Nhật.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 21 · cue 21</span>
+<p class="ja jp">このように<ruby>製糸<rt>せいし</rt></ruby><ruby>業<rt>ぎょう</rt></ruby>はいい<ruby>状態<rt>じょうたい</rt></ruby>ですが<ruby>紡績<rt>ぼうせき</rt></ruby><ruby>業<rt>ぎょう</rt></ruby>は<ruby>大<rt>だい</rt></ruby><ruby>打撃<rt>だげき</rt></ruby>を<ruby>受<rt>う</rt></ruby>けて<ruby>悪<rt>わる</rt></ruby>い<ruby>状態<rt>じょうたい</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1021.mp3')">▶</button></p>
+<p class="ro romaji">Kono yō ni seishi gyō wa ii jōtai desu ga bōseki gyō wa dai dageki o uke te warui jōtai desu</p>
+<p class="vi">Như vậy, ngành kéo tơ đang ở trạng thái tốt, còn ngành kéo sợi bông chịu đả kích nặng nề và ở trạng thái xấu.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 22 · cue 22</span>
+<p class="ja jp">この<ruby>状態<rt>じょうたい</rt></ruby>をなんとかしなければそう<ruby>考<rt>かんが</rt></ruby>えた<ruby>渋沢<rt>しぶさわ</rt></ruby><ruby>栄一<rt>えいいち</rt></ruby>によって<ruby>開業<rt>かいぎょう</rt></ruby>されたのが<ruby>大阪<rt>おおさか</rt></ruby><ruby>紡績<rt>ぼうせき</rt></ruby><ruby>会社<rt>かいしゃ</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1022.mp3')">▶</button></p>
+<p class="ro romaji">Kono jōtai o nan to ka shi nakere ba sō kangae ta shibusawa eiichi ni yotte kaigyō sa re ta no ga ōsaka bōseki kaisha desu</p>
+<p class="vi">Thấy vậy, người nghĩ “phải làm gì đó với tình trạng này” — công ty kéo sợi bông Osaka được mở ra bởi ông Shibusawa Eiichi.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 23 · cue 23</span>
+<p class="ja jp"><ruby>海外<rt>かいがい</rt></ruby>が<ruby>機械<rt>きかい</rt></ruby>を<ruby>使<rt>つか</rt></ruby>うなら<ruby>日本<rt>にっぽん</rt></ruby>も<ruby>機械<rt>きかい</rt></ruby>を<ruby>使<rt>つか</rt></ruby>えばいい<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1023.mp3')">▶</button></p>
+<p class="ro romaji">Kaigai ga kikai o tsukau nara nippon mo kikai o tsukae ba ii</p>
+<p class="vi">Nước ngoài dùng máy thì Nhật cũng cứ dùng máy là được.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 24 · cue 24</span>
+<p class="ja jp">そのような<ruby>考<rt>かんが</rt></ruby>えから<ruby>大阪<rt>おおさか</rt></ruby>に<ruby>機械<rt>きかい</rt></ruby>で<ruby>大量<rt>たいりょう</rt></ruby>の<ruby>綿糸<rt>めんし</rt></ruby>を<ruby>作<rt>つく</rt></ruby>る<ruby>会社<rt>かいしゃ</rt></ruby>が<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1024.mp3')">▶</button></p>
+<p class="ro romaji">Sono yō na kangae kara ōsaka ni kikai de tairyō no menshi o tsukuru kaisha ga</p>
+<p class="vi">Từ suy nghĩ đó, một công ty làm sợi bông số lượng lớn bằng máy ở Osaka…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 25 · cue 25</span>
+<p class="ja jp"><ruby>設立<rt>せつりつ</rt></ruby>されたのですこの<ruby>大阪<rt>おおさか</rt></ruby><ruby>紡績<rt>ぼうせき</rt></ruby><ruby>会社<rt>かいしゃ</rt></ruby>は<ruby>大<rt>だい</rt></ruby>ヒット<ruby>日本<rt>にっぽん</rt></ruby>でも<ruby>近代<rt>きんだい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>機械<rt>きかい</rt></ruby>による<ruby>工場<rt>こうじょう</rt></ruby>が<ruby>作<rt>つく</rt></ruby>れる<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1025.mp3')">▶</button></p>
+<p class="ro romaji">Setsuritsu sa re ta no desu kono ōsaka bōseki kaisha wa dai hitto nippon de mo kindaiteki na kikai ni yoru kōjō ga tsukureru</p>
+<p class="vi">…đã được thành lập. Công ty kéo sợi bông Osaka này thành công lớn, cho thấy Nhật cũng làm được nhà máy hiện đại bằng máy…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 26 · cue 26</span>
+<p class="ja jp">ということを<ruby>示<rt>しめ</rt></ruby>したまさに<ruby>記念<rt>きねん</rt></ruby><ruby>碑<rt>ひ</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>会社<rt>かいしゃ</rt></ruby>となりました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1026.mp3')">▶</button></p>
+<p class="ro romaji">To iu koto o shimeshi ta masani kinenhiteki na kaisha to nari mashi ta</p>
+<p class="vi">…— đúng là một công ty mang tính kỷ niệm.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 27 · cue 27</span>
+<p class="ja jp">では<ruby>日本<rt>にっぽん</rt></ruby>の<ruby>最大<rt>さいだい</rt></ruby>の<ruby>輸出<rt>ゆしゅつ</rt></ruby><ruby>品<rt>ひん</rt></ruby>として<ruby>活躍<rt>かつやく</rt></ruby>していた<ruby>製糸<rt>せいし</rt></ruby><ruby>業<rt>ぎょう</rt></ruby>の<ruby>方<rt>ほう</rt></ruby>はどうなっていたかというと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1027.mp3')">▶</button></p>
+<p class="ro romaji">De wa nippon no saidai no yushutsu hin to shi te katsuyaku shi te i ta seishi gyō no hō wa dō natte i ta ka to iu to</p>
+<p class="vi">Còn ngành kéo tơ — từng là mặt hàng xuất khẩu lớn nhất của Nhật — thì sao?</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 28 · cue 28</span>
+<p class="ja jp">こちらも<ruby>機械<rt>きかい</rt></ruby><ruby>化<rt>か</rt></ruby>が<ruby>進<rt>すす</rt></ruby>んでいました<ruby>富岡<rt>とみおか</rt></ruby><ruby>製糸<rt>せいし</rt></ruby><ruby>場<rt>じょう</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1028.mp3')">▶</button></p>
+<p class="ro romaji">Kochira mo kikai ka ga susun de i mashi ta tomioka seishijō desu</p>
+<p class="vi">Ngành này cũng đang cơ giới hóa. Đó là nhà máy kéo tơ mẫu Tomioka Seishijō.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 29 · cue 29</span>
+<p class="ja jp"><ruby>群馬<rt>ぐんま</rt></ruby><ruby>県<rt>けん</rt></ruby>の<ruby>富岡<rt>とみおか</rt></ruby>に<ruby>模範<rt>もはん</rt></ruby><ruby>工場<rt>こうじょう</rt></ruby>を<ruby>作<rt>つく</rt></ruby>りこのように<ruby>作<rt>つく</rt></ruby>ればいいんだよ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1029.mp3')">▶</button></p>
+<p class="ro romaji">Gunma ken no tomioka ni mohan kōjō o tsukuri kono yō ni tsukure ba ii n da yo</p>
+<p class="vi">Ở Tomioka, tỉnh Gunma, người ta làm nhà máy mẫu để nói với dân chúng rằng “phải làm thế này này”.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 30 · cue 30</span>
+<p class="ja jp">と<ruby>国民<rt>こくみん</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して<ruby>教育<rt>きょういく</rt></ruby>をしたのです<ruby>半分<rt>はんぶん</rt></ruby><ruby>人間<rt>にんげん</rt></ruby>の<ruby>手<rt>て</rt></ruby>で<ruby>半分<rt>はんぶん</rt></ruby><ruby>機械<rt>きかい</rt></ruby>が<ruby>作<rt>つく</rt></ruby>るといったように<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1030.mp3')">▶</button></p>
+<p class="ro romaji">To kokumin ni taishi te kyōiku o shi ta no desu hanbun ningen no te de hanbun kikai ga tsukuru to itta yō ni</p>
+<p class="vi">Nửa do tay người làm, nửa do máy tạo ra…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 31 · cue 31</span>
+<p class="ja jp"><ruby>部分<rt>ぶぶん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>機械<rt>きかい</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>入<rt>い</rt></ruby>れるという<ruby>工夫<rt>くふう</rt></ruby>をしました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1031.mp3')">▶</button></p>
+<p class="ro romaji">Bubunteki ni kikai o toriireru to iu kufū o shi mashi ta</p>
+<p class="vi">…người ta đã đưa máy vào một cách từng phần — một sáng kiến như vậy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 32 · cue 32</span>
+<p class="ja jp">これを<ruby>器<rt>うつわ</rt></ruby>という<ruby>漢字<rt>かんじ</rt></ruby>を<ruby>用<rt>もち</rt></ruby>いて<ruby>器械<rt>きかい</rt></ruby><ruby>製糸<rt>せいし</rt></ruby>といいます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1032.mp3')">▶</button></p>
+<p class="ro romaji">Kore o utsuwa to iu kanji o mochii te kikai seishi to ii masu</p>
+<p class="vi">Dùng chữ 'khí' (bộ dụng cụ), nên được gọi là 'kikai seishi' (ngành kéo tơ bằng dụng cụ).</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 33 · cue 33</span>
+<p class="ja jp">このように<ruby>当時<rt>とうじ</rt></ruby>の<ruby>日本<rt>にっぽん</rt></ruby>は<ruby>工業<rt>こうぎょう</rt></ruby><ruby>先進<rt>せんしん</rt></ruby><ruby>国<rt>こく</rt></ruby>の<ruby>欧米<rt>おうべい</rt></ruby>から<ruby>機械<rt>きかい</rt></ruby>を<ruby>買<rt>か</rt></ruby>い<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1033.mp3')">▶</button></p>
+<p class="ro romaji">Kono yō ni tōji no nippon wa kōgyō senshin koku no ōbei kara kikai o kai</p>
+<p class="vi">Lúc đó Nhật mua máy từ Âu Mỹ — các nước tiên tiến về công nghiệp…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 34 · cue 34</span>
+<p class="ja jp"><ruby>工業<rt>こうぎょう</rt></ruby><ruby>後進<rt>こうしん</rt></ruby><ruby>国<rt>こく</rt></ruby>のインドから<ruby>綿花<rt>めんか</rt></ruby>を<ruby>買<rt>か</rt></ruby>うそうやって<ruby>作<rt>つく</rt></ruby>った<ruby>綿糸<rt>めんし</rt></ruby>を<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1034.mp3')">▶</button></p>
+<p class="ro romaji">Kōgyō kōshin koku no indo kara menka o kau sō yatte tsukutta menshi o</p>
+<p class="vi">…mua bông từ Ấn Độ — nước hậu công nghiệp — rồi sợi bông làm ra đó…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 35 · cue 35</span>
+<p class="ja jp"><ruby>中国<rt>ちゅうごく</rt></ruby>や<ruby>朝鮮<rt>ちょうせん</rt></ruby>に<ruby>売<rt>う</rt></ruby>るといった<ruby>流<rt>なが</rt></ruby>れでお<ruby>金<rt>かね</rt></ruby>を<ruby>儲<rt>もう</rt></ruby>け<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1035.mp3')">▶</button></p>
+<p class="ro romaji">Chūgoku ya chōsen ni uru to itta nagare de o kane o mōke</p>
+<p class="vi">…bán cho Trung Quốc và Triều Tiên — theo dòng chảy như vậy mà kiếm tiền.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 36 · cue 36</span>
+<p class="ja jp">そのお<ruby>金<rt>かね</rt></ruby>で<ruby>日本<rt>にっぽん</rt></ruby>は<ruby>更<rt>さら</rt></ruby>に<ruby>機械<rt>きかい</rt></ruby>を<ruby>買<rt>か</rt></ruby>いその<ruby>機械<rt>きかい</rt></ruby>を<ruby>使<rt>つか</rt></ruby>ってまたお<ruby>金<rt>かね</rt></ruby>を<ruby>儲<rt>もう</rt></ruby>ける<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1036.mp3')">▶</button></p>
+<p class="ro romaji">Sono o kane de nippon wa sarani kikai o kai sono kikai o tsukatte mata o kane o mōkeru</p>
+<p class="vi">Bằng số tiền đó, Nhật mua thêm máy, dùng máy đó lại kiếm thêm tiền…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 37 · cue 37</span>
+<p class="ja jp">という<ruby>貿易<rt>ぼうえき</rt></ruby>の<ruby>構造<rt>こうぞう</rt></ruby>をしていました<ruby>以上<rt>いじょう</rt></ruby>のように<ruby>軽<rt>けい</rt></ruby><ruby>工業<rt>こうぎょう</rt></ruby>は<ruby>工業<rt>こうぎょう</rt></ruby><ruby>化<rt>か</rt></ruby>を<ruby>進<rt>すす</rt></ruby>めることができました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1037.mp3')">▶</button></p>
+<p class="ro romaji">To iu bōeki no kōzō o shi te i mashi ta ijō no yō ni kei kōgyō wa kōgyō ka o susumeru koto ga deki mashi ta</p>
+<p class="vi">…— một cấu trúc thương mại như vậy. Nhờ thế ngành công nghiệp nhẹ đã công nghiệp hóa được.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 38 · cue 38</span>
+<p class="ja jp">が<ruby>重<rt>じゅう</rt></ruby><ruby>工業<rt>こうぎょう</rt></ruby>の<ruby>発達<rt>はったつ</rt></ruby>はかなり<ruby>遅<rt>おく</rt></ruby>れていましたその<ruby>中<rt>なか</rt></ruby>でも<ruby>早<rt>はや</rt></ruby>くから<ruby>重視<rt>じゅうし</rt></ruby>されたのは<ruby>兵器<rt>へいき</rt></ruby><ruby>産業<rt>さんぎょう</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1038.mp3')">▶</button></p>
+<p class="ro romaji">Ga jū kōgyō no hattatsu wa kanari okure te i mashi ta sono naka de mo hayaku kara jūshi sa re ta no wa heiki sangyō desu</p>
+<p class="vi">Nhưng công nghiệp nặng phát triển khá muộn. Trong đó được chú trọng sớm nhất là ngành vũ khí.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 39 · cue 39</span>
+<p class="ja jp">そもそも<ruby>明治<rt>めいじ</rt></ruby><ruby>政府<rt>せいふ</rt></ruby>が<ruby>掲<rt>かか</rt></ruby>げていた<ruby>目標<rt>もくひょう</rt></ruby>は<ruby>富国<rt>ふこく</rt></ruby><ruby>強兵<rt>きょうへい</rt></ruby><ruby>兵器<rt>へいき</rt></ruby><ruby>産業<rt>さんぎょう</rt></ruby>の<ruby>発達<rt>はったつ</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1039.mp3')">▶</button></p>
+<p class="ro romaji">Somosomo meiji seifu ga kakage te i ta mokuhyō wa fukoku kyōhei heiki sangyō no hattatsu wa</p>
+<p class="vi">Thực ra mục tiêu mà chính phủ Minh Trị đặt ra là “phú quốc cường binh”; sự phát triển ngành vũ khí…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 40 · cue 40</span>
+<p class="ja jp"><ruby>目標<rt>もくひょう</rt></ruby>の1つでした<ruby>政府<rt>せいふ</rt></ruby>は<ruby>東京<rt>とうきょう</rt></ruby>と<ruby>大阪<rt>おおさか</rt></ruby>に<ruby>武器<rt>ぶき</rt></ruby><ruby>弾薬<rt>だんやく</rt></ruby>の<ruby>工場<rt>こうじょう</rt></ruby>を<ruby>作<rt>つく</rt></ruby>り<ruby>小銃<rt>しょうじゅう</rt></ruby>や<ruby>大砲<rt>たいほう</rt></ruby>の<ruby>生産<rt>せいさん</rt></ruby>を<ruby>開始<rt>かいし</rt></ruby>しました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1040.mp3')">▶</button></p>
+<p class="ro romaji">Mokuhyō no hitotsu deshi ta seifu wa tōkyō to ōsaka ni buki dan'yaku no kōjō o tsukuri shōjū ya taihō no seisan o kaishi shi mashi ta</p>
+<p class="vi">…là một trong những mục tiêu. Chính phủ làm nhà máy đạn dược ở Tokyo và Osaka, bắt đầu sản xuất súng trường và pháo.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 41 · cue 41</span>
+<p class="ja jp">しかし<ruby>武器<rt>ぶき</rt></ruby>や<ruby>弾薬<rt>だんやく</rt></ruby>を<ruby>作<rt>つく</rt></ruby>るためにはそもそもの<ruby>前提<rt>ぜんてい</rt></ruby>として<ruby>鉄<rt>てつ</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>ですこの<ruby>頃<rt>ごろ</rt></ruby>の<ruby>日本<rt>にっぽん</rt></ruby>では<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1041.mp3')">▶</button></p>
+<p class="ro romaji">Shikashi buki ya dan'yaku o tsukuru tame ni wa somosomo no zentei to shi te tetsu ga hitsuyō desu konogoro no nippon de wa</p>
+<p class="vi">Nhưng để làm vũ khí và đạn, điều kiện tiên quyết là sắt. Nhật lúc đó…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 42 · cue 42</span>
+<p class="ja jp"><ruby>鉄<rt>てつ</rt></ruby>はごくわずかしか<ruby>生産<rt>せいさん</rt></ruby>されておらず90%<ruby>近<rt>ちか</rt></ruby>くを<ruby>海外<rt>かいがい</rt></ruby>からの<ruby>輸入<rt>ゆにゅう</rt></ruby>に<ruby>頼<rt>たよ</rt></ruby>っていました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1042.mp3')">▶</button></p>
+<p class="ro romaji">Tetsu wa goku wazuka shika seisan sa re te ora zu kyūhyaku pāsento chikaku o kaigai kara no yunyū ni tayotte i mashi ta</p>
+<p class="vi">…chỉ sản xuất được rất ít sắt, gần 90% phải dựa vào nhập khẩu từ nước ngoài.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 43 · cue 43</span>
+<p class="ja jp">これはよくない<ruby>状況<rt>じょうきょう</rt></ruby>ですもしも<ruby>鉄<rt>てつ</rt></ruby>が<ruby>足<rt>た</rt></ruby>りないとなると<ruby>軍艦<rt>ぐんかん</rt></ruby>の<ruby>製造<rt>せいぞう</rt></ruby>にも<ruby>影響<rt>えいきょう</rt></ruby>が<ruby>出<rt>で</rt></ruby>ます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1043.mp3')">▶</button></p>
+<p class="ro romaji">Kore wa yoku nai jōkyō desu moshi mo tetsu ga tari nai to naru to gunkan no seizō ni mo eikyō ga de masu</p>
+<p class="vi">Đây là tình trạng không tốt. Nếu thiếu sắt thì việc chế tạo chiến hạm cũng bị ảnh hưởng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 44 · cue 44</span>
+<p class="ja jp">しかも<ruby>兵器<rt>へいき</rt></ruby><ruby>以外<rt>いがい</rt></ruby>にも<ruby>鉄道<rt>てつどう</rt></ruby><ruby>用<rt>よう</rt></ruby>レールでも<ruby>鉄<rt>てつ</rt></ruby>は<ruby>必要<rt>ひつよう</rt></ruby>となります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1044.mp3')">▶</button></p>
+<p class="ro romaji">Shikamo heiki igai ni mo tetsudōyō rēru de mo tetsu wa hitsuyō to nari masu</p>
+<p class="vi">Hơn nữa, ngoài vũ khí, đường ray tàu hỏa cũng cần sắt.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 45 · cue 45</span>
+<p class="ja jp">こうして<ruby>高<rt>たか</rt></ruby>まった<ruby>鉄<rt>てつ</rt></ruby>の<ruby>需要<rt>じゅよう</rt></ruby>に<ruby>応<rt>こた</rt></ruby>えるべく<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1045.mp3')">▶</button></p>
+<p class="ro romaji">Kō shi te takamatta tetsu no juyō ni kotaeru beku</p>
+<p class="vi">Để đáp ứng nhu cầu sắt đang tăng cao đó…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 46 · cue 46</span>
+<p class="ja jp"><ruby>衆議<rt>しゅうぎ</rt></ruby><ruby>院<rt>いん</rt></ruby>は<ruby>製鉄<rt>せいてつ</rt></ruby><ruby>所<rt>しょ</rt></ruby>の<ruby>設立<rt>せつりつ</rt></ruby>を<ruby>決定<rt>けってい</rt></ruby>こうして<ruby>作<rt>つく</rt></ruby>られたのが<ruby>八幡<rt>やわた</rt></ruby><ruby>製鉄<rt>せいてつ</rt></ruby><ruby>所<rt>しょ</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1046.mp3')">▶</button></p>
+<p class="ro romaji">Shūgiin wa seitetsusho no setsuritsu o kettei kō shi te tsukura re ta no ga yawata seitetsusho</p>
+<p class="vi">…Quốc hội quyết định thành lập xưởng luyện sắt. Xưởng được tạo ra đó là Yawata Seitetsusho (Xưởng luyện sắt Yawata).</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 47 · cue 47</span>
+<p class="ja jp">です<ruby>設計<rt>せっけい</rt></ruby>はドイツ<ruby>人<rt>にん</rt></ruby>の<ruby>専門<rt>せんもん</rt></ruby><ruby>家<rt>か</rt></ruby>に<ruby>頼<rt>たの</rt></ruby>み<ruby>機械<rt>きかい</rt></ruby>もドイツ<ruby>製<rt>せい</rt></ruby>それどころか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1047.mp3')">▶</button></p>
+<p class="ro romaji">Desu sekkei wa doitsu nin no senmonka ni tanomi kikai mo doitsu sei sore dokoro ka</p>
+<p class="vi">Thiết kế nhờ chuyên gia người Đức, máy móc cũng của Đức. Chưa kể…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 48 · cue 48</span>
+<p class="ja jp"><ruby>経験<rt>けいけん</rt></ruby>のない<ruby>日本<rt>にっぽん</rt></ruby><ruby>人<rt>にん</rt></ruby>だと<ruby>機械<rt>きかい</rt></ruby>を<ruby>動<rt>うご</rt></ruby>かすこともできないので<ruby>操作<rt>そうさ</rt></ruby>する<ruby>人<rt>ひと</rt></ruby>もドイツ<ruby>人<rt>にん</rt></ruby>の<ruby>技師<rt>ぎし</rt></ruby>や<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1048.mp3')">▶</button></p>
+<p class="ro romaji">Keiken no nai nippon nin da to kikai o ugokasu koto mo deki nai no de sōsa suru hito mo doitsu nin no gishi ya</p>
+<p class="vi">…người Nhật chưa có kinh nghiệm thì không vận hành nổi máy, nên người thao tác máy cũng thuê kỹ sư và…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 49 · cue 49</span>
+<p class="ja jp"><ruby>職工<rt>しょっこう</rt></ruby><ruby>長<rt>ちょう</rt></ruby>を<ruby>高<rt>たか</rt></ruby>い<ruby>給料<rt>きゅうりょう</rt></ruby>で<ruby>雇<rt>やと</rt></ruby>いましたこうして<ruby>鉄<rt>てつ</rt></ruby>を<ruby>作<rt>つく</rt></ruby>れるようになると<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1049.mp3')">▶</button></p>
+<p class="ro romaji">Shokkō chō o takai kyūryō de yatoi mashi ta kō shi te tetsu o tsukureru yō ni naru to</p>
+<p class="vi">…trưởng công nhân người Đức với lương cao. Khi có thể làm ra sắt như vậy…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 50 · cue 50</span>
+<p class="ja jp"><ruby>線路<rt>せんろ</rt></ruby>を<ruby>敷<rt>し</rt></ruby>けるようになります<ruby>線路<rt>せんろ</rt></ruby>が<ruby>完成<rt>かんせい</rt></ruby>したら<ruby>流通<rt>りゅうつう</rt></ruby>が<ruby>発達<rt>はったつ</rt></ruby>し<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1050.mp3')">▶</button></p>
+<p class="ro romaji">Senro o shikeru yō ni nari masu senro ga kansei shi tara ryūtsū ga hattatsu shi</p>
+<p class="vi">…thì sẽ đặt được đường ray. Khi đường ray hoàn thành, lưu thông phát triển…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 51 · cue 51</span>
+<p class="ja jp"><ruby>鉄道<rt>てつどう</rt></ruby>が<ruby>日本<rt>にっぽん</rt></ruby>の<ruby>産業<rt>さんぎょう</rt></ruby>を<ruby>支<rt>ささ</rt></ruby>えていくのです<ruby>日本<rt>にっぽん</rt></ruby>の<ruby>鉄道<rt>てつどう</rt></ruby>は<ruby>新橋<rt>しんばし</rt></ruby><ruby>横浜<rt>よこはま</rt></ruby><ruby>間<rt>かん</rt></ruby>の<ruby>開通<rt>かいつう</rt></ruby>で<ruby>始<rt>はじ</rt></ruby>まりましたが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1051.mp3')">▶</button></p>
+<p class="ro romaji">Tetsudō ga nippon no sangyō o sasae te iku no desu nippon no tetsudō wa shinbashi yokohama kan no kaitsū de hajimari mashi ta ga</p>
+<p class="vi">…và tàu hỏa sẽ nâng đỡ nền công nghiệp của Nhật. Đường sắt Nhật bắt đầu bằng đoạn Shinbashi–Yokohama…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 52 · cue 52</span>
+<p class="ja jp">すぐに<ruby>日本<rt>にっぽん</rt></ruby><ruby>各地<rt>かくち</rt></ruby>で<ruby>鉄道<rt>てつどう</rt></ruby>ブームがおこります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1052.mp3')">▶</button></p>
+<p class="ro romaji">Sugu ni nippon kakuchi de tetsudō būmu ga okori masu</p>
+<p class="vi">…nhưng ngay sau đó nổ ra cơn sốt đường sắt khắp Nhật.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 53 · cue 53</span>
+<p class="ja jp"><ruby>東海道<rt>とうかいどう</rt></ruby><ruby>線<rt>せん</rt></ruby>は<ruby>神戸<rt>こうべ</rt></ruby>まで<ruby>全通<rt>ぜんつう</rt></ruby>し<ruby>上野<rt>うえの</rt></ruby>ー<ruby>青森<rt>あおもり</rt></ruby><ruby>間<rt>かん</rt></ruby>の<ruby>日本<rt>にっぽん</rt></ruby><ruby>鉄道<rt>てつどう</rt></ruby>も<ruby>完成<rt>かんせい</rt></ruby>しました<ruby>他<rt>ほか</rt></ruby>にも<ruby>山陽<rt>さんよう</rt></ruby><ruby>鉄道<rt>てつどう</rt></ruby>が<ruby>馬関<rt>ばかん</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1053.mp3')">▶</button></p>
+<p class="ro romaji">Tōkaidō sen wa kōbe made zentsū shi ueno–aomori kan no nippon tetsudō mo kansei shi mashi ta hoka ni mo san'yō tetsudō ga bakan</p>
+<p class="vi">Tuyến Tōkaidō thông suốt tới Kobe, tuyến Nippon Tetsudō Ueno–Aomori cũng hoàn thành. Ngoài ra tuyến San'yō thông tới Bakan…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 54 · cue 54</span>
+<p class="ja jp"><ruby>現在<rt>げんざい</rt></ruby>の<ruby>下関<rt>しものせき</rt></ruby>まで<ruby>全通<rt>ぜんつう</rt></ruby>したことにより<ruby>青森<rt>あおもり</rt></ruby>から<ruby>下関<rt>しものせき</rt></ruby>までの<ruby>本州<rt>ほんしゅう</rt></ruby><ruby>縦断<rt>じゅうだん</rt></ruby><ruby>鉄道<rt>てつどう</rt></ruby>が<ruby>完成<rt>かんせい</rt></ruby><ruby>幅広<rt>はばひろ</rt></ruby>い<ruby>範囲<rt>はんい</rt></ruby>で<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1054.mp3')">▶</button></p>
+<p class="ro romaji">Genzai no shimonoseki made zentsū shi ta koto ni yori aomori kara shimonoseki made no honshū jūdan tetsudō ga kansei habahiroi han'i de</p>
+<p class="vi">…tức Shimonoseki hiện nay, nhờ đó đường sắt xuyên Honshū từ Aomori tới Shimonoseki hoàn thành, có thể vận chuyển…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 55 · cue 55</span>
+<p class="ja jp"><ruby>物資<rt>ぶっし</rt></ruby>や<ruby>人員<rt>じんいん</rt></ruby>の<ruby>大量<rt>たいりょう</rt></ruby><ruby>輸送<rt>ゆそう</rt></ruby>ができるようになりましたこのように<ruby>日本<rt>にっぽん</rt></ruby>の<ruby>産業<rt>さんぎょう</rt></ruby><ruby>革命<rt>かくめい</rt></ruby>は<ruby>政府<rt>せいふ</rt></ruby>が<ruby>主導<rt>しゅどう</rt></ruby>して<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1055.mp3')">▶</button></p>
+<p class="ro romaji">Busshi ya jin'in no tairyō yusō ga dekiru yō ni nari mashi ta kono yō ni nippon no sangyō kakumei wa seifu ga shudō shi te</p>
+<p class="vi">…hàng hóa và nhân lực số lượng lớn trên diện rộng. Cách mạng công nghiệp Nhật do chính phủ dẫn dắt…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 56 · cue 56</span>
+<p class="ja jp"><ruby>近代<rt>きんだい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>産業<rt>さんぎょう</rt></ruby>を<ruby>育<rt>そだ</rt></ruby>てていったという<ruby>特徴<rt>とくちょう</rt></ruby>があります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1056.mp3')">▶</button></p>
+<p class="ro romaji">Kindaiteki na sangyō o sodate te itta to iu tokuchō ga ari masu</p>
+<p class="vi">…nuôi dưỡng các ngành công nghiệp hiện đại — đó là đặc trưng của nó.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 57 · cue 57</span>
+<p class="ja jp">さてそんな<ruby>社会<rt>しゃかい</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>により<ruby>大<rt>おお</rt></ruby>きな<ruby>影響<rt>えいきょう</rt></ruby>を<ruby>受<rt>う</rt></ruby>けたのは<ruby>工場<rt>こうじょう</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>くようになった<ruby>人々<rt>ひとびと</rt></ruby><ruby>労働<rt>ろうどう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>でした<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1057.mp3')">▶</button></p>
+<p class="ro romaji">Sate sonna shakai no henka ni yori ōkina eikyō o uke ta no wa kōjō de hataraku yō ni natta hitobito rōdōsha deshi ta</p>
+<p class="vi">Rồi do sự thay đổi của xã hội, những người chịu ảnh hưởng lớn là những người lao động — những người đã trở thành công nhân làm việc ở nhà máy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 58 · cue 58</span>
+<p class="ja jp"><ruby>当時<rt>とうじ</rt></ruby>の<ruby>労働<rt>ろうどう</rt></ruby><ruby>環境<rt>かんきょう</rt></ruby>は<ruby>劣悪<rt>れつあく</rt></ruby>で<ruby>例<rt>たと</rt></ruby>えば<ruby>子供<rt>こども</rt></ruby>を<ruby>働<rt>はたら</rt></ruby>かせたり<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1058.mp3')">▶</button></p>
+<p class="ro romaji">Tōji no rōdō kankyō wa retsuaku de tatoeba kodomo o hataraka se tari</p>
+<p class="vi">Môi trường lao động khi đó tồi tệ, ví dụ như bắt trẻ em đi làm…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 59 · cue 59</span>
+<p class="ja jp"><ruby>人間<rt>にんげん</rt></ruby>の<ruby>体力<rt>たいりょく</rt></ruby>では<ruby>不<rt>ふ</rt></ruby><ruby>可能<rt>かのう</rt></ruby>な<ruby>時間<rt>じかん</rt></ruby>を<ruby>働<rt>はたら</rt></ruby>かせたりしていました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1059.mp3')">▶</button></p>
+<p class="ro romaji">Ningen no tairyoku de wa fu kanō na jikan o hataraka se tari shi te i mashi ta</p>
+<p class="vi">…hay bắt làm việc với quãng thời gian vượt quá sức người.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 60 · cue 60</span>
+<p class="ja jp">しかも<ruby>逃<rt>に</rt></ruby>げようとしても<ruby>逃<rt>に</rt></ruby>げられないもしも<ruby>逃<rt>に</rt></ruby>げようとしているところを<ruby>見<rt>み</rt></ruby>つかったら<ruby>殴<rt>なぐ</rt></ruby>られる<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1060.mp3')">▶</button></p>
+<p class="ro romaji">Shikamo nigeyō to shi te mo nige rare nai moshi mo nigeyō to shi te iru tokoro o mitsukattara nagura reru</p>
+<p class="vi">Hơn nữa không trốn được; nếu bị thấy đang định trốn thì bị đánh…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 61 · cue 61</span>
+<p class="ja jp">といった<ruby>具合<rt>ぐあい</rt></ruby>だったのでこの<ruby>頃<rt>ごろ</rt></ruby>に<ruby>労働<rt>ろうどう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>を<ruby>保護<rt>ほご</rt></ruby>すべきだという<ruby>議論<rt>ぎろん</rt></ruby>が<ruby>始<rt>はじ</rt></ruby>まっていきます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1061.mp3')">▶</button></p>
+<p class="ro romaji">To itta guai datta no de konogoro ni rōdōsha o hogo su beki da to iu giron ga hajimatte iki masu</p>
+<p class="vi">…làm theo kiểu đó, nên từ thời điểm đó, tranh luận về việc “cần bảo vệ người lao động” bắt đầu nảy sinh.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 62 · cue 62</span>
+<p class="ja jp"><ruby>他<rt>ほか</rt></ruby>にも<ruby>社会<rt>しゃかい</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>により<ruby>公害<rt>こうがい</rt></ruby><ruby>事件<rt>じけん</rt></ruby>も<ruby>起<rt>お</rt></ruby>きています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1062.mp3')">▶</button></p>
+<p class="ro romaji">Hoka ni mo shakai no henka ni yori kōgai jiken mo oki te i masu</p>
+<p class="vi">Ngoài ra, do sự thay đổi của xã hội, các vụ ô nhiễm công nghiệp cũng xảy ra.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 63 · cue 63</span>
+<p class="ja jp"><ruby>足尾<rt>あしお</rt></ruby><ruby>銅山<rt>どうざん</rt></ruby><ruby>鉱毒<rt>こうどく</rt></ruby><ruby>事件<rt>じけん</rt></ruby>です<ruby>足尾<rt>あしお</rt></ruby><ruby>銅山<rt>どうざん</rt></ruby>というのは<ruby>栃木<rt>とちぎ</rt></ruby><ruby>県<rt>けん</rt></ruby>にある<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1063.mp3')">▶</button></p>
+<p class="ro romaji">Ashio dōzan kōdoku jiken desu ashio dōzan to iu no wa tochigi ken ni aru</p>
+<p class="vi">Đó là vụ ngộ độc mỏ đồng Ashio. Mỏ đồng Ashio là mỏ ở tỉnh Tochigi…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 64 · cue 64</span>
+<p class="ja jp"><ruby>銅山<rt>どうざん</rt></ruby>ですこの<ruby>銅山<rt>どうざん</rt></ruby>は<ruby>古河<rt>ふるかわ</rt></ruby><ruby>市兵衛<rt>いちべえ</rt></ruby>という<ruby>人物<rt>じんぶつ</rt></ruby>が<ruby>政府<rt>せいふ</rt></ruby>から<ruby>払<rt>はら</rt></ruby>い<ruby>下<rt>さ</rt></ruby>げを<ruby>受<rt>う</rt></ruby>け<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1064.mp3')">▶</button></p>
+<p class="ro romaji">Dōzan desu kono dōzan wa furukawa ichibee to iu jinbutsu ga seifu kara haraisage o uke</p>
+<p class="vi">…do một người tên Furukawa Ichibei nhận chuyển nhượng từ chính phủ…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 65 · cue 65</span>
+<p class="ja jp"><ruby>巨額<rt>きょがく</rt></ruby>の<ruby>資金<rt>しきん</rt></ruby>を<ruby>投<rt>とう</rt></ruby>じて<ruby>経営<rt>けいえい</rt></ruby>していましたしかし<ruby>時間<rt>じかん</rt></ruby>がたつと<ruby>銅山<rt>どうざん</rt></ruby>から<ruby>流<rt>なが</rt></ruby>れてきた<ruby>汚染<rt>おせん</rt></ruby><ruby>水<rt>すい</rt></ruby>による<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1065.mp3')">▶</button></p>
+<p class="ro romaji">Kyogaku no shikin o tōji te keiei shi te i mashi ta shikashi jikan ga tatsu to dōzan kara nagare te ki ta osen sui ni yoru</p>
+<p class="vi">…rồi bỏ vốn khổng lồ vào để kinh doanh. Nhưng theo thời gian, do nước thải ô nhiễm từ mỏ…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 66 · cue 66</span>
+<p class="ja jp"><ruby>鉱毒<rt>こうどく</rt></ruby><ruby>被害<rt>ひがい</rt></ruby>が<ruby>問題<rt>もんだい</rt></ruby>となっていったのです<ruby>汚染<rt>おせん</rt></ruby>された<ruby>水<rt>みず</rt></ruby>は<ruby>渡良瀬<rt>わたらせ</rt></ruby><ruby>川<rt>がわ</rt></ruby>に<ruby>流<rt>なが</rt></ruby>れ<ruby>込<rt>こ</rt></ruby>み<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1066.mp3')">▶</button></p>
+<p class="ro romaji">Kōdoku higai ga mondai to natte itta no desu osen sa re ta mizu wa watarasegawa ni nagarekomi</p>
+<p class="vi">…vấn đề chất độc mỏ trở thành vấn đề. Nước bị ô nhiễm chảy vào sông Watarase…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 67 · cue 67</span>
+<p class="ja jp"><ruby>栃木<rt>とちぎ</rt></ruby><ruby>群馬<rt>ぐんま</rt></ruby>を<ruby>通<rt>とお</rt></ruby>って<ruby>利根<rt>とね</rt></ruby><ruby>川<rt>がわ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>りますもともと<ruby>水質<rt>すいしつ</rt></ruby>が<ruby>良<rt>よ</rt></ruby>かった<ruby>渡良瀬<rt>わたらせ</rt></ruby><ruby>川<rt>がわ</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1067.mp3')">▶</button></p>
+<p class="ro romaji">Tochigi Gunma o tōtte tonegawa ni hairi masu motomoto suishitsu ga yokatta watarasegawa wa</p>
+<p class="vi">…qua Tochigi và Gunma rồi đổ vào sông Tone. Sông Watarase vốn có chất lượng nước tốt…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 68 · cue 68</span>
+<p class="ja jp"><ruby>沢山<rt>たくさん</rt></ruby>の<ruby>魚<rt>さかな</rt></ruby>が<ruby>取<rt>と</rt></ruby>れることで<ruby>知<rt>し</rt></ruby>られていましたが<ruby>汚染<rt>おせん</rt></ruby>された<ruby>水<rt>みず</rt></ruby>によって<ruby>魚<rt>さかな</rt></ruby>は<ruby>取<rt>と</rt></ruby>れなくなりました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1068.mp3')">▶</button></p>
+<p class="ro romaji">Takusan no sakana ga toreru koto de shira re te i mashi ta ga osen sa re ta mizu ni yotte sakana wa tore naku nari mashi ta</p>
+<p class="vi">…nổi tiếng với nhiều cá, nhưng do nước bị ô nhiễm nên không bắt được cá nữa.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 69 · cue 69</span>
+<p class="ja jp"><ruby>鉱毒<rt>こうどく</rt></ruby><ruby>被害<rt>ひがい</rt></ruby>は<ruby>関東<rt>かんとう</rt></ruby><ruby>北部<rt>ほくぶ</rt></ruby>で<ruby>大<rt>おお</rt></ruby>きな<ruby>問題<rt>もんだい</rt></ruby>となっていったのですそこで<ruby>立<rt>た</rt></ruby>ち<ruby>上<rt>あ</rt></ruby>がったのが<ruby>田中<rt>たなか</rt></ruby><ruby>正造<rt>しょうぞう</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1069.mp3')">▶</button></p>
+<p class="ro romaji">Kōdoku higai wa kantō hokubu de ōkina mondai to natte itta no desu soko de tachiagatta no ga tanaka shōzō desu</p>
+<p class="vi">Chất độc mỏ trở thành vấn đề lớn ở bắc Kanto. Người đứng lên lúc đó là ông Tanaka Shōzō.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 70 · cue 70</span>
+<p class="ja jp">かれは<ruby>栃木<rt>とちぎ</rt></ruby><ruby>県<rt>けん</rt></ruby><ruby>出身<rt>しゅっしん</rt></ruby>の<ruby>政治<rt>せいじ</rt></ruby><ruby>家<rt>か</rt></ruby>で<ruby>衆議<rt>しゅうぎ</rt></ruby><ruby>院<rt>いん</rt></ruby>で<ruby>鉱毒<rt>こうどく</rt></ruby><ruby>問題<rt>もんだい</rt></ruby>について<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1070.mp3')">▶</button></p>
+<p class="ro romaji">Kare wa tochigi ken shusshin no seijika de shūgiin de kōdoku mondai ni tsui te</p>
+<p class="vi">Ông là chính trị gia xuất thân từ Tochigi, người…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 71 · cue 71</span>
+<p class="ja jp"><ruby>訴<rt>うった</rt></ruby>え<ruby>続<rt>つづ</rt></ruby>けてきた<ruby>人物<rt>じんぶつ</rt></ruby>ですしかし<ruby>当時<rt>とうじ</rt></ruby>の<ruby>政府<rt>せいふ</rt></ruby>の<ruby>方針<rt>ほうしん</rt></ruby>は<ruby>殖産<rt>しょくさん</rt></ruby><ruby>興業<rt>こうぎょう</rt></ruby>つまり<ruby>生産<rt>せいさん</rt></ruby>を<ruby>増<rt>ふ</rt></ruby>やし<ruby>産業<rt>さんぎょう</rt></ruby>を<ruby>興<rt>おこ</rt></ruby>せ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1071.mp3')">▶</button></p>
+<p class="ro romaji">Uttae tsuzuke te ki ta jinbutsu desu shikashi tōji no seifu no hōshin wa shokusan kōgyō tsumari seisan o fuyashi sangyō o okose</p>
+<p class="vi">…liên tục lên tiếng về vấn đề chất độc mỏ ở Hạ viện. Nhưng chính sách của chính phủ khi đó là “tăng sản lượng, phát triển công nghiệp”…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 72 · cue 72</span>
+<p class="ja jp">というスタンスでしたそのような<ruby>考<rt>かんが</rt></ruby>えだったので<ruby>政府<rt>せいふ</rt></ruby>は<ruby>環境<rt>かんきょう</rt></ruby><ruby>問題<rt>もんだい</rt></ruby>を<ruby>優先<rt>ゆうせん</rt></ruby>していたら<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1072.mp3')">▶</button></p>
+<p class="ro romaji">To iu sutansu deshi ta sono yō na kangae datta no de seifu wa kankyō mondai o yūsen shi te i tara</p>
+<p class="vi">…là lập trường như vậy. Vì có suy nghĩ đó, chính phủ cho rằng nếu ưu tiên vấn đề môi trường…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 73 · cue 73</span>
+<p class="ja jp"><ruby>産業<rt>さんぎょう</rt></ruby>の<ruby>停滞<rt>ていたい</rt></ruby>を<ruby>招<rt>まね</rt></ruby>くとして<ruby>田中<rt>たなか</rt></ruby><ruby>正造<rt>しょうぞう</rt></ruby>の<ruby>声<rt>こえ</rt></ruby>にも<ruby>民衆<rt>みんしゅう</rt></ruby>の<ruby>声<rt>こえ</rt></ruby>にも<ruby>耳<rt>みみ</rt></ruby>を<ruby>傾<rt>かたむ</rt></ruby>けようとせず<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1073.mp3')">▶</button></p>
+<p class="ro romaji">Sangyō no teitai o maneku to shi te tanaka shōzō no koe ni mo minshū no koe ni mo mimi o katamukeyō to se zu</p>
+<p class="vi">…sẽ làm chậm trễ nền công nghiệp, nên không thèm lắng nghe tiếng nói của ông Tanaka lẫn của dân chúng…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 74 · cue 74</span>
+<p class="ja jp">なんら<ruby>有効<rt>ゆうこう</rt></ruby>な<ruby>対策<rt>たいさく</rt></ruby>を<ruby>取<rt>と</rt></ruby>ろうとはしませんでした<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1074.mp3')">▶</button></p>
+<p class="ro romaji">Nan ra yūkō na taisaku o torō to wa shi mase n deshi ta</p>
+<p class="vi">…và không hề đưa ra biện pháp hiệu quả nào.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 75 · cue 75</span>
+<p class="ja jp">そのような<ruby>状況<rt>じょうきょう</rt></ruby>を<ruby>受<rt>う</rt></ruby>けて<ruby>群馬<rt>ぐんま</rt></ruby><ruby>県<rt>けん</rt></ruby>や<ruby>栃木<rt>とちぎ</rt></ruby><ruby>県<rt>けん</rt></ruby>の<ruby>村人<rt>むらびと</rt></ruby>たちが<ruby>徒歩<rt>とほ</rt></ruby>で<ruby>東京<rt>とうきょう</rt></ruby>へと<ruby>出発<rt>しゅっぱつ</rt></ruby><ruby>被害<rt>ひがい</rt></ruby>の<ruby>惨状<rt>さんじょう</rt></ruby>を<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1075.mp3')">▶</button></p>
+<p class="ro romaji">Sono yō na jōkyō o uke te gunma ken ya tochigi ken no murabito tachi ga toho de tōkyō e to shuppatsu higai no sanjō o</p>
+<p class="vi">Trước tình trạng đó, người dân các làng ở Gunma và Tochigi lên đường bộ tới Tokyo để…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 76 · cue 76</span>
+<p class="ja jp"><ruby>直接<rt>ちょくせつ</rt></ruby><ruby>政府<rt>せいふ</rt></ruby>に<ruby>訴<rt>うった</rt></ruby>えようとしたのですしかし<ruby>彼<rt>かれ</rt></ruby>らが<ruby>館林<rt>たてばやし</rt></ruby>に<ruby>差<rt>さ</rt></ruby>し<ruby>掛<rt>か</rt></ruby>かった<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1076.mp3')">▶</button></p>
+<p class="ro romaji">Chokusetsu seifu ni uttaeyō to shi ta no desu shikashi kare ra ga tatebayashi ni sashikakatta</p>
+<p class="vi">…trực tiếp khiếu nại với chính phủ về tình cảnh tang thương. Nhưng khi họ tới Tatebayashi…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 77 · cue 77</span>
+<p class="ja jp"><ruby>頃<rt>ころ</rt></ruby><ruby>警官<rt>けいかん</rt></ruby>との<ruby>間<rt>あいだ</rt></ruby>で<ruby>小<rt>こ</rt></ruby><ruby>競<rt>せ</rt></ruby>り<ruby>合<rt>あ</rt></ruby>いが<ruby>発生<rt>はっせい</rt></ruby><ruby>村人<rt>むらびと</rt></ruby>たちは<ruby>利根<rt>とね</rt></ruby><ruby>川<rt>がわ</rt></ruby>を<ruby>突破<rt>とっぱ</rt></ruby>しようとしましたが<ruby>失敗<rt>しっぱい</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1077.mp3')">▶</button></p>
+<p class="ro romaji">Koro keikan to no aida de ko seriai ga hassei murabito tachi wa tonegawa o toppa shiyō to shi mashi ta ga shippai</p>
+<p class="vi">…thì xảy ra xô xát với cảnh sát; họ định vượt sông Tone nhưng thất bại.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 78 · cue 78</span>
+<p class="ja jp"><ruby>退却<rt>たいきゃく</rt></ruby>しているところを<ruby>追<rt>お</rt></ruby>いかけてきた<ruby>警察<rt>けいさつ</rt></ruby><ruby>官<rt>かん</rt></ruby>が<ruby>殴<rt>なぐ</rt></ruby>る<ruby>蹴<rt>け</rt></ruby>るの<ruby>暴行<rt>ぼうこう</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>い<ruby>弾圧<rt>だんあつ</rt></ruby>をしています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1078.mp3')">▶</button></p>
+<p class="ro romaji">Taikyaku shi te iru tokoro o oikake te ki ta keisatsu kan ga naguru keru no bōkō o okonai dan'atsu o shi te i masu</p>
+<p class="vi">Cảnh sát đuổi theo khi họ đang rút lui, đánh đấm bạo lực và đàn áp.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 79 · cue 79</span>
+<p class="ja jp">このような<ruby>政府<rt>せいふ</rt></ruby>の<ruby>対応<rt>たいおう</rt></ruby>に<ruby>抗議<rt>こうぎ</rt></ruby>するため<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1079.mp3')">▶</button></p>
+<p class="ro romaji">Kono yō na seifu no taiō ni kōgi suru tame</p>
+<p class="vi">Để phản đối cách ứng xử của chính phủ như vậy…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 80 · cue 80</span>
+<p class="ja jp"><ruby>田中<rt>たなか</rt></ruby><ruby>正造<rt>しょうぞう</rt></ruby>は<ruby>衆議<rt>しゅうぎ</rt></ruby><ruby>院<rt>いん</rt></ruby><ruby>議員<rt>ぎいん</rt></ruby>を<ruby>辞職<rt>じしょく</rt></ruby><ruby>死<rt>し</rt></ruby>を<ruby>覚悟<rt>かくご</rt></ruby>して<ruby>天皇<rt>てんのう</rt></ruby>への<ruby>直訴<rt>ちょくそ</rt></ruby>を<ruby>決意<rt>けつい</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1080.mp3')">▶</button></p>
+<p class="ro romaji">Tanaka shōzō wa shūgiin giin o jishoku shi o kakugo shi te tennō e no chokuso o ketsui</p>
+<p class="vi">…ông Tanaka Shōzō từ chức nghị sĩ Hạ viện, quyết tâm dâng đơn khiếu nại lên Thiên Hoàng dù đã sẵn sàng cái chết.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 81 · cue 81</span>
+<p class="ja jp">します<ruby>文章<rt>ぶんしょう</rt></ruby>が<ruby>上手<rt>うま</rt></ruby>いとして<ruby>有名<rt>ゆうめい</rt></ruby>だった<ruby>幸徳<rt>こうとく</rt></ruby><ruby>秋水<rt>しゅうすい</rt></ruby>にたのみこみ<ruby>直訴<rt>ちょくそ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>考<rt>かんが</rt></ruby>えてもらい<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1081.mp3')">▶</button></p>
+<p class="ro romaji">Shi masu bunshō ga umai to shi te yūmei datta kōtoku shūsui ni tanomikomi chokuso no bunshō o kangae te morai</p>
+<p class="vi">Nhờ ông Kōtoku Shūsui — người nổi tiếng vì viết văn hay — ông nhờ viết bài khiếu nại…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 82 · cue 82</span>
+<p class="ja jp"><ruby>田中<rt>たなか</rt></ruby><ruby>正造<rt>しょうぞう</rt></ruby>はその<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>日比谷<rt>ひびや</rt></ruby>に<ruby>向<rt>む</rt></ruby>かいましたそこで<ruby>議会<rt>ぎかい</rt></ruby><ruby>開院<rt>かいいん</rt></ruby><ruby>式<rt>しき</rt></ruby>を<ruby>終<rt>お</rt></ruby>わらせて<ruby>帰<rt>かえ</rt></ruby>る<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1082.mp3')">▶</button></p>
+<p class="ro romaji">Tanaka shōzō wa sono bunshō o motte hibiya ni mukai mashi ta soko de gikai kaiin shiki o owara se te kaeru</p>
+<p class="vi">…rồi mang bài đó tới Hibiya. Ở đó, sau lễ khai mạc nghị viện, Thiên Hoàng…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 83 · cue 83</span>
+<p class="ja jp"><ruby>天皇<rt>てんのう</rt></ruby>の<ruby>行列<rt>ぎょうれつ</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に<ruby>飛<rt>と</rt></ruby>び<ruby>出<rt>だ</rt></ruby>してお<ruby>願<rt>ねが</rt></ruby>いがございますと<ruby>直訴<rt>ちょくそ</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>った<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1083.mp3')">▶</button></p>
+<p class="ro romaji">Tennō no gyōretsu no mae ni tobidashi te o negai ga gozai masu to chokuso o okonatta</p>
+<p class="vi">…trên đường về, ông lao ra trước đoàn rước, nói “có điều muốn bệ kiến” mà khiếu nại.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 84 · cue 84</span>
+<p class="ja jp">のです<ruby>結局<rt>けっきょく</rt></ruby><ruby>直訴<rt>ちょくそ</rt></ruby>は<ruby>失敗<rt>しっぱい</rt></ruby>してしまい<ruby>次第<rt>しだい</rt></ruby>に<ruby>反対<rt>はんたい</rt></ruby><ruby>運動<rt>うんどう</rt></ruby>は<ruby>孤立<rt>こりつ</rt></ruby><ruby>化<rt>か</rt></ruby>その<ruby>解決<rt>かいけつ</rt></ruby>は<ruby>第<rt>だい</rt></ruby><ruby>二<rt>に</rt></ruby><ruby>次<rt>じ</rt></ruby><ruby>世界<rt>せかい</rt></ruby><ruby>大戦<rt>たいせん</rt></ruby><ruby>後<rt>ご</rt></ruby>と<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1084.mp3')">▶</button></p>
+<p class="ro romaji">No desu kekkyoku chokuso wa shippai shi te shimai shidai ni hantai undō wa koritsu ka sono kaiketsu wa dai niji sekai taisen go to</p>
+<p class="vi">Cuối cùng khiếu nại thất bại, phong trào đối kháng dần bị cô lập, và việc giải quyết…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 85 · cue 85</span>
+<p class="ja jp">なるほど<ruby>深<rt>ふか</rt></ruby>い<ruby>問題<rt>もんだい</rt></ruby>となっていきます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1085.mp3')">▶</button></p>
+<p class="ro romaji">Naruhodo fukai mondai to natte iki masu</p>
+<p class="vi">…trở thành vấn đề sâu sắc cho tới sau Chiến tranh Thế giới thứ hai.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 86 · cue 86</span>
+<p class="ja jp">つまり<ruby>当時<rt>とうじ</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby><ruby>点<rt>てん</rt></ruby>というのはお<ruby>金持<rt>かねも</rt></ruby>ちの<ruby>資本<rt>しほん</rt></ruby><ruby>家<rt>か</rt></ruby>が<ruby>労働<rt>ろうどう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>を<ruby>雇<rt>やとい</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1086.mp3')">▶</button></p>
+<p class="ro romaji">Tsumari tōji no mondai ten to iu no wa o kanemochi no shihonka ga rōdōsha o yatoi</p>
+<p class="vi">Tóm lại, vấn đề của thời đó là: nhà tư bản giàu có thuê người lao động…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 87 · cue 87</span>
+<p class="ja jp">って<ruby>働<rt>はたら</rt></ruby>かせその<ruby>労働<rt>ろうどう</rt></ruby>に<ruby>見合<rt>みあ</rt></ruby>わないような<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1087.mp3')">▶</button></p>
+<p class="ro romaji">Tte hataraka se sono rōdō ni miawa nai yō na</p>
+<p class="vi">…làm việc, rồi trả thù lao thấp không tương xứng với sức lao động đó.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 88 · cue 88</span>
+<p class="ja jp"><ruby>少<rt>すく</rt></ruby>ない<ruby>報酬<rt>ほうしゅう</rt></ruby>を<ruby>与<rt>あた</rt></ruby>えていたことでしたこうして<ruby>資本<rt>しほん</rt></ruby><ruby>家<rt>か</rt></ruby>と<ruby>労働<rt>ろうどう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>との<ruby>間<rt>あいだ</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1088.mp3')">▶</button></p>
+<p class="ro romaji">Sukunai hōshū o atae te i ta koto deshi ta kō shi te shihonka to rōdōsha to no aida</p>
+<p class="vi">Và như vậy, giữa tư bản và người lao động, khoảng cách ngày càng sâu…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 89 · cue 89</span>
+<p class="ja jp">で<ruby>溝<rt>みぞ</rt></ruby>が<ruby>深<rt>ふか</rt></ruby>まっていく<ruby>中<rt>なか</rt></ruby><ruby>一筋<rt>ひとすじ</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>が<ruby>見<rt>み</rt></ruby>えてきます<ruby>新<rt>あたら</rt></ruby>しい<ruby>工場<rt>こうじょう</rt></ruby>が<ruby>全国<rt>ぜんこく</rt></ruby><ruby>各地<rt>かくち</rt></ruby>に<ruby>作<rt>つく</rt></ruby>られていくと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1089.mp3')">▶</button></p>
+<p class="ro romaji">De mizo ga fukamatte iku naka hitosuji no hikari ga mie te ki masu atarashii kōjō ga zenkoku kakuchi ni tsukura re te iku to</p>
+<p class="vi">…trong lúc đó, một tia sáng mới xuất hiện: nhà máy mới được xây khắp nơi…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 90 · cue 90</span>
+<p class="ja jp"><ruby>労働<rt>ろうどう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>が<ruby>不足<rt>ふそく</rt></ruby>してきたのですとなると<ruby>労働<rt>ろうどう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>は<ruby>労働<rt>ろうどう</rt></ruby><ruby>条件<rt>じょうけん</rt></ruby>の<ruby>悪<rt>わる</rt></ruby>い<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1090.mp3')">▶</button></p>
+<p class="ro romaji">Rōdōsha ga fusoku shi te ki ta no desu to naru to rōdōsha wa rōdō jōken no warui</p>
+<p class="vi">…khi đó thì người lao động bắt đầu khan hiếm. Thế nên người lao động…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 91 · cue 91</span>
+<p class="ja jp"><ruby>工場<rt>こうじょう</rt></ruby>はさっさとやめて<ruby>割<rt>わり</rt></ruby>のいいところに<ruby>移<rt>うつ</rt></ruby>るようになり<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1091.mp3')">▶</button></p>
+<p class="ro romaji">Kōjō wa sassato yame te wari no ii tokoro ni utsuru yō ni nari</p>
+<p class="vi">…sẵn sàng bỏ công ty có điều kiện tồi, rồi chuyển sang nơi lương cao hơn…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 92 · cue 92</span>
+<p class="ja jp"><ruby>資本<rt>しほん</rt></ruby><ruby>家<rt>か</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して<ruby>強気<rt>つよき</rt></ruby>に<ruby>出<rt>で</rt></ruby>ることができるようになってきました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1092.mp3')">▶</button></p>
+<p class="ro romaji">Shihonka ni taishi te tsuyoki ni deru koto ga dekiru yō ni natte ki mashi ta</p>
+<p class="vi">…và dần có thể mạnh dạn đối đầu với nhà tư bản.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 93 · cue 93</span>
+<p class="ja jp">こうして<ruby>労働<rt>ろうどう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>は<ruby>労働<rt>ろうどう</rt></ruby><ruby>環境<rt>かんきょう</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>い<ruby>場合<rt>ばあい</rt></ruby>には<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1093.mp3')">▶</button></p>
+<p class="ro romaji">Kō shi te rōdōsha wa rōdō kankyō ga warui baai ni wa</p>
+<p class="vi">Và như vậy, khi môi trường lao động xấu…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 94 · cue 94</span>
+<p class="ja jp">ストライキを<ruby>起<rt>お</rt></ruby>こすようになりますここで1つ<ruby>有名<rt>ゆうめい</rt></ruby>なストライキを<ruby>紹介<rt>しょうかい</rt></ruby>します<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1094.mp3')">▶</button></p>
+<p class="ro romaji">Sutoraiki o okosu yō ni nari masu koko de hitotsu yūmei na sutoraiki o shōkai shi masu</p>
+<p class="vi">…người lao động bắt đầu phát động bãi công. Ở đây xin giới thiệu một bãi công nổi tiếng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 95 · cue 95</span>
+<p class="ja jp"><ruby>日鉄<rt>にってつ</rt></ruby><ruby>機関<rt>きかん</rt></ruby><ruby>方<rt>かた</rt></ruby>ストライキです<ruby>日鉄<rt>にってつ</rt></ruby>というのは<ruby>日本<rt>にっぽん</rt></ruby><ruby>鉄道<rt>てつどう</rt></ruby>の<ruby>略<rt>りゃく</rt></ruby>で<ruby>東北<rt>とうほく</rt></ruby>を<ruby>中心<rt>ちゅうしん</rt></ruby>に<ruby>運営<rt>うんえい</rt></ruby>されていた<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1095.mp3')">▶</button></p>
+<p class="ro romaji">Nittetsu kikankata sutoraiki desu nittetsu to iu no wa nippon tetsudō no ryaku de tōhoku o chūshin ni un'ei sa re te i ta</p>
+<p class="vi">Đó là cuộc bãi công của các nhân viên đầu máy bên công ty Nittetsu. Nittetsu là viết tắt của Đường sắt Nhật Bản, công ty vận hành chủ yếu ở vùng Tōhoku…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 96 · cue 96</span>
+<p class="ja jp"><ruby>会社<rt>かいしゃ</rt></ruby>のことですある<ruby>時<rt>とき</rt></ruby><ruby>日本<rt>にっぽん</rt></ruby><ruby>鉄道<rt>てつどう</rt></ruby><ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>機関<rt>きかん</rt></ruby><ruby>方<rt>かた</rt></ruby>つまり<ruby>現代<rt>げんだい</rt></ruby>でいうところの<ruby>運転<rt>うんてん</rt></ruby><ruby>手<rt>しゅ</rt></ruby>たちの<ruby>手元<rt>てもと</rt></ruby>に<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1096.mp3')">▶</button></p>
+<p class="ro romaji">Kaisha no koto desu aru toki nippon tetsudō kaisha no kikankata tsumari gendai de iu tokoro no unten shu tachi no temoto ni</p>
+<p class="vi">Có lần, các nhân viên đầu máy — tức người lái tàu thời nay — của công ty Đường sắt Nhật Bản…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 97 · cue 97</span>
+<p class="ja jp"><ruby>差出<rt>さしだし</rt></ruby><ruby>人<rt>にん</rt></ruby><ruby>不明<rt>ふめい</rt></ruby>の<ruby>手紙<rt>てがみ</rt></ruby>が<ruby>届<rt>とど</rt></ruby>きますその<ruby>手紙<rt>てがみ</rt></ruby>には<ruby>我々<rt>われわれ</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>は<ruby>責任<rt>せきにん</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1097.mp3')">▶</button></p>
+<p class="ro romaji">Sashidashi nin fumei no tegami ga todoki masu sono tegami ni wa wareware no shigoto wa sekinin</p>
+<p class="vi">…nhận được thư không rõ người gửi. Trong thư viết: “công việc của chúng ta là công việc…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 98 · cue 98</span>
+<p class="ja jp"><ruby>重大<rt>じゅうだい</rt></ruby>な<ruby>仕事<rt>しごと</rt></ruby>だなのに<ruby>会社<rt>かいしゃ</rt></ruby>は<ruby>我々<rt>われわれ</rt></ruby>を<ruby>冷遇<rt>れいぐう</rt></ruby>していると<ruby>書<rt>か</rt></ruby>かれていました<ruby>実際<rt>じっさい</rt></ruby><ruby>当時<rt>とうじ</rt></ruby>の<ruby>機関<rt>きかん</rt></ruby><ruby>方<rt>かた</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1098.mp3')">▶</button></p>
+<p class="ro romaji">Jūdai na shigoto da na no ni kaisha wa wareware o reigū shi te iru to kaka re te i mashi ta jissai tōji no kikankata wa</p>
+<p class="vi">…trách nhiệm nặng nề, vậy mà công ty lại đối xử lạnh nhạt với chúng ta”. Thực tế các nhân viên đầu máy khi đó…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 99 · cue 99</span>
+<p class="ja jp"><ruby>椅子<rt>いす</rt></ruby>に<ruby>座<rt>すわ</rt></ruby>った<ruby>上司<rt>じょうし</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に<ruby>土<rt>ど</rt></ruby><ruby>下座<rt>げざ</rt></ruby>して<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1099.mp3')">▶</button></p>
+<p class="ro romaji">Isu ni suwatta jōshi no mae ni do geza shi te</p>
+<p class="vi">…phải quỳ sụp trước sếp đang ngồi trên ghế…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 100 · cue 100</span>
+<p class="ja jp"><ruby>命令<rt>めいれい</rt></ruby>を<ruby>聞<rt>き</rt></ruby>かなければならないほど<ruby>悪<rt>わる</rt></ruby>い<ruby>待遇<rt>たいぐう</rt></ruby>を<ruby>受<rt>う</rt></ruby>けていたのです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1100.mp3')">▶</button></p>
+<p class="ro romaji">Meirei o kika nakere ba nara nai hodo warui taigū o uke te i ta no desu</p>
+<p class="vi">…mới được nghe lệnh — bị đối xử tệ đến mức đó.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 101 · cue 101</span>
+<p class="ja jp">そのような<ruby>待遇<rt>たいぐう</rt></ruby>を<ruby>改善<rt>かいぜん</rt></ruby>しようと<ruby>謎<rt>なぞ</rt></ruby>の<ruby>人物<rt>じんぶつ</rt></ruby>が<ruby>手紙<rt>てがみ</rt></ruby>を<ruby>送<rt>おく</rt></ruby>ってきたということ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1101.mp3')">▶</button></p>
+<p class="ro romaji">Sono yō na taigū o kaizen shiyō to nazo no jinbutsu ga tegami o okutte ki ta to iu koto</p>
+<p class="vi">Để cải thiện đãi ngộ đó, có nhân vật bí ẩn đã gửi thư — ý là vậy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 102 · cue 102</span>
+<p class="ja jp">でしたこの<ruby>手紙<rt>てがみ</rt></ruby>の<ruby>存在<rt>そんざい</rt></ruby>を<ruby>知<rt>し</rt></ruby>った<ruby>日本<rt>にっぽん</rt></ruby><ruby>鉄道<rt>てつどう</rt></ruby><ruby>会社<rt>かいしゃ</rt></ruby>は<ruby>調査<rt>ちょうさ</rt></ruby>を<ruby>開始<rt>かいし</rt></ruby>して<ruby>差出<rt>さしだし</rt></ruby><ruby>人<rt>にん</rt></ruby>を<ruby>突<rt>つ</rt></ruby>き<ruby>止<rt>と</rt></ruby>めます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1102.mp3')">▶</button></p>
+<p class="ro romaji">De shi ta kono tegami no sonzai o shitta nippon tetsudō kaisha wa chōsa o kaishi shi te sashidashi nin o tsukitome masu</p>
+<p class="vi">Công ty Đường sắt Nhật Bản biết đến sự tồn tại của bức thư này nên bắt đầu điều tra và tìm ra người gửi.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 103 · cue 103</span>
+<p class="ja jp"><ruby>差出<rt>さしだし</rt></ruby><ruby>人<rt>にん</rt></ruby>はとある<ruby>機関<rt>きかん</rt></ruby><ruby>庫<rt>こ</rt></ruby>に<ruby>勤務<rt>きんむ</rt></ruby>している<ruby>機関<rt>きかん</rt></ruby><ruby>方<rt>かた</rt></ruby>の<ruby>職員<rt>しょくいん</rt></ruby>でしたこうして<ruby>日本<rt>にっぽん</rt></ruby><ruby>鉄道<rt>てつどう</rt></ruby><ruby>会社<rt>かいしゃ</rt></ruby>は<ruby>彼<rt>かれ</rt></ruby>らを<ruby>解雇<rt>かいこ</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1103.mp3')">▶</button></p>
+<p class="ro romaji">Sashidashi nin wa toaru kikan ko ni kinmu shi te iru kikankata no shokuin deshi ta kō shi te nippon tetsudō kaisha wa kare ra o kaiko</p>
+<p class="vi">Người gửi là nhân viên đầu máy đang làm việc ở một nhà máy đầu máy nào đó. Vậy là công ty sa thải họ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 104 · cue 104</span>
+<p class="ja jp">しかしこの<ruby>一連<rt>いちれん</rt></ruby>の<ruby>流<rt>なが</rt></ruby>れを<ruby>見<rt>み</rt></ruby>ていたその<ruby>他<rt>た</rt></ruby>の<ruby>機関<rt>きかん</rt></ruby><ruby>方<rt>かた</rt></ruby>400<ruby>名<rt>めい</rt></ruby>がこれに<ruby>抗議<rt>こうぎ</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1104.mp3')">▶</button></p>
+<p class="ro romaji">Shikashi kono ichiren no nagare o mi te i ta sono ta no kikankata yonhyakumei ga kore ni kōgi</p>
+<p class="vi">Nhưng chứng kiến chuỗi sự việc đó, 400 nhân viên đầu máy khác phản đối…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 105 · cue 105</span>
+<p class="ja jp">して<ruby>一斉<rt>いっせい</rt></ruby>に<ruby>病気<rt>びょうき</rt></ruby>あるいは<ruby>事故<rt>じこ</rt></ruby>を<ruby>理由<rt>りゆう</rt></ruby>としてみんなで<ruby>仕事<rt>しごと</rt></ruby>を<ruby>休<rt>やす</rt></ruby>んだのです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1105.mp3')">▶</button></p>
+<p class="ro romaji">Shite issei ni byōki aruiha jiko o riyū to shi te minna de shigoto o yasun da no desu</p>
+<p class="vi">…và đồng loạt lấy cớ ốm đau hoặc tai nạn mà nghỉ việc cả tập thể.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 106 · cue 106</span>
+<p class="ja jp"><ruby>鉄道<rt>てつどう</rt></ruby>が<ruby>止<rt>と</rt></ruby>まれば<ruby>社会<rt>しゃかい</rt></ruby>の<ruby>活動<rt>かつどう</rt></ruby>がとまります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1106.mp3')">▶</button></p>
+<p class="ro romaji">Tetsudō ga tomare ba shakai no katsudō ga tomari masu</p>
+<p class="vi">Tàu hỏa dừng thì hoạt động xã hội cũng dừng lại.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 107 · cue 107</span>
+<p class="ja jp">その<ruby>影響<rt>えいきょう</rt></ruby><ruby>力<rt>りょく</rt></ruby>はものすごいものでした<ruby>結局<rt>けっきょく</rt></ruby>このストライキは<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>敗北<rt>はいぼく</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1107.mp3')">▶</button></p>
+<p class="ro romaji">Sono eikyō ryoku wa monosugoi mono deshi ta kekkyoku kono sutoraiki wa kaisha no haiboku</p>
+<p class="vi">Sức ảnh hưởng khủng khiếp. Cuối cùng, cuộc bãi công này là công ty thua…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 108 · cue 108</span>
+<p class="ja jp"><ruby>機関<rt>きかん</rt></ruby><ruby>方<rt>かた</rt></ruby>の<ruby>要求<rt>ようきゅう</rt></ruby>の<ruby>多<rt>おお</rt></ruby>くは<ruby>認<rt>みと</rt></ruby>められたのです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1108.mp3')">▶</button></p>
+<p class="ro romaji">Kikankata no yōkyū no ōku wa mitome rare ta no desu</p>
+<p class="vi">…phần lớn yêu cầu của các nhân viên đầu máy được chấp nhận.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 109 · cue 109</span>
+<p class="ja jp">このような<ruby>社会<rt>しゃかい</rt></ruby>の<ruby>到来<rt>とうらい</rt></ruby>を<ruby>心待<rt>こころま</rt></ruby>ちにしていた<ruby>人物<rt>じんぶつ</rt></ruby>がいました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1109.mp3')">▶</button></p>
+<p class="ro romaji">Kono yō na shakai no tōrai o kokoromachi ni shi te i ta jinbutsu ga i mashi ta</p>
+<p class="vi">Có một người chờ đón sự ra đời của xã hội như vậy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 110 · cue 110</span>
+<p class="ja jp"><ruby>高野<rt>たかの</rt></ruby><ruby>房太郎<rt>ふさたろう</rt></ruby>という<ruby>人物<rt>じんぶつ</rt></ruby>です<ruby>彼<rt>かれ</rt></ruby>は<ruby>若<rt>わか</rt></ruby>いころにアメリカに<ruby>渡<rt>わた</rt></ruby>った<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1110.mp3')">▶</button></p>
+<p class="ro romaji">Takano fusatarō to iu jinbutsu desu kare wa wakai koro ni amerika ni watatta</p>
+<p class="vi">Đó là ông Takano Fusatarō. Hồi trẻ ông từng sang Mỹ…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 111 · cue 111</span>
+<p class="ja jp"><ruby>経験<rt>けいけん</rt></ruby>がありそこで<ruby>見<rt>み</rt></ruby>た<ruby>労働<rt>ろうどう</rt></ruby><ruby>階級<rt>かいきゅう</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby><ruby>水準<rt>すいじゅん</rt></ruby>の<ruby>高<rt>たか</rt></ruby>さに<ruby>衝撃<rt>しょうげき</rt></ruby>を<ruby>受<rt>う</rt></ruby>けていました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1111.mp3')">▶</button></p>
+<p class="ro romaji">Keiken ga ari soko de mi ta rōdō kaikyū no seikatsu suijun no taka sa ni shōgeki o uke te i mashi ta</p>
+<p class="vi">…và bị sốc bởi mức sống cao của giai cấp lao động mà ông thấy ở đó.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 112 · cue 112</span>
+<p class="ja jp"><ruby>日本<rt>にっぽん</rt></ruby>の<ruby>労働<rt>ろうどう</rt></ruby><ruby>環境<rt>かんきょう</rt></ruby>は<ruby>間違<rt>まちが</rt></ruby>っている<ruby>日本<rt>にっぽん</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>ったら<ruby>必<rt>かなら</rt></ruby>ず<ruby>日本<rt>にっぽん</rt></ruby>の<ruby>労働<rt>ろうどう</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1112.mp3')">▶</button></p>
+<p class="ro romaji">Nippon no rōdō kankyō wa machigatte iru nippon ni kaettara kanarazu nippon no rōdō</p>
+<p class="vi">“Môi trường lao động của Nhật sai rồi. Khi về Nhật nhất định phải cải thiện…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 113 · cue 113</span>
+<p class="ja jp"><ruby>環境<rt>かんきょう</rt></ruby>を<ruby>改善<rt>かいぜん</rt></ruby>しようと<ruby>決心<rt>けっしん</rt></ruby>し<ruby>日本<rt>にっぽん</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>ってくるのですそんな<ruby>時<rt>とき</rt></ruby>に<ruby>日本<rt>にっぽん</rt></ruby>でストライキが<ruby>流行<rt>りゅうこう</rt></ruby>するなど<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1113.mp3')">▶</button></p>
+<p class="ro romaji">Kankyō o kaizen shiyō to kesshin shi nippon ni kaette kuru no desu sonna toki ni nippon de sutoraiki ga ryūkō suru nado</p>
+<p class="vi">…môi trường lao động Nhật Bản” — ông quyết tâm như vậy rồi về Nhật. Đúng lúc đó, bãi công bắt đầu thịnh hành ở Nhật…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 114 · cue 114</span>
+<p class="ja jp"><ruby>労働<rt>ろうどう</rt></ruby><ruby>運動<rt>うんどう</rt></ruby>が<ruby>始<rt>はじ</rt></ruby>まろうとしていました<ruby>今<rt>いま</rt></ruby>こそ<ruby>行動<rt>こうどう</rt></ruby>すべき<ruby>時<rt>とき</rt></ruby>だそう<ruby>感<rt>かん</rt></ruby>じた<ruby>高野<rt>たかの</rt></ruby><ruby>房太郎<rt>ふさたろう</rt></ruby>は<ruby>演説<rt>えんぜつ</rt></ruby><ruby>会<rt>かい</rt></ruby>を<ruby>開<rt>ひら</rt></ruby>き<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1114.mp3')">▶</button></p>
+<p class="ro romaji">Rōdō undō ga hajimarō to shi te i mashi ta ima koso kōdō su beki toki da sō kanji ta takano fusatarō wa enzetsu kai o hiraki</p>
+<p class="vi">…phong trào lao động đang sắp khởi động. “Đến lúc phải hành động rồi” — cảm nhận vậy, ông Takano Fusatarō mở hội diễn thuyết…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 115 · cue 115</span>
+<p class="ja jp"><ruby>労働<rt>ろうどう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby><ruby>改善<rt>かいぜん</rt></ruby>のために<ruby>動<rt>うご</rt></ruby>き<ruby>始<rt>はじ</rt></ruby>めますこうして<ruby>高野<rt>たかの</rt></ruby><ruby>房太郎<rt>ふさたろう</rt></ruby>の<ruby>手助<rt>てだす</rt></ruby>けもあり<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1115.mp3')">▶</button></p>
+<p class="ro romaji">Rōdōsha no seikatsu kaizen no tame ni ugoki hajime masu kō shi te takano fusatarō no tedasuke mo ari</p>
+<p class="vi">…và bắt đầu hành động vì cải thiện đời sống người lao động. Nhờ có ông Takano Fusatarō giúp sức…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 116 · cue 116</span>
+<p class="ja jp"><ruby>日本<rt>にっぽん</rt></ruby><ruby>鉄道<rt>てつどう</rt></ruby><ruby>会社<rt>かいしゃ</rt></ruby>に<ruby>矯正<rt>きょうせい</rt></ruby><ruby>会<rt>かい</rt></ruby>という<ruby>労働<rt>ろうどう</rt></ruby><ruby>組合<rt>くみあい</rt></ruby>が<ruby>誕生<rt>たんじょう</rt></ruby>するのでした<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1116.mp3')">▶</button></p>
+<p class="ro romaji">Nippon tetsudō kaisha ni kyōsei kai to iu rōdō kumiai ga tanjō suru no deshi ta</p>
+<p class="vi">…một công đoàn lao động tên Kyōseikai ra đời tại công ty Đường sắt Nhật Bản.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 117 · cue 117</span>
+<p class="ja jp">しかし<ruby>当時<rt>とうじ</rt></ruby>は<ruby>労働<rt>ろうどう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>にとって<ruby>不利<rt>ふり</rt></ruby>なことが<ruby>多<rt>おお</rt></ruby>すぎました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1117.mp3')">▶</button></p>
+<p class="ro romaji">Shikashi tōji wa rōdōsha ni totte furi na koto ga ō sugi mashi ta</p>
+<p class="vi">Nhưng khi đó, bất lợi cho người lao động quá nhiều.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 118 · cue 118</span>
+<p class="ja jp"><ruby>政府<rt>せいふ</rt></ruby>はこの<ruby>労働<rt>ろうどう</rt></ruby><ruby>運動<rt>うんどう</rt></ruby>を<ruby>問題<rt>もんだい</rt></ruby><ruby>視<rt>し</rt></ruby>し<ruby>治安<rt>ちあん</rt></ruby><ruby>警察<rt>けいさつ</rt></ruby><ruby>法<rt>ほう</rt></ruby>を<ruby>施行<rt>しこう</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1118.mp3')">▶</button></p>
+<p class="ro romaji">Seifu wa kono rōdō undō o mondai shi shi chian keisatsu hō o shikō</p>
+<p class="vi">Chính phủ coi phong trào lao động này là vấn đề và ban hành Luật Cảnh sát Trật tự.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 119 · cue 119</span>
+<p class="ja jp">この<ruby>法律<rt>ほうりつ</rt></ruby>によってストライキは<ruby>事実<rt>じじつ</rt></ruby><ruby>上<rt>じょう</rt></ruby><ruby>違法<rt>いほう</rt></ruby>とされ<ruby>労働<rt>ろうどう</rt></ruby><ruby>運動<rt>うんどう</rt></ruby>は<ruby>抑<rt>おさ</rt></ruby>え<ruby>込<rt>こ</rt></ruby>まれてしまいます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1119.mp3')">▶</button></p>
+<p class="ro romaji">Kono hōritsu ni yotte sutoraiki wa jijitsu jō ihō to sa re rōdō undō wa osaekoma re te shimai masu</p>
+<p class="vi">Nhờ đạo luật này, bãi công trên thực tế bị coi là bất hợp pháp, phong trào lao động bị đàn áp.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 120 · cue 120</span>
+<p class="ja jp">このような<ruby>社会<rt>しゃかい</rt></ruby><ruby>問題<rt>もんだい</rt></ruby>の<ruby>影響<rt>えいきょう</rt></ruby>で2つの<ruby>運動<rt>うんどう</rt></ruby>が<ruby>生<rt>う</rt></ruby>まれていきます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1120.mp3')">▶</button></p>
+<p class="ro romaji">Kono yō na shakai mondai no eikyō de futatsu no undō ga umare te iki masu</p>
+<p class="vi">Do ảnh hưởng của các vấn đề xã hội như vậy, hai phong trào ra đời.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 121 · cue 121</span>
+<p class="ja jp">1つめが<ruby>普通<rt>ふつう</rt></ruby><ruby>選挙<rt>せんきょ</rt></ruby><ruby>運動<rt>うんどう</rt></ruby>2つめが<ruby>社会<rt>しゃかい</rt></ruby><ruby>主義<rt>しゅぎ</rt></ruby><ruby>運動<rt>うんどう</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1121.mp3')">▶</button></p>
+<p class="ro romaji">Hitotsume ga futsū senkyo undō futatsume ga shakai shugi undō desu</p>
+<p class="vi">Thứ nhất là phong trào tuyển cử phổ thông, thứ hai là phong trào chủ nghĩa xã hội.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 122 · cue 122</span>
+<p class="ja jp"><ruby>政府<rt>せいふ</rt></ruby>が<ruby>権力<rt>けんりょく</rt></ruby>で<ruby>労働<rt>ろうどう</rt></ruby><ruby>運動<rt>うんどう</rt></ruby>を<ruby>抑<rt>おさ</rt></ruby>え<ruby>込<rt>こ</rt></ruby>もうとするのならば<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1122.mp3')">▶</button></p>
+<p class="ro romaji">Seifu ga kenryoku de rōdō undō o osaekomō to suru no nara ba</p>
+<p class="vi">Nếu chính phủ dùng quyền lực để đàn áp phong trào lao động…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 123 · cue 123</span>
+<p class="ja jp"><ruby>労働<rt>ろうどう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>も<ruby>政治<rt>せいじ</rt></ruby>の<ruby>世界<rt>せかい</rt></ruby>に<ruby>乗<rt>の</rt></ruby>り<ruby>出<rt>だ</rt></ruby>して<ruby>対抗<rt>たいこう</rt></ruby>しなければならない<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1123.mp3')">▶</button></p>
+<p class="ro romaji">Rōdōsha mo seiji no sekai ni noridashi te taikō shi nakere ba nara nai</p>
+<p class="vi">…thì người lao động cũng phải bước vào chính trị để phản kháng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 124 · cue 124</span>
+<p class="ja jp">そのためにはまず<ruby>最初<rt>さいしょ</rt></ruby>にまだ<ruby>与<rt>あた</rt></ruby>えられていない<ruby>選挙<rt>せんきょ</rt></ruby><ruby>権<rt>けん</rt></ruby>を<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1124.mp3')">▶</button></p>
+<p class="ro romaji">Sono tame ni wa mazu saisho ni mada atae rare te i nai senkyoken o</p>
+<p class="vi">Để làm vậy, trước hết cần có quyền bầu cử — thứ vẫn chưa được trao…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 125 · cue 125</span>
+<p class="ja jp"><ruby>手<rt>て</rt></ruby>にする<ruby>必要<rt>ひつよう</rt></ruby>があると<ruby>労働<rt>ろうどう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>たちが<ruby>考<rt>かんが</rt></ruby>えるようになったのですこうして<ruby>労働<rt>ろうどう</rt></ruby><ruby>者<rt>しゃ</rt></ruby><ruby>階級<rt>かいきゅう</rt></ruby>が<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1125.mp3')">▶</button></p>
+<p class="ro romaji">Te ni suru hitsuyō ga aru to rōdōsha tachi ga kangaeru yō ni natta no desu kō shi te rōdōsha kaikyū ga</p>
+<p class="vi">…người lao động dần dần nghĩ như vậy. Và giai cấp lao động…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 126 · cue 126</span>
+<p class="ja jp"><ruby>普通<rt>ふつう</rt></ruby><ruby>選挙<rt>せんきょ</rt></ruby><ruby>実施<rt>じっし</rt></ruby>を<ruby>求<rt>もと</rt></ruby>めるようになりました<ruby>高野<rt>たかの</rt></ruby><ruby>房太郎<rt>ふさたろう</rt></ruby>のような<ruby>労働<rt>ろうどう</rt></ruby><ruby>運動<rt>うんどう</rt></ruby>の<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1126.mp3')">▶</button></p>
+<p class="ro romaji">Futsū senkyo jisshi o motomeru yō ni nari mashi ta takano fusatarō no yō na rōdō undō no</p>
+<p class="vi">…bắt đầu đòi thực hiện tuyển cử phổ thông. Những lãnh đạo phong trào lao động như ông Takano Fusatarō…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 127 · cue 127</span>
+<p class="ja jp">リーダーたちは<ruby>普通<rt>ふつう</rt></ruby><ruby>選挙<rt>せんきょ</rt></ruby>の<ruby>実現<rt>じつげん</rt></ruby>を<ruby>求<rt>もと</rt></ruby>めて<ruby>活動<rt>かつどう</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>め<ruby>労働<rt>ろうどう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>の<ruby>選挙<rt>せんきょ</rt></ruby><ruby>権<rt>けん</rt></ruby><ruby>獲得<rt>かくとく</rt></ruby>のために<ruby>動<rt>どう</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1127.mp3')">▶</button></p>
+<p class="ro romaji">Rīdā tachi wa futsū senkyo no jitsugen o motome te katsudō o hajime rōdōsha no senkyoken kakutoku no tame ni dō</p>
+<p class="vi">…hoạt động đòi thực hiện tuyển cử phổ thông, tranh giành quyền bầu cử cho người lao động…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 128 · cue 128</span>
+<p class="ja jp">いていきますこの<ruby>運動<rt>うんどう</rt></ruby>の<ruby>影響<rt>えいきょう</rt></ruby>もあって<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1128.mp3')">▶</button></p>
+<p class="ro romaji">I te iki masu kono undō no eikyō mo atte</p>
+<p class="vi">…và hành động. Nhờ ảnh hưởng của phong trào này…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 129 · cue 129</span>
+<p class="ja jp"><ruby>地租<rt>ちそ</rt></ruby>15<ruby>円<rt>えん</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>を<ruby>納<rt>おさ</rt></ruby>めるものだけに<ruby>与<rt>あた</rt></ruby>えられていた<ruby>選挙<rt>せんきょ</rt></ruby><ruby>権<rt>けん</rt></ruby>が<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1129.mp3')">▶</button></p>
+<p class="ro romaji">Chiso jūgoen ijō o osameru mono dake ni atae rare te i ta senkyoken ga</p>
+<p class="vi">…quyền bầu cử vốn chỉ trao cho người nộp địa tô (chiso) từ 15 yên…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 130 · cue 130</span>
+<p class="ja jp"><ruby>地租<rt>ちそ</rt></ruby>あるいは<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>税<rt>ぜい</rt></ruby>10<ruby>円<rt>えん</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>を<ruby>納<rt>おさ</rt></ruby>めるものに<ruby>拡大<rt>かくだい</rt></ruby>されました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1130.mp3')">▶</button></p>
+<p class="ro romaji">Chiso aruiha chokusetsu zei jūen ijō o osameru mono ni kakudai sa re mashi ta</p>
+<p class="vi">…được mở rộng cho người nộp địa tô (chiso) hoặc thuế trực tiếp từ 10 yên.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 131 · cue 131</span>
+<p class="ja jp">しかしそれでも<ruby>成年<rt>せいねん</rt></ruby><ruby>男子<rt>だんし</rt></ruby>の8%にすぎず<ruby>一般<rt>いっぱん</rt></ruby><ruby>農民<rt>のうみん</rt></ruby>や<ruby>労働<rt>ろうどう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>は<ruby>依然<rt>いぜん</rt></ruby>として<ruby>政治<rt>せいじ</rt></ruby>に<ruby>参加<rt>さんか</rt></ruby>することが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1131.mp3')">▶</button></p>
+<p class="ro romaji">Shikashi sore de mo seinen danshi no hachi pāsento ni sugi zu ippan nōmin ya rōdōsha wa izen to shi te seiji ni sanka suru koto ga</p>
+<p class="vi">Nhưng dù vậy cũng chỉ bằng 8% nam giới trưởng thành; nông dân bình thường và người lao động vẫn không tham gia chính trị được.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 132 · cue 132</span>
+<p class="ja jp">できなかったのですこの<ruby>普通<rt>ふつう</rt></ruby><ruby>選挙<rt>せんきょ</rt></ruby><ruby>運動<rt>うんどう</rt></ruby>と<ruby>並行<rt>へいこう</rt></ruby>して<ruby>行<rt>おこな</rt></ruby>われたのが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1132.mp3')">▶</button></p>
+<p class="ro romaji">Deki nakatta no desu kono futsū senkyo undō to heikō shi te okonawa re ta no ga</p>
+<p class="vi">Đi song song với phong trào tuyển cử phổ thông này là…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 133 · cue 133</span>
+<p class="ja jp"><ruby>社会<rt>しゃかい</rt></ruby><ruby>主義<rt>しゅぎ</rt></ruby><ruby>運動<rt>うんどう</rt></ruby>です<ruby>産業<rt>さんぎょう</rt></ruby><ruby>革命<rt>かくめい</rt></ruby>によってもたらされた<ruby>資本<rt>しほん</rt></ruby><ruby>主義<rt>しゅぎ</rt></ruby>では<ruby>資本<rt>しほん</rt></ruby><ruby>家<rt>か</rt></ruby>と<ruby>労働<rt>ろうどう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>との<ruby>間<rt>あいだ</rt></ruby>に<ruby>貧富<rt>ひんぷ</rt></ruby>の<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1133.mp3')">▶</button></p>
+<p class="ro romaji">Shakai shugi undō desu sangyō kakumei ni yotte motarasa re ta shihon shugi de wa shihonka to rōdōsha to no aida ni hinpu no</p>
+<p class="vi">…phong trào chủ nghĩa xã hội. Chủ nghĩa tư bản do cách mạng công nghiệp mang lại sinh ra khoảng cách giàu nghèo…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 134 · cue 134</span>
+<p class="ja jp"><ruby>差<rt>さ</rt></ruby>が<ruby>生<rt>う</rt></ruby>まれ<ruby>労働<rt>ろうどう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>が<ruby>搾取<rt>さくしゅ</rt></ruby>されるという<ruby>問題<rt>もんだい</rt></ruby><ruby>点<rt>てん</rt></ruby>がありましたこれを<ruby>受<rt>う</rt></ruby>けて<ruby>活発<rt>かっぱつ</rt></ruby>となったのが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1134.mp3')">▶</button></p>
+<p class="ro romaji">Sa ga umare rōdōsha ga sakushu sa reru to iu mondai ten ga ari mashi ta kore o uke te kappatsu to natta no ga</p>
+<p class="vi">…giữa tư bản và người lao động, kéo theo vấn đề người lao động bị bóc lột. Đáp lại điều đó, phong trào…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 135 · cue 135</span>
+<p class="ja jp"><ruby>貧富<rt>ひんぷ</rt></ruby>の<ruby>差<rt>さ</rt></ruby>がない<ruby>社会<rt>しゃかい</rt></ruby>の<ruby>実現<rt>じつげん</rt></ruby>を<ruby>目標<rt>もくひょう</rt></ruby>とする<ruby>社会<rt>しゃかい</rt></ruby><ruby>主義<rt>しゅぎ</rt></ruby><ruby>運動<rt>うんどう</rt></ruby>でした<ruby>懇親<rt>こんしん</rt></ruby><ruby>会<rt>かい</rt></ruby>も<ruby>開<rt>ひら</rt></ruby>かれるようになり<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1135.mp3')">▶</button></p>
+<p class="ro romaji">Hinpu no sa ga nai shakai no jitsugen o mokuhyō to suru shakai shugi undō deshi ta konshin kai mo hiraka reru yō ni nari</p>
+<p class="vi">…mục tiêu thực hiện xã hội không có chênh lệch giàu nghèo trở nên sôi nổi. Các hội cũng được mở ra…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 136 · cue 136</span>
+<p class="ja jp"><ruby>幸徳<rt>こうとく</rt></ruby><ruby>秋水<rt>しゅうすい</rt></ruby>を<ruby>含<rt>ふく</rt></ruby>む6<ruby>名<rt>めい</rt></ruby>によって<ruby>日本<rt>にっぽん</rt></ruby><ruby>初<rt>はつ</rt></ruby>の<ruby>社会<rt>しゃかい</rt></ruby><ruby>主義<rt>しゅぎ</rt></ruby><ruby>政党<rt>せいとう</rt></ruby>が<ruby>組織<rt>そしき</rt></ruby>されます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1136.mp3')">▶</button></p>
+<p class="ro romaji">Kōtoku shūsui o fukumu rokumei ni yotte nippon hatsu no shakai shugi seitō ga soshiki sa re masu</p>
+<p class="vi">…và 6 người gồm ông Kōtoku Shūsui tổ chức đảng xã hội chủ nghĩa đầu tiên của Nhật.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 137 · cue 137</span>
+<p class="ja jp"><ruby>社会<rt>しゃかい</rt></ruby><ruby>民主<rt>みんしゅ</rt></ruby><ruby>党<rt>とう</rt></ruby>ですしかし<ruby>政府<rt>せいふ</rt></ruby>が<ruby>黙<rt>だま</rt></ruby>っているわけがありません<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1137.mp3')">▶</button></p>
+<p class="ro romaji">Shakai minshutō desu shikashi seifu ga damatte iru wake ga ari mase n</p>
+<p class="vi">Đó là Đảng Dân chủ Xã hội. Nhưng chính phủ sao có thể ngồi yên.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 138 · cue 138</span>
+<p class="ja jp"><ruby>社会<rt>しゃかい</rt></ruby><ruby>民主<rt>みんしゅ</rt></ruby><ruby>党<rt>とう</rt></ruby>が<ruby>結成<rt>けっせい</rt></ruby>されるという<ruby>情報<rt>じょうほう</rt></ruby>を<ruby>手<rt>て</rt></ruby>にすると<ruby>政府<rt>せいふ</rt></ruby>は<ruby>会議<rt>かいぎ</rt></ruby>を<ruby>開<rt>ひら</rt></ruby>いて<ruby>結社<rt>けっしゃ</rt></ruby><ruby>禁止<rt>きんし</rt></ruby>の<ruby>方針<rt>ほうしん</rt></ruby>を<ruby>決定<rt>けってい</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1138.mp3')">▶</button></p>
+<p class="ro romaji">Shakai minshutō ga kessei sa reru to iu jōhō o te ni suru to seifu wa kaigi o hirai te kessha kinshi no hōshin o kettei</p>
+<p class="vi">Khi nắm được thông tin đảng xã hội chủ nghĩa được thành lập, chính phủ họp và quyết định chính sách cấm kết đảng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 139 · cue 139</span>
+<p class="ja jp"><ruby>日本<rt>にっぽん</rt></ruby>で<ruby>最初<rt>さいしょ</rt></ruby>の<ruby>社会<rt>しゃかい</rt></ruby><ruby>主義<rt>しゅぎ</rt></ruby><ruby>政党<rt>せいとう</rt></ruby>は<ruby>生<rt>う</rt></ruby>まれると<ruby>同時<rt>どうじ</rt></ruby>に<ruby>治安<rt>ちあん</rt></ruby><ruby>警察<rt>けいさつ</rt></ruby><ruby>法<rt>ほう</rt></ruby>によって<ruby>圧殺<rt>あっさつ</rt></ruby>されてしまったのです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1139.mp3')">▶</button></p>
+<p class="ro romaji">Nippon de saisho no shakai shugi seitō wa umareru to dōji ni chian keisatsu hō ni yotte assatsu sa re te shimatta no desu</p>
+<p class="vi">Đảng xã hội chủ nghĩa đầu tiên của Nhật ra đời và đồng thời bị đàn áp bởi Luật Cảnh sát Trật tự.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 140 · cue 140</span>
+<p class="ja jp">さていかがだったでしょうか<ruby>日本<rt>にっぽん</rt></ruby>で<ruby>産業<rt>さんぎょう</rt></ruby><ruby>革命<rt>かくめい</rt></ruby>が<ruby>起<rt>お</rt></ruby>きた<ruby>影響<rt>えいきょう</rt></ruby>で<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1140.mp3')">▶</button></p>
+<p class="ro romaji">Sate ikaga datta deshō ka nippon de sangyō kakumei ga oki ta eikyō de</p>
+<p class="vi">Vậy, video đã ổn chưa? Nhờ cách mạng công nghiệp xảy ra ở Nhật…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 141 · cue 141</span>
+<p class="ja jp"><ruby>資本<rt>しほん</rt></ruby><ruby>主義<rt>しゅぎ</rt></ruby><ruby>経済<rt>けいざい</rt></ruby>が<ruby>浸透<rt>しんとう</rt></ruby>していきその<ruby>反動<rt>はんどう</rt></ruby>で<ruby>普通<rt>ふつう</rt></ruby><ruby>選挙<rt>せんきょ</rt></ruby><ruby>運動<rt>うんどう</rt></ruby>や<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1141.mp3')">▶</button></p>
+<p class="ro romaji">Shihon shugi keizai ga shintō shi te iki sono handō de futsū senkyo undō ya</p>
+<p class="vi">…chủ nghĩa tư bản thấm vào, và do phản ứng lại điều đó, phong trào tuyển cử phổ thông và…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 142 · cue 142</span>
+<p class="ja jp"><ruby>社会<rt>しゃかい</rt></ruby><ruby>主義<rt>しゅぎ</rt></ruby><ruby>運動<rt>うんどう</rt></ruby>が<ruby>起<rt>お</rt></ruby>きたということが<ruby>理解<rt>りかい</rt></ruby>できたと<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1142.mp3')">▶</button></p>
+<p class="ro romaji">Shakai shugi undō ga oki ta to iu koto ga rikai deki ta to omoi masu</p>
+<p class="vi">…phong trào chủ nghĩa xã hội nảy sinh — hy vọng các bạn đã hiểu được điều đó.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 143 · cue 143</span>
+<p class="ja jp"><ruby>前回<rt>ぜんかい</rt></ruby>の<ruby>動画<rt>どうが</rt></ruby>から2<ruby>回<rt>かい</rt></ruby>に<ruby>渡<rt>わた</rt></ruby>り<ruby>日清<rt>にっしん</rt></ruby><ruby>戦争<rt>せんそう</rt></ruby><ruby>後<rt>ご</rt></ruby>の<ruby>日本<rt>にっぽん</rt></ruby>の<ruby>様子<rt>ようす</rt></ruby>について<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1143.mp3')">▶</button></p>
+<p class="ro romaji">Zenkai no dōga kara nikai ni watari nisshin sensō go no nippon no yōsu ni tsui te</p>
+<p class="vi">Từ video trước, qua 2 tập, mình đã xem tình hình Nhật sau chiến tranh Nhật–Thanh…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 144 · cue 144</span>
+<p class="ja jp"><ruby>見<rt>み</rt></ruby>てきましたがいよいよ<ruby>日露<rt>にちろ</rt></ruby><ruby>戦争<rt>せんそう</rt></ruby>が<ruby>始<rt>はじ</rt></ruby>まります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1144.mp3')">▶</button></p>
+<p class="ro romaji">Mi te ki mashi ta ga iyoiyo nichiro sensō ga hajimari masu</p>
+<p class="vi">…nhưng giờ chiến tranh Nhật–Nga sắp bắt đầu.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 145 · cue 145</span>
+<p class="ja jp">ということで<ruby>次<rt>つぎ</rt></ruby>の<ruby>動画<rt>どうが</rt></ruby>では<ruby>日露<rt>にちろ</rt></ruby><ruby>戦争<rt>せんそう</rt></ruby>についてお<ruby>話<rt>はな</rt></ruby>ししていきますそれではまた<ruby>次<rt>つぎ</rt></ruby>の<ruby>動画<rt>どうが</rt></ruby>で<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s1145.mp3')">▶</button></p>
+<p class="ro romaji">To iu koto de tsugi no dōga de wa nichiro sensō ni tsui te o hanashi shi te iki masu sore de wa mata tsugi no dōga de</p>
+<p class="vi">Vậy video lần sau mình sẽ nói về chiến tranh Nhật–Nga. Hẹn gặp lại ở video tiếp theo nhé.</p>
+</div>
+
+<h3>Ngữ pháp thường gặp trong đoạn (3 mẫu)</h3>
+<div class="grammar-note"><strong>Mẫu 1 · <span class="jp">〜ていく</span></strong> — Chỉ sự thay đổi/hành động tiếp diễn theo chiều thời gian — “dần…, tiếp tục…”. Trong bài: <span class="jp">資本主義経済が浸透していきます</span> (cue 3 — chủ nghĩa tư bản dần thấm vào), <span class="jp">鉄道が日本の産業を支えていくのです</span> (cue 51 — đường sắt sẽ nâng đỡ nền công nghiệp), <span class="jp">溝が深まっていく中</span> (cue 88 — trong lúc khoảng cách ngày càng sâu). Hán Việt: <span class="jp">浸</span> = Tẩm — <em>thấm (浸透)</em> · <span class="jp">溝</span> = Câu — <em>mương, rãnh (khoảng cách)</em> · <span class="jp">支</span> = Chi — <em>nâng đỡ (支える)</em>.</div>
+<div class="grammar-note"><strong>Mẫu 2 · <span class="jp">〜ようになる</span></strong> — Chỉ sự “trở nên…, dần đến mức…” — kết quả sau quá trình thay đổi. Trong bài: <span class="jp">鉄を作れるようになると</span> (cue 49 — khi trở nên làm ra được sắt), <span class="jp">割のいいところに移るようになり</span> (cue 91 — dần chuyển sang nơi lương cao), <span class="jp">ストライキを起こすようになります</span> (cue 94 — bắt đầu phát động bãi công). Hán Việt: <span class="jp">様</span> = Dạng — <em>dạng, bộ dạng (ようになる = trở thành dạng đó)</em>.</div>
+<div class="grammar-note"><strong>Mẫu 3 · <span class="jp">〜によって</span></strong> — “Bởi, do (ai/cái gì) gây ra” hoặc “tùy theo…”; dạng bị động theo tác nhân. Trong bài: <span class="jp">渋沢栄一によって開業された</span> (cue 22 — được mở ra bởi Shibusawa Eiichi), <span class="jp">汚染された水によって魚は取れなくなりました</span> (cue 68 — do nước ô nhiễm nên hết cá), <span class="jp">この法律によってストライキは事実上違法とされた</span> (cue 119 — nhờ đạo luật này bãi công bị coi là bất hợp pháp). Hán Việt: <span class="jp">法</span> = Pháp — <em>pháp luật (法律)</em> · <span class="jp">開</span> = Khai — <em>mở (開業)</em> · <span class="jp">汚</span> = Ô — <em>bẩn, ô nhiễm</em>.</div>
+</section>
+<section class="card" id="s3">
+<h2><span class="num">03</span> 3. Từ vựng — Vocabulary (12 từ)</h2>
+<p class="small">12 từ rút ra từ 145 câu của bài giảng này. Cột cuối ghi câu/cue xuất hiện.</p>
+<table class="data">
+<thead>
+<tr><th style="width:16%">漢字 / Từ</th><th style="width:14%">Kana</th><th style="width:14%">Romaji</th><th style="width:18%">Hán Việt</th><th style="width:38%">Nghĩa VI &amp; trong bài</th></tr>
+</thead>
+<tbody>
+<tr><td class="jp">産業革命</td><td class="kana">さんぎょうかくめい</td><td class="romaji">sangyō kakumei</td><td class="hv">Sản Nghiệp Cách Mạng</td><td>Cách mạng công nghiệp — <span class="jp">日本の産業革命について</span> (cue 1)</td></tr>
+<tr><td class="jp">紡績</td><td class="kana">ぼうせき</td><td class="romaji">bōseki</td><td class="hv">Phưởng Tích</td><td>Ngành kéo sợi bông — <span class="jp">最も早く発展を初めたのは紡績業です</span> (cue 12)</td></tr>
+<tr><td class="jp">製糸</td><td class="kana">せいし</td><td class="romaji">seishi</td><td class="hv">Chế Ty</td><td>Ngành kéo tơ (sợi sống) — <span class="jp">違った形で発展した産業があります 製糸業です</span> (cue 16–17)</td></tr>
+<tr><td class="jp">貿易</td><td class="kana">ぼうえき</td><td class="romaji">bōeki</td><td class="hv">Mậu Dịch</td><td>Thương mại — <span class="jp">という貿易の構造をしていました</span> (cue 37)</td></tr>
+<tr><td class="jp">兵器</td><td class="kana">へいき</td><td class="romaji">heiki</td><td class="hv">Binh Khí</td><td>Vũ khí — <span class="jp">早くから重視されたのは兵器産業です</span> (cue 38)</td></tr>
+<tr><td class="jp">鉄道</td><td class="kana">てつどう</td><td class="romaji">tetsudō</td><td class="hv">Thiết Đạo</td><td>Đường sắt — <span class="jp">鉄道が日本の産業を支えていくのです</span> (cue 51)</td></tr>
+<tr><td class="jp">労働者</td><td class="kana">ろうどうしゃ</td><td class="romaji">rōdōsha</td><td class="hv">Lao Động Giả</td><td>Người lao động, công nhân — <span class="jp">大きな影響を受けたのは…労働者でした</span> (cue 57)</td></tr>
+<tr><td class="jp">公害</td><td class="kana">こうがい</td><td class="romaji">kōgai</td><td class="hv">Công Hại</td><td>Ô nhiễm công nghiệp — <span class="jp">公害事件も起きています</span> (cue 62)</td></tr>
+<tr><td class="jp">鉱毒</td><td class="kana">こうどく</td><td class="romaji">kōdoku</td><td class="hv">Khoáng Độc</td><td>Chất độc từ mỏ — <span class="jp">足尾銅山鉱毒事件です</span> (cue 63)</td></tr>
+<tr><td class="jp">直訴</td><td class="kana">ちょくそ</td><td class="romaji">chokuso</td><td class="hv">Trực Tố</td><td>Khiếu nại trực tiếp (lên Thiên Hoàng) — <span class="jp">天皇への直訴を決意します</span> (cue 80)</td></tr>
+<tr><td class="jp">労働組合</td><td class="kana">ろうどうくみあい</td><td class="romaji">rōdō kumiai</td><td class="hv">Lao Động Tổ Hợp</td><td>Công đoàn — <span class="jp">労働組合が誕生するのでした</span> (cue 116)</td></tr>
+<tr><td class="jp">普通選挙</td><td class="kana">ふつうせんきょ</td><td class="romaji">futsū senkyo</td><td class="hv">Phổ Thông Tuyển Cử</td><td>Tuyển cử phổ thông — <span class="jp">1つめが普通選挙運動</span> (cue 121)</td></tr>
+</tbody>
+</table>
+<div class="grammar-note" style="margin-top:12px">
+<strong>Hán Việt (漢越) — đọc theo Hán ngữ, tra từng chữ để nhớ gốc Hán:</strong><br>
+<span class="jp">産業</span> = Sản Nghiệp — <em>ngành công nghiệp</em> · <span class="jp">革命</span> = Cách Mạng — <em>cách mạng</em> · <span class="jp">紡績</span> = Phưởng Tích — <em>kéo sợi bông</em> · <span class="jp">製糸</span> = Chế Ty — <em>kéo tơ</em> · <span class="jp">綿</span> = Miên — <em>bông (sợi)</em><br>
+<span class="jp">貿易</span> = Mậu Dịch — <em>thương mại</em> · <span class="jp">兵器</span> = Binh Khí — <em>vũ khí</em> · <span class="jp">鉄道</span> = Thiết Đạo — <em>đường sắt</em> · <span class="jp">鉄</span> = Thiết — <em>sắt</em> · <span class="jp">労働</span> = Lao Động — <em>lao động</em><br>
+<span class="jp">者</span> = Giả — <em>người (労働者)</em> · <span class="jp">公害</span> = Công Hại — <em>ô nhiễm công nghiệp</em> · <span class="jp">鉱毒</span> = Khoáng Độc — <em>chất độc mỏ</em> · <span class="jp">銅山</span> = Đồng Sơn — <em>mỏ đồng</em> · <span class="jp">汚染</span> = Ô Nhiễm — <em>bị ô nhiễm</em><br>
+<span class="jp">直訴</span> = Trực Tố — <em>khiếu nại trực tiếp</em> · <span class="jp">天皇</span> = Thiên Hoàng — <em>hoàng đế</em> · <span class="jp">議員</span> = Nghị Viên — <em>nghị sĩ</em> · <span class="jp">資本家</span> = Tư Bản Gia — <em>nhà tư bản</em> · <span class="jp">搾取</span> = Trá Thủ — <em>bóc lột</em><br>
+<span class="jp">組合</span> = Tổ Hợp — <em>tổ chức hợp tác (công đoàn)</em> · <span class="jp">普通選挙</span> = Phổ Thông Tuyển Cử — <em>tuyển cử phổ thông</em> · <span class="jp">社会主義</span> = Xã Hội Chủ Nghĩa — <em>chủ nghĩa xã hội</em> · <span class="jp">殖産興業</span> = Thực Sản Hưng Nghiệp — <em>tăng sản lượng, phát triển công nghiệp</em> · <span class="jp">富国強兵</span> = Phú Quốc Cường Binh — <em>giàu nước mạnh quân</em><br>
+<span class="jp">重工業</span> = Trọng Công Nghiệp — <em>công nghiệp nặng</em> · <span class="jp">軽工業</span> = Khinh Công Nghiệp — <em>công nghiệp nhẹ</em> · <span class="jp">工場</span> = Công Trường — <em>nhà máy</em> · <span class="jp">輸出</span> = Xuất Khẩu — <em>xuất khẩu</em> · <span class="jp">輸入</span> = Nhập Khẩu — <em>nhập khẩu</em><br>
+<span class="jp">需要</span> = Nhu Yếu — <em>nhu cầu</em> · <span class="jp">生糸</span> = Sinh Ty — <em>tơ sống</em> · <span class="jp">蚕</span> = Tằm — <em>tằm (silkworm)</em> · <span class="jp">繭</span> = Kiện — <em>kén tằm</em> · <span class="jp">大打撃</span> = Đại Đả Kích — <em>đả kích nặng</em><br>
+<span class="jp">劣悪</span> = Liệt Ác — <em>tồi tệ (劣悪な環境)</em> · <span class="jp">弾圧</span> = Đàn Áp — <em>đàn áp</em> · <span class="jp">辞職</span> = Từ Chức — <em>từ chức</em> · <span class="jp">孤立</span> = Cô Lập — <em>bị cô lập</em> · <span class="jp">反動</span> = Phản Động — <em>phản ứng lại</em>
+</div>
+</section>
+<section class="card" id="s4">
+<h2><span class="num">04</span> 4. Bài tập — Exercises (5 câu)</h2>
+<p class="small">Làm hết rồi mới bấm <em>Xem đáp án</em>. Các dạng: điền kana (2 câu), chọn nghĩa (2 câu), romaji → JA (1 câu).</p>
+<div class="question">
+<div class="q-text"><span class="q-no">B1</span> <strong>Điền kana:</strong> 綿を〈 <span class="blank">&nbsp;</span> 〉て綿花を取ります。（さいばい — trồng trọt, canh tác）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">さいばい</span></li>
+<li><span class="opt">B.</span> <span class="jp">さばい</span></li>
+<li><span class="opt">C.</span> <span class="jp">はいばい</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — さいばい (sai bai)</p>
+<p><span class="jp">栽培</span> đọc <span class="kana">さいばい</span>: 栽 = さい, 培 = ばい — “trồng trọt”. Câu cue 13: <span class="jp">綿を栽培して綿花を取り</span> — trồng bông rồi hái bông. Chữ B <span class="kana">さばい</span> bỏ mất âm い đầu tiên; chữ C <span class="kana">はいばい</span> nhầm 栽 (はい là cách đọc của 廃/杯). Hán Việt: 栽 = Sài — <em>trồng (cây)</em>, 培 = Bồi — <em>nuôi dưỡng, bồi đắp</em>.</p>
+</div></details>
+</div>
+<div class="question">
+<div class="q-text"><span class="q-no">B2</span> <strong>Điền kana:</strong> 死を覚悟して天皇への〈 <span class="blank">&nbsp;</span> 〉を決意します。（ちょくそ — khiếu nại trực tiếp）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">ジキソ</span></li>
+<li><span class="opt">B.</span> <span class="jp">チョクソ</span></li>
+<li><span class="opt">C.</span> <span class="jp">チョクシー</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B — チョクソ (chokuso)</p>
+<p><span class="jp">直訴</span> đọc <span class="kana">ちょくそ</span> — “khiếu nại trực tiếp, dâng đơn lên trên” (ở đây là lên Thiên Hoàng, cue 80). Chữ A <span class="kana">ジキソ</span> là cách đọc mượn âm Hán–Nhật của 直 (ジキ) thường gặp trong từ ghép như直筆, nhưng直訴 thuộc nhóm âm “trực” → ちょく. Chữ C thêm âm xì sai. Hán Việt: 直 = Trực — <em>trực tiếp</em>, 訴 = Tố — <em>khiếu nại</em>.</p>
+</div></details>
+</div>
+<div class="question">
+<div class="q-text"><span class="q-no">B3</span> <strong>Chọn nghĩa đúng:</strong> この法律によってストライキは事実上違法とされました。</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Nhờ đạo luật này, việc bãi công trên thực tế bị coi là bất hợp pháp.</li>
+<li><span class="opt">B.</span> Nhờ đạo luật này, bãi công trở nên hoàn toàn hợp pháp.</li>
+<li><span class="opt">C.</span> Đạo luật này được ban hành để bảo vệ quyền bãi công của người lao động.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="jp">〜によって</span> = “nhờ/do…”, <span class="jp">事実上</span> = “trên thực tế”, <span class="jp">違法とされた</span> = “bị coi là bất hợp pháp” (bị động + とされる). Cue 119: nhờ Luật Cảnh sát Trật tự (治安警察法), phong trào lao động bị đàn áp — B và C đảo ngược hoàn toàn ý của câu. Hán Việt: 違 = Vi — <em>vi phạm (違法)</em>, 法 = Pháp — <em>pháp luật</em>.</p>
+</div></details>
+</div>
+<div class="question">
+<div class="q-text"><span class="q-no">B4</span> <strong>Chọn nghĩa đúng:</strong> こうして鉄を作れるようになると、線路を敷けるようになります。</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Khi không làm ra được sắt thì không đặt được đường ray.</li>
+<li><span class="opt">B.</span> Trở nên làm ra được sắt thì cũng sẽ đặt được đường ray.</li>
+<li><span class="opt">C.</span> Sau khi đặt được đường ray xong thì mới làm ra được sắt.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p><span class="jp">〜ようになる</span> = “trở nên…, dần đến mức…” — chỉ kết quả sau quá trình. Cue 49–50: khi八幡製鉄所 làm ra được sắt → đặt được đường ray → lưu thông phát triển → đường sắt nâng đỡ công nghiệp. A nói ngược (không…được), C đảo thứ tự nhân–quả. Hán Việt: 鉄 = Thiết — <em>sắt</em>, 線路 = Tuyến Lộ — <em>đường ray</em>, 敷 = Phu — <em>trải, đặt (線路を敷く)</em>.</p>
+</div></details>
+</div>
+<div class="question">
+<div class="q-text"><span class="q-no">B5</span> <strong>Chọn JA đúng từ romaji:</strong> <em>"Sore de wa mata tsugi no dōga de."</em></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">それではまた次の動画で</span></li>
+<li><span class="opt">B.</span> <span class="jp">それではまた次回の音声で</span></li>
+<li><span class="opt">C.</span> <span class="jp">それではまた昨日の動画で</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — それではまた次の動画で</p>
+<p>Cue 145 nguyên văn kết thúc video: <span class="jp">それではまた次の動画で</span> — “Vậy hẹn gặp lại ở video tiếp theo nhé.” <span class="jp">次の</span> (tsugi no) = “tiếp theo” ≠ <span class="jp">次回</span> (jikai, lần sau — dạng trang trọng hơn, B dùng 音声 “âm thanh” sai), ≠ <span class="jp">昨日</span> (kinō, hôm qua — C). Hán Việt: 次 = Thứ — <em>tiếp theo</em>, 動画 = Động Họa — <em>video</em>.</p>
+</div></details>
+</div>
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>5/5 bài tập → chuyển sang bài tiếp theo · làm sai 1–2 câu → đọc lại câu tương ứng ở mục 02 rồi làm lại · sai ≥3 → ôn lại 12 từ vựng (mục 03).</p>
+</div></div>
+</section>
+<section class="card" id="s5">
+<h2><span class="num">05</span> 5. Đoán hiểu — Comprehension (2 câu)</h2>
+<p class="small">Trả lời theo nội dung 145 câu ở mục 02. Bấm mở đáp án để đối chiếu.</p>
+<div class="question">
+<div class="q-text"><span class="q-no">H1</span> Kết quả của cuộc bãi công của nhân viên đầu máy bên công ty Nittetsu (日鉄機関方ストライキ) là gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Công ty thua cuộc, phần lớn yêu cầu của nhân viên đầu máy được chấp nhận</li>
+<li><span class="opt">B.</span> 400 nhân viên đầu máy đều bị sa thải</li>
+<li><span class="opt">C.</span> Chính phủ dùng Luật Cảnh sát Trật tự để đàn áp cuộc bãi công</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p>Cue 107–108 nguyên văn: <span class="jp">結局このストライキは会社の敗北、機関方の要求の多くは認められたのです</span> — “Cuối cùng cuộc bãi công này là công ty thua, phần lớn yêu cầu của nhân viên đầu máy được chấp nhận.” Luật Cảnh sát Trật tự (治安警察法) xuất hiện <strong>sau đó</strong> ở cue 118 để đàn áp phong trào nói chung, không phải công cụ của vụ bãi công này.</p>
+</div></details>
+</div>
+<div class="question">
+<div class="q-text"><span class="q-no">H2</span> Theo bài giảng, ngành nào là ngành “phát triển sớm nhất” (最も早く発展を初めた) trong cách mạng công nghiệp Nhật?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> 製糸業 — ngành kéo tơ</li>
+<li><span class="opt">B.</span> 紡績業 — ngành kéo sợi bông</li>
+<li><span class="opt">C.</span> 兵器産業 — ngành vũ khí</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B — 紡績業</p>
+<p>Cue 12: <span class="jp">中でも最も早く発展を初めたのは紡績業です</span> — “Trong đó ngành phát triển sớm nhất là ngành kéo sợi bông.” 製糸業 (A) phát triển rực rỡ <em>nhờ mở cửa</em> (cue 19) nhưng không phải ngành khởi đầu sớm nhất; 兵器産業 (C) thuộc công nghiệp nặng, “phát triển khá muộn” (cue 38).</p>
+</div></details>
+</div>
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>2/2 hiểu → hoàn thành bài 22 · sai 1 câu → nghe lại cue tương ứng rồi trả lời lại · sai cả 2 → đọc lại toàn bộ 145 khối (mục 02) trước khi qua bài mới.</p>
+</div></div>
+</section>
+<nav class="pager">
+<a class="home" href="https://nguyenluunhatminh02.github.io/japanese-vlog-lessons/"><span class="dir">📚 Về trang tổng quan</span><span class="ttl">Danh sách bài — Japanese Vlog Lessons</span></a>
+</nav>
+<footer class="end">Japanese YouTube · Bài 22 / cues 1–145 — 【明治時代】227 日本の産業革命と社会運動【日本史】 · Notion-ready HTML</footer>
+</div>
+<script>
+var _au=null;
+function playSeg(btn,id){
+  if(_au){_au.pause();document.querySelectorAll(".play-btn.playing").forEach(function(b){b.classList.remove("playing");b.textContent="▶";});}
+  if(btn.classList.contains("playing")){_au=null;return;}
+  _au=new Audio("audio/"+id);
+  _au.onended=function(){btn.classList.remove("playing");btn.textContent="▶";};
+  btn.classList.add("playing");btn.textContent="⏸";
+  _au.play();
+}
+</script>
+</body>
+</html>

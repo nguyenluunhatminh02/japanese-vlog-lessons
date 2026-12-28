@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vlog Guam — Học tiếng Nhật qua video thật</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --code-bg: #111a26;
+  --code-fg: #e6edf5;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --jp-serif: "Noto Serif JP", "Hiragino Mincho", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 22px 80px;
+}
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+h3 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+.callout.tip { border-left-color: var(--purple); background: var(--purple-soft); }
+.jp { font-family: var(--jp); }
+.kana { font-family: var(--jp); }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+
+/* Quick-check quiz */
+.question {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+.q-text { font-size: 15px; margin-bottom: 8px; }
+.q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--purple);
+  color: #fff;
+  border-radius: 6px;
+  padding: 2px 8px;
+  margin-right: 6px;
+}
+ul.choices { list-style: none; padding-left: 0; margin: 6px 0 4px; }
+ul.choices li { margin: 5px 0; }
+.opt {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  margin-right: 6px;
+}
+.ja-inline { font-family: var(--jp); font-weight: 500; }
+.romaji { font-family: var(--mono); font-size: 13.5px; color: var(--amber); }
+
+/* Answer reveal (details) */
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+details.answer .body ul { margin: 6px 0; }
+details.answer .body ul li { margin: 3px 0; }
+
+/* Lesson grid */
+.lesson-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin: 14px 0;
+}
+.lesson-card {
+  display: block;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 22px;
+  box-shadow: var(--shadow);
+  transition: border-color .15s, transform .15s;
+}
+.lesson-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.lesson-card .lc-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.lesson-card .lc-title {
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--accent);
+}
+.lesson-card .lc-sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* Steps */
+.step-list { counter-reset: step; list-style: none; padding: 0; margin: 14px 0; }
+.step-list li {
+  counter-increment: step;
+  position: relative;
+  padding: 14px 16px 14px 56px;
+  margin: 10px 0;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.step-list li::before {
+  content: counter(step);
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  width: 30px;
+  height: 30px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 14px;
+}
+.step-list li strong { color: var(--accent); }
+
+/* Journey table */
+.journey-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 14px 0;
+  font-size: 14.5px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.journey-table thead th {
+  background: var(--accent-soft);
+  color: var(--accent-2);
+  font-weight: 700;
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  border-bottom: 1px solid var(--line);
+}
+.journey-table tbody td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.journey-table tbody tr:last-child td { border-bottom: 0; }
+.journey-table tbody tr:hover { background: var(--paper-2); }
+.journey-table .jt-no {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.journey-table .jt-title a {
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+.journey-table .jt-title a:hover { color: var(--accent); text-decoration: underline; }
+.journey-table .jt-cue {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.journey-table .jt-count {
+  font-family: var(--mono);
+  font-size: 12px;
+  background: var(--purple-soft);
+  color: var(--purple);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Collapsed section */
+details.collapsed {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+details.collapsed summary {
+  cursor: pointer;
+  padding: 12px 16px;
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--accent);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+details.collapsed summary::-webkit-details-marker { display: none; }
+details.collapsed summary::before { content: "▸ "; font-family: var(--mono); }
+details.collapsed[open] summary::before { content: "▾ "; }
+details.collapsed .collapsed-body {
+  padding: 0 16px 16px;
+}
+
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 26px; }
+  .card { padding: 20px 16px; }
+  .journey-table { font-size: 13.5px; }
+  .journey-table thead th,
+  .journey-table tbody td { padding: 8px 10px; }
+}
+
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<header class="hero">
+<div class="eyebrow">Japanese Vlog · Guam · <span class="jp">しおねる</span> <span class="romaji">(Shioneru — tên vlogger)</span></div>
+<h1>Vlog Guam — Học tiếng Nhật qua video thật</h1>
+<p class="lead">Dành cho người mới bắt đầu học Hiragana. Phụ đề tiếng Việt. Học qua 16 bài ngắn trích từ vlog du lịch Guam thật, mỗi câu có audio nghe được ngay.</p>
+<div class="chips">
+<span class="chip">Level: <strong>Mới bắt đầu</strong></span>
+<span class="chip">Bảng chữ cái: Hiragana</span>
+<span class="chip"><strong>16 bài</strong></span>
+<span class="chip"><strong>296 câu</strong></span>
+<span class="chip">Audio từng câu</span>
+<span class="chip">Phụ đề: Tiếng Việt</span>
+</div>
+<p style="margin-top:18px"><a href="https://www.youtube.com/watch?v=sNxXY_ygtDQ" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:#c0392b;color:#fff;font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none;font-size:15px;box-shadow:0 4px 14px rgba(192,57,43,.35)">▶ Xem video gốc trên YouTube</a></p>
+</header>
+
+<!-- ============================================================
+     01 — BẮT ĐẦU Ở ĐÂY
+     ============================================================ -->
+<section class="card" id="s1">
+<h2><span class="num">01</span> 1. Bắt đầu ở đây</h2>
+<p>Nếu bạn <strong>chưa biết gì về tiếng Nhật</strong>, hãy bắt đầu theo thứ tự:</p>
+<ul class="checklist">
+<li><strong>Bước 1:</strong> Làm quen bảng chữ cái Hiragana (46 ký tự cơ bản) → <a href="hiragana.html">Xem bảng Hiragana</a></li>
+<li><strong>Bước 2:</strong> Nắm từ vựng cốt lõi xuất hiện trong vlog → <a href="vocab.html">Xem danh sách từ vựng</a> · <a href="flashcards.html">🃏 Flashcard lật — đoán nghĩa</a></li>
+<li><strong>Bước 3:</strong> Làm quen cách học qua video → <a href="exercises.html">Xem trang Luyện tập</a></li>
+<li><strong>Bước 4:</strong> Vào Bài 1 bên dưới và học theo thứ tự.</li>
+</ul>
+<div class="callout note"><div class="ct">Vì sao học qua vlog?</div><div class="cb">
+<p>Thay vì học từ vựng rời rạc, bạn sẽ gặp mỗi từ <strong>trong ngữ cảnh thật</strong> — một câu nói thật của người Nhật khi đi du lịch. Não ghi nhớ tốt hơn khi từ gắn với hình ảnh, cảm xúc và tình huống cụ thể.</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     02 — 16 BÀI HỌC THEO HÀNH TRÌNH
+     ============================================================ -->
+<section class="card" id="s2">
+<h2><span class="num">02</span> 2. 16 bài học — theo hành trình</h2>
+<p>Mỗi bài tương ứng một chặng của chuyến đi: từ lúc chuẩn bị ở Tokyo, lên máy bay, đến Guam, khám phá và trở về. Tổng cộng <strong>16 bài</strong>, <strong>296 câu</strong>, mỗi câu có nút nghe audio riêng.</p>
+
+<table class="journey-table">
+<thead>
+<tr>
+<th style="width:60px;">Bài</th>
+<th>Tiêu đề</th>
+<th style="width:130px;">Audio</th>
+<th style="width:80px;">Số câu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="jt-no">01</td>
+<td class="jt-title"><a href="bai_01.html">Giới thiệu &amp; tàu Narita Express</a></td>
+<td class="jt-cue">s001 – s016</td>
+<td><span class="jt-count">16</span></td>
+</tr>
+<tr>
+<td class="jt-no">02</td>
+<td class="jt-title"><a href="bai_02.html">Đến sân bay &amp; làm thủ tục</a></td>
+<td class="jt-cue">s017 – s034</td>
+<td><span class="jt-count">18</span></td>
+</tr>
+<tr>
+<td class="jt-no">03</td>
+<td class="jt-title"><a href="bai_03.html">Cảnh chờ &amp; chuẩn bị trước khi bay</a></td>
+<td class="jt-cue">s035 – s051</td>
+<td><span class="jt-count">17</span></td>
+</tr>
+<tr>
+<td class="jt-no">04</td>
+<td class="jt-title"><a href="bai_04.html">Bữa ăn trên máy bay &amp; tiện ích</a></td>
+<td class="jt-cue">s052 – s070</td>
+<td><span class="jt-count">19</span></td>
+</tr>
+<tr>
+<td class="jt-no">05</td>
+<td class="jt-title"><a href="bai_05.html">Cảnh Guam từ trên cao &amp; nhập cảnh</a></td>
+<td class="jt-cue">s071 – s088</td>
+<td><span class="jt-count">18</span></td>
+</tr>
+<tr>
+<td class="jt-no">06</td>
+<td class="jt-title"><a href="bai_06.html">Khách sạn: Nhận phòng &amp; tham quan</a></td>
+<td class="jt-cue">s089 – s103</td>
+<td><span class="jt-count">15</span></td>
+</tr>
+<tr>
+<td class="jt-no">07</td>
+<td class="jt-title"><a href="bai_07.html">Tiện nghi &amp; bữa tối ngắm hoàng hôn</a></td>
+<td class="jt-cue">s104 – s127</td>
+<td><span class="jt-count">24</span></td>
+</tr>
+<tr>
+<td class="jt-no">08</td>
+<td class="jt-title"><a href="bai_08.html">Dạo phố đêm &amp; ngủ ngon</a></td>
+<td class="jt-cue">s128 – s142</td>
+<td><span class="jt-count">15</span></td>
+</tr>
+<tr>
+<td class="jt-no">09</td>
+<td class="jt-title"><a href="bai_09.html">Buổi sáng &amp; hồ bơi vô cực</a></td>
+<td class="jt-cue">s143 – s160</td>
+<td><span class="jt-count">18</span></td>
+</tr>
+<tr>
+<td class="jt-no">10</td>
+<td class="jt-title"><a href="bai_10.html">Starbucks, SUP &amp; ăn trưa</a></td>
+<td class="jt-cue">s161 – s177</td>
+<td><span class="jt-count">17</span></td>
+</tr>
+<tr>
+<td class="jt-no">11</td>
+<td class="jt-title"><a href="bai_11.html">Canes &amp; chuyến xe buýt về</a></td>
+<td class="jt-cue">s178 – s199</td>
+<td><span class="jt-count">22</span></td>
+</tr>
+<tr>
+<td class="jt-no">12</td>
+<td class="jt-title"><a href="bai_12.html">Xe buýt đỏ &amp; BBQ hoàng hôn</a></td>
+<td class="jt-cue">s200 – s217</td>
+<td><span class="jt-count">18</span></td>
+</tr>
+<tr>
+<td class="jt-no">13</td>
+<td class="jt-title"><a href="bai_13.html">Ngày 3: Sáng sớm &amp; trung tâm</a></td>
+<td class="jt-cue">s218 – s241</td>
+<td><span class="jt-count">24</span></td>
+</tr>
+<tr>
+<td class="jt-no">14</td>
+<td class="jt-title"><a href="bai_14.html">Acai, outlet &amp; gọi xe STROLL</a></td>
+<td class="jt-cue">s242 – s262</td>
+<td><span class="jt-count">21</span></td>
+</tr>
+<tr>
+<td class="jt-no">15</td>
+<td class="jt-title"><a href="bai_15.html">Tham quan: pháo đài, công viên, nhà thờ</a></td>
+<td class="jt-cue">s263 – s284</td>
+<td><span class="jt-count">22</span></td>
+</tr>
+<tr>
+<td class="jt-no">16</td>
+<td class="jt-title"><a href="bai_16.html">Bữa tiệc cuối &amp; tạm biệt</a></td>
+<td class="jt-cue">s285 – s296</td>
+<td><span class="jt-count">12</span></td>
+</tr>
+<tr>
+<td class="jt-no">17</td>
+<td class="jt-title"><a href="bai_17/">Bài 17 — 朝の過ごし方 (vlog buổi sáng)</a></td>
+<td class="jt-cue">s301 – s368</td>
+<td><span class="jt-count">68</span></td>
+</tr>
+<tr>
+<td class="jt-no">18</td>
+<td class="jt-title"><a href="bai_18/">Bài 18 — 小さなコンビニ便利 (tiện ích sống ở Nhật)</a></td>
+<td class="jt-cue">s341 – s509</td>
+<td><span class="jt-count">169</span></td>
+</tr>
+<tr>
+<td class="jt-no">19</td>
+<td class="jt-title"><a href="bai_19/">Bài 19 — Lemon 米津玄師 (học JA qua bài hát)</a></td>
+<td class="jt-cue">s381 – s560</td>
+<td><span class="jt-count">180</span></td>
+</tr>
+</tbody>
+</table>
+
+<div class="callout tip"><div class="ct">Mẹo học với audio</div><div class="cb">
+<p>Mỗi bài tương đương khoảng <strong>1–1,5 phút video</strong>. Trước khi đọc câu, hãy bấm nút <strong>▶</strong> nghe câu đó trước — tai bắt được âm rồi mắt mới nhìn mặt chữ. Lặp lại 2–3 lần đến khi bạn tự đọc được mà không cần nghe.</p>
+</div></div>
+
+<div class="callout tip"><div class="ct">YouTube Lessons — Bài 20–82</div><div class="cb">
+<p>Ngoài vlog Guam, bộ sưu tập còn <strong>63 bài học từ YouTube</strong> (bai_20 – bai_82): nghe nói tự nhiên, tin tức, TED, bài hát, ngữ pháp N2–N1.</p>
+</div></div>
+
+<details class="collapsed">
+<summary>Xem danh sách 63 bài YouTube (bai_20 – bai_82)</summary>
+<div class="collapsed-body">
+<ol style="columns:2;column-gap:28px;padding-left:20px;margin:8px 0;">
+<li><a href="../japanese_youtube_lessons/bai_20/">Bài 20 — 半年で外国語マスター</a></li>
+<li><a href="../japanese_youtube_lessons/bai_21/">Bài 21 — Claude Code 使い方12選</a></li>
+<li><a href="../japanese_youtube_lessons/bai_22/">Bài 22 — 日本の産業革命 (明治時代)</a></li>
+<li><a href="../japanese_youtube_lessons/bai_23/">Bài 23 — 【JLPT N3】 東京を旅しよう  #227</a></li>
+<li><a href="../japanese_youtube_lessons/bai_24/">Bài 24 — 【高校地理】2-11. 日本の地形、地震・火山</a></li>
+<li><a href="../japanese_youtube_lessons/bai_25/">Bài 25 — Japanese lesson for JLPT N3 VOCABULARY 日本語能力試験 語彙・漢字 No.3</a></li>
+<li><a href="../japanese_youtube_lessons/bai_26/">Bài 26 — Japanese JLPT N3 Vocabulary (Chap 8 - Sec 5 - Hospital)</a></li>
+<li><a href="../japanese_youtube_lessons/bai_27/">Bài 27 — 10分間日本語講座N3語彙 体調</a></li>
+<li><a href="../japanese_youtube_lessons/bai_28/">Bài 28 — NHK NEWS WEB EASY　富士山についてのニュース</a></li>
+<li><a href="../japanese_youtube_lessons/bai_29/">Bài 29 — NHK NEWS WEB EASY　栗（くり）についてのニュース</a></li>
+<li><a href="../japanese_youtube_lessons/bai_30/">Bài 30 — NHK NEWS WEB EASY　ハロウィーンについてのニュース</a></li>
+<li><a href="../japanese_youtube_lessons/bai_31/">Bài 31 — NHK やさしいことばニュース　歌舞伎についてのニュース</a></li>
+<li><a href="../japanese_youtube_lessons/bai_32/">Bài 32 — やさしい日本語ニュースわん　9/13「レジ袋が有料になって…」「ニュース犬が好きな歌」</a></li>
+<li><a href="../japanese_youtube_lessons/bai_33/">Bài 33 — ひなまつりとは？春の伝統行事を解説【日本文化】</a></li>
+<li><a href="../japanese_youtube_lessons/bai_34/">Bài 34 — 能を楽しむための基礎知識 ❖ 日本の伝統芸能</a></li>
+<li><a href="../japanese_youtube_lessons/bai_35/">Bài 35 — 夜に駆ける / YOASOBI</a></li>
+<li><a href="../japanese_youtube_lessons/bai_36/">Bài 36 — なぜ「恋の歌」に聴こえるように作ったのか｜YOASOBI『夜に駆ける』を本人の言葉だけで読み解く</a></li>
+<li><a href="../japanese_youtube_lessons/bai_37/">Bài 37 — 自然な日本語ってなに？ Japanese Listening Practice N3・N2向け Ep</a></li>
+<li><a href="../japanese_youtube_lessons/bai_38/">Bài 38 — リスニング＆スピーキング練習 | 学校での一日 | 日本語を学ぼう！ | 日本文化と日常会話</a></li>
+<li><a href="../japanese_youtube_lessons/bai_39/">Bài 39 — 日本語で1時間、日常についておしゃべりしよう！ Japanese Listening Practic</a></li>
+<li><a href="../japanese_youtube_lessons/bai_40/">Bài 40 — 【3日間の夕飯献立】胃腸に優しい和食レシピ！食べ過ぎリセットやダイエットにも使えるヘルシーな晩ごはん</a></li>
+<li><a href="../japanese_youtube_lessons/bai_41/">Bài 41 — 和食の歴史</a></li>
+<li><a href="../japanese_youtube_lessons/bai_42/">Bài 42 — 個人的に受け取らないこと Japanese Listening Practice N2・N1 lev</a></li>
+<li><a href="../japanese_youtube_lessons/bai_43/">Bài 43 — zatsudan！1hour Immersion Japanese Listening Practice N3・N2</a></li>
+<li><a href="../japanese_youtube_lessons/bai_44/">Bài 44 — １時間リアル日本語会話</a></li>
+<li><a href="../japanese_youtube_lessons/bai_45/">Bài 45 — 1時間で学ぶ簡単な日本語リスニング - 日本の家族生活（英語字幕）#39</a></li>
+<li><a href="../japanese_youtube_lessons/bai_46/">Bài 46 — 短編映画「おめでとう、ありがとう。 」完全版（映画祭グランプリ受賞）</a></li>
+<li><a href="../japanese_youtube_lessons/bai_47/">Bài 47 — ニュースがわかる！金融マーケットの基礎用語【Ⅱ】</a></li>
+<li><a href="../japanese_youtube_lessons/bai_48/">Bài 48 — 日本ってどんな国？ Japanese Listening Practice N3・N2レベル【中級】</a></li>
+<li><a href="../japanese_youtube_lessons/bai_49/">Bài 49 — 仕事と人生 Japanese Listening Practice N3・N2レベル【中級】Ep.6</a></li>
+<li><a href="../japanese_youtube_lessons/bai_50/">Bài 50 — 友達って必要？</a></li>
+<li><a href="../japanese_youtube_lessons/bai_51/">Bài 51 — ちょっと休もう😊日本語リスニング Japanese Listening Practice N3・N</a></li>
+<li><a href="../japanese_youtube_lessons/bai_52/">Bài 52 — クリスマスについて話そう！ Japanese Listening Practice N3・N2レベル【中級】Ep.753</a></li>
+<li><a href="../japanese_youtube_lessons/bai_53/">Bài 53 — 日本人は本音と建前を使い分ける？自然なため口を学ぼう！N2・N1聴解中級・上級</a></li>
+<li><a href="../japanese_youtube_lessons/bai_54/">Bài 54 — 人生、今が一番若い！挑戦するなら今しかない！｜日本語ポッドキャスト、N2～N1聴解【中級、上級】</a></li>
+<li><a href="../japanese_youtube_lessons/bai_55/">Bài 55 — 始めてよかったこと5つ</a></li>
+<li><a href="../japanese_youtube_lessons/bai_56/">Bài 56 — 旅行、漫画、ゲーム、音楽！最近のことをゆったり話す☕｜日本語ポッドキャスト、N2～N1聴解【中級、上級】</a></li>
+<li><a href="../japanese_youtube_lessons/bai_57/">Bài 57 — 日本語上達が感じられない？中級から上級への壁</a></li>
+<li><a href="../japanese_youtube_lessons/bai_58/">Bài 58 — 日本人の日常会話の話し方 Japanese Listening Practice N3・N2レベル</a></li>
+<li><a href="../japanese_youtube_lessons/bai_59/">Bài 59 — 人間失格 太宰治の最高傑作</a></li>
+<li><a href="../japanese_youtube_lessons/bai_60/">Bài 60 — こころ (Kokoro) — Natsume Soseki</a></li>
+<li><a href="../japanese_youtube_lessons/bai_61/">Bài 61 — Life balance: Yoshie Komuro at TEDxTokyo</a></li>
+<li><a href="../japanese_youtube_lessons/bai_62/">Bài 62 — 漆と日本文化: 室瀬 和美 at TEDxTokyo (日本語）</a></li>
+<li><a href="../japanese_youtube_lessons/bai_63/">Bài 63 — TEDxTokyo - 森有一博士 - Soil-free Agriculture [日本語]</a></li>
+<li><a href="../japanese_youtube_lessons/bai_64/">Bài 64 — 人生の価値は、何を得るかではなく、何を残すかにある。 | Kazunari Taguchi | TE</a></li>
+<li><a href="../japanese_youtube_lessons/bai_65/">Bài 65 — やりたいことを口に出そう Just say what you want to do | Takano</a></li>
+<li><a href="../japanese_youtube_lessons/bai_66/">Bài 66 — 感動を創造する言葉の伝え方 | Masaki Sato | TEDxMeijiUniversity</a></li>
+<li><a href="../japanese_youtube_lessons/bai_67/">Bài 67 — 世界にないものは、あなたの中にある | Mikako Yusa | TEDxHimi</a></li>
+<li><a href="../japanese_youtube_lessons/bai_68/">Bài 68 — Meet a 12 year-old patent holder | Asuka Kamiya | TEDxKyoto</a></li>
+<li><a href="../japanese_youtube_lessons/bai_69/">Bài 69 — 時間という財産: Hidetaka Nagaoka at TEDxSaku</a></li>
+<li><a href="../japanese_youtube_lessons/bai_70/">Bài 70 — 【西洋&quot;哲&quot; (tetsu)学史】時代の常識を疑え！答えのない問いを追い続けた人類の壮絶な探求史</a></li>
+<li><a href="../japanese_youtube_lessons/bai_71/">Bài 71 — 【31分解説】ソクラテスの弁明 | プラトン 〜一度きりの人生を後悔なく生きる極意〜</a></li>
+<li><a href="../japanese_youtube_lessons/bai_72/">Bài 72 — AIってなに? ①AIの「本質」を理解すれば恐ろしさがわかる【解説】【人工知能】【ディープラーニング</a></li>
+<li><a href="../japanese_youtube_lessons/bai_73/">Bài 73 — 講義「言語学入門（前編）」（柴谷方良）／言語学レクチャーシリーズVol.14</a></li>
+<li><a href="../japanese_youtube_lessons/bai_74/">Bài 74 — 講義「音韻構造と文法・意味構造」（窪薗晴夫）／言語学レクチャーシリーズVol.1</a></li>
+<li><a href="../japanese_youtube_lessons/bai_75/">Bài 75 — 社会言語学入門 — ことばのバリエーションを見つめる</a></li>
+<li><a href="../japanese_youtube_lessons/bai_76/">Bài 76 — 講義「語の意味論」（松本曜）／言語学レクチャーシリーズVol.7</a></li>
+<li><a href="../japanese_youtube_lessons/bai_77/">Bài 77 — 講義「方言を生み出す言語のアンビバレンス」（大西拓一郎）／言語学レクチャーシリーズVol.36</a></li>
+<li><a href="../japanese_youtube_lessons/bai_78/">Bài 78 — 模擬授業「初めての（国際）政治学」</a></li>
+<li><a href="../japanese_youtube_lessons/bai_79/">Bài 79 — 世界観を知ると人は変わる | Anne Crescini | TEDxFukuoka</a></li>
+<li><a href="../japanese_youtube_lessons/bai_80/">Bài 80 — 安冨歩「「道」とは何か？ ：『論語』と『老子』の世界観」ー東洋文化研究所公開講座</a></li>
+<li><a href="../japanese_youtube_lessons/bai_81/">Bài 81 — 【日本史①】原始〜平安時代！日本創生と変革の夜明け【Update版】</a></li>
+<li><a href="../japanese_youtube_lessons/bai_82/">Bài 82 — 講義「日本語の語順」（野田尚史）／言語学レクチャーシリーズVol.4</a></li>
+</ol>
+</div>
+</details>
+</section>
+
+<!-- ============================================================
+     03 — BẢN ĐẦY ĐỦ (6 BÀI TỔNG HỢP)
+     ============================================================ -->
+<section class="card" id="s3">
+<h2><span class="num">03</span> 3. Bản đầy đủ (tổng hợp)</h2>
+<p>Ngoài 16 bài ngắn bên trên, khoá học còn có <strong>6 bài tổng hợp</strong> (mỗi bài gộp nhiều chặng, kèm giải thích ngữ pháp và từ vựng chi tiết hơn). Nếu bạn thích học theo kiểu truyền thống hơn, hãy bắt đầu từ đây:</p>
+
+<details class="collapsed">
+<summary>Xem danh sách 6 bài tổng hợp (lesson_001 – lesson_006)</summary>
+<div class="collapsed-body">
+<div class="lesson-grid">
+
+<a class="lesson-card" href="lesson_001.html">
+<div><span class="lc-no">01</span><span class="lc-title">Bài 1 — Lên đường tới sân bay Narita</span></div>
+<div class="lc-sub">Kana mới: <span class="jp">あ〜そ行 + ん</span> <span class="romaji">(a〜so-gyō + n)</span> · 15 từ vựng</div>
+</a>
+
+<a class="lesson-card" href="lesson_002.html">
+<div><span class="lc-no">02</span><span class="lc-title">Bài 2 — Làm thủ tục &amp; lên máy bay</span></div>
+<div class="lc-sub">Kana mới: <span class="jp">た〜は行 + っ</span> <span class="romaji">(ta〜ha-gyō + tsu)</span> · 14 từ vựng</div>
+</a>
+
+<a class="lesson-card" href="lesson_003.html">
+<div><span class="lc-no">03</span><span class="lc-title">Bài 3 — Trên chuyến bay &amp; cảnh Guam</span></div>
+<div class="lc-sub">Kana mới: <span class="jp">ま〜わ + 拗音</span> <span class="romaji">(ma〜wa-gyō + youon)</span> · 15 từ vựng</div>
+</a>
+
+<a class="lesson-card" href="lesson_004.html">
+<div><span class="lc-no">04</span><span class="lc-title">Bài 4 — Khách sạn &amp; buổi tối đầu tiên</span></div>
+<div class="lc-sub">Kana mới: <span class="jp">濁音 + 半濁音</span> <span class="romaji">(dakuten + handakuten)</span> · 14 từ vựng</div>
+</a>
+
+<a class="lesson-card" href="lesson_005.html">
+<div><span class="lc-no">05</span><span class="lc-title">Bài 5 — Ngày 2: Hồ bơi &amp; trung tâm mua sắm</span></div>
+<div class="lc-sub">Kana mới: <span class="jp">拗音</span> <span class="romaji">(youon đầy đủ)</span> · 15 từ vựng</div>
+</a>
+
+<a class="lesson-card" href="lesson_006.html">
+<div><span class="lc-no">06</span><span class="lc-title">Bài 6 — Ngày 3: Tham quan &amp; tạm biệt</span></div>
+<div class="lc-sub">Tổng ôn toàn bộ 46 kana + dakuten + youon · 15 từ vựng</div>
+</a>
+
+</div>
+</div>
+</details>
+</section>
+
+<!-- ============================================================
+     04 — LUYỆN TẬP
+     ============================================================ -->
+<section class="card" id="s4">
+<h2><span class="num">04</span> 4. Luyện tập</h2>
+<p>Sau khi học xong mỗi bài, hãy kiểm tra lại bằng bộ câu hỏi trắc nghiệm:</p>
+<ul>
+<li>Nhận diện hiragana (đọc ký tự → chọn romaji đúng)</li>
+<li>Hiểu từ vựng (nhìn kanji/kana → chọn nghĩa tiếng Việt)</li>
+<li>Ngữ cảnh vlog (hỏi về chi tiết trong chuyến đi)</li>
+</ul>
+<p><a href="exercises.html"><strong>Vào trang Luyện tập →</strong></a></p>
+</section>
+
+<!-- ============================================================
+     05 — NGUỒN & GHI CHÚ
+     ============================================================ -->
+<section class="card" id="s5">
+<h2><span class="num">05</span> 5. Nguồn &amp; Ghi chú</h2>
+<div class="callout warn"><div class="ct">Về nội dung</div><div class="cb">
+<p>Đây là <strong>transcript từ vlog du lịch Guam thật</strong> (しおねる — Shioneru), một YouTuber người Nhật. Nội dung gốc là tiếng Nhật tự nhiên dạng nói (spoken), được dùng làm tư liệu học tập.</p>
+</div></div>
+<p><strong>Quy trình xử lý:</strong></p>
+<ul>
+<li>Transcript gốc được lấy từ <strong>auto-caption</strong> của YouTube, sau đó đã được <strong>sửa lỗi chính tả</strong> và chuẩn hóa.</li>
+<li>Mỗi câu trong transcript được tách nhỏ, kèm <strong>furigana</strong> (cách đọc kanji), <strong>romaji</strong> (cách đọc cho người mới), và <strong>dịch nghĩa tiếng Việt</strong>.</li>
+<li>Từ mới được <strong>highlight</strong> để dễ nhận diện, kèm giải thích ngữ pháp ngắn gọn bằng tiếng Việt.</li>
+<li>Mỗi câu có <strong>audio riêng</strong> (296 file mp3) — bấm nút ▶ để nghe.</li>
+</ul>
+</section>
+
+<footer class="end">
+<p>Vlog Guam — Học tiếng Nhật qua video thật · <span class="jp">しおねる</span> <span class="romaji">(Shioneru)</span> · Phụ đề tiếng Việt</p>
+</footer>
+
+</div>
+</body>
+</html>

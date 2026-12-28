@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài tập tổng hợp — Guam Travel Vlog (しおねる) · Dành cho người mới học Hiragana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --code-bg: #111a26;
+  --code-fg: #e6edf5;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --jp-serif: "Noto Serif JP", "Hiragino Mincho", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 22px 80px;
+}
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+h3 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+h4 { font-family: "Space Grotesk", sans-serif; font-size: 15px; margin: 18px 0 6px; }
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+.callout.tip { border-left-color: var(--purple); background: var(--purple-soft); }
+table.data { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.2px; background: var(--paper); }
+table.data th { text-align: left; background: var(--paper-2); border-bottom: 2px solid var(--line); padding: 8px 10px; font-size: 13px; letter-spacing: .01em; }
+table.data td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.badge.good { background: var(--green-soft); color: var(--green); }
+.badge.warn { background: var(--amber-soft); color: var(--amber); }
+.badge.bad { background: var(--red-soft); color: var(--red); }
+.badge.soft { background: var(--accent-soft); color: var(--accent); }
+.badge.muted { background: var(--paper-2); color: var(--muted); }
+.badge.level { background: var(--purple-soft); color: var(--purple); }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+/* ===== Japanese-specific ===== */
+.jp { font-family: var(--jp); }
+.jp-serif { font-family: var(--jp-serif); }
+ruby { ruby-align: center; }
+rt {
+  font-family: var(--jp);
+  font-size: .55em;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+.kana { font-family: var(--jp); }
+.romaji { font-family: var(--mono); font-size: .88em; color: var(--muted); }
+.jp-sent {
+  font-family: var(--jp);
+  font-size: 1.08em;
+  line-height: 2.0;
+  margin: 4px 0;
+}
+/* ===== Exercise-specific ===== */
+.question {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+.question .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.question .q-text { font-weight: 600; margin-bottom: 8px; }
+.question .q-text .jp-sent { font-weight: 500; }
+.choices { list-style: none; margin: 8px 0 0; padding: 0; }
+.choices li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.choices li .opt {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.choices li .jp { font-size: 1.02em; }
+.blank {
+  display: inline-block;
+  min-width: 90px;
+  border-bottom: 2px dashed var(--accent);
+  text-align: center;
+  font-family: var(--jp);
+  padding: 0 6px;
+}
+.tokrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.tok {
+  font-family: var(--jp);
+  font-size: 1.05em;
+  background: var(--paper);
+  border: 1.5px dashed var(--accent);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 5px 12px;
+}
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+details.answer .body ul { margin: 6px 0; }
+details.answer .body ul li { margin: 3px 0; }
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.pager a {
+  flex: 1 1 220px;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pager a .dir { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a .ttl { font-weight: 600; color: var(--accent); display: block; margin-top: 2px; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; flex: 1 1 100%; }
+
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 26px; }
+  .card { padding: 20px 16px; }
+  .choices li { flex-wrap: wrap; }
+}
+
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<header class="hero">
+<div class="eyebrow">Japanese Vlog · Guam Travel Vlog · しおねる · Bài tập tổng hợp</div>
+<span class="badge level">🎓 Mới học Hiragana</span>
+<h1>Bài tập tổng hợp — Guam Travel Vlog</h1>
+<p class="lead">78 câu luyện tập chia theo 6 chủ đề bài học, rút nguyên câu từ transcript thật của vlog. Mỗi bài 13 câu: điền kana → nối romaji → chọn nghĩa → sắp xếp câu. Đáp án kèm giải thích tiếng Việt ngay dưới mỗi câu.</p>
+<div class="chips">
+<span class="chip">Tổng câu hỏi: <strong>78</strong></span>
+<span class="chip">6 bộ bài tập (mỗi bộ 13 câu)</span>
+<span class="chip">4 dạng: điền kana · nối romaji · nghĩa VI · sắp xếp</span>
+<span class="chip">Level: <strong>Người mới học bảng chữ cái</strong></span>
+<span class="chip">Time: ~45–60 phút</span>
+</div>
+</header>
+
+<!-- ============================================================
+     00 — HƯỚNG DẪN
+     ============================================================ -->
+<section class="card" id="s0">
+<h2><span class="num">00</span> 0. Cách làm bài</h2>
+<ul class="checklist">
+<li><strong>Dạng A — Điền kana:</strong> câu Nhật có chỗ trống 〈　〉, viết kana phù hợp (có gợi ý nghĩa tiếng Việt trong ngoặc).</li>
+<li><strong>Dạng B — Nối romaji:</strong> đọc dòng romaji, chọn câu JA đúng trong 3 phương án A/B/C.</li>
+<li><strong>Dạng C — Chọn nghĩa VI:</strong> từ JA (kèm đọc kana), chọn nghĩa tiếng Việt đúng trong 3 phương án.</li>
+<li><strong>Dạng D — Sắp xếp từ:</strong> các từ bị xáo trộn, ghép thành câu JA đúng theo transcript.</li>
+</ul>
+<div class="callout note"><div class="ct">Tự chấm như thế nào</div><div class="cb">
+<p>Mỗi câu 1 điểm. Bấm <em>Xem đáp án &amp; giải thích</em> <strong>chỉ sau khi đã tự trả lời xong</strong> — mở đáp án trước thì bài tập mất tác dụng. Giải thích luôn ghi rõ câu gốc trong vlog và nghĩa tiếng Việt.</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     SET 1 — L1
+     ============================================================ -->
+<section class="card" id="set1">
+<h2><span class="num">01</span> Bộ 1 — Lên tàu đi sân bay Narita <span class="badge soft">13 câu</span></h2>
+<p class="small">Chủ đề: <span class="jp">成田エクスプレスで空港へ</span> — lời chào, kế hoạch 3泊4日 tới Guam, và việc chọn tàu ra sân bay.</p>
+
+<h3>A. Điền kana vào chỗ trống <span class="badge muted">5 câu</span></h3>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A1</span> Điền kana: みなさんこん〈 <span class="blank">&nbsp;</span> 〉ちわ、しおねるです。（lời chào）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: にち → みなさん<strong>こんにちは</strong>、しおねるです。</p>
+<p>Romaji: <span class="romaji">minasan konnichiwa, shioneru desu.</span> — 「こんにちは」 đọc là <strong>こん・に・ち・わ</strong>; nhớ <span class="jp">にち</span> (như <span class="jp">にち</span>ようび = Chủ nhật). Nghĩa VI: "Xin chào tất cả mọi người, mình là Shioneru."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A2</span> Điền kana: 成田〈 <span class="blank">&nbsp;</span> 〉港までは成田エクスプレスで向かいます。（成田空港 — sân bay Narita）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: くうこう → 成田<strong>くうこう</strong>港までは成田エクスプレスで向かいます。</p>
+<p>Romaji: <span class="romaji">narita kūkō made wa narita ekusupuresu de mukaimasu.</span> — <span class="jp">空港</span> = くうこう (kūkō), âm dài ō viết thành <span class="jp">う</span>. Nghĩa VI: "Để tới sân bay Narita, mình đi bằng tàu Narita Express."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A3</span> Điền kana: スカイライナーとどちらで〈 <span class="blank">&nbsp;</span> 〉っちゃうんですけど。（迷う — phân vân）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: まよ → どちらで<strong>まよ</strong>っちゃうんですけど。</p>
+<p>Romaji: <span class="romaji">sukaīrainā to dotara de mayōchau n desu kedo.</span> — <span class="jp">迷う</span> = まよう (mayō) = phân vân; dạng nói nhanh <span class="jp">〜ちゃう</span> = làm X (ngữ điệu thân mật). Nghĩa VI: "Lúc nào cũng phân vân không biết đi bằng Skyliner hay tàu kia."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A4</span> Điền kana: チケレス〈 <span class="blank">&nbsp;</span> 〉35%があったので…（割 — tỷ lệ giảm giá）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: わり → チケレス<strong>わり</strong>35%があったので…</p>
+<p>Romaji: <span class="romaji">chikeresu wari 35% ga atta node…</span> — <span class="jp">割</span> = わり, đọc theo số: <span class="jp">割35%</span> = giảm 35%. <span class="jp">〜ので</span> = vì. Nghĩa VI: "Vì có khuyến mãi vé giảm 35% nên…"</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A5</span> Điền kana: さあ、成田空港駅に〈 <span class="blank">&nbsp;</span> 〉しました。（到着 — đến nơi）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: とうちゃく → 成田空港駅に<strong>とうちゃく</strong>しました。</p>
+<p>Romaji: <span class="romaji">sā, narita kūkō eki ni tōchaku shimashita.</span> — <span class="jp">到着</span> = とうちゃく; <span class="jp">〜しました</span> = đã làm X (quá khứ). Nghĩa VI: "Thôi, mình đã đến ga sân bay Narita rồi!"</p>
+</div></details>
+</div>
+
+<h3>B. Nối romaji với câu JA <span class="badge muted">3 câu</span></h3>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B1</span> Romaji nào khớp với câu JA bên dưới? <span class="romaji">minasan konnichiwa, shioneru desu.</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">みなさんこんにちは、しおねるです</span></li>
+<li><span class="opt">B.</span> <span class="jp">さあ、成田空港駅に到着しました</span></li>
+<li><span class="opt">C.</span> <span class="jp">3泊4日、どんな旅になるか</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="romaji">minasan</span> = みなさん, <span class="romaji">konnichiwa</span> = こんにちは, <span class="romaji">shioneru</span> = しおねる (tên vlogger), <span class="romaji">desu</span> = です. B là câu đến ga sân bay (dòng 21), C là câu nói về lịch trình 3泊4日 (dòng 10).</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B2</span> Romaji nào khớp? <span class="romaji">narita ekusupuresu de mukaimasu.</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">スカイライナーとどちらでいくか迷っちゃうんですけど</span></li>
+<li><span class="opt">B.</span> <span class="jp">成田空港までは成田エクスプレスで向かいます</span></li>
+<li><span class="opt">C.</span> <span class="jp">速いのはメリットでしかないので難しいところです</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p><span class="romaji">ekusupuresu</span> = エクスプレス (Express), <span class="romaji">de</span> = で (chỉ phương tiện — "bằng tàu"), <span class="romaji">mukaimasu</span> = 向かいます (đi tới). A là câu phân vân Skyliner, C là câu "nhanh chỉ là ưu thế duy nhất nên khó chọn".</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B3</span> Romaji nào khớp? <span class="romaji">sukaīrainā yori mo yasui kute kocchi o erabimashita.</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">スカイライナーよりも安くてこっちを選びました</span></li>
+<li><span class="opt">B.</span> <span class="jp">チケレス割35%があったので…</span></li>
+<li><span class="opt">C.</span> <span class="jp">特急の乗車時間が短いのでもっと乗りたいのに</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="romaji">yasui kute</span> = 安くて (rẻ + nối tiếp), <span class="romaji">kocchi o erabimashita</span> = こっちを選びました (đã chọn bên này). B là lý do có khuyến mãi, C là ý "muốn đi Skyliner lắm nhưng…".</p>
+</div></details>
+</div>
+
+<h3>C. Chọn nghĩa tiếng Việt đúng <span class="badge muted">3 câu</span></h3>
+
+<div class="question">
+<div class="q-text"><span class="q-no">C1</span> <span class="jp">到着（とうちゃく）</span> có nghĩa gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Đến nơi, tới nơi</li>
+<li><span class="opt">B.</span> Rời đi, khởi hành</li>
+<li><span class="opt">C.</span> Mua vé</li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="jp">成田空港駅に到着しました</span> = "Đã đến ga sân bay Narita." Ngược với <span class="jp">出発</span> (しゅっぱつ) = khởi hành.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">C2</span> <span class="jp">安い（やすい）</span> có nghĩa gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Nhanh</li>
+<li><span class="opt">B.</span> Rẻ, ít tiền</li>
+<li><span class="opt">C.</span> Đắt</li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p>Từ <span class="jp">安い</span> (やすい) = rẻ. Romaji: <span class="romaji">yasui</span>. Nhớ cặp trái nghĩa: <span class="jp">安い（やすい）</span> — <span class="jp">高い（たかい）</span> (đắt/cao, romaji: <span class="romaji">takai</span>). Trong vlog: "mới rẻ hơn nên mình chọn cái này".</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">C3</span> <span class="jp">迷う（まよう）</span> có nghĩa gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Chạy nhanh</li>
+<li><span class="opt">B.</span> Hỏi đường</li>
+<li><span class="opt">C.</span> Phân vân, do dự</li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: C</p>
+<p><span class="jp">迷う</span> (まよう) = phân vân, do dự, không biết chọn gì — đúng cảnh "スカイライナーとどちらでいくか迷っちゃう". Romaji: <span class="romaji">mayō</span>.</p>
+</div></details>
+</div>
+
+<h3>D. Sắp xếp từ thành câu <span class="badge muted">2 câu</span></h3>
+
+<div class="question">
+<div class="q-text"><span class="q-no">D1</span> Ghép các từ thành câu JA đúng:</div>
+<div class="tokrow"><span class="tok">向かいます</span><span class="tok">成田エクスプレスで</span></div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: 成田エクスプレスで向かいます</p>
+<p>Romaji: <span class="romaji">narita ekusupuresu de mukaimasu.</span> — Trật tự JA: danh từ + で (phương tiện) + động từ ở cuối. Nghĩa VI: "Đi bằng tàu Narita Express."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">D2</span> Ghép thành câu JA đúng:</div>
+<div class="tokrow"><span class="tok">到着しました</span><span class="tok">成田空港駅に</span><span class="tok">さあ、</span></div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: さあ、成田空港駅に到着しました</p>
+<p>Romaji: <span class="romaji">sā, narita kūkō eki ni tōchaku shimashita.</span> — <span class="jp">さあ</span> đứng đầu (mình tự nhiên), <span class="jp">駅に</span> + <span class="jp">到着しました</span>. Nghĩa VI: "Thôi, mình đã tới ga sân bay Narita."</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Chấm nhanh Bộ 1</div><div class="cb">
+<p>Điền kana /5 · Nối romaji /3 · Nghĩa /3 · Sắp xếp /2 → tổng /13. Làm sai câu nào thì mở lại <a href="lesson_001.html">Bài 1</a> ở mục bài đọc, đọc lại đúng câu gốc trong transcript rồi làm lại.</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     SET 2 — L2
+     ============================================================ -->
+<section class="card" id="set2">
+<h2><span class="num">02</span> Bộ 2 — Làm thủ tục sân bay &amp; lên máy bay <span class="badge soft">13 câu</span></h2>
+<p class="small">Chủ đề: <span class="jp">チェックインと搭乗</span> — check-in, soi an ninh, chọn United Airlines, cất cánh.</p>
+
+<h3>A. Điền kana vào chỗ trống <span class="badge muted">5 câu</span></h3>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A1</span> Điền kana: 〈 <span class="blank">&nbsp;</span> 〉なので3時間前には空港に着くように移動しています。（不安 — lo lắng）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: ふあん → <strong>ふあん</strong>なので3時間前には空港に着くように移動しています。</p>
+<p>Romaji: <span class="romaji">fuan node 3-jikan mae ni kūkō ni tsuku yō ni idō shite imasu.</span> — <span class="jp">不安</span> = ふあん; <span class="jp">〜ようにしています</span> = luôn cố gắng sắp để làm V. Nghĩa VI: "Vì lo lắng nên mình luôn đi tới sân bay trước 3 tiếng."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A2</span> Điền kana: 〈 <span class="blank">&nbsp;</span> 〉線というと、JALかユナイテッド航空のどちらかかなと…（国際線 — chuyến bay quốc tế）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: こくさい → <strong>こくさい</strong>線というと…</p>
+<p>Romaji: <span class="romaji">kokusaisen to iu to…</span> — <span class="jp">国際線</span> = こくさいせん (kokusaisen). <span class="jp">〜というと</span> = "nếu nói về…". Nghĩa VI: "Nói về chuyến bay quốc tế thì mình nghĩ là JAL hoặc United."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A3</span> Điền kana: 第1ターミナル南ウィングから〈 <span class="blank">&nbsp;</span> 〉発です。（出発 — khởi hành）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: しゅっぱつ → <strong>しゅっぱつ</strong>発です。</p>
+<p>Romaji: <span class="romaji">dai-ichi tāminaru minami uingu kara shuppatsu desu.</span> — <span class="jp">出発</span> = しゅっぱつ, chú ý促音 <span class="jp">っ</span> giữa しゅ và ぱ. Nghĩa VI: "Khởi hành từ Wing Nam của Terminal 1."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A4</span> Điền kana: 座席〈 <span class="blank">&nbsp;</span> 〉は若干狭めに感じました。（幅 — chiều rộng）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: はば → 座席<strong>はば</strong>は若干狭めに感じました。</p>
+<p>Romaji: <span class="romaji">zaseki haba wa jakkan semai ni kimashita.</span> — <span class="jp">幅</span> = はば; <span class="jp">座席</span> = ざせき (ghế ngồi). Nghĩa VI: "Chiều rộng ghế ngồi hơi chật một chút."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A5</span> Điền kana: 今日は〈 <span class="blank">&nbsp;</span> 〉りなので、雲を抜けた後が楽しみですね。（曇り — trời nhiều mây）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: くもり → 今日は<strong>くもり</strong>なので、雲を抜けた後が楽しみですね。</p>
+<p>Romaji: <span class="romaji">kyō wa kumori node, kumo o nuketa ato ga tanoshimi desu ne.</span> — <span class="jp">曇り</span> = くもり (trời mây). <span class="jp">〜た後</span> = sau khi đã làm V. Nghĩa VI: "Hôm nay trời nhiều mây, nên mong lắm lúc xuyên qua mây."</p>
+</div></details>
+</div>
+
+<h3>B. Nối romaji với câu JA <span class="badge muted">3 câu</span></h3>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B1</span> Romaji nào khớp? <span class="romaji">fuan node 3-jikan mae ni kūkō ni tsuku yō ni idō shite imasu.</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">不安なので3時間前には空港に着くように移動しています</span></li>
+<li><span class="opt">B.</span> <span class="jp">チェックインと保安検査も無事に終えて</span></li>
+<li><span class="opt">C.</span> <span class="jp">マクドナルドで時間を潰します</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="romaji">fuan</span> = 不安, <span class="romaji">tsuku yō ni idō shite imasu</span> = 着くように移動しています (sắp xếp việc đi để tới kịp). B = "xong check-in và soi an ninh suôn sẻ", C = "giết thời gian ở McDonald's".</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B2</span> Romaji nào khớp? <span class="romaji">chekkuin to boan kensa mo buji ni oete.</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">チェックインは日本語で話しかけてくださったので</span></li>
+<li><span class="opt">B.</span> <span class="jp">チェックインと保安検査も無事に終えて</span></li>
+<li><span class="opt">C.</span> <span class="jp">第1ターミナル南ウィングから出発です</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p><span class="romaji">chekkuin</span> = チェックイン, <span class="romaji">boan kensa</span> = 保安検査 (soi an ninh), <span class="romaji">buji ni oete</span> = 無事に終えて (xong xuôi an toàn + nối tiếp). A là "vì quầy check-in nói tiếng Nhật với mình nên làm thủ tục không vấn đề gì" (gốc: <span class="jp">日本語で話しかけてくださったので、問題なくできました</span>), C là câu về cửa khởi hành.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B3</span> Romaji nào khớp? <span class="romaji">zaseki haba wa jakkan semai ni kimashita.</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">座席幅は若干狭めに感じました</span></li>
+<li><span class="opt">B.</span> <span class="jp">3時間半のフライトなので全く問題ありません</span></li>
+<li><span class="opt">C.</span> <span class="jp">今日は曇りなので、雲を抜けた後が楽しみですね</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="romaji">zaseki haba</span> = 座席幅 (chiều rộng ghế), <span class="romaji">jakkan semai</span> = 若干狭め (hơi chật), <span class="romaji">kimashita</span> = 感じました (cảm thấy). B = "bay 3.5 tiếng nên không sao", C = câu về mây.</p>
+</div></details>
+</div>
+
+<h3>C. Chọn nghĩa tiếng Việt đúng <span class="badge muted">3 câu</span></h3>
+
+<div class="question">
+<div class="q-text"><span class="q-no">C1</span> <span class="jp">保安検査（ぼあんけんさ）</span> có nghĩa gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Làm thủ tục check-in</li>
+<li><span class="opt">B.</span> Soi an ninh (chống khủng bố)</li>
+<li><span class="opt">C.</span> Nhận hành lý ký gửi</li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p><span class="jp">保安検査</span> (ぼあんけんさ) = khu soi an ninh ở sân bay (băng chuyền, khay đựng đồ) — Romaji: <span class="romaji">boan kensa</span>. Check-in là <span class="jp">チェックイン</span> (ちぇっくいん, <span class="romaji">chekkuin</span>), hành lý là <span class="jp">手荷物</span> (てにもつ, <span class="romaji">tenimotsu</span>).</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">C2</span> <span class="jp">狭い（せまい）</span> có nghĩa gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Rộng rãi</li>
+<li><span class="opt">B.</span> Sạch sẽ</li>
+<li><span class="opt">C.</span> Chật, hẹp</li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: C</p>
+<p><span class="jp">狭い</span> (せまい) = chật/hẹp, Romaji: <span class="romaji">semai</span>. Trái với <span class="jp">広い（ひろい）</span> = rộng (<span class="romaji">hiroi</span>). Câu vlog: ghế máy bay hơi chật nhưng không sao.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">C3</span> <span class="jp">時間を潰す（じかんをつぶす）</span> có nghĩa gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Giết thời gian, làm cho hết giờ trống</li>
+<li><span class="opt">B.</span> Trễ chuyến bay</li>
+<li><span class="opt">C.</span> Đặt vé trước</li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="jp">時間を潰す</span> (じかんをつぶす) = làm gì đó cho qua giờ (ngồi ăn, lướt điện thoại…) — Romaji: <span class="romaji">jikan o tsubusu</span>. Trong vlog: ngồi ở McDonald's cho hết giờ trước khi lên máy bay.</p>
+</div></details>
+</div>
+
+<h3>D. Sắp xếp từ thành câu <span class="badge muted">2 câu</span></h3>
+
+<div class="question">
+<div class="q-text"><span class="q-no">D1</span> Ghép thành câu JA đúng:</div>
+<div class="tokrow"><span class="tok">出発です</span><span class="tok">南ウィングから</span><span class="tok">第1ターミナル</span></div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: 第1ターミナル南ウィングから出発です</p>
+<p>Romaji: <span class="romaji">dai-ichi tāminaru minami uingu kara shuppatsu desu.</span> — Địa điểm + から (từ…) + 出発です (khởi hành). Nghĩa VI: "Khởi hành từ Wing Nam, Terminal 1."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">D2</span> Ghép thành câu JA đúng:</div>
+<div class="tokrow"><span class="tok">終えて</span><span class="tok">無事に</span><span class="tok">チェックインと</span><span class="tok">保安検査も</span></div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: チェックインと保安検査も無事に終えて</p>
+<p>Romaji: <span class="romaji">chekkuin to boan kensa mo buji ni oete.</span> — <span class="jp">〜と〜も</span> = "và cả… nữa", <span class="jp">終えて</span> = dạng て nối tiếp. Nghĩa VI: "Xong check-in và soi an ninh suôn sẻ, rồi…"</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Chấm nhanh Bộ 2</div><div class="cb">
+<p>Điền kana /5 · Nối romaji /3 · Nghĩa /3 · Sắp xếp /2 → tổng /13. Sai nhiều ở dạng điền kana → ôn lại hàng た・な・は trong <a href="lesson_002.html">Bài 2</a>.</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     SET 3 — L3
+     ============================================================ -->
+<section class="card" id="set3">
+<h2><span class="num">03</span> Bộ 3 — Trên máy bay, nhìn Guam từ trên cao <span class="badge soft">13 câu</span></h2>
+<p class="small">Chủ đề: <span class="jp">機上からグアム上空へ</span> — chuẩn bị ETA/tờ khai, đồ ăn, cửa sổ, nhìn cảnh từ trên cao.</p>
+
+<h3>A. Điền kana vào chỗ trống <span class="badge muted">5 câu</span></h3>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A1</span> Điền kana: グアムの事〈 <span class="blank">&nbsp;</span> 〉準備は、ESTAは必要ないので…（事前準備 — chuẩn bị từ trước）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: ぜんじゅん → グアムの事<strong>ぜんじゅん</strong>準備は…</p>
+<p>Romaji: <span class="romaji">guāmu no jizenjunbi wa…</span> — <span class="jp">事前準備</span> = じぜんじゅんび. Chỗ trống điền cho 2 chữ đầu của âm đọc. Nghĩa VI: "Về việc chuẩn bị trước cho Guam thì không cần ESTA."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A2</span> Điền kana: 無料で〈 <span class="blank">&nbsp;</span> 〉ができる Guam-CNMI ETAと…（申請 — đăng ký）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: しんせい → 無料で<strong>しんせい</strong>ができる…</p>
+<p>Romaji: <span class="romaji">muryō de shinsei ga dekiru…</span> — <span class="jp">無料</span> = むりょう (miễn phí), <span class="jp">申請</span> = しんせい (nộp đơn/đăng ký). Nghĩa VI: "Đăng ký Guam-CNMI ETA miễn phí được…"</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A3</span> Điền kana: 時〈 <span class="blank">&nbsp;</span> 〉は1時間で、日本の方が遅いです。（時差 — chênh lệch giờ）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: さ → 時<strong>さ</strong>は1時間で、日本の方が遅いです。</p>
+<p>Romaji: <span class="romaji">jisa wa 1-jikan de, nihon no hō ga osoi desu.</span> — <span class="jp">時差</span> = じさ (chỉ 1 chữ 時 + 差=さ). Nghĩa VI: "Chênh lệch múi giờ là 1 tiếng, bên Nhật chậm hơn."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A4</span> Điền kana: レモネードなど海外路線ならではの飲〈 <span class="blank">&nbsp;</span> 〉があります。（飲み物 — đồ uống）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: みもの → 飲<strong>みもの</strong>があります。</p>
+<p>Romaji: <span class="romaji">nomimono ga arimasu.</span> — <span class="jp">飲み物</span> = のみもの (飲み=のむ→のみ, 物=もの). Nghĩa VI: "Có đồ uống chỉ có trên đường bay quốc tế như lemonade."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A5</span> Điền kana: 私は鉄道旅で車〈 <span class="blank">&nbsp;</span> 〉が好きなので、飛行機ではその楽しみがない…（車窓 — cửa sổ ngắm cảnh）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: そう → 車<strong>そう</strong>が好きなので…</p>
+<p>Romaji: <span class="romaji">watashi wa tetsudō tabi de shasō ga suki node…</span> — <span class="jp">車窓</span> = しゃそう (cửa sổ toa tàu/xe, chỗ ngắm phong cảnh). <span class="jp">〜ので</span> = vì. Nghĩa VI: "Vì mình thích ngắm cảnh qua cửa sổ tàu nên trên máy bay không có niềm vui đó."</p>
+</div></details>
+</div>
+
+<h3>B. Nối romaji với câu JA <span class="badge muted">3 câu</span></h3>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B1</span> Romaji nào khớp? <span class="romaji">muryō de shinsei ga dekiru.</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">グアムの事前準備は</span></li>
+<li><span class="opt">B.</span> <span class="jp">無料で申請ができる</span></li>
+<li><span class="opt">C.</span> <span class="jp">事前に用意しておきます</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p><span class="romaji">muryō</span> = 無料 (miễn phí), <span class="romaji">shinsei ga dekiru</span> = 申請ができる (đăng ký được). A là câu mở đầu chủ đề, C là "chuẩn bị sẵn từ trước".</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B2</span> Romaji nào khớp? <span class="romaji">jibun no taimingu de miru koto ga dekiru n desu ne.</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">自分のタイミングで見ることができないんですね</span></li>
+<li><span class="opt">B.</span> <span class="jp">映画の上映時間が決まっているみたいで</span></li>
+<li><span class="opt">C.</span> <span class="jp">準備しておく方がいいなと思います</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="romaji">jibun no taimingu</span> = 自分のタイミング (lúc mình muốn), <span class="romaji">miru koto ga dekiru n desu ne</span> = 見ることができないんですね (không thể xem — phủ định). Nghĩa VI: "Mình không thể xem phim vào lúc mình muốn được, tiếc thật."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B3</span> Romaji nào khớp? <span class="romaji">kumo o nuketa ato ga tanoshimi desu ne.</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">今日は曇りなので、雲を抜けた後が楽しみですね</span></li>
+<li><span class="opt">B.</span> <span class="jp">空だけの特別な車窓ですよね</span></li>
+<li><span class="opt">C.</span> <span class="jp">飛行機ではその楽しみがないのが残念です</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="romaji">kumo o nuketa ato</span> = 雲を抜けた後 (sau khi xuyên qua mây), <span class="romaji">tanoshimi</span> = 楽しみ (mong chờ). B = "cửa sổ đặc biệt chỉ có bầu trời thôi", C = "tiếc vì trên máy bay không có niềm vui đó".</p>
+</div></details>
+</div>
+
+<h3>C. Chọn nghĩa tiếng Việt đúng <span class="badge muted">3 câu</span></h3>
+
+<div class="question">
+<div class="q-text"><span class="q-no">C1</span> <span class="jp">無料（むりょう）</span> có nghĩa gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Có tính phí</li>
+<li><span class="opt">B.</span> Miễn phí</li>
+<li><span class="opt">C.</span> Rất đắt</li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p><span class="jp">無料</span> (むりょう) = miễn phí — Romaji: <span class="romaji">muryō</span>. Đối lập <span class="jp">有料（ゆうりょう）</span> = có phí (<span class="romaji">yūryō</span>), xuất hiện ở bài 4: キッズルーム<strong>有料</strong>.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">C2</span> <span class="jp">機内食（きないしょく）</span> có nghĩa gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Bữa sáng tại khách sạn</li>
+<li><span class="opt">B.</span> Đồ ăn mua ở sân bay</li>
+<li><span class="opt">C.</span> Bữa ăn trên máy bay</li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: C</p>
+<p><span class="jp">機内</span> (きない) = trên máy bay — Romaji: <span class="romaji">kinai</span> + <span class="jp">食</span> (しょく) = ăn (<span class="romaji">shoku</span>). Trong vlog: được chọn pasta hoặc chicken, mình chọn chicken.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">C3</span> <span class="jp">車窓（しゃそう）</span> có nghĩa gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Cửa sổ toa tàu/xe — chỗ ngắm cảnh</li>
+<li><span class="opt">B.</span> Màn hình giải trí trên máy bay</li>
+<li><span class="opt">C.</span> Cửa kính phòng khách sạn</li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="jp">車窓</span> (しゃそう) = cửa sổ xe/tàu nơi hành khách ngắm cảnh bên ngoài — Romaji: <span class="romaji">shasō</span>. Đây là lý do bạn vlogger thích đi tàu lửa hơn máy bay.</p>
+</div></details>
+</div>
+
+<h3>D. Sắp xếp từ thành câu <span class="badge muted">2 câu</span></h3>
+
+<div class="question">
+<div class="q-text"><span class="q-no">D1</span> Ghép thành câu JA đúng:</div>
+<div class="tokrow"><span class="tok">好きなので</span><span class="tok">私は鉄道旅で</span><span class="tok">車窓が</span></div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: 私は鉄道旅で車窓が好きなので</p>
+<p>Romaji: <span class="romaji">watashi wa tetsudō tabi de shasō ga suki node.</span> — 私は (chủ ngữ) → 鉄道旅で (hoàn cảnh) → 車窓が好き (cảm xúc) → なので (vì). Nghĩa VI: "Vì mình thích ngắm cảnh cửa sổ trên các chuyến tàu."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">D2</span> Ghép thành câu JA đúng:</div>
+<div class="tokrow"><span class="tok">向かいましょう</span><span class="tok">まずは</span><span class="tok">ホテルへ</span></div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: まずはホテルへ向かいましょう</p>
+<p>Romaji: <span class="romaji">mazu wa hoteru e mukaimashō.</span> — <span class="jp">まずは</span> = trước hết, <span class="jp">〜へ向かいましょう</span> = hãy cùng đi tới… (dạng mời/mới). Nghĩa VI: "Trước hết mình đi khách sạn đã!"</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Chấm nhanh Bộ 3</div><div class="cb">
+<p>Điền kana /5 · Nối romaji /3 · Nghĩa /3 · Sắp xếp /2 → tổng /13. Câu nào có <span class="jp">〜ことができます</span> hay <span class="jp">〜ので</span> mà sai → đọc lại mục ngữ pháp <a href="lesson_003.html">Bài 3</a>.</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     SET 4 — L4
+     ============================================================ -->
+<section class="card" id="set4">
+<h2><span class="num">04</span> Bộ 4 — Khách sạn Lotte &amp; buổi tối đầu tiên <span class="badge soft">13 câu</span></h2>
+<p class="small">Chủ đề: <span class="jp">ロッテホテルで夕暮れ</span> — tham quan phòng, tiện nghi, bữa tối + hoàng hôn, dạo phố.</p>
+
+<h3>A. Điền kana vào chỗ trống <span class="badge muted">5 câu</span></h3>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A1</span> Điền kana: 今回はロッテホテルグアムさんにご〈 <span class="blank">&nbsp;</span> 〉いただきました。（招待 — được mời）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: しょうたい → ご<strong>しょうたい</strong>いただきました。</p>
+<p>Romaji: <span class="romaji">kondo wa rotto hoteru guāmu-san ni shōtai itadakimashita.</span> — <span class="jp">招待</span> = しょうたい; <span class="jp">〜ていただきました</span> = "được bên kia làm V" (nhận ân huệ). Nghĩa VI: "Lần này mình được khách sạn Lotte Guam mời."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A2</span> Điền kana: 洗〈 <span class="blank">&nbsp;</span> 〉所もとっても綺麗で…（洗面所 — phòng rửa mặt）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: めん → 洗<strong>めん</strong>所もとっても綺麗で…</p>
+<p>Romaji: <span class="romaji">senmenjo mo tottemo kirei de…</span> — <span class="jp">洗面所</span> = せんめんじょ (phòng rửa mặt/bồn rửa). Nghĩa VI: "Phòng rửa mặt cũng rất sạch sẽ, đẹp lắm."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A3</span> Điền kana: 西洋風なので、バスタブとシャワーが〈 <span class="blank">&nbsp;</span> 〉々にあります。（別々 — tách riêng）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: べつ → <strong>べつ</strong>々にあります。</p>
+<p>Romaji: <span class="romaji">seiyōfū node, basutabu to shawā ga betsubetsu ni arimasu.</span> — <span class="jp">別々</span> = べつべつ (riêng biệt, tách rời). Nghĩa VI: "Vì kiểu phương Tây nên bồn tắm và vòi sen nằm riêng nhau."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A4</span> Điền kana: 窓から見える〈 <span class="blank">&nbsp;</span> 〉景に大興奮です。（絶景 — phong cảnh tuyệt đẹp）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: ぜっ → <strong>ぜっ</strong>景に大興奮です。</p>
+<p>Romaji: <span class="romaji">mado kara mieru zekkei ni daikōfun desu.</span> — <span class="jp">絶景</span> = ぜっけい;促音 <span class="jp">っ</span> sauぜ. Nghĩa VI: "Rất hào hứng với phong cảnh tuyệt đẹp nhìn từ cửa sổ."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A5</span> Điền kana: ホテル内のラ〈 <span class="blank">&nbsp;</span> 〉ジでご飯を食べます。（ラウンジ — sảnh lounge）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: うん → ラ<strong>うん</strong>ジでご飯を食べます。</p>
+<p>Romaji: <span class="romaji">hoteru-nai no raunji de gohan o tabemasu.</span> — <span class="jp">ラウンジ</span> = らうんじ (lounge/sảnh). Nghĩa VI: "Ăn cơm ở sảnh của khách sạn."</p>
+</div></details>
+</div>
+
+<h3>B. Nối romaji với câu JA <span class="badge muted">3 câu</span></h3>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B1</span> Romaji nào khớp? <span class="romaji">check-in o sumashite, sassoku o-heya ni mukaimasu.</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">空港から車で10分くらい</span></li>
+<li><span class="opt">B.</span> <span class="jp">チェックインを済ませて、さっそくお部屋に向かいます</span></li>
+<li><span class="opt">C.</span> <span class="jp">タワーウィング18階</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p><span class="romaji">sumashite</span> = 済ませて (xong việc + nối tiếp), <span class="romaji">sassoku</span> = さっそく (ngay lập tức), <span class="romaji">o-heya</span> = お部屋 (phòng, dạng lịch sự). Nghĩa VI: "Xong check-in là lập tức lên phòng."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B2</span> Romaji nào khớp? <span class="romaji">pūru to umi o minagara itadakimasu.</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">ご飯もデザートも本当に種類豊富で</span></li>
+<li><span class="opt">B.</span> <span class="jp">正式な夕食会場ではないのですが</span></li>
+<li><span class="opt">C.</span> <span class="jp">プールと海を見ながらいただきます</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: C</p>
+<p><span class="romaji">minagara</span> = 見ながら (vừa nhìn vừa…), <span class="romaji">itadakimasu</span> = いただきます (khiêm tốn: "xin phép ăn"). Nghĩa VI: "Mình ăn trong khi ngắm hồ bơi và biển."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B3</span> Romaji nào khớp? <span class="romaji">konna ni kirei na yūyake o miru koto ga dekimashita!</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">空が曇っていてちょっぴり残念に思っていたのですが</span></li>
+<li><span class="opt">B.</span> <span class="jp">こんなに綺麗な夕焼けを見ることができました！</span></li>
+<li><span class="opt">C.</span> <span class="jp">なかなかラッキーですね</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p><span class="romaji">konna ni kirei</span> = こんなに綺麗 (đẹp đến thế), <span class="romaji">yūyake</span> = 夕焼け (hoàng hôn), <span class="romaji">miru koto ga dekimashita</span> = 見ることができました (đã có thể xem — quá khứ khẳng định). A = "trời mây nên hơi tiếc", C = "hên quá nhỉ".</p>
+</div></details>
+</div>
+
+<h3>C. Chọn nghĩa tiếng Việt đúng <span class="badge muted">3 câu</span></h3>
+
+<div class="question">
+<div class="q-text"><span class="q-no">C1</span> <span class="jp">絶景（ぜっけい）</span> có nghĩa gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Tiếng ồn lớn</li>
+<li><span class="opt">B.</span> Phong cảnh tuyệt đẹp</li>
+<li><span class="opt">C.</span> Thời tiết xấu</li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p><span class="jp">絶</span> = tuyệt (tuyệt đối) + <span class="jp">景</span> = cảnh. <span class="jp">絶景</span> = phong cảnh đẹp nhất/trứ danh — dùng cho viewpoint, hoàng hôn, vịnh…</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">C2</span> <span class="jp">ウェルカムドリンク</span> có nghĩa gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Nước suối miễn phí</li>
+<li><span class="opt">B.</span> Đồ uống chào mừng (tặng khách)</li>
+<li><span class="opt">C.</span> Đồ uống có cồn phải mua</li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p><span class="jp">ウェルカム</span> (うぇるかむ, welcome) + <span class="jp">ドリンク</span> (どりんく, drink) = đồ uống chào mừng khách sạn tặng khi nhận phòng — Romaji: <span class="romaji">werukamu dorinku</span>. Trong vlog có cả <strong>rượu vang và macaron</strong>.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">C3</span> <span class="jp">夕焼け（ゆうやけ）</span> có nghĩa gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Bình minh</li>
+<li><span class="opt">B.</span> Mưa chiều</li>
+<li><span class="opt">C.</span> Hoàng hôn (bầu trời chiều đỏ)</li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: C</p>
+<p><span class="jp">夕焼け</span> (ゆうやけ) = hoàng hôn: 夕 = chiều (tối) + 焼け = cháy (màu đỏ rực) — Romaji: <span class="romaji">yūyake</span>. Trái với <span class="jp">朝焼け（あさやけ）</span> = bình minh đỏ (<span class="romaji">asayake</span>).</p>
+</div></details>
+</div>
+
+<h3>D. Sắp xếp từ thành câu <span class="badge muted">2 câu</span></h3>
+
+<div class="question">
+<div class="q-text"><span class="q-no">D1</span> Ghép thành câu JA đúng:</div>
+<div class="tokrow"><span class="tok">お部屋に向かいます</span><span class="tok">済ませて</span><span class="tok">チェックインを</span><span class="tok">さっそく</span></div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: チェックインを済ませて、さっそくお部屋に向かいます</p>
+<p>Romaji: <span class="romaji">check-in o sumashite, sassoku o-heya ni mukaimasu.</span> — Mệnh đề て (済ませて) đứng trước, mệnh đề chính (向かいます) đứng sau. Nghĩa VI: "Xong check-in, mình lập tức lên phòng."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">D2</span> Ghép thành câu JA đúng:</div>
+<div class="tokrow"><span class="tok">いただきます</span><span class="tok">見ながら</span><span class="tok">海を</span><span class="tok">プールと</span></div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: プールと海を見ながらいただきます</p>
+<p>Romaji: <span class="romaji">pūru to umi o minagara itadakimasu.</span> — プールと海 (hai vật) + を + 見ながら (vừa xem) + いただきます. Nghĩa VI: "Mình thưởng thức [bữa ăn] trong khi ngắm hồ bơi và biển."</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Chấm nhanh Bộ 4</div><div class="cb">
+<p>Điền kana /5 · Nối romaji /3 · Nghĩa /3 · Sắp xếp /2 → tổng /13. Dạng điền kana khó hơn vì có <strong>dakuten</strong> (ぜ、べ…) → xem lại lưới âm浊 <a href="lesson_004.html">Bài 4</a>.</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     SET 5 — L5
+     ============================================================ -->
+<section class="card" id="set5">
+<h2><span class="num">05</span> Bộ 5 — Ngày 2: Bể bơi, trung tâm mua sắm &amp; xe buýt <span class="badge soft">13 câu</span></h2>
+<p class="small">Chủ đề: <span class="jp">2日目：プールとモールとバス</span> — buffet sáng, hồ bơi vô cực, mua sắm, đặt món, đi shuttle bus.</p>
+
+<h3>A. Điền kana vào chỗ trống <span class="badge muted">5 câu</span></h3>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A1</span> Điền kana: まずは朝の〈 <span class="blank">&nbsp;</span> 〉から。（ビュッフェ — bữa tự chọn）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: びゅっぷえ → まずは朝の<strong>びゅっぷえ</strong>から。</p>
+<p>Romaji: <span class="romaji">mazu wa asa no byuppe kara.</span> — <span class="jp">ビュッフェ</span> = びゅっぷえ (buffet): 拗音 <span class="jp">びゅ</span> + 促音 <span class="jp">っ</span>. Nghĩa VI: "Trước hết là bữa buffet sáng."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A2</span> Điền kana: ではさっそく水〈 <span class="blank">&nbsp;</span> 〉に着替えて…（水着 — đồ bơi）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: ぎ → 水<strong>ぎ</strong>に着替えて…</p>
+<p>Romaji: <span class="romaji">dewa sassoku mizugi ni kikaete…</span> — <span class="jp">水着</span> = みずぎ (mizugi) = đồ bơi. Nghĩa VI: "Vậy mình thay đồ bơi ngay nào…"</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A3</span> Điền kana: 注〈 <span class="blank">&nbsp;</span> 〉がめちゃくちゃ緊張したんですけど…（注文 — đặt món）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: もん → 注<strong>もん</strong>がめちゃくちゃ緊張したんですけど…</p>
+<p>Romaji: <span class="romaji">chūmon ga mechakucha kinchō shita n desu kedo.</span> — <span class="jp">注文</span> = ちゅうもん (đặt món). <span class="jp">〜んですけど</span> = "thì… nhưng mà" (mềm ngữ điệu). Nghĩa VI: "Đặt món thì hồi hộp lắm nhưng mà…"</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A4</span> Điền kana: 受け取り時に〈 <span class="blank">&nbsp;</span> 〉を呼んでくださるのですが…（名前 — tên）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: なまえ → 受け取り時に<strong>なまえ</strong>を呼んでくださるのですが…</p>
+<p>Romaji: <span class="romaji">uketori toki ni namae o yonde kudasaru no desu ga.</span> — <span class="jp">名前</span> = なまえ (tên). Nghĩa VI: "Lúc nhận đồ thì nhân viên gọi tên mình."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A5</span> Điền kana: 運〈 <span class="blank">&nbsp;</span> 〉手さんに見せるだけです。（運転手 — tài xế）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: てん → 運<strong>てん</strong>手さんに見せるだけです。</p>
+<p>Romaji: <span class="romaji">untenshu-san ni miseru dake desu.</span> — <span class="jp">運転手</span> = うんてんしゅ (tài xế). Nghĩa VI: "Chỉ cần đưa cho tài xế xem thôi."</p>
+</div></details>
+</div>
+
+<h3>B. Nối romaji với câu JA <span class="badge muted">3 câu</span></h3>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B1</span> Romaji nào khớp? <span class="romaji">dewa sassoku mizugi ni kikaete…</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">ではさっそく水着に着替えて…</span></li>
+<li><span class="opt">B.</span> <span class="jp">インフィニティプールです！！</span></li>
+<li><span class="opt">C.</span> <span class="jp">海を見ながら泳げるのが本当に最高でした</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="romaji">sassoku</span> = さっそく (ngay lập tức), <span class="romaji">mizugi ni kikaete</span> = 水着に着替えて (thay sang đồ bơi + nối tiếp). B = "Đây là hồ bơi vô cực!!", C = "Được bơi ngắm biển thì tuyệt vời nhất".</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B2</span> Romaji nào khớp? <span class="romaji">chūmon ga mechakucha kinchō shita n desu kedo.</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">注文がめちゃくちゃ緊張したんですけど</span></li>
+<li><span class="opt">B.</span> <span class="jp">カタコトの英語でも理解してくれました</span></li>
+<li><span class="opt">C.</span> <span class="jp">受け取り時に名前を呼んでくださるのですが</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="romaji">chūmon</span> = 注文, <span class="romaji">mechakucha kinchō</span> = めちゃくちゃ緊張 (hồi hộp tột độ), <span class="romaji">shita n desu kedo</span> = したんですけど (kể lại + ngắt ý). B = "dùng tiếng Anh bập bẹ mà họ vẫn hiểu", C = câu về gọi tên.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B3</span> Romaji nào khớp? <span class="romaji">shatoru basu no kōshiki saito kara ken o kōnyū shite.</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">赤いシャトルバスの公式サイトから券を購入して</span></li>
+<li><span class="opt">B.</span> <span class="jp">運転手さんに見せるだけです</span></li>
+<li><span class="opt">C.</span> <span class="jp">トロリーバスで帰ります</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="romaji">kōshiki saito</span> = 公式サイト (trang web chính thức), <span class="romaji">ken o kōnyū shite</span> = 券を購入して (mua vé + nối tiếp). B/C là các câu tiếp theo/ trước đó trong cùng chuỗi đi bus.</p>
+</div></details>
+</div>
+
+<h3>C. Chọn nghĩa tiếng Việt đúng <span class="badge muted">3 câu</span></h3>
+
+<div class="question">
+<div class="q-text"><span class="q-no">C1</span> <span class="jp">水着（みずぎ）</span> có nghĩa gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Áo khoác ngoài</li>
+<li><span class="opt">B.</span> Đồ bơi, áo tắm</li>
+<li><span class="opt">C.</span> Khăn tắm</li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p><span class="jp">水</span> = nước + <span class="jp">着</span> = mặc = đồ bơi. Dùng khi đi bơi, hồ bơi, biển.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">C2</span> <span class="jp">注文（ちゅうもん）</span> có nghĩa gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Việc đặt món/đặt hàng</li>
+<li><span class="opt">B.</span> Hóa đơn thanh toán</li>
+<li><span class="opt">C.</span> Thực đơn (danh sách món)</li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="jp">注文する</span> (ちゅうもんする) = đặt món/đặt hàng — Romaji: <span class="romaji">chūmon suru</span>. Hóa đơn là <span class="jp">レシート／請求書</span> (せいきゅうしょ, <span class="romaji">seikyūsho</span>), thực đơn là <span class="jp">メニュー</span> (めにゅう, <span class="romaji">menyū</span>). Trong vlog: "đặt món hồi hộp lắm".</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">C3</span> <span class="jp">運転手（うんてんしゅ）</span> có nghĩa gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Bếp trưởng</li>
+<li><span class="opt">B.</span> Nhân viên lễ tân</li>
+<li><span class="opt">C.</span> Tài xế</li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: C</p>
+<p><span class="jp">運転</span> (うんてん) = lái xe — Romaji: <span class="romaji">unten</span> + <span class="jp">手</span> (て) = tay/người làm V = tài xế. Trong vlog: tài xế shuttle bus còn nói được tiếng Nhật.</p>
+</div></details>
+</div>
+
+<h3>D. Sắp xếp từ thành câu <span class="badge muted">2 câu</span></h3>
+
+<div class="question">
+<div class="q-text"><span class="q-no">D1</span> Ghép thành câu JA đúng:</div>
+<div class="tokrow"><span class="tok">楽しんだり</span><span class="tok">魚を追いかけたり</span><span class="tok">スイスイ行く</span><span class="tok">海の上を</span><span class="tok">感覚を</span></div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: 海の上をスイスイ行く感覚を楽しんだり、魚を追いかけたり</p>
+<p>Romaji: <span class="romaji">umi no ue o suisui iku kankaku o tanoshindari, sakana o oikakedari.</span> — Mẫu <span class="jp">〜たり〜たりする</span> = làm cái này cái kia (liệt kê). Nghĩa VI: "Thưởng thức cảm giác trượt êm trên biển, rồi lại đuổi cá…"</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">D2</span> Ghép thành câu JA đúng:</div>
+<div class="tokrow"><span class="tok">だけです</span><span class="tok">運転手さんに</span><span class="tok">券を</span><span class="tok">見せる</span></div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: 運転手さんに券を見せるだけです</p>
+<p>Romaji: <span class="romaji">untenshu-san ni ken o miseru dake desu.</span> — <span class="jp">〜に見せる</span> = đưa cho ai xem, <span class="jp">〜だけ</span> = chỉ cần. Nghĩa VI: "Chỉ cần đưa vé cho tài xế xem là xong."</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Chấm nhanh Bộ 5</div><div class="cb">
+<p>Điền kana /5 · Nối romaji /3 · Nghĩa /3 · Sắp xếp /2 → tổng /13. Sai nhiều ở <strong>拗音</strong> (びゅ, しょ…) → ôn mục kana <a href="lesson_005.html">Bài 5</a>.</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     SET 6 — L6
+     ============================================================ -->
+<section class="card" id="set6">
+<h2><span class="num">06</span> Bộ 6 — Ngày 3: Tham quan &amp; lời tạm biệt <span class="badge soft">13 câu</span></h2>
+<p class="small">Chủ đề: <span class="jp">3日目：観光とさようなら</span> — cầu vồng, café, bus, app gọi xe, pháo đài, nhà thờ, buffet cuối.</p>
+
+<h3>A. Điền kana vào chỗ trống <span class="badge muted">5 câu</span></h3>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A1</span> Điền kana: こんなに綺麗に半円を描いている〈 <span class="blank">&nbsp;</span> 〉は初めてみました。（虹 — cầu vồng）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: にじ → 描いている<strong>にじ</strong>は初めてみました。</p>
+<p>Romaji: <span class="romaji">konna ni kirei ni han'en o egaiteru niji wa hajimete mimashita.</span> — <span class="jp">虹</span> = にじ (cầu vồng). Nghĩa VI: "Mình lần đầu thấy cầu vồng vẽ cung tròn đẹp thế này."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A2</span> Điền kana: ホテル前のビーチを〈 <span class="blank">&nbsp;</span> 〉。（散歩 — đi dạo）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: さんぽ → ホテル前のビーチを<strong>さんぽ</strong>。</p>
+<p>Romaji: <span class="romaji">hoteru-mae no bīchi o sanpo.</span> — <span class="jp">散歩</span> = さんぽ; <span class="jp">を</span> chỉ việc làm với con đường/bãi biển. Nghĩa VI: "Đi dạo bãi biển trước khách sạn."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A3</span> Điền kana: 目〈 <span class="blank">&nbsp;</span> 〉地まで40分歩くことにしました。（目的地 — điểm đến）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: 的 → 目<strong>的</strong>地まで40分歩くことにしました。</p>
+<p>Romaji: <span class="romaji">mokutekichi made 40-fun aruku koto ni shimashita.</span> — <span class="jp">目的地</span> = もくてきち (điểm đến). Nghĩa VI: "Quyết định đi bộ 40 phút tới điểm đến."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A4</span> Điền kana: スペイン統治時代の要〈 <span class="blank">&nbsp;</span> 〉跡です。（要塞 — pháo đài）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: さい → 要<strong>さい</strong>跡です。</p>
+<p>Romaji: <span class="romaji">supein tōchi jidai no yōsai ato desu.</span> — <span class="jp">要塞</span> = ようさい (pháo đài); <span class="jp">〜跡</span> = あと (tàn tích). Nghĩa VI: "Đây là di tích pháo đài thời Tây Ban Nha trị."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">A5</span> Điền kana: そこからまた歩いてハガニア大〈 <span class="blank">&nbsp;</span> 〉堂へ。（大聖堂 — nhà thờ lớn）</div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: せいどう → 大<strong>せいどう</strong>堂へ。</p>
+<p>Romaji: <span class="romaji">soko kara mata aruite hagatia daiseidō e.</span> — <span class="jp">大聖堂</span> = だいせいどう (nhà thờ lớn/cathedral). Nghĩa VI: "Từ đó đi tiếp tới Nhà thờ lớn Hagatna."</p>
+</div></details>
+</div>
+
+<h3>B. Nối romaji với câu JA <span class="badge muted">3 câu</span></h3>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B1</span> Romaji nào khớp? <span class="romaji">konna ni kirei ni han'en o egaiteru niji wa hajimete mimashita.</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">こんなに綺麗に半円を描いている虹は初めてみました</span></li>
+<li><span class="opt">B.</span> <span class="jp">ホテル前のビーチを散歩</span></li>
+<li><span class="opt">C.</span> <span class="jp">朝から泳いでるおじいさんもいました</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="romaji">han'en</span> = 半円 (nửa vòng tròn), <span class="romaji">egaiteru</span> = 描いている (đang vẽ), <span class="romaji">niji</span> = 虹. Nghĩa VI: "Lần đầu thấy cầu vồng vẽ cung tròn đẹp như vậy."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B2</span> Romaji nào khớp? <span class="romaji">basutei de konderu hito ga ita toki…</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">目的地まで40分歩くことにしました</span></li>
+<li><span class="opt">B.</span> <span class="jp">バス停で困っている人がいた時</span></li>
+<li><span class="opt">C.</span> <span class="jp">運転手さんが真っ先に日本語で話しかけているのを見ると</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p><span class="romaji">basutei</span> = バス停 (trạm xe buýt), <span class="romaji">konderu hito</span> = 困っている的人 (người đang gặp khó), <span class="romaji">toki</span> = 時 (khi). Nghĩa VI: "Khi thấy có người đang gặp khó ở trạm xe buýt…"</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B3</span> Romaji nào khớp? <span class="romaji">guāmu to ieba nihonjin no ninki na kankōchi to iu imēji deshita ga.</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">グアムといえば日本人に人気の観光地というイメージでしたが</span></li>
+<li><span class="opt">B.</span> <span class="jp">最近は円安などでかなり旅行者数としては減っていると聞いていました</span></li>
+<li><span class="opt">C.</span> <span class="jp">今でも日本人がよく訪れているんだなと思いますね</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="romaji">to ieba</span> = といえば (nếu nói về…), <span class="romaji">kankōchi</span> = 観光地 (điểm du lịch), <span class="romaji">imēji deshita ga</span> = イメージでしたが (ấn tượng… nhưng mà). Nghĩa VI: "Về Guam thì mình vẫn có ấn tượng là điểm du lịch nổi tiếng với người Nhật, nhưng…"</p>
+</div></details>
+</div>
+
+<h3>C. Chọn nghĩa tiếng Việt đúng <span class="badge muted">3 câu</span></h3>
+
+<div class="question">
+<div class="q-text"><span class="q-no">C1</span> <span class="jp">虹（にじ）</span> có nghĩa gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Cầu vồng</li>
+<li><span class="opt">B.</span> Mây mù</li>
+<li><span class="opt">C.</span> Lốc xoáy</li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="jp">虹</span> (にじ) = cầu vồng — Romaji: <span class="romaji">niji</span>. Sáng ngày 3 sau mưa, bạn vlogger thấy cầu vồng bán nguyệt rất đẹp.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">C2</span> <span class="jp">観光地（かんこうち）</span> có nghĩa gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Bãi đỗ xe</li>
+<li><span class="opt">B.</span> Điểm du lịch, nơi tham quan</li>
+<li><span class="opt">C.</span> Chợ địa phương</li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p><span class="jp">観光</span> (かんこう) = tham quan — Romaji: <span class="romaji">kankō</span> + <span class="jp">地</span> (ち) = chỗ = điểm du lịch. Nhớ thêm: <span class="jp">観光客</span> (かんこうきゃく) = khách du lịch (<span class="romaji">kankyaku</span>).</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">C3</span> <span class="jp">要塞（ようさい）</span> có nghĩa gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Pháo đài, thành lũy phòng thủ</li>
+<li><span class="opt">B.</span> Bảo tàng</li>
+<li><span class="opt">C.</span> Sân vận động</li>
+</ul>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="jp">要塞</span> (ようさい) = pháo đài (Santa Agueda ở Guam — di tích thời Tây Ban Nha) — Romaji: <span class="romaji">yōsai</span>. <span class="jp">〜跡</span> (あと) = dấu tích còn lại (<span class="romaji">ato</span>).</p>
+</div></details>
+</div>
+
+<h3>D. Sắp xếp từ thành câu <span class="badge muted">2 câu</span></h3>
+
+<div class="question">
+<div class="q-text"><span class="q-no">D1</span> Ghép thành câu JA đúng:</div>
+<div class="tokrow"><span class="tok">歩くことにしました</span><span class="tok">40分</span><span class="tok">目的地まで</span></div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: 目的地まで40分歩くことにしました</p>
+<p>Romaji: <span class="romaji">mokutekichi made 40-fun aruku koto ni shimashita.</span> — 目的地まで (tới điểm,まで), 40分 (thời lượng), 歩く (đi bộ), ことにしました (quyết định). Nghĩa VI: "Quyết định đi bộ 40 phút tới điểm đến."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">D2</span> Ghép thành câu JA đúng:</div>
+<div class="tokrow"><span class="tok">散歩</span><span class="tok">ビーチを</span><span class="tok">ホテル前の</span></div>
+<details class="answer"><summary>Xem đáp án &amp; giải thích</summary><div class="body">
+<p class="correct">✅ Đáp án: ホテル前のビーチを散歩</p>
+<p>Romaji: <span class="romaji">hoteru-mae no bīchi o sanpo.</span> — ホテル前の (bãi biển trước khách sạn, cụm chỉ nơi chốn), ビーチを (vật ngữ + を), 散歩 (đi dạo). Nghĩa VI: "Đi dạo bãi biển trước khách sạn."</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Chấm nhanh Bộ 6</div><div class="cb">
+<p>Điền kana /5 · Nối romaji /3 · Nghĩa /3 · Sắp xếp /2 → tổng /13. Đây là bộ tổng ôn 46 kana + dakuten + youon — làm được ≥11/13 nghĩa bạn đã vững bảng chữ cái.</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     SCORING TIP
+     ============================================================ -->
+<section class="card" id="scoring">
+<h2><span class="num">★</span> Mẹo chấm điểm &amp; lộ trình ôn tập</h2>
+
+<table class="data">
+<thead>
+<tr><th>Điểm (trên 78)</th><th>Xếp loại</th><th>Nên làm gì tiếp</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>70 – 78</strong></td><td><span class="badge good">Xuất sắc</span></td><td>Bảng chữ cái đã vững. Đọc lại toàn bộ transcript không cần nhìn romaji, rồi mở <a href="lesson_001.html">Bài 1</a> học tiếp.</td></tr>
+<tr><td><strong>58 – 69</strong></td><td><span class="badge soft">Ổn định</span></td><td>Xem lại đúng các câu làm sai (mỗi câu có giải thích VI), tập trung dạng <strong>điền kana</strong> — phần yếu nhất của người mới.</td></tr>
+<tr><td><strong>45 – 57</strong></td><td><span class="badge warn">Cần ôn</span></td><td>Ôn lại lưới kana của 2 bài yếu nhất (dạng sai nhiều nhất), làm lại 1 bộ bài tập tương ứng trước khi làm tiếp.</td></tr>
+<tr><td><strong>&lt; 45</strong></td><td><span class="badge bad">Chưa ổn</span></td><td>Quay lại bài tương ứng với bộ sai nhiều nhất: học mục lưới hiragana + 15 từ vựng, đọc câu mẫu, rồi làm lại bộ này.</td></tr>
+</tbody>
+</table>
+
+<div class="callout tip"><div class="ct">Mẹo làm bài hiệu quả với người mới</div><div class="cb">
+<p><strong>1. Đọc to từng câu JA</strong> trước khi xem đáp án — tai nhớ romaji tốt hơn mắt. <strong>2. Dạng D (sắp xếp) hãy tìm động từ cuối trước</strong>: JA luôn đặt động từ ở cuối câu, chỉ cần ghép phần đầu là xong. <strong>3. Sai 2 câu cùng một dạng?</strong> đó là lỗ hổng về kana/từ vựng, không phải xui — quay lại bài học tương ứng, đừng làm tiếp bộ khác vội. <strong>4. Làm lại sau 24 giờ</strong>: chấm lại chính bộ bài này, điểm sẽ phản ánh đúng mức ghi nhớ.</p>
+</div></div>
+
+<div class="callout note"><div class="ct">Bảng điểm nhanh của bạn</div><div class="cb">
+<p>Bộ 1: …. /13 · Bộ 2: …. /13 · Bộ 3: …. /13 · Bộ 4: …. /13 · Bộ 5: …. /13 · Bộ 6: …. /13 → <strong>Tổng: …. /78</strong> (mỗi câu 1 điểm).</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<nav class="pager">
+<a class="prev" href="lesson_006.html"><span class="dir">← Bài gần nhất</span><span class="ttl">Bài 6 — Ngày 3: Tham quan &amp; lời tạm biệt</span></a>
+<a class="next" href="lesson_001.html"><span class="dir">Học từ đầu →</span><span class="ttl">Bài 1 — Lên đường tới sân bay Narita</span></a>
+<a class="home" href="index.html"><span class="dir">📚 Về trang tổng quan</span><span class="ttl">Danh sách 6 bài — Guam Travel Vlog</span></a>
+</nav>
+
+<footer class="end">Japanese Vlog Exercise Bank · 78 câu · 6 bộ — Guam Travel Vlog (しおねる) · Notion-ready HTML</footer>
+
+</div>
+</body>
+</html>

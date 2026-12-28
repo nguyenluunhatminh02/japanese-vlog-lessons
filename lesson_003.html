@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 3 — Trên chuyến bay &amp; cảnh Guam · 機内とグアムの空</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --hl: #fff3c4;
+  --hl-line: #f0d98a;
+  --code-bg: #111a26;
+  --code-fg: #e6edf5;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --hl: #4a3d12;
+    --hl-line: #8a7433;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 960px; margin: 0 auto; padding: 28px 22px 80px; }
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.hero .ja-theme { font-family: var(--jp); font-weight: 500; opacity: .92; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.level-badge {
+  display: inline-block;
+  background: #ffd666;
+  color: #5b4210;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+h3 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+.callout.tip { border-left-color: var(--purple); background: var(--purple-soft); }
+table.data { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.2px; background: var(--paper); }
+table.data th { text-align: left; background: var(--paper-2); border-bottom: 2px solid var(--line); padding: 8px 10px; font-size: 13px; }
+table.data td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.badge.good { background: var(--green-soft); color: var(--green); }
+.badge.soft { background: var(--accent-soft); color: var(--accent); }
+.badge.muted { background: var(--paper-2); color: var(--muted); }
+.badge.level { background: var(--purple-soft); color: var(--purple); }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+/* ===== Japanese-specific ===== */
+.jp { font-family: var(--jp); }
+ruby { ruby-align: center; }
+rt {
+  font-family: var(--jp);
+  font-size: .55em;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+.kana { font-family: var(--jp); }
+/* romaji: italic + muted + letter-spacing */
+.romaji {
+  font-family: var(--mono);
+  font-size: .9em;
+  color: var(--muted);
+  font-style: italic;
+  letter-spacing: .06em;
+  display: block;
+  margin: 2px 0;
+}
+.jp-sent {
+  font-family: var(--jp);
+  font-size: 1.14em;
+  line-height: 2.05;
+  margin: 4px 0 2px;
+  font-weight: 500;
+}
+/* vocab highlight — soft yellow */
+.vocab-hl {
+  background: var(--hl);
+  border-bottom: 2px solid var(--hl-line);
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 700;
+}
+/* sentence block (main lesson) */
+.sent {
+  border-left: 3px solid var(--accent);
+  background: var(--paper-2);
+  border-radius: 0 10px 10px 0;
+  padding: 12px 16px;
+  margin: 12px 0;
+}
+.sent .vi {
+  display: block;
+  font-size: 14.2px;
+  color: var(--muted);
+  margin-top: 4px;
+  line-height: 1.6;
+}
+.sent .vi::before { content: "🇻🇳 "; font-size: .85em; }
+.sent-head {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin: 22px 0 6px;
+}
+.sent-head:first-child { margin-top: 4px; }
+
+/* hiragana grid */
+.kana-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+.kana-cell {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 10px 12px;
+  text-align: center;
+  transition: border-color .15s, transform .15s;
+}
+.kana-cell:hover { border-color: var(--accent); transform: translateY(-2px); }
+.kana-cell .glyph {
+  font-family: var(--jp);
+  font-size: 46px;
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--ink);
+}
+.kana-cell .glyph.yoon { font-size: 40px; }
+.kana-cell .ro { font-family: var(--mono); font-style: italic; letter-spacing: .08em; color: var(--accent); font-weight: 600; font-size: 14px; margin-top: 2px; }
+.kana-cell .ex { font-family: var(--jp); font-size: 14px; margin-top: 6px; }
+.kana-cell .ex-vi { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+.kana-row-head {
+  grid-column: 1 / -1;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--muted);
+  margin-top: 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px dashed var(--line);
+}
+
+/* grammar cards */
+.gram-card {
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: 12px;
+  background: var(--paper-2);
+  padding: 18px 20px;
+  margin: 16px 0;
+}
+.gram-card .pattern {
+  font-family: var(--jp);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.gram-card .ex {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 10px 0 6px;
+}
+.gram-card .ex .jp-sent { font-size: 1.05em; margin: 2px 0; }
+.gram-card .ex .vi { font-size: 13.5px; color: var(--muted); }
+
+/* questions */
+.question {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+.question .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.question .q-text { font-weight: 600; margin-bottom: 8px; }
+.choices { list-style: none; margin: 8px 0 0; padding: 0; }
+.choices li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.choices li .opt { font-family: var(--mono); font-weight: 700; color: var(--accent); flex: 0 0 auto; }
+.choices li .jp { font-size: 1.02em; }
+.blank {
+  display: inline-block;
+  min-width: 46px;
+  border-bottom: 2px dashed var(--accent);
+  text-align: center;
+  font-family: var(--jp);
+  color: var(--accent);
+  font-weight: 700;
+}
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+
+/* pager */
+.pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 26px; flex-wrap: wrap; }
+.pager a {
+  flex: 1 1 220px;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pager a .dir { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a .ttl { font-weight: 600; color: var(--accent); display: block; margin-top: 2px; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; flex: 1 1 100%; }
+
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 26px; }
+  .card { padding: 20px 16px; }
+  .sent { padding: 10px 12px; }
+  .choices li { flex-wrap: wrap; }
+}
+
+
+/* ===== Real-audio play buttons ===== */
+.play-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:8px; border:none; border-radius:50%; background:var(--accent,#c94b3f); color:#fff; font-size:13px; cursor:pointer; vertical-align:middle; transition:transform .1s; }
+.play-btn:hover{transform:scale(1.15)}
+.play-btn.playing{background:#1f6a43}
+
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+<div class="eyebrow">Japanese Vlog · Guam Travel · Bài 3 / 6</div>
+<span class="level-badge">● Mới học Hiragana</span>
+<h1>Bài 3 — Trên chuyến bay &amp; cảnh Guam</h1>
+<p class="lead"><span class="ja-theme">機内とグアムの空</span> — Chuẩn bị giấy tờ, bữa ăn trên máy bay, và nhìn hòn đảo Guam hiện ra từ cửa sổ. Mọi câu Nhật đều có <strong>romaji</strong> + dịch Việt để bạn đang học bảng chữ cái đọc được ngay.</p>
+<div class="chips">
+<span class="chip">Level: <strong>Mới học Hiragana</strong></span>
+<span class="chip">Bài 003 / 006</span>
+<span class="chip">Chủ đề: 機内とグアムの空 (Trên máy bay &amp; cảnh Guam)</span>
+<span class="chip">Số câu: 25 câu JA</span>
+<span class="chip">Hiragana: 15 kana mới + ôn ん + 2 âm kép (hoàn thành 46 kana)</span>
+<span class="chip">Từ vựng: 15 · Bài tập: 7</span>
+</div>
+<p style="margin-top:12px;font-size:14.5px;font-weight:600;">🔊 Mới câu có nút ▶ — nghe audio thật từ video</p>
+</header>
+
+<!-- ============ 01 MỤC TIÊU ============ -->
+<section class="card" id="s1">
+<h2><span class="num">01</span> 1. Mục tiêu bài học</h2>
+<ul class="checklist">
+<li><strong>Nhận ra 15 hiragana mới — hoàn thành bảng 46 kana:</strong> hàng ま (ま・み・む・め・も), hàng や (や・ゆ・よ), hàng ら (ら・り・る・れ・ろ), hàng わ (わ・を) — kèm ôn lại <span class="kana">ん</span> (âm đặc biệt, <strong>không thuộc hàng nào</strong>) và <strong>âm kép (拗音)</strong> đầu tiên: <span class="kana">しょ・きょ</span> — đọc được từ thật như <span class="kana">きないしょく</span> (機内食), <span class="kana">きょねん</span> (去年).</li>
+<li><strong>Học 15 từ mới</strong> của chủ đề máy bay: <span class="vocab-hl">事前準備</span>, <span class="vocab-hl">無料</span>, <span class="vocab-hl">機内食</span>, <span class="vocab-hl">時差</span>, <span class="vocab-hl">車窓</span>… kèm nghĩa Việt và câu mẫu trong vlog.</li>
+<li><strong>Nắm 3 cấu trúc câu:</strong> 〜た後 (sau khi làm V), 〜ことができる (có thể/không thể làm V), 〜ので (vì…).</li>
+<li><strong>Đọc hiểu 25 câu thoại thật</strong> từ vlog: từ lúc chuẩn bị giấy tờ đến khi máy bay đáp xuống Guam — mỗi câu có romaji (Hepburn) và dịch Việt.</li>
+</ul>
+<div class="callout note"><div class="ct">Cách dùng file này</div><div class="cb">
+<p>Đọc theo thứ tự: <strong>Hiragana → Bài học → Từ vựng → Ngữ pháp → Bài tập → Đoán hiểu</strong>. Mỗi câu Nhật có 3 dòng: chữ Nhật (có furigana) → <em>romaji in nghiêng</em> → dịch Việt. Bấm <em>Xem đáp án</em> để tự chấm bài tập.</p>
+</div></div>
+</section>
+
+<!-- ============ 02 HIRAGANA ============ -->
+<section class="card" id="s2">
+<h2><span class="num">02</span> 2. Hiragana hôm nay — hoàn thành bảng 46 kana</h2>
+<p class="small">Hai bài đầu bạn đã học <span class="kana">あ〜は</span> (31 kana). Bài này nốt nốt phần còn lại: hàng <span class="kana">ま</span>, hàng <span class="kana">や</span>, hàng <span class="kana">ら</span>, hàng <span class="kana">わ</span> — đủ 46 kana cơ bản — cộng lần đầu gặp <strong>âm kép (拗音)</strong>: chữ <span class="kana">ょ</span> nhỏ đứng sau <span class="kana">し/き</span> để tạo âm "sho / kyo". Lưu ý phân hàng cho đúng: <span class="kana">よ</span> thuộc hàng <span class="kana">や</span> (không phải hàng <span class="kana">わ</span>), và <span class="kana">ん</span> là âm đặc biệt <strong>không thuộc hàng nào</strong>.</p>
+
+<div class="kana-grid">
+<div class="kana-row-head">Hàng ま (ma) — ま・み・む・め・も</div>
+<div class="kana-cell"><div class="glyph">ま</div><div class="ro">ma</div><div class="ex">まず</div><div class="ex-vi">mazu — trước tiên</div></div>
+<div class="kana-cell"><div class="glyph">み</div><div class="ro">mi</div><div class="ex">見る</div><div class="ex-vi">miru — nhìn, xem</div></div>
+<div class="kana-cell"><div class="glyph">む</div><div class="ro">mu</div><div class="ex">無料</div><div class="ex-vi">muryō — miễn phí</div></div>
+<div class="kana-cell"><div class="glyph">め</div><div class="ro">me</div><div class="ex">目立つ</div><div class="ex-vi">medatsu — nổi bật</div></div>
+<div class="kana-cell"><div class="glyph">も</div><div class="ro">mo</div><div class="ex">飲み物</div><div class="ex-vi">nomimono — đồ uống</div></div>
+<div class="kana-row-head">Hàng や (ya) — や・ゆ・よ</div>
+<div class="kana-cell"><div class="glyph">や</div><div class="ro">ya</div><div class="ex">山</div><div class="ex-vi">yama — núi</div></div>
+<div class="kana-cell"><div class="glyph">ゆ</div><div class="ro">yu</div><div class="ex">夢</div><div class="ex-vi">yume — giấc mơ</div></div>
+<div class="kana-cell"><div class="glyph">よ</div><div class="ro">yo</div><div class="ex">よく見えます</div><div class="ex-vi">yoku miemasu — thấy rõ</div></div>
+<div class="kana-row-head">Hàng ら (ra) — ら・り・る・れ・ろ</div>
+<div class="kana-cell"><div class="glyph">ら</div><div class="ro">ra</div><div class="ex">らくだ</div><div class="ex-vi">rakuda — lạc đà</div></div>
+<div class="kana-cell"><div class="glyph">り</div><div class="ro">ri</div><div class="ex">りんご</div><div class="ex-vi">ringo — quả táo</div></div>
+<div class="kana-cell"><div class="glyph">る</div><div class="ro">ru</div><div class="ex">あります</div><div class="ex-vi">arimasu — có, tồn tại</div></div>
+<div class="kana-cell"><div class="glyph">れ</div><div class="ro">re</div><div class="ex">れいぞうこ</div><div class="ex-vi">reizōko — tủ lạnh</div></div>
+<div class="kana-cell"><div class="glyph">ろ</div><div class="ro">ro</div><div class="ex">色</div><div class="ex-vi">iro — màu (sắc)</div></div>
+<div class="kana-row-head">Hàng わ (wa) — わ・を</div>
+<div class="kana-cell"><div class="glyph">わ</div><div class="ro">wa</div><div class="ex">わからない</div><div class="ex-vi">wakaranai — không hiểu</div></div>
+<div class="kana-cell"><div class="glyph">を</div><div class="ro">o</div><div class="ex">ほんをよむ</div><div class="ex-vi">hon o yomu — đọc sách (trợ từ を)</div></div>
+<div class="kana-row-head">Không thuộc hàng nào — ん (n)</div>
+<div class="kana-cell"><div class="glyph">ん</div><div class="ro">n</div><div class="ex">時間</div><div class="ex-vi">jikan — thời gian (âm ん)</div></div>
+<div class="kana-row-head">Âm kép (拗音) đầu tiên — よ nhỏ dính chữ trước</div>
+<div class="kana-cell"><div class="glyph yoon">しょ</div><div class="ro">sho</div><div class="ex">機内食</div><div class="ex-vi">kinaishoku — bữa ăn trên bay</div></div>
+<div class="kana-cell"><div class="glyph yoon">きょ</div><div class="ro">kyo</div><div class="ex">去年</div><div class="ex-vi">kyonen — năm ngoái</div></div>
+</div>
+
+<div class="callout tip"><div class="ct">Mẹo nhớ âm kép (拗音)</div><div class="cb">
+<p>Âm kép = <strong>chữ thường + chữ nhỏ や・ゆ・ょ</strong>. Nhìn <span class="kana">しょ</span>: chữ <span class="kana">ょ</span> chỉ <em>nửa cỡ</em> — đọc dính vào chữ trước: "sho", không phải "shi-yo". Tương tự <span class="kana">きょ</span> = "kyo" (như trong <span class="kana">きょねん</span> 去年). Trong bài này bạn gặp cả hai ngay trong câu thật!</p>
+</div></div>
+</section>
+
+<!-- ============ 03 BÀI HỌC ============ -->
+<section class="card" id="s3">
+<h2><span class="num">03</span> 3. Bài học — Đọc câu trong vlog</h2>
+<p class="small">25 câu từ transcript (dòng 40–93), đã tách thành câu ngắn dễ đọc. Từ mới được <span class="vocab-hl">nền vàng</span>. Romaji theo hệ Hepburn — đọc theo dòng nghiêng bên dưới mỗi câu.</p>
+
+<div class="callout warn"><div class="ct">Quy tắc đọc cho người mới</div><div class="cb">
+<p>Mỗi khối: <strong>dòng 1</strong> = chữ Nhật (kanji có furigana đọc bằng hiragana) · <strong>dòng 2</strong> = romaji (nghiêng, màu xám) · <strong>dòng 3</strong> = dịch Việt. Chưa cần thuộc — chỉ cần <em>chỉ tay từng âm và đọc được romaji</em> là thành công rồi.</p>
+</div></div>
+
+<h3>A. Chuẩn bị giấy tờ trước chuyến bay</h3>
+
+<div class="sent">
+<span class="jp-sent">ESTAは必要ないので、無料で申請できるGuam-CNMI ETAと、<span class="vocab-hl">税関申告書</span>を、事前に<span class="vocab-hl">準備</span>しておきます。</span>
+<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s037.mp3')">▶</button>
+<span class="romaji">esuta wa hitsuyō nai node, muryō de shinsei dekiru guamu-eshī-emī ītīā to, zeikan shinkokusho o, jizen ni junbi shite okimasu.</span>
+<span class="vi">Vì không cần ESTA nên mình chuẩn bị trước Guam-CNMI ETA (đăng ký miễn phí) và tờ khai hải quan số Guam.</span>
+</div>
+
+<div class="sent">
+<span class="jp-sent">このモニターが少し使いづらくて、</span>
+<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s041.mp3')">▶</button>
+<span class="romaji">kono monitā ga sukoshi tsukaizurai te,</span>
+<span class="vi">Màn hình giải trí này hơi khó dùng,</span>
+</div>
+
+<div class="sent">
+<span class="jp-sent">何回違う<span class="vocab-hl">言語</span>に設定しても、<span class="vocab-hl">映画</span>が中国語でしか流なかったので、</span>
+<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s042.mp3')">▶</button>
+<span class="romaji">nankai chigau gengo ni settei shite mo, eiga ga chūgokugo de shika nagarenakatta node,</span>
+<span class="vi">dù đã đổi ngôn ngữ bao nhiêu lần thì phim vẫn chỉ phát bằng tiếng Trung, nên</span>
+</div>
+
+<div class="sent">
+<span class="jp-sent">フライトマップだけを見ていました。</span>
+<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s044.mp3')">▶</button>
+<span class="romaji">furaito mappu dake o mite imashita.</span>
+<span class="vi">mình chỉ xem bản đồ đường bay thôi.</span>
+</div>
+
+<div class="sent">
+<span class="jp-sent">映画の上映時間が決まっているみたいで、自分のタイミングで<span class="vocab-hl">見ることができない</span>んですね。</span>
+<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s046.mp3')">▶</button>
+<span class="romaji">eiga no jōeijikan ga kimatte iru mitai de, jibun no timingu de miru koto ga dekinai n desu ne.</span>
+<span class="vi">Có vẻ giờ chiếu phim đã cố định, nên không thể xem vào lúc mình muốn.</span>
+</div>
+
+<div class="sent">
+<span class="jp-sent">動画をダウンロードするなど、準備しておく方がいいなと思います。</span>
+<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s048.mp3')">▶</button>
+<span class="romaji">dōga o daunrōdo suru nado, junbi shite oku hō ga ii na to omoimasu.</span>
+<span class="vi">Mình nghĩ tải sẵn phim/video về thì tốt hơn.</span>
+</div>
+
+<div class="sent">
+<span class="jp-sent">ちなみに<span class="vocab-hl">コンセント</span>とUSBポートもありませんでした。</span>
+<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s050.mp3')">▶</button>
+<span class="romaji">chinamini konsento to yūesubī pōto mo arimasen deshita.</span>
+<span class="vi">Nhân tiện, máy bay không có ổ cắm điện lẫn cổng USB.</span>
+</div>
+
+<h3>B. Bữa ăn trên máy bay</h3>
+
+<div class="sent">
+<span class="jp-sent">フライト時間が短いのですが、<span class="vocab-hl">機内食</span>が出てきます。</span>
+<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s052.mp3')">▶</button>
+<span class="romaji">furaito jikan ga mijikai no desu ga, kinaishoku ga dete kimasu.</span>
+<span class="vi">Thời gian bay ngắn nhưng vẫn có bữa ăn trên máy bay.</span>
+</div>
+
+<div class="sent">
+<span class="jp-sent">今回はパスタor<span class="vocab-hl">チキン</span>と聞かれました。私はチキン。</span>
+<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s053.mp3')">▶</button>
+<span class="romaji">konkai wa pasuta or chikin to kikaremashita. watashi wa chikin.</span>
+<span class="vi">Lần này mình được hỏi chọn mì Ý hay gà. Mình chọn gà.</span>
+</div>
+
+<div class="sent">
+<span class="jp-sent"><span class="vocab-hl">サラダ</span>は若干味が濃いですが、美味しいです。</span>
+<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s055.mp3')">▶</button>
+<span class="romaji">sarada wa jakkan aji ga koi desu ga, oishii desu.</span>
+<span class="vi">Salad hơi nhiều vị (hơi mặn) nhưng ngon.</span>
+</div>
+
+<div class="sent">
+<span class="jp-sent">メインのチキンは、なんだか独特のお味でした。</span>
+<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s056.mp3')">▶</button>
+<span class="romaji">men no chikin wa, nandaka dokutoku no aji deshita.</span>
+<span class="vi">Phần gà chính thì… có vị khá là đặc biệt.</span>
+</div>
+
+<div class="sent">
+<span class="jp-sent">レモネードなど、海外路線ならではの<span class="vocab-hl">飲み物</span>があります。</span>
+<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s060.mp3')">▶</button>
+<span class="romaji">remonēdo nado, kaigai rosen narawaza no nomimono ga arimasu.</span>
+<span class="vi">Có lemonade cùng các loại đồ uống chỉ có trên đường bay quốc tế.</span>
+</div>
+
+<div class="sent">
+<span class="jp-sent">機内食の<span class="vocab-hl">後</span>は、コーヒーも持ってきてくれました。</span>
+<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s061.mp3')">▶</button>
+<span class="romaji">kinaishoku no ato wa, kōhī mo motte kite kuremashita.</span>
+<span class="vi">Sau bữa ăn, họ còn mang cà phê tới cho mình.</span>
+</div>
+
+<h3>C. Giờ bay &amp; cửa sổ máy bay</h3>
+
+<div class="sent">
+<span class="jp-sent">ユナイテッド航空は<span class="vocab-hl">去年</span>から、羽田から深夜に出発する直行便も飛んでいるので、より気軽にグアムに行けますよね。</span>
+<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s062.mp3')">▶</button>
+<span class="romaji">yunaiteddo kūkō wa kyonen kara, haneda kara shinya ni shuppatsu suru chokkōbin mo tonde iru node, yori kigaru ni guamu ni ikeru n desu ne.</span>
+<span class="vi">United Airlines từ năm ngoái còn bay chuyến thẳng từ Haneda vào khuya, nên đi Guam giờ dễ dàng hơn đấy.</span>
+</div>
+
+<div class="sent">
+<span class="jp-sent"><span class="vocab-hl">時差</span>は1時間で、日本の方が遅いです。</span>
+<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s065.mp3')">▶</button>
+<span class="romaji">jisa wa ichijikan de, nippon no hō ga osoi desu.</span>
+<span class="vi">Chênh lệch múi giờ 1 tiếng — bên Nhật chậm hơn.</span>
+</div>
+
+<div class="sent">
+<span class="jp-sent">そういえば、Wi-Fiの使い方わからなかった…</span>
+<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s066.mp3')">▶</button>
+<span class="romaji">sō ieba, wai-fai no tsukikata wakaranakatta…</span>
+<span class="vi">À phải, mình không biết cách dùng Wi-Fi luôn…</span>
+</div>
+
+<div class="sent">
+<span class="jp-sent">私は鉄道旅で<span class="vocab-hl">車窓</span>が好きなので、飛行機ではその楽しみがないのが残念です。</span>
+<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s067.mp3')">▶</button>
+<span class="romaji">watashi wa tetsudō tabi de shasō ga suki na node, hikōki de wa sono tanoshimi ga nai no ga zannen desu.</span>
+<span class="vi">Mình thích ngắm cảnh cửa sổ tàu hỏa, nên trên máy bay không có thú vui đó — thật đáng tiếc.</span>
+</div>
+
+<div class="sent">
+<span class="jp-sent">でも、こういう雲に突っ込む瞬間は、空だけの特別な車窓ですよね。</span>
+<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s069.mp3')">▶</button>
+<span class="romaji">demo, kōiu kumo ni tsubikomu shunkan wa, sora dake no tokubetsu na shasō desu yo ne.</span>
+<span class="vi">Nhưng khoảnh khắc lao vào mây thế này thì là "cửa sổ" đặc biệt chỉ có ở bầu trời thôi nhỉ.</span>
+</div>
+
+<h3>D. Guam hiện ra từ trên cao</h3>
+
+<div class="sent">
+<span class="jp-sent"><span class="vocab-hl">大地</span>が見えてきました。あっという間に到着です。</span>
+<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s071.mp3')">▶</button>
+<span class="romaji">daichi ga miete kimashita. atto iu ma ni touchaku desu.</span>
+<span class="vi">Đất liền đã hiện ra rồi. Đến nơi nhanh quá!</span>
+</div>
+
+<div class="sent">
+<span class="jp-sent">成田から飛んだ時は、もちろん<span class="vocab-hl">緑</span>もあるんですけど、やっぱり建物が多くて、人の手で整えられた景色という感じがしていました。</span>
+<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s073.mp3')">▶</button>
+<span class="romaji">narita kara tonda toki wa, mochiron midori mo aru n desu ga, yappari tatemono ga ōkute, hito no te de totonoerareta keshiki to iu kanji ga shite imashita.</span>
+<span class="vi">Bay từ Narita thì cũng có cây xanh thôi, nhưng đúng là nhiều nhà — cảnh giống như được bàn tay con người sắp đặt.</span>
+</div>
+
+<div class="sent">
+<span class="jp-sent">それがグアムが近づいてくると、このもりもりの濃い緑と、赤っぽい土がよく見えます。</span>
+<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s078.mp3')">▶</button>
+<span class="romaji">sore ga guamu ga chikazuite kuru to, kono morimori no koi midori to, akappoi tsuchi ga yoku miemasu.</span>
+<span class="vi">Khi Guam dần dần gần lại thì màu xanh lá dày đặc và đất đỏ hiện ra rõ lắm.</span>
+</div>
+
+<div class="sent">
+<span class="jp-sent">建物よりも木々のほうが<span class="vocab-hl">目立って</span>いて、南の島に来たんだなと感じられます。</span>
+<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s081.mp3')">▶</button>
+<span class="romaji">tatemono yori mo kigi no hō ga medatte ite, minami no shima ni kita n da to kanjiraremasu.</span>
+<span class="vi">Cây cối nổi bật hơn nhà cửa, cảm nhận được "à, mình đã đến đảo phương Nam rồi".</span>
+</div>
+
+<div class="sent">
+<span class="jp-sent">空からの風景はジオラマに見えて、ここに鉄道が走っていればもっと面白いなと思います。</span>
+<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s084.mp3')">▶</button>
+<span class="romaji">sora kara no fūkei wa jiorama ni miete, koko ni tetsudō ga hashitte ireba motto omoshiroi na to omoimasu.</span>
+<span class="vi">Cảnh từ trên trời trông như mô hình thu nhỏ, ước chi có tàu hỏa chạy qua đây thì vui hơn.</span>
+</div>
+
+<h3>E. Đến nơi &amp; làm thủ tục</h3>
+
+<div class="sent">
+<span class="jp-sent">ちょうどJALと韓国からの飛行機も<span class="vocab-hl">到着</span>が同じで、出国手続きを終えるまでに1時間以上かかりました。</span>
+<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s086.mp3')">▶</button>
+<span class="romaji">chōdo jeiru to kankoku kara no hikōki mo chōaku ga onaji de, shukkoku tetsuzuki o oeru made ni ichijikan ijō kakarimashita.</span>
+<span class="vi">Đúng lúc máy bay của JAL và Hàn Quốc cũng hạ cánh nên làm thủ tục xuất cảnh mất hơn 1 tiếng.</span>
+</div>
+
+<div class="sent">
+<span class="jp-sent">まずは<span class="vocab-hl">ホテル</span>へ向かいましょう！</span>
+<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s089.mp3')">▶</button>
+<span class="romaji">mazu wa hoteru e mukaimashō!</span>
+<span class="vi">Trước tiên, về khách sạn thôi!</span>
+</div>
+
+<div class="callout good"><div class="ct">Đọc xong 25 câu — check nhanh</div><div class="cb">
+<p>Bạn đã đọc được: (1) câu dài có 〜ので, (2) câu có 〜ことができる, (3) câu có 〜た後 (機内食の後は). Quay lại đọc lại <strong>phần C và D</strong> (mục 03) một lần nữa mà <strong>không nhìn romaji</strong> — chỉ nhìn furigana. Chỗ nào vấp thì đánh dấu, đó chính là kana bạn cần ôn thêm.</p>
+</div></div>
+</section>
+
+<!-- ============ 04 TỪ VỰNG ============ -->
+<section class="card" id="s4">
+<h2><span class="num">04</span> 4. Từ vựng — 15 từ mới</h2>
+<p class="small">Toàn bộ từ mới của bài, kèm chữ Hán (nếu có), kana, romaji Hepburn và nghĩa Việt. Cột cuối ghi rõ từ này xuất hiện ở câu nào trong bài học.</p>
+
+<table class="data">
+<thead>
+<tr><th style="width:17%">漢字 / Từ</th><th style="width:17%">Kana</th><th style="width:22%">Romaji</th><th style="width:18%">Nghĩa VI</th><th style="width:26%">Trong bài</th></tr>
+</thead>
+<tbody>
+<tr><td class="jp"><strong>事前準備</strong></td><td class="kana">じぜんじゅんび</td><td class="romaji" style="display:inline">jizenjunbi</td><td>chuẩn bị từ trước</td><td class="jp">事前に準備しておきます — chuẩn bị trước ETA + tờ khai hải quan.</td></tr>
+<tr><td class="jp"><strong>申請</strong></td><td class="kana">しんせい</td><td class="romaji" style="display:inline">shinsei</td><td>việc đăng ký, nộp đơn</td><td class="jp">無料で申請できる — đăng ký miễn phí (Guam-CNMI ETA).</td></tr>
+<tr><td class="jp"><strong>無料</strong></td><td class="kana">むりょう</td><td class="romaji" style="display:inline">muryō</td><td>miễn phí</td><td class="jp"><strong>無料</strong>で申請できる — được đăng ký không mất tiền.</td></tr>
+<tr><td class="jp"><strong>税関申告書</strong></td><td class="kana">ぜいかんしんこくしょ</td><td class="romaji" style="display:inline">zeikan shinkokusho</td><td>tờ khai hải quan</td><td class="jp">グアムデジタル<strong>税関申告書</strong> — tờ khai hải quan số của Guam.</td></tr>
+<tr><td class="jp"><strong>映画</strong></td><td class="kana">えいが</td><td class="romaji" style="display:inline">eiga</td><td>bộ phim</td><td class="jp">映画が中国語でしか流なかった — phim chỉ phát bằng tiếng Trung.</td></tr>
+<tr><td class="jp"><strong>言語</strong></td><td class="kana">げんご</td><td class="romaji" style="display:inline">gengo</td><td>ngôn ngữ</td><td class="jp">違う<strong>言語</strong>に設定しても — dù đổi sang ngôn ngữ khác.</td></tr>
+<tr><td class="jp"><strong>コンセント</strong></td><td class="kana">こんせんと</td><td class="romaji" style="display:inline">konsento</td><td>ổ cắm điện</td><td class="jp">コンセントとUSBポートもありません — không có ổ cắm, không có cổng USB.</td></tr>
+<tr><td class="jp"><strong>機内食</strong></td><td class="kana">きないしょく</td><td class="romaji" style="display:inline">kinaishoku</td><td>bữa ăn trên máy bay</td><td class="jp">機内食が出てきます — có bữa ăn bay dù chuyến ngắn.</td></tr>
+<tr><td class="jp"><strong>チキン</strong></td><td class="kana">ちきん</td><td class="romaji" style="display:inline">chikin</td><td>thịt gà (món gà)</td><td class="jp">私はチキン — mình chọn món gà.</td></tr>
+<tr><td class="jp"><strong>サラダ</strong></td><td class="kana">さらだ</td><td class="romaji" style="display:inline">sarada</td><td>món salad</td><td class="jp">サラダは若干味が濃い — salad hơi đậm vị.</td></tr>
+<tr><td class="jp"><strong>飲み物</strong></td><td class="kana">のみもの</td><td class="romaji" style="display:inline">nomimono</td><td>đồ uống</td><td class="jp">海外路線ならではの飲み物 — đồ uống riêng của đường bay quốc tế.</td></tr>
+<tr><td class="jp"><strong>時差</strong></td><td class="kana">じさ</td><td class="romaji" style="display:inline">jisa</td><td>chênh lệch múi giờ</td><td class="jp">時差は1時間で — lệch múi giờ 1 tiếng.</td></tr>
+<tr><td class="jp"><strong>車窓</strong></td><td class="kana">しゃそう</td><td class="romaji" style="display:inline">shasō</td><td>cửa sổ toa tàu/xe (chỗ ngắm cảnh)</td><td class="jp">鉄道旅で車窓が好き — thích ngắm cảnh cửa sổ tàu.</td></tr>
+<tr><td class="jp"><strong>大地</strong></td><td class="kana">だいち</td><td class="romaji" style="display:inline">daichi</td><td>mặt đất, đất liền</td><td class="jp">大地が見えてきました — đất liền hiện ra.</td></tr>
+<tr><td class="jp"><strong>緑</strong></td><td class="kana">みどり</td><td class="romaji" style="display:inline">midori</td><td>màu xanh (lá cây)</td><td class="jp">濃い緑 — màu xanh lá đậm; Guam có nhiều cây hơn nhà.</td></tr>
+</tbody>
+</table>
+</section>
+
+<!-- ============ 05 NGỮ PHÁP ============ -->
+<section class="card" id="s5">
+<h2><span class="num">05</span> 5. Ngữ pháp — 3 cấu trúc</h2>
+
+<div class="gram-card">
+<div class="pattern">① 〜た後（あと）— "sau khi đã làm V"</div>
+<p><strong>Cấu trúc:</strong> Động từ dạng quá khứ (〜た) + <span class="jp">後</span> (あと) → chỉ việc xảy ra <em>sau khi</em> V hoàn tất. Đây là dạng đọc <span class="kana">あと</span>, không phải <span class="kana">ご</span>.</p>
+<div class="ex">
+<span class="jp-sent">機内食の<strong>後</strong>は、コーヒーも持ってきてくれました。</span>
+<span class="romaji">kinaishoku no ato wa, kōhī mo motte kite kuremashita.</span>
+<span class="vi">Sau bữa ăn trên máy bay, họ còn mang cà phê tới cho mình.</span>
+</div>
+<div class="ex">
+<span class="jp-sent">チェックインの<strong>後</strong>、保安検査をします。<span class="small">(ví dụ ôn lại)</span></span>
+<span class="romaji">chekkuin no ato, boan kensa o shimasu.</span>
+<span class="vi">Sau khi check-in, làm thủ tục an ninh.</span>
+</div>
+</div>
+
+<div class="gram-card">
+<div class="pattern">② 〜ことができる — "có thể / không thể làm V"</div>
+<p><strong>Cấu trúc:</strong> V gốc (masu rút: 見る → 見) + <span class="jp">ことができる</span> = "có thể làm V". Phủ định: <span class="jp">〜ことができない</span> = "không thể". Dùng để nói về khả năng (hoặc sự hạn chế).</p>
+<div class="ex">
+<span class="jp-sent">自分のタイミングで<strong>見ることができない</strong>んですね。</span>
+<span class="romaji">jibun no timingu de miru koto ga dekinai n desu ne.</span>
+<span class="vi">Không thể xem vào lúc mình muốn được đấy.</span>
+</div>
+<div class="ex">
+<span class="jp-sent">無料で<strong>申請できる</strong>Guam-CNMI ETA</span>
+<span class="romaji">muryō de shinsei dekiru guamu-eshī-emī ītīā</span>
+<span class="vi">Guam-CNMI ETA mà đăng ký được miễn phí</span>
+</div>
+</div>
+
+<div class="gram-card">
+<div class="pattern">③ 〜ので — "vì, do…" (nguyên nhân nhẹ nhàng)</div>
+<p><strong>Cấu trúc:</strong> Dạng て/na-adjective + <span class="jp">ので</span>, hoặc verb + <span class="jp">ので</span> → nêu <em>nguyên nhân</em> khách quan. Nhẹ và lịch sự hơn <span class="jp">から</span>. Rất hay gặp trong lời nói tự nhiên.</p>
+<div class="ex">
+<span class="jp-sent">私は鉄道旅で車窓が好きなので、飛行機ではその楽しみがないのが残念です。</span>
+<span class="romaji">watashi wa tetsudō tabi de shasō ga suki na node, hikōki de wa sono tanoshimi ga nai no ga zannen desu.</span>
+<span class="vi">Vì mình thích ngắm cảnh cửa sổ tàu hỏa nên trên máy bay không có thú vui đó — đáng tiếc thật.</span>
+</div>
+<div class="ex">
+<span class="jp-sent">ESTAは必要ないので、無料で申請できます。</span>
+<span class="romaji">esuta wa hitsuyō nai node, muryō de shinsei ga dekimasu.</span>
+<span class="vi">Vì không cần ESTA nên đăng ký (ETA) miễn phí được.</span>
+</div>
+</div>
+</section>
+
+<!-- ============ 06 BÀI TẬP ============ -->
+<section class="card" id="s6">
+<h2><span class="num">06</span> 6. Bài tập — 7 câu</h2>
+<p class="small">Làm hết rồi mới bấm <em>Xem đáp án</em>. Tự chấm theo thang: 6–7/7 → vững · 4–5/7 → ôn lại phần sai · ≤3 → đọc lại mục 02 và 03.</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Câu 1</span> Điền kana thiếu (chữ trong ngoặc là âm cần điền): グアムのじ<span class="blank">&nbsp;</span>んじゅんび — <em>(事前準備)</em></div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">Đáp án: ぜ — đọc là じぜんじゅんび (jizenjunbi).</p>
+<p>Gợi ý: âm <span class="kana">ぜ</span> là chữ <span class="kana">せ</span> thêm dấu ゛ (dakuten) — bạn sẽ học kỹ ở bài 4, nhưng đọc nhận diện được là tốt rồi.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Câu 2</span> Điền kana: む<span class="blank">&nbsp;</span>ょうの申請 — <em>(miễn phí)</em></div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">Đáp án: り — むりょう (muryō) = 無料 = miễn phí.</p>
+<p>Chữ <span class="kana">り</span> thuộc hàng ら mà bài này đang học, nhớ mặt chữ nhé!</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Câu 3</span> Điền âm kép: きない<span class="blank">&nbsp;</span>く — <em>(bữa ăn trên máy bay, 機内食)</em></div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">Đáp án: しょ (し + ょ nhỏ) → きないしょく (kinaishoku).</p>
+<p>Nhớ: <span class="kana">ょ</span> viết <strong>nhỏ</strong>, dính vào <span class="kana">し</span> đọc thành một âm "sho".</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Câu 4</span> Nối mỗi romaji với từ JA đúng:<br>
+<span class="romaji" style="display:inline">① shasō</span> · <span class="romaji" style="display:inline">② konsento</span> · <span class="romaji" style="display:inline">③ nomimono</span> · <span class="romaji" style="display:inline">④ jisa</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">時差</span></li>
+<li><span class="opt">B.</span> <span class="jp">車窓</span></li>
+<li><span class="opt">C.</span> <span class="jp">飲み物</span></li>
+<li><span class="opt">D.</span> <span class="jp">コンセント</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">① B (車窓 shasō) · ② D (コンセント konsento) · ③ C (飲み物 nomimono) · ④ A (時差 jisa).</p>
+<p>Mẹo: 3/4 từ này đều có trong bài học — nhìn lại các khối <em>.sent</em> ở mục 03 là ra ngay.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Câu 5</span> 「無料」 (むりょう) có nghĩa gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Miễn phí, không mất tiền</li>
+<li><span class="opt">B.</span> Mất phí, phải trả tiền</li>
+<li><span class="opt">C.</span> Rất đắt đỏ</li>
+<li><span class="opt">D.</span> Cần đặt trước</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">Đáp án: A — 免 + 費 = miễn; 無 (む) = "không", 料 (りょう) = "phí/chi phí" → không mất tiền.</p>
+<p>Câu trong bài: <span class="jp">無料で申請できる</span> — đăng ký được miễn phí.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Câu 6</span> Chọn từ JA có nghĩa "chênh lệch múi giờ":</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">時差 (じさ)</span></li>
+<li><span class="opt">B.</span> <span class="jp">時間 (じかん)</span></li>
+<li><span class="opt">C.</span> <span class="jp">車窓 (しゃそう)</span></li>
+<li><span class="opt">D.</span> <span class="jp">大地 (だいち)</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">Đáp án: A — 時差 (jisa).</p>
+<p>Câu trong bài: <span class="jp">時差は1時間で、日本の方が遅いです。</span> — lệch 1 tiếng, Nhật chậm hơn. B (時間) chỉ là "thời gian", C là cửa sổ, D là mặt đất.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Câu 7</span> Romaji nào đúng cho câu: 「まずはホテルへ向かいましょう！」</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="romaji" style="display:inline">mazu wa hoteru e mukaimashō</span></li>
+<li><span class="opt">B.</span> <span class="romaji" style="display:inline">matsu wa hoteru e mukaimasu</span></li>
+<li><span class="opt">C.</span> <span class="romaji" style="display:inline">mazu wa hoteru ni ikimashō</span></li>
+<li><span class="opt">D.</span> <span class="romaji" style="display:inline">mazua hoteru he mukaimashō</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">Đáp án: A — mazu wa hoteru e mukaimashō.</p>
+<p>Phân biệt: <span class="kana">まず</span> đọc "mazu" (không phải "matsu" — đó là 待つ); <span class="kana">へ</span> trong chỉ định đường đi đọc "e"; <span class="kana">向かいましょう</span> = "mukaimashō" (hướng về, cùng nào).</p>
+</div></details>
+</div>
+</section>
+
+<!-- ============ 07 ĐOÁN HIỂU ============ -->
+<section class="card" id="s7">
+<h2><span class="num">07</span> 7. Đoán hiểu — Hiểu vlog đến đâu?</h2>
+<p class="small">3 câu hỏi tiếng Việt về nội dung vlog. Trả lời được nghĩa là bạn đã <strong>hiểu</strong>, không cần dịch word-by-word.</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Q1</span> Bạn ấy chuẩn bị những giấy tờ gì <strong>trước</strong> chuyến bay tới Guam?</div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">→ Guam-CNMI ETA (đăng ký miễn phí, vì không cần ESTA) và tờ khai hải quan số (グアムデジタル税関申告書).</p>
+<p>Câu gốc: <span class="jp">無料で申請できるGuam-CNMI ETAと、グアムデジタル税関申告書を、事前に準備しておきます。</span></p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Q2</span> Màn hình trên máy bay gặp vấn đề gì? Bạn ấy xử lý ra sao?</div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">→ Dù đổi ngôn ngữ bao nhiêu lần, phim vẫn chỉ phát bằng tiếng Trung; giờ chiếu cố định nên không chọn giờ xem được. Bạn ấy chuyển sang xem bản đồ đường bay (フライトマップ) và khuyên tải sẵn phim/video trước.</p>
+<p>Câu gốc: <span class="jp">中国語でしか流なかったので、フライトマップだけを見ていました。</span> + <span class="jp">動画をダウンロードするなど、準備しておく方がいいなと思います。</span></p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Q3</span> Từ cửa sổ, bạn ấy thấy Guam khác gì so với cảnh bay từ Narita?</div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">→ Từ Narita: có cây xanh nhưng nhiều nhà, cảnh như bàn tay con người sắp xếp. Khi gần Guam: màu xanh lá đậm dày đặc (もりもりの濃い緑), đất đỏ (赤っぽい土), cây cối nổi bật hơn nhà — cảm nhận rõ "đã đến đảo phương Nam".</p>
+<p>Câu gốc: <span class="jp">木々のほうが目立っていて、南の島に来たんだなと感じられます。</span></p>
+</div></details>
+</div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<nav class="pager">
+<a class="prev" href="lesson_002.html"><span class="dir">← Bài trước</span><span class="ttl">Bài 2 — Làm thủ tục sân bay và lên máy bay</span></a>
+<a class="next" href="lesson_004.html"><span class="dir">Bài tiếp theo →</span><span class="ttl">Bài 4 — Khách sạn Lotte và buổi tối đầu tiên</span></a>
+<a class="home" href="index.html"><span class="dir">Về trang tổng quan</span><span class="ttl">Danh sách bài học Vlog Guam</span></a>
+</nav>
+
+<footer class="end">Japanese Vlog · Guam Travel · Bài 3 / 6 — 機内とグアムの空</footer>
+
+</div>
+
+<script>
+var _au=null;
+function playSeg(btn,id){
+  if(_au){_au.pause();document.querySelectorAll(".play-btn.playing").forEach(function(b){b.classList.remove("playing");b.textContent="\u25b6";});}
+  if(btn.classList.contains("playing")){_au=null;return;}
+  _au=new Audio("audio/"+id);
+  _au.onended=function(){btn.classList.remove("playing");btn.textContent="\u25b6";};
+  btn.classList.add("playing");btn.textContent="\u23f8";
+  _au.play();
+}
+</script>
+</body>
+</html>

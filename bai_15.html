@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 15 — Tham quan: pháo đài, công viên, nhà thờ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --hl: #fff4c8;
+  --hl-line: #e8c65a;
+  --code-bg: #111a26;
+  --code-fg: #e6edf5;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --jp-serif: "Noto Serif JP", "Hiragino Mincho", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --hl: #4a4216;
+    --hl-line: #a58b2e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 22px 80px;
+}
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.hero .badge-level {
+  display: inline-block;
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+h3 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+h4 { font-family: "Space Grotesk", sans-serif; font-size: 15px; margin: 18px 0 6px; }
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+.callout.tip { border-left-color: var(--purple); background: var(--purple-soft); }
+table.data { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.2px; background: var(--paper); }
+table.data th { text-align: left; background: var(--paper-2); border-bottom: 2px solid var(--line); padding: 8px 10px; font-size: 13px; letter-spacing: .01em; }
+table.data td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data td.hv { color: var(--purple, #5b4bbd); font-weight: 600; white-space: nowrap; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.badge.good { background: var(--green-soft); color: var(--green); }
+.badge.warn { background: var(--amber-soft); color: var(--amber); }
+.badge.soft { background: var(--accent-soft); color: var(--accent); }
+.badge.muted { background: var(--paper-2); color: var(--muted); }
+.badge.level { background: var(--purple-soft); color: var(--purple); }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+/* ===== Japanese-specific ===== */
+.jp { font-family: var(--jp); }
+.jp-serif { font-family: var(--jp-serif); }
+ruby { ruby-align: center; }
+rt {
+  font-family: var(--jp);
+  font-size: .55em;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+.kana { font-family: var(--jp); }
+/* Romaji: italic + muted + letter-spacing */
+.romaji {
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: .9em;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+.jp-sent {
+  font-family: var(--jp);
+  font-size: 1.12em;
+  line-height: 2.0;
+  margin: 4px 0;
+}
+/* New vocab highlight */
+.vocab-hl {
+  background: var(--hl);
+  border-bottom: 2px solid var(--hl-line);
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+/* ===== Lesson sentence block ===== */
+.line-block {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+.line-block .line-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.line-block .ja {
+  font-family: var(--jp);
+  font-size: 1.18em;
+  line-height: 2.05;
+  margin: 6px 0 2px;
+}
+.line-block .ro { margin: 2px 0; }
+.line-block .vi {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.seg-title {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin: 20px 0 6px;
+  color: var(--accent);
+}
+
+/* Grammar cards */
+.grammar-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  padding: 18px 20px;
+  margin: 14px 0;
+}
+.grammar-card .pattern {
+  font-family: var(--jp);
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+}
+.grammar-card .example {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0;
+}
+.grammar-card .example .ja {
+  font-family: var(--jp);
+  font-size: 1.08em;
+  line-height: 1.9;
+}
+.grammar-card .example .vi { font-size: 13.5px; color: var(--muted); }
+
+/* Question blocks */
+.question {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+.question .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.question .q-text { font-weight: 600; margin-bottom: 8px; }
+.question .q-text .jp-sent { font-weight: 500; }
+.choices { list-style: none; margin: 8px 0 0; padding: 0; }
+.choices li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.choices li .opt {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.choices li .jp { font-size: 1.02em; }
+.blank {
+  display: inline-block;
+  min-width: 90px;
+  border-bottom: 2px dashed var(--accent);
+  text-align: center;
+  font-family: var(--jp);
+  padding: 0 6px;
+}
+/* Answer reveal (details) */
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+details.answer .body ul { margin: 6px 0; }
+details.answer .body ul li { margin: 3px 0; }
+
+/* Prev / next navigation */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.pager a {
+  flex: 1 1 220px;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pager a .dir { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a .ttl { font-weight: 600; color: var(--accent); display: block; margin-top: 2px; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; flex: 1 1 100%; }
+
+/* ===== Audio play button ===== */
+.play-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:8px; border:none; border-radius:50%; background:var(--accent,#c94b3f); color:#fff; font-size:13px; cursor:pointer; vertical-align:middle; transition:transform .1s; }
+.play-btn:hover{transform:scale(1.15)}
+.play-btn.playing{background:#1f6a43}
+
+/* Grammar note */
+.grammar-note {
+  background: var(--purple-soft);
+  border: 1px solid var(--purple);
+  border-left: 4px solid var(--purple);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0 4px;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+.grammar-note strong {
+  color: var(--purple);
+  font-weight: 700;
+}
+.grammar-note .jp {
+  font-family: var(--jp);
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 26px; }
+  .card { padding: 20px 16px; }
+  .choices li { flex-wrap: wrap; }
+}
+
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<header class="hero">
+<div class="eyebrow">Japanese Vlog Lesson · Bài 015 / 016 · Guam Travel Vlog</div>
+<span class="badge-level">🎯 Bài ngắn — 22 câu</span>
+<h1>Bài 15 — Tham quan: pháo đài, công viên, nhà thờ</h1>
+<p class="lead">Pháo đài Santa Agueda thời <span class="jp">西班牙統治時代</span>, công viên Latte Stone của người <span class="jp">チャモロ</span> cổ, nhà thờ <span class="jp">ハガニア大聖堂</span> — rồi quay lại STROLL về khách sạn với nỗi đau ví: 10 phút mà 6000 yên! Đọc đúng thứ tự: JA → romaji → tiếng Việt, bấm ▶ để nghe audio thật.</p>
+<div class="chips">
+<span class="chip">Cue <strong>263–284</strong> (22 câu)</span>
+<span class="chip">⏱ Thời lượng: <strong>01:20</strong></span>
+<span class="chip">🔊 Audio thật từ video (s263–s284.mp3)</span>
+<span class="chip">📖 Đọc theo thứ tự: JA → romaji → tiếng Việt</span>
+</div>
+</header>
+
+<!-- ============================================================
+     01 — MỤC TIÊU
+     ============================================================ -->
+<section class="card" id="s1">
+<h2><span class="num">01</span> 1. Mục tiêu bài học</h2>
+<ul class="checklist">
+<li>Đọc hiểu được <strong>22 câu</strong> trong đoạn tham quan (cue 263–284), mỗi câu có nút ▶ nghe audio thật.</li>
+<li>Ghi nhớ <strong>10 từ vựng</strong> quanh chủ đề du lịch lịch sử &amp; chi tiêu: <span class="jp">砦・要塞・遺跡・大聖堂・寄付・出費・往復・円高</span>.</li>
+<li>Nắm 3 cấu trúc hay gặp: <span class="jp">〜によって作られた</span>, <span class="jp">〜だそうです</span>, <span class="jp">〜だったら…</span> — và tự trả lời 2 câu hỏi hiểu nội dung.</li>
+</ul>
+<div class="callout note"><div class="ct">Cách dùng file này</div><div class="cb">
+<p>Đọc từng khối <strong>Bài học</strong> theo thứ tự 1→22: nhìn JA (có furigana) → đọc romaji → đối chiếu tiếng Việt → bấm ▶ nghe phát âm thật. Sau đó tra <strong>Từ vựng</strong>, làm <strong>Bài tập</strong> và <strong>Đoạn hiểu</strong>, tự chấm bằng nút <em>Xem đáp án</em>.</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     02 — BÀI HỌC
+     ============================================================ -->
+<section class="card" id="s2">
+<h2><span class="num">02</span> 2. Bài học — Nghe đọc vlog (22 câu)</h2>
+<p class="small">Đoạn tham quan Hagatna (cue 263–284, ~01:20). Từng câu có <strong>furigana</strong>, <em>romaji</em>, nghĩa tiếng Việt và nút ▶ — bấm để nghe đúng phân đoạn audio của video.</p>
+
+<div class="seg-title">A. Pháo đài Santa Agueda (サンタ・アグエダ砦)</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 1 · cue 263</span>
+<p class="ja jp">ここはサンタ・アグエダ<ruby>砦<rt>とりで</rt></ruby>。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s263.mp3')">▶</button></p>
+<p class="ro romaji">koko wa santa agueda toride.</p>
+<p class="vi">Đây là Pháo đài Santa Agueda.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">〜は〜です</span> — mẫu nhận định "đây là…". <span class="jp">ここ</span> (nơi này) + <span class="jp">は</span> (chủ ngữ/topic). <span class="jp">砦（とりで）</span> = pháo đài. Câu trần thuật ngắn gọn kiểu vlog. <span style="color:var(--purple,#5b4bbd);font-weight:600">砦 — Hán Việt: Trại</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 2 · cue 264</span>
+<p class="ja jp"><ruby>西班牙<rt>スペイン</rt></ruby><ruby>統治<rt>とうち</rt></ruby><ruby>時代<rt>じだい</rt></ruby>の<span class="vocab-hl"><ruby>要塞<rt>ようさい</rt></ruby></span><ruby>跡<rt>あと</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s264.mp3')">▶</button></p>
+<p class="ro romaji">supein tōchi jidai no yōsai ato desu.</p>
+<p class="vi">Đây là di tích <strong>pháo đài</strong> từ thời kỳ thuộc địa Tây Ban Nha.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">N の N</span> — quan hệ định ngữ, nối "thời kỳ trị vì Tây Ban Nha" với "tàn tích pháo đài". <span class="jp">〜の〜です</span> = "đây là N của N". <span class="jp">要塞跡（ようさいあと）</span> = di tích pháo đài (要塞 = pháo đài lớn, 跡 = dấu tích). <span style="color:var(--purple,#5b4bbd);font-weight:600">要塞 — Hán Việt: Yếu Tái</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">跡 — Hán Việt: Tích</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">西 — Hán Việt: Tây · 班 — Hán Việt: Ban · 牙 — Hán Việt: Nha · 統 — Hán Việt: Thống · 治 — Hán Việt: Trị · 時 — Hán Việt: Thời · 代 — Hán Việt: Đại</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 3 · cue 265</span>
+<p class="ja jp"><span class="vocab-hl">レプリカ</span>の<ruby>大砲<rt>たいほう</rt></ruby>。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s265.mp3')">▶</button></p>
+<p class="ro romaji">repurika no taihō.</p>
+<p class="vi"><strong>Bản sao</strong> của khẩu <strong>đại bác</strong>.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">N の N</span> — "bản sao của khẩu đại bác". Câu danh từ ngắn (nominal sentence) không có です, thường gặp khi giới thiệu vật trong vlog. <span class="jp">レプリカ</span> = replica (bản sao), <span class="jp">大砲（たいほう）</span> = đại bác. <span style="color:var(--purple,#5b4bbd);font-weight:600">大砲 — Hán Việt: Đại Pháo</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 4 · cue 266</span>
+<p class="ja jp"><ruby>階段<rt>かいだん</rt></ruby><ruby>横<rt>よこ</rt></ruby>には「<ruby>空警備隊<rt>くうけいびたい</rt></ruby>」と<ruby>日本語<rt>にほんご</rt></ruby>で<ruby>刻<rt>きざ</rt></ruby>まれています。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s266.mp3')">▶</button></p>
+<p class="ro romaji">kaidan yoko ni wa "kūkeibitai" to nihongo de kizamarete imasu.</p>
+<p class="vi">Bên cạnh bậc thang có khắc chữ "kūkeibitai" bằng tiếng Nhật.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">〜に〜と〜で刻まれています</span> — <span class="jp">に</span> (vị trí: bên cạnh bậc thang) + <span class="jp">と</span> (trích dẫn: chữ "空警備隊") + <span class="jp">で</span> (phương tiện: bằng tiếng Nhật). <span class="jp">刻まれています</span> = thể bị động tiếp diễn của <span class="jp">刻む（きざむ）</span> — "được khắc". <span class="jp">横（よこ）</span> = bên cạnh. <span style="color:var(--purple,#5b4bbd);font-weight:600">横 — Hán Việt: Hoành</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">刻 — Hán Việt: Khắc</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">階 — Hán Việt: Giai · 段 — Hán Việt: Đoạn · 空 — Hán Việt: Không · 警 — Hán Việt: Cảnh · 備 — Hán Việt: Bị · 隊 — Hán Việt: Đội · 日 — Hán Việt: Nhật · 本 — Hán Việt: Bổn · 語 — Hán Việt: Ngữ</span></div>
+</div>
+
+<div class="seg-title">B. Công viên Latte Stone (ラッテ・ストーン公園)</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 5 · cue 267</span>
+<p class="ja jp"><ruby>歩<rt>ある</rt></ruby>いて<ruby>坂<rt>さか</rt></ruby>を<ruby>下<rt>さが</rt></ruby>って、ラッテ・ストーン<ruby>公園<rt>こうえん</rt></ruby>に来ました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s267.mp3')">▶</button></p>
+<p class="ro romaji">aruite saka o sagatte, ratte sutōn kōen ni kimashita.</p>
+<p class="vi">Đi bộ xuống dốc, tôi tới Công viên Latte Stone.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">〜て、〜ました</span> — hai hành động nối tiếp bằng thể て. <span class="jp">歩いて</span> (đi bộ) + <span class="jp">下がって</span> (xuống dốc) → <span class="jp">来ました</span> (đã tới). <span class="jp">坂を下る</span> = xuống dốc (を đánh dấu đối tượng di chuyển). <span class="jp">〜にきました</span> = đã đến N (đích đến dùng に). <span style="color:var(--purple,#5b4bbd);font-weight:600">歩 — Hán Việt: Bộ</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">坂 — Hán Việt: Phản</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">下 — Hán Việt: Hạ</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">来 — Hán Việt: Lai</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">公 — Hán Việt: Công · 園 — Hán Việt: Viên</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 6 · cue 268</span>
+<p class="ja jp">こちらの<ruby>積<rt>つ</rt></ruby>み<ruby>木<rt>き</rt></ruby>みたいな<span class="vocab-hl"><ruby>石像<rt>せきぞう</rt></ruby></span>は「ラッテ・ストーン」。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s268.mp3')">▶</button></p>
+<p class="ro romaji">kochira no tsumiki mitai na sekizō wa ratte sutōn.</p>
+<p class="vi">Tượng đá xếp chồng như khối lego này gọi là "Latte Stone".</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">N みたいな N</span> — "giống như N, kiểu N". <span class="jp">積み木みたいな石像</span> = tượng đá giống như khối xếp hình. <span class="jp">こちら</span> = "phía này" (lịch sự hơn これ). <span class="jp">〜は〜です</span> (bỏ です trong văn nói) = "cái này là Latte Stone". <span style="color:var(--purple,#5b4bbd);font-weight:600">積 — Hán Việt: Tích</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">木 — Hán Việt: Mộc</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">石像 — Hán Việt: Thạch Tượng</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 7 · cue 269</span>
+<p class="ja jp"><ruby>古代<rt>こだい</rt></ruby><span class="vocab-hl">チャモロ</span><ruby>人<rt>じん</rt></ruby>によって作られた<span class="vocab-hl"><ruby>遺跡<rt>いせき</rt></ruby></span>ですが、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s269.mp3')">▶</button></p>
+<p class="ro romaji">kodai chamoro-jin ni yotte tsukurareta iseki desu ga,</p>
+<p class="vi">Đây là <strong>di tích</strong> do người <strong>Chamoro</strong> cổ xưa tạo ra, nhưng</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">N によって V(受身)</span> — "được V bởi N" (bị động chỉ tác nhân). <span class="jp">古代チャモロ人によって作られた</span> = "được tạo ra bởi người Chamoro cổ đại" — mệnh đề bổ nghĩa cho <span class="jp">遺跡</span>. <span class="jp">〜ですが</span> = "là… nhưng" (ga = nối câu, báo hiệu ý ngược ở vế sau). <span style="color:var(--purple,#5b4bbd);font-weight:600">古代 — Hán Việt: Cổ Đại</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">人 — Hán Việt: Nhân</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">遺跡 — Hán Việt: Di Tích</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">作 — Hán Việt: Tác</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 8 · cue 270</span>
+<p class="ja jp"><ruby>使用用途<rt>しようようと</rt></ruby>とかは<span class="vocab-hl"><ruby>謎<rt>なぞ</rt></ruby></span>のままだそうです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s270.mp3')">▶</button></p>
+<p class="ro romaji">shiyō yōto toka wa nazo no mama da sō desu.</p>
+<p class="vi">mục đích sử dụng tới nay vẫn là <strong>bí ẩn</strong> (người Chamoro không có chữ viết).</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">〜だそうです</span> — "nghe nói rằng…", truyền đạt thông tin từ nguồn khác. <span class="jp">〜のまま</span> = "vẫn như thế, giữ nguyên trạng thái". <span class="jp">謎のまま</span> = "vẫn là bí ẩn". <span class="jp">とか</span> = "vân vân, đại loại" (liệt kê không đầy đủ). <span class="jp">は</span> đánh dấu chủ đề "mục đích sử dụng". <span style="color:var(--purple,#5b4bbd);font-weight:600">謎 — Hán Việt: Mê</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">使 — Hán Việt: Sứ · 用 — Hán Việt: Dụng · 途 — Hán Việt: Đồ</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 9 · cue 271</span>
+<p class="ja jp"><ruby>高床式住居<rt>たかゆかしきじゅうきょ</rt></ruby>の<ruby>土台<rt>どだい</rt></ruby>として<ruby>使<rt>つか</rt></ruby>われていたというのが<ruby>有力<rt>ゆうりょく</rt></ruby>な<ruby>説<rt>せつ</rt></ruby>だそう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s271.mp3')">▶</button></p>
+<p class="ro romaji">takayukashiki jūkyo no dodai to shite tsukawarete ita to iu no ga yūryoku na setsu da sō.</p>
+<p class="vi">Giả thuyết có sức thuyết phục nhất là nó được dùng làm nền cho <strong>nhà sàn</strong>.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">〜として</span> = "với tư cách là, như là". <span class="jp">土台として使われていた</span> = "được sử dụng như là nền" (bị động tiếp diễn quá khứ). <span class="jp">〜という</span> = "gọi là, rằng" — trích dẫn nội dung giả thuyết. <span class="jp">〜だそうです</span> (bỏ だ trong văn nói) = "nghe nói rằng". <span class="jp">有力な説</span> = giả thuyết có sức thuyết phục. <span style="color:var(--purple,#5b4bbd);font-weight:600">土台 — Hán Việt: Thổ Đài</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">使 — Hán Việt: Sử</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">有力 — Hán Việt: Hữu Lực</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">説 — Hán Việt: Thuyết</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">高 — Hán Việt: Cao · 床 — Hán Việt: Sàng · 式 — Hán Việt: Thức · 住 — Hán Việt: Trú · 居 — Hán Việt: Cư</span></div>
+</div>
+
+<div class="seg-title">C. Nhà thờ lớn Hagatna (ハガニア大聖堂)</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 10 · cue 272</span>
+<p class="ja jp">そこからまた<ruby>歩<rt>ある</rt></ruby>いてハガニア<span class="vocab-hl"><ruby>大聖堂<rt>だいせいどう</rt></ruby></span>へ。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s272.mp3')">▶</button></p>
+<p class="ro romaji">soko kara mata aruite hagania daiseidō e.</p>
+<p class="vi">Từ đó đi bộ tiếp tới <strong>Nhà thờ lớn</strong> Hagatna.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">〜から〜へ</span> — "từ… đến…" (chỉ hướng di chuyển). <span class="jp">そこから</span> = từ đó (nơi vừa rời đi). <span class="jp">また</span> = "lại, tiếp tục". <span class="jp">〜へ</span> (đọc là "e") = hướng tới, đích đến. Câu省略 (bỏ) động từ 行きます — văn phong vlog ngắn gọn. <span style="color:var(--purple,#5b4bbd);font-weight:600">歩 — Hán Việt: Bộ · 大 — Hán Việt: Đại · 聖 — Hán Việt: Thánh · 堂 — Hán Việt: Đường</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 11 · cue 273</span>
+<p class="ja jp">グアムで<ruby>初<rt>はじ</rt></ruby>めての<span class="vocab-hl">カトリック</span><ruby>教会<rt>きょうかい</rt></ruby>として<ruby>建<rt>た</rt></ruby>てられた<ruby>一番<rt>いちばん</rt></ruby><ruby>大<rt>おお</rt></ruby>きな<ruby>教会<rt>きょうかい</rt></ruby>。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s273.mp3')">▶</button></p>
+<p class="ro romaji">guamu de hajimete no katorikku kyōkai to shite taterareta ichiban ōkina kyōkai.</p>
+<p class="vi">Nhà thờ <strong>Catholic</strong> đầu tiên được xây ở Guam, cũng là nhà thờ lớn nhất.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">〜で初めての N</span> — "N đầu tiên tại…". <span class="jp">グアムで初めての</span> = đầu tiên ở Guam. <span class="jp">〜として</span> = "với tư cách là". <span class="jp">建てられた</span> = thể bị động quá khứ của <span class="jp">建てる（たてる）</span> — "được xây dựng". <span class="jp">一番大きな</span> = lớn nhất (so sánh nhất: 一番 + tính từ). <span style="color:var(--purple,#5b4bbd);font-weight:600">初 — Hán Việt: Sơ</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">建 — Hán Việt: Kiến</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">一番 — Hán Việt: Nhất Phiên</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">大 — Hán Việt: Đại</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">教 — Hán Việt: Giáo · 会 — Hán Việt: Hội</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 12 · cue 274</span>
+<p class="ja jp"><ruby>中<rt>なか</rt></ruby>を<ruby>見学<rt>けんがく</rt></ruby>する<ruby>際<rt>さい</rt></ruby>は<ruby>併設<rt>へいせつ</rt></ruby>ギフトショップから。<ruby>帽子<rt>ぼうし</rt></ruby>を<ruby>脱<rt>ぬ</rt></ruby>いで、$2の<span class="vocab-hl"><ruby>寄付<rt>きふ</rt></ruby></span>を。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s274.mp3')">▶</button></p>
+<p class="ro romaji">naka o kengaku suru sai wa heisetsu gifuto shoppu kara. bōshi o nuide, ni doru no kifu o.</p>
+<p class="vi">Khi vào tham quan đi qua cửa hàng quà tặng. Lưu ý: cởi mũ ra, khách viếng thăm <strong>quyên góp</strong> 2 USD.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">〜際は</span> = "khi, lúc" (lịch sự hơn とき). <span class="jp">見学する際</span> = khi tham quan. <span class="jp">併設</span> = "gắn kèm, liền kề". <span class="jp">〜を脱いで</span> = cởi (mũ) ra (thể て). <span class="jp">寄付を</span> = quyên góp. <span style="color:var(--purple,#5b4bbd);font-weight:600">見学 — Hán Việt: Kiến Học</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">際 — Hán Việt: Tế</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">併設 — Hán Việt: Tịnh Thiết</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">脱 — Hán Việt: Thoát</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">寄付 — Hán Việt: Ký Phú</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">中 — Hán Việt: Trung · 帽 — Hán Việt: Mạo · 子 — Hán Việt: Tử</span></div>
+</div>
+
+<div class="seg-title">D. Quay lại STROLL &amp; nỗi đau ví (STROLLでアウトレットまで…)</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 13 · cue 275</span>
+<p class="ja jp">STROLLでアウトレットまで<ruby>戻<rt>もど</rt></ruby>ってきて、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s275.mp3')">▶</button></p>
+<p class="ro romaji">sutorōru de autoreto made modotte kite,</p>
+<p class="vi">Quay lại khu outlet bằng STROLL,</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">〜で</span> (phương tiện) — "bằng STROLL". <span class="jp">〜まで</span> = "đến, tới" (đích đến). <span class="jp">戻ってきて</span> = thể て của <span class="jp">戻ってくる</span> — "quay lại" (戻す = trả lại + くる = đến). Mẫu <span class="jp">〜てくる</span> = "làm gì rồi quay về". <span style="color:var(--purple,#5b4bbd);font-weight:600">戻 — Hán Việt: Lệ</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 14 · cue 276</span>
+<p class="ja jp">ちょっと<ruby>買い物<rt>かいもの</rt></ruby>した<ruby>後<rt>あと</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s276.mp3')">▶</button></p>
+<p class="ro romaji">chotto kaimono shita ato</p>
+<p class="vi">rồi mua sắm một chút,</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">V(た) + 後（あと）</span> — "sau khi V". <span class="jp">買い物した後</span> = sau khi mua sắm. <span class="jp">ちょっと</span> = "một chút". Câu này là mệnh đề phụ, nối với câu sau (bắt xe buýt về khách sạn). <span style="color:var(--purple,#5b4bbd);font-weight:600">買い物 — Hán Việt: Mãi Vật</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">後 — Hán Việt: Hậu</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">買 — Hán Việt: Mãi · 物 — Hán Việt: Vật</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 15 · cue 277</span>
+<p class="ja jp">バスでホテルに<ruby>戻<rt>もど</rt></ruby>ります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s277.mp3')">▶</button></p>
+<p class="ro romaji">basu de hoteru ni modorimasu.</p>
+<p class="vi">rồi bắt xe buýt về khách sạn.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">〜で</span> (phương tiện) — "bằng xe buýt". <span class="jp">〜に</span> (đích đến) — "về khách sạn". <span class="jp">戻ります</span> = thể lịch sự của <span class="jp">戻る（もどる）</span> — "quay về, trở lại". Mẫu <span class="jp">Nで Nに V</span> = "bằng N, đến N, V". <span style="color:var(--purple,#5b4bbd);font-weight:600">戻 — Hán Việt: Lệ</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 16 · cue 278</span>
+<p class="ja jp">STROLLが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s278.mp3')">▶</button></p>
+<p class="ro romaji">sutorōru ga</p>
+<p class="vi">STROLL thì,</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">〜が</span> — trợ từ chủ ngữ, đánh dấu STROLL là chủ đề của câu tiếp theo (nói về chi phí). Câu này bị cắt ngang, nối với câu 17 để hoàn chỉnh ý.</div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 17 · cue 279</span>
+<p class="ja jp">10<ruby>分<rt>ぷん</rt></ruby>の<ruby>道<rt>みち</rt></ruby>を<span class="vocab-hl"><ruby>往復<rt>おうふく</rt></ruby></span>6000<ruby>円<rt>えん</rt></ruby>だったので<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s279.mp3')">▶</button></p>
+<p class="ro romaji">juppun no michi o ōfuku roku-sen en datta node</p>
+<p class="vi">đường 10 phút mà <strong>khứ hồi</strong> hết 6000 yên, nên</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">〜の道を</span> — <span class="jp">の</span> nối "10 phút" với "con đường". <span class="jp">往復（おうふく）</span> = khứ hồi (hai chiều). <span class="jp">〜だったので</span> = "vì là…" (quá khứ của なのです + ので = nguyên nhân). <span class="jp">6000円だった</span> = "là 6000 yên" (quá khứ). <span style="color:var(--purple,#5b4bbd);font-weight:600">道 — Hán Việt: Đạo</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">往復 — Hán Việt: Vãng Phục</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">円 — Hán Việt: Viên</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">分 — Hán Việt: Phân</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 18 · cue 280</span>
+<p class="ja jp"><ruby>結構<rt>けっこう</rt></ruby><ruby>大<rt>おお</rt></ruby>きな<span class="vocab-hl"><ruby>出費<rt>しゅっぴ</rt></ruby></span>になりました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s280.mp3')">▶</button></p>
+<p class="ro romaji">kekkō ōkina shuppi ni narimashita.</p>
+<p class="vi">thành một khoản <strong>chi phí</strong> khá lớn.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">〜になりました</span> = "trở thành, thành ra" (kết quả biến đổi). <span class="jp">結構（けっこう）</span> = "khá, đáng kể". <span class="jp">大きな</span> = tính từ na-adjective bổ nghĩa cho danh từ (大きな + N). <span class="jp">出費（しゅっぴ）</span> = khoản chi tiêu. <span style="color:var(--purple,#5b4bbd);font-weight:600">結構 — Hán Việt: Kết Cấu</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">大 — Hán Việt: Đại</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">出費 — Hán Việt: Xuất Phí</span></div>
+</div>
+
+<div class="seg-title">E. Giá mà đồng yên mạnh hơn… (本当は他の観光地にも…)</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 19 · cue 281</span>
+<p class="ja jp"><ruby>本当<rt>ほんとう</rt></ruby>は<ruby>他<rt>ほか</rt></ruby>の<ruby>観光地<rt>かんこうち</rt></ruby>にも<ruby>行<rt>い</rt></ruby>こうと<ruby>思<rt>おも</rt></ruby>ったんですけど<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s281.mp3')">▶</button></p>
+<p class="ro romaji">hontō wa hoka no kankōchi ni mo ikō to omotta n desu kedo</p>
+<p class="vi">Thật ra tôi đã định đi thêm vài <strong>điểm tham quan</strong> khác,</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">〜ようと思う</span> = "định, có ý định V". <span class="jp">行こう</span> = thể ý chí (volitional) của <span class="jp">行く</span>. <span class="jp">〜と</span> = trích dẫn suy nghĩ. <span class="jp">〜んです</span> = giải thích, nhấn mạnh. <span class="jp">〜けど</span> = "nhưng" (nối câu, báo hiệu ý ngược). <span class="jp">他の</span> = "khác". <span class="jp">にも</span> = "cũng đến" (も = thêm vào). <span style="color:var(--purple,#5b4bbd);font-weight:600">行 — Hán Việt: Hành</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">他 — Hán Việt: Tha</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">思 — Hán Việt: Tư</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">本 — Hán Việt: Bổn · 当 — Hán Việt: Đương · 観 — Hán Việt: Quan · 光 — Hán Việt: Quang · 地 — Hán Việt: Địa</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 20 · cue 282</span>
+<p class="ja jp">ドルでいうと20$ぐらいだったので<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s282.mp3')">▶</button></p>
+<p class="ro romaji">doru de iu to nijū doru gurai datta node</p>
+<p class="vi">nhưng tính ra đô-la thì khoảng 20$, nên</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">〜で言うと</span> = "nếu nói theo, tính theo". <span class="jp">ドルで言うと</span> = "tính ra đô-la". <span class="jp">〜ぐらい</span> = "khoảng, chừng". <span class="jp">〜だったので</span> = "vì là…" (nguyên nhân). <span class="jp">20$ぐらいだった</span> = "khoảng 20 đô-la".</div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 21 · cue 283</span>
+<p class="ja jp"><span class="vocab-hl"><ruby>円高<rt>えんだか</rt></ruby></span>だったら…<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s283.mp3')">▶</button></p>
+<p class="ro romaji">endaka dattara…</p>
+<p class="vi">giá mà <strong>đồng yên mạnh</strong> hơn…</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">〜だったら</span> = "giá mà, nếu là…" (điều kiện giả định, tiếc nuối). <span class="jp">円高（えんだか）</span> = đồng yên mạnh (tỷ giá cao, 1 USD đổi được ít yên hơn → người Nhật đi nước ngoài rẻ hơn). Câu省略, bỏ vế chính "thì tốt biết mấy". <span style="color:var(--purple,#5b4bbd);font-weight:600">円高 — Hán Việt: Viên Cao</span></div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 22 · cue 284</span>
+<p class="ja jp">もうちょっと<ruby>使<rt>つか</rt></ruby>えるかな？<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s284.mp3')">▶</button></p>
+<p class="ro romaji">mō chotto tsukaeru ka na?</p>
+<p class="vi">thì có tiêu được nhiều hơn chút không ta?</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">〜かな</span> = "không ta, nhỉ" (tự hỏi, phân vân). <span class="jp">もうちょっと</span> = "thêm một chút nữa". <span class="jp">使える</span> = thể tiềm năng của <span class="jp">使う</span> — "có thể sử dụng, tiêu được". <span class="jp">か</span> = trợ từ nghi vấn. Cả câu = tự hỏi "liệu có tiêu được nhiều hơn chút không ta?" <span style="color:var(--purple,#5b4bbd);font-weight:600">使 — Hán Việt: Sử</span></div>
+</div>
+
+<div class="callout warn"><div class="ct">Từ vựng highlight trong bài</div><div class="cb">
+<p><span class="jp">砦・要塞・大砲・石像・遺跡・大聖堂・寄付・往復・出費・円高</span> — 10 từ này xuất hiện trong đoạn. Đọc lại mỗi câu 2 lần: lần 1 nhìn romaji, lần 2 thử nhìn JA mà đọc!</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     03 — TỪ VỰNG
+     ============================================================ -->
+<section class="card" id="s3">
+<h2><span class="num">03</span> 3. Từ vựng — Vocabulary (10 từ)</h2>
+<p class="small">10 từ lấy đúng từ 22 câu của đoạn (cue 263–284). Cột cuối trích nguyên câu của vlog.</p>
+
+<table class="data">
+<thead>
+<tr><th style="width:14%">漢字 / Từ</th><th style="width:12%">Kana</th><th style="width:12%">Romaji</th><th style="width:16%">Hán Việt</th><th style="width:16%">Nghĩa VI</th><th style="width:30%">Trong bài</th></tr>
+</thead>
+<tbody>
+<tr><td class="jp"><ruby>砦<rt>とりで</rt></ruby></td><td class="kana">とりで</td><td class="romaji">toride</td><td class="hv">Trại</td><td>pháo đài</td><td class="jp">サンタ・アグエダ<strong>砦</strong> — pháo đài Santa Agueda.</td></tr>
+<tr><td class="jp"><ruby>要塞<rt>ようさい</rt></ruby><ruby>跡<rt>あと</rt></ruby></td><td class="kana">ようさいあと</td><td class="romaji">yōsai ato</td><td class="hv">Yếu Tái Tích</td><td>di tích pháo đài</td><td class="jp"><strong>要塞跡</strong>です — đây là di tích pháo đài.</td></tr>
+<tr><td class="jp"><ruby>大砲<rt>たいほう</rt></ruby></td><td class="kana">たいほう</td><td class="romaji">taihō</td><td class="hv">Đại Pháo</td><td>đại bác</td><td class="jp">レプリカの<strong>大砲</strong> — bản sao của khẩu đại bác.</td></tr>
+<tr><td class="jp"><ruby>遺跡<rt>いせき</rt></ruby></td><td class="kana">いせき</td><td class="romaji">iseki</td><td class="hv">Di Tích</td><td>di tích cổ</td><td class="jp">古代チャモロ人によって作られた<strong>遺跡</strong> — di tích do người Chamoro cổ tạo ra.</td></tr>
+<tr><td class="jp"><ruby>大聖堂<rt>だいせいどう</rt></ruby></td><td class="kana">だいせいどう</td><td class="romaji">daiseidō</td><td class="hv">Đại Thánh Đường</td><td>nhà thờ lớn (cathedral)</td><td class="jp">ハガニア<strong>大聖堂</strong> — Nhà thờ lớn Hagatna.</td></tr>
+<tr><td class="jp"><ruby>寄付<rt>きふ</rt></ruby></td><td class="kana">きふ</td><td class="romaji">kifu</td><td class="hv">Ký Phú</td><td>quyên góp, cúng dường</td><td class="jp">$2の<strong>寄付</strong>をする — quyên góp 2 USD.</td></tr>
+<tr><td class="jp"><ruby>往復<rt>おうふく</rt></ruby></td><td class="kana">おうふく</td><td class="romaji">ōfuku</td><td class="hv">Vãng Phục</td><td>khứ hồi, hai chiều</td><td class="jp">10分の道を<strong>往復</strong>6000円 — đường 10 phút khứ hồi 6000 yên.</td></tr>
+<tr><td class="jp"><ruby>出費<rt>しゅっぴ</rt></ruby></td><td class="kana">しゅっぴ</td><td class="romaji">shuppi</td><td class="hv">Xuất Phí</td><td>khoản chi tiêu</td><td class="jp">結構大きな<strong>出費</strong>になりました — thành khoản chi khá lớn.</td></tr>
+<tr><td class="jp"><ruby>円高<rt>えんだか</rt></ruby></td><td class="kana">えんだか</td><td class="romaji">endaka</td><td class="hv">Viên Cao</td><td>đồng yên mạnh (tỷ giá cao)</td><td class="jp"><strong>円高</strong>だったら… — giá mà đồng yên mạnh hơn…</td></tr>
+<tr><td class="jp">チャモロ</td><td class="kana">ちゃもろ</td><td class="romaji">chamoro</td><td class="hv">—</td><td>người Chamoro (dân bản địa Guam)</td><td class="jp">古代<strong>チャモロ</strong>人 — người Chamoro cổ đại.</td></tr>
+</tbody>
+</table>
+<div class="grammar-note" style="margin-top:12px">
+<strong>Hán Việt (漢越) — đọc theo Hán ngữ, tra từng chữ để nhớ gốc Hán:</strong><br>
+<span class="jp">砦</span> = Trại — <em>pháo đài</em> · <span class="jp">西班牙</span> = Tây Ban Nha — <em>Tây Ban Nha</em> · <span class="jp">統治</span> = Thống Trị — <em>trị vì, thống trị</em> · <span class="jp">時代</span> = Thời Đại — <em>thời đại, thời kỳ</em> · <span class="jp">要塞</span> = Yếu Tái — <em>pháo đài, thành trì</em> · <span class="jp">跡</span> = Tích — <em>dấu tích, di tích</em><br>
+<span class="jp">大砲</span> = Đại Pháo — <em>đại bác</em> · <span class="jp">階段</span> = Giai Đoạn — <em>cầu thang</em> · <span class="jp">横</span> = Hoành — <em>bên cạnh, ngang</em> · <span class="jp">空警備隊</span> = Không Cảnh Bị Đội — <em>đội cảnh bị không quân</em> · <span class="jp">日本語</span> = Nhật Ngữ — <em>tiếng Nhật</em> · <span class="jp">刻</span> = Khắc — <em>khắc</em><br>
+<span class="jp">歩</span> = Bộ — <em>đi bộ</em> · <span class="jp">坂</span> = Phản — <em>dốc</em> · <span class="jp">下</span> = Hạ — <em>xuống</em> · <span class="jp">公園</span> = Công Viên — <em>công viên</em> · <span class="jp">積</span> = Tích — <em>tích, xếp chồng</em> · <span class="jp">木</span> = Mộc — <em>gỗ, cây</em><br>
+<span class="jp">石像</span> = Thạch Tượng — <em>tượng đá</em> · <span class="jp">古代</span> = Cổ Đại — <em>cổ đại</em> · <span class="jp">人</span> = Nhân — <em>người</em> · <span class="jp">遺跡</span> = Di Tích — <em>di tích</em> · <span class="jp">使用用途</span> = Sử Dụng Dụng Đồ — <em>mục đích sử dụng</em> · <span class="jp">謎</span> = Mê — <em>bí ẩn</em><br>
+<span class="jp">高床式住居</span> = Cao Sàng Thức Trụ Cư — <em>nhà sàn</em> · <span class="jp">土台</span> = Thổ Đài — <em>nền, móng</em> · <span class="jp">使</span> = Sử — <em>sử dụng</em> · <span class="jp">有力</span> = Hữu Lực — <em>có sức thuyết phục</em> · <span class="jp">説</span> = Thuyết — <em>giả thuyết</em> · <span class="jp">大聖堂</span> = Đại Thánh Đường — <em>nhà thờ lớn</em><br>
+<span class="jp">初</span> = Sơ — <em>đầu tiên</em> · <span class="jp">教会</span> = Giáo Hội — <em>nhà thờ, giáo hội</em> · <span class="jp">建</span> = Kiến — <em>xây dựng</em> · <span class="jp">一番</span> = Nhất Phiên — <em>nhất, số một</em> · <span class="jp">大</span> = Đại — <em>lớn</em> · <span class="jp">中</span> = Trung — <em>bên trong</em><br>
+<span class="jp">見学</span> = Kiến Học — <em>tham quan</em> · <span class="jp">際</span> = Tế — <em>khi, lúc</em> · <span class="jp">併設</span> = Tịnh Thiết — <em>gắn kèm</em> · <span class="jp">注意事項</span> = Chú Ý Sự Hạng — <em>lưu ý</em> · <span class="jp">帽子</span> = Mão Tử — <em>mũ</em> · <span class="jp">脱</span> = Thoát — <em>cởi</em><br>
+<span class="jp">寄付</span> = Ký Phú — <em>quyên góp</em> · <span class="jp">戻</span> = Lệ — <em>quay lại</em> · <span class="jp">買い物</span> = Mãi Vật — <em>mua sắm</em> · <span class="jp">後</span> = Hậu — <em>sau</em> · <span class="jp">分</span> = Phân — <em>phút</em> · <span class="jp">道</span> = Đạo — <em>con đường</em><br>
+<span class="jp">往復</span> = Vãng Phục — <em>khứ hồi</em> · <span class="jp">円</span> = Viên — <em>yên (đơn vị tiền)</em> · <span class="jp">結構</span> = Kết Cấu — <em>khá, đáng kể</em> · <span class="jp">出費</span> = Xuất Phí — <em>khoản chi tiêu</em> · <span class="jp">本当</span> = Bản Đương — <em>thật, thực sự</em> · <span class="jp">他</span> = Tha — <em>khác</em><br>
+<span class="jp">観光地</span> = Quan Quang Địa — <em>điểm tham quan</em> · <span class="jp">行</span> = Hành — <em>đi</em> · <span class="jp">思</span> = Tư — <em>nghĩ</em> · <span class="jp">円高</span> = Viên Cao — <em>đồng yên mạnh</em>
+</div>
+</section>
+
+<!-- ============================================================
+     04 — BÀI TẬP
+     ============================================================ -->
+<section class="card" id="s4">
+<h2><span class="num">04</span> 4. Bài tập — Exercises</h2>
+<p class="small">5 câu: điền kana, chọn nghĩa, xếp thứ tự. Tự làm trước, rồi bấm "Xem đáp án".</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Câu 1</span> Điền kana còn thiếu (viết bằng hiragana): ようさい viết bằng kanji là 要<span class="blank"> </span></div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p><span class="correct">Đáp án: 塞 → 要塞</span></p>
+<p><span class="kana">ようさい</span> (yōsai) gồm: よう・さい → 要塞. Câu trong bài: <span class="jp">西班牙統治時代の要塞跡です</span> — đây là di tích pháo đài từ thời Tây Ban Nha.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Câu 2</span> Điền kana còn thiếu: しゅっぴ (khoản chi) → しゅ<span class="blank"> </span></div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p><span class="correct">Đáp án: っぴ → しゅっぴ</span></p>
+<p><span class="jp">出費</span> = しゅ (shu) + <span class="kana">っぴ</span> (ppi — âm ngắt + hi). Câu trong bài: <span class="jp">結構大きな出費になりました</span> — thành một khoản chi khá lớn.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Câu 3</span> Chọn nghĩa đúng của từ được highlight: <span class="jp">往復</span> (ōfuku)</div>
+<ul class="choices">
+<li><span class="opt">A.</span> một chiều</li>
+<li><span class="opt">B.</span> khứ hồi, hai chiều</li>
+<li><span class="opt">C.</span> miễn phí</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p>Câu 17: <span class="jp">10分の道を往復6000円だったので</span> — "đường 10 phút mà <strong>khứ hồi</strong> hết 6000 yên". <span class="jp">往復</span> = khứ hồi (hai chiều đi-về); ngược lại là <span class="jp">片道</span> (katamichi — một chiều).</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Câu 4</span> Sắp xếp các cụm từ thành câu đúng theo thứ tự vlog (cue 269 — thứ tự: 古代 / によって / チャモロ人 / 作られた / 遺跡 ですが):</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">遺跡によって作られた古代チャモロ人ですが</span></li>
+<li><span class="opt">B.</span> <span class="jp">古代チャモロ人によって作られた遺跡ですが</span></li>
+<li><span class="opt">C.</span> <span class="jp">作られた古代チャモロ人によって遺跡ですが</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p>Đúng nguyên văn cue 269: <span class="jp">古代チャモロ人によって作られた遺跡ですが</span> — "đây là di tích do người Chamoro cổ đại tạo ra, nhưng…". Công thức: <span class="jp">N によって V(受身)</span> = "được V bởi N".</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Câu 5</span> "Giá mà đồng yên mạnh hơn…" — tìm từ đúng nghĩa "đồng yên mạnh / yên lên giá" trong câu 21:</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">円安（えんやす）</span></li>
+<li><span class="opt">B.</span> <span class="jp">円高（えんだか）</span></li>
+<li><span class="opt">C.</span> <span class="jp">換率（かわせりつ）</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p>Nguyên văn cue 283: <span class="jp">円高だったら…</span> — <span class="jp">円高</span> (endaka) = đồng yên <strong>mạnh / lên giá</strong> (1 USD đổi được ít yên hơn → người Nhật đi nước ngoài rẻ hơn). Ngược lại <span class="jp">円安</span> (enyasu) = yên yếu.</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>5/5 bài tập → đọc lại mục 02 lần nữa và chuyển sang <a href="bai_16.html">Bài 16</a> · làm sai 1–2 câu → đọc lại câu tương ứng ở mục 02 rồi làm lại · sai ≥3 → ôn mục 03 (từ vựng) và 3 cấu trúc ngữ pháp được nhắc tới.</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     05 — ĐOẠN HIỂU
+     ============================================================ -->
+<section class="card" id="s5">
+<h2><span class="num">05</span> 5. Đoạn hiểu — Comprehension</h2>
+<p class="small">2 câu hỏi nội dung — trả lời theo đúng 22 câu đã đọc, rồi bấm "Xem đáp án".</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H1</span> Vì sao mục đích sử dụng của Latte Stone "tới nay vẫn là bí ẩn"?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Vì người Chamoro cổ không để lại chữ viết, nên không có tài liệu giải thích.</li>
+<li><span class="opt">B.</span> Vì chính quyền Guam cấm nghiên cứu di tích này.</li>
+<li><span class="opt">C.</span> Vì các nhà khảo cổ đã phá hủy hết dấu vết.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p>Câu 8 (cue 270): <span class="jp">使用用途とかは謎のままだそうです（チャモロ人は文字を持たない民族であるため）</span> — "mục đích sử dụng tới nay vẫn là bí ẩn (vì người Chamoro là dân tộc không có chữ viết)". Câu 9 (cue 271) nói thêm giả thuyết có sức thuyết phục nhất là dùng làm nền nhà sàn — nhưng vẫn chỉ là <strong>giả thuyết</strong>.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H2</span> Vì sao tác giả nói "thành một khoản chi khá lớn"?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Vì vé vào cửa nhà thờ lớn Hagatna đắt.</li>
+<li><span class="opt">B.</span> Vì đi STROLL khứ hồi 10 phút mà hết 6000 yên (~20$).</li>
+<li><span class="opt">C.</span> Vì tiền quyên góp 2 USD ở nhà thờ quá cao.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p>Câu 16–18 (cue 278–280): <span class="jp">STROLLが10分の道を往復6000円だったので結構大きな出費になりました</span> — "STROLL đường 10 phút mà khứ hồi hết 6000 yên, nên thành một khoản chi khá lớn". Nhà thờ chỉ quyên góp 2$ (câu 12), không phải nguyên nhân; tác giả tiếc vì nếu <span class="jp">円高</span> (yên mạnh) thì đã đi thêm được vài điểm tham quan khác (câu 19–22).</p>
+</div></details>
+</div>
+
+<div class="callout tip"><div class="ct">Gợi ý ôn tập</div><div class="cb">
+<p>Nghe lại trọn đoạn 22 câu (01:20) bằng cách bấm ▶ từng câu theo thứ tự: 263 → 264 → … → 284. Chú ý 2 cụm câu ghép liên tục (269–271 về Latte Stone và 278–280 về STROLL) — đó là những ý hoàn chỉnh bị chia nhỏ khi nói thật trong vlog.</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     FOOTER — prev / next
+     ============================================================ -->
+<nav class="pager">
+<a class="prev" href="bai_14.html"><span class="dir">← Bài trước</span><span class="ttl">Bài 14 — Acai, outlet &amp; gọi xe STROLL</span></a>
+<a class="next" href="bai_16.html"><span class="dir">Bài tiếp theo →</span><span class="ttl">Bài 16 — Bữa tiệc cuối &amp; tạm biệt</span></a>
+<a class="home" href="index.html"><span class="dir">📚 Về trang tổng quan</span><span class="ttl">Danh sách 19 bài — Guam Travel Vlog</span></a>
+</nav>
+
+<footer class="end">Japanese Vlog Lesson · Bài 015 / 016 — Tham quan: pháo đài, công viên, nhà thờ · Notion-ready HTML</footer>
+
+</div>
+<script>
+var _au=null;
+function playSeg(btn,id){
+  if(_au){_au.pause();document.querySelectorAll(".play-btn.playing").forEach(function(b){b.classList.remove("playing");b.textContent="▶";});}
+  if(btn.classList.contains("playing")){_au=null;return;}
+  _au=new Audio("audio/"+id);
+  _au.onended=function(){btn.classList.remove("playing");btn.textContent="▶";};
+  btn.classList.add("playing");btn.textContent="⏸";
+  _au.play();
+}
+</script>
+</body>
+</html>

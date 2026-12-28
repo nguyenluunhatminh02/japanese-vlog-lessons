@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 23 — 【JLPT N3】 東京を旅しよう  #227</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --hl: #fff4c8;
+  --hl-line: #e8c65a;
+  --code-bg: #111a26;
+  --code-fg: #e6edf5;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --jp-serif: "Noto Serif JP", "Hiragino Mincho", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --hl: #4a4216;
+    --hl-line: #a58b2e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 22px 80px;
+}
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.hero .badge-level {
+  display: inline-block;
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+h3 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+h4 { font-family: "Space Grotesk", sans-serif; font-size: 15px; margin: 18px 0 6px; }
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+.callout.tip { border-left-color: var(--purple); background: var(--purple-soft); }
+table.data { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.2px; background: var(--paper); }
+table.data th { text-align: left; background: var(--paper-2); border-bottom: 2px solid var(--line); padding: 8px 10px; font-size: 13px; letter-spacing: .01em; }
+table.data td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data td.hv { color: var(--purple, #5b4bbd); font-weight: 600; white-space: nowrap; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.badge.good { background: var(--green-soft); color: var(--green); }
+.badge.warn { background: var(--amber-soft); color: var(--amber); }
+.badge.soft { background: var(--accent-soft); color: var(--accent); }
+.badge.muted { background: var(--paper-2); color: var(--muted); }
+.badge.level { background: var(--purple-soft); color: var(--purple); }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+/* ===== Japanese-specific ===== */
+.jp { font-family: var(--jp); }
+.jp-serif { font-family: var(--jp-serif); }
+ruby { ruby-align: center; }
+rt {
+  font-family: var(--jp);
+  font-size: .55em;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+.kana { font-family: var(--jp); }
+/* Romaji: italic + muted + letter-spacing */
+.romaji {
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: .9em;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+.jp-sent {
+  font-family: var(--jp);
+  font-size: 1.12em;
+  line-height: 2.0;
+  margin: 4px 0;
+}
+/* New vocab highlight */
+.vocab-hl {
+  background: var(--hl);
+  border-bottom: 2px solid var(--hl-line);
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+/* ===== Lesson sentence block ===== */
+.line-block {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+.line-block .line-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.line-block .ja {
+  font-family: var(--jp);
+  font-size: 1.18em;
+  line-height: 2.05;
+  margin: 6px 0 2px;
+}
+.line-block .ro { margin: 2px 0; }
+.line-block .vi {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.seg-title {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin: 20px 0 6px;
+  color: var(--accent);
+}
+
+/* Grammar cards */
+.grammar-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  padding: 18px 20px;
+  margin: 14px 0;
+}
+.grammar-card .pattern {
+  font-family: var(--jp);
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+}
+.grammar-card .example {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0;
+}
+.grammar-card .example .ja {
+  font-family: var(--jp);
+  font-size: 1.08em;
+  line-height: 1.9;
+}
+.grammar-card .example .vi { font-size: 13.5px; color: var(--muted); }
+
+/* Question blocks */
+.question {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+.question .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.question .q-text { font-weight: 600; margin-bottom: 8px; }
+.question .q-text .jp-sent { font-weight: 500; }
+.choices { list-style: none; margin: 8px 0 0; padding: 0; }
+.choices li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.choices li .opt {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.choices li .jp { font-size: 1.02em; }
+.blank {
+  display: inline-block;
+  min-width: 90px;
+  border-bottom: 2px dashed var(--accent);
+  text-align: center;
+  font-family: var(--jp);
+  padding: 0 6px;
+}
+/* Answer reveal (details) */
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+details.answer .body ul { margin: 6px 0; }
+details.answer .body ul li { margin: 3px 0; }
+
+/* Prev / next navigation */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.pager a {
+  flex: 1 1 220px;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pager a .dir { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a .ttl { font-weight: 600; color: var(--accent); display: block; margin-top: 2px; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; flex: 1 1 100%; }
+
+/* ===== Audio play button ===== */
+.play-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:8px; border:none; border-radius:50%; background:var(--accent,#c94b3f); color:#fff; font-size:13px; cursor:pointer; vertical-align:middle; transition:transform .1s; }
+.play-btn:hover{transform:scale(1.15)}
+.play-btn.playing{background:#1f6a43}
+
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 26px; }
+  .card { padding: 20px 16px; }
+  .choices li { flex-wrap: wrap; }
+}
+
+
+/* Grammar notes */
+.grammar-note {
+  margin: 8px 0 0 0;
+  padding: 10px 14px;
+  background: #fff8e1;
+  border-left: 3px solid #ffa726;
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.grammar-note strong {
+  color: #e65100;
+  font-weight: 600;
+}
+.grammar-note .pattern {
+  font-family: var(--jp);
+  font-size: 14px;
+  color: #bf360c;
+  margin: 2px 0;
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  .grammar-note {
+    background: #2a2520;
+    border-left-color: #ff9800;
+  }
+  .grammar-note strong { color: #ffb74d; }
+  .grammar-note .pattern { color: #ffcc80; }
+}
+
+</style>
+</head>
+<body>
+<div class="page">
+<header class="hero">
+<div class="eyebrow">Japanese YouTube · Bài 23 · Cues 1–138 · 【JLPT N3】 東京を旅しよう #227</div>
+<span class="badge-level">🎓 N3 — 138 khối · 138 câu</span>
+<h1>Bài 23 — 【JLPT N3】 東京を旅しよう  #227</h1>
+<p class="lead">Video du lịch Tokyo một ngày cùng <span class="jp">り子先生</span>: từ <span class="jp">浅草</span> cổ kính với <span class="jp">お土産屋</span> và <span class="jp">お寺</span>, lên <span class="jp">東京スカイツリー</span> cao 634m, ăn <span class="jp">回転寿司</span> 100 yên/đĩa, rồi <span class="jp">渋谷</span> <span class="jp">交差点</span> nổi tiếng, <span class="jp">原宿</span> <span class="jp">竹下通り</span>, chốt đêm ở <span class="jp">新宿</span> <span class="jp">居酒屋</span> — ôn từ vựng du lịch &amp; mẫu <span class="jp">〜てみる / 〜ながら / 〜ことができる</span> ngay trong câu thật.</p>
+<div class="chips">
+<span class="chip">Cue range: <strong>1–138</strong> (138 câu)</span>
+<span class="chip">🔊 Audio s0001–s0138 — mỗi khối 1 nút ▶</span>
+<span class="chip">📖 Thứ tự đọc: JA (có furigana) → romaji → nghĩa VI</span>
+</div>
+</header>
+<section class="card" id="s1">
+<h2><span class="num">01</span> 1. Mục tiêu bài học</h2>
+<ul class="checklist">
+<li>Nghe–đọc được <strong>138 câu (138 khối)</strong> của video du lịch Tokyo trong 1 ngày — nghe audio thật rồi tự đọc lại theo romaji.</li>
+<li>Ghi nhớ <strong>12 từ vựng</strong> du lịch &amp; địa danh Tokyo: <span class="jp">東京・首都・浅草・観光地・土産・展望台・回転寿司・交差点・渋谷・原宿・新宿・居酒屋</span>.</li>
+<li>Nắm <strong>3 mẫu câu</strong> xuất hiện thật trong video: <span class="jp">〜てみる</span> (thử làm), <span class="jp">〜ながら</span> (vừa…vừa), <span class="jp">〜ことができる</span> (có thể).</li>
+</ul>
+</section>
+<section class="card" id="s2">
+<h2><span class="num">02</span> 2. Bài học — 138 câu</h2>
+<div class="line-block">
+<span class="line-tag">Câu 1 · cue 1</span>
+<p class="ja jp"><ruby>皆<rt>みな</rt></ruby>さん、こんにちは。り<ruby>子<rt>こ</rt></ruby><ruby>先生<rt>せんせい</rt></ruby>です。もしもしジャパニーズの<ruby>学習<rt>がくしゅう</rt></ruby>サイトができました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0001.mp3')">▶</button></p>
+<p class="ro romaji">Minasan, konnichiwa. Riko-sensei desu. Moshi moshi Japanīzu no gakushū saito ga dekimashita.</p>
+<p class="vi">Xin chào mọi người. Mình là thầy Riko. Trang web học tiếng Nhật (Japanese) đã hoàn thành rồi.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 2 · cue 2</span>
+<p class="ja jp"><ruby>動画<rt>どうが</rt></ruby>ごとに<ruby>用語<rt>ようご</rt></ruby>&amp;フレーズ<ruby>集<rt>しゅう</rt></ruby>、スクリプト、<ruby>振<rt>ふ</rt></ruby>りがつきスライド、リカド<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0002.mp3')">▶</button></p>
+<p class="ro romaji">Dōga goto ni yōgo &amp; furēzu shū, sukuripto, furiga tsuki suraido, rikado</p>
+<p class="vi">Mỗi video đều có bảng từ vựng &amp; mẫu câu, script, slide có furigana, và…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 3 · cue 3</span>
+<p class="ja jp">チェックのクイズをまとめています。り<ruby>子<rt>こ</rt></ruby><ruby>先生<rt>せんせい</rt></ruby>の<ruby>添削<rt>てんさく</rt></ruby>サービスもあります。もっと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0003.mp3')">▶</button></p>
+<p class="ro romaji">chekku no kuizu o matomete imasu. Riko-sensei no tensaku sābisu mo arimasu. Motto</p>
+<p class="vi">…cùng quiz kiểm tra. Dịch vụ chấm bài (tensaku) của thầy Riko cũng có. Muốn hơn…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 4 · cue 4</span>
+<p class="ja jp"><ruby>自然<rt>しぜん</rt></ruby>で<ruby>伝<rt>つた</rt></ruby>わる<ruby>日本語<rt>にほんご</rt></ruby>になるように<ruby>先生<rt>せんせい</rt></ruby>のアドバイスをレポートにまとめてお<ruby>渡<rt>わた</rt></ruby>しします。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0004.mp3')">▶</button></p>
+<p class="ro romaji">Shizen de tsutawaru nihongo ni naru yō ni sensei no adobaisu o repōto ni matomete owatashi shimasu.</p>
+<p class="vi">Để tiếng Nhật tự nhiên và dễ truyền đạt hơn, mình sẽ tổng hợp lời khuyên của thầy thành báo cáo gửi cho bạn.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 5 · cue 5</span>
+<p class="ja jp">すぐに<ruby>使<rt>つか</rt></ruby>えるダウンロード<ruby>教材<rt>きょうざい</rt></ruby>もたくさんあります。ニュースレターに<ruby>登録<rt>とうろく</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0005.mp3')">▶</button></p>
+<p class="ro romaji">Sugu ni tsukaeru daunrōdo kyōzai mo takusan arimasu. Nyūsu retā ni tōroku</p>
+<p class="vi">Cũng có rất nhiều tài liệu tải về dùng ngay. Đăng ký nhận bản tin…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 6 · cue 6</span>
+<p class="ja jp">すると<ruby>日本語学習<rt>にほんごがくしゅう</rt></ruby>に<ruby>役立<rt>やくだ</rt></ruby>つ10<ruby>個<rt>こ</rt></ruby>のプレゼントを<ruby>無料<rt>むりょう</rt></ruby>で<ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>ることができます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0006.mp3')">▶</button></p>
+<p class="ro romaji">Suru to nihongo gakushū ni yakudatsu jukko no purezento o muryō de uketoru koto ga dekimasu.</p>
+<p class="vi">…thì có thể nhận miễn phí 10 món quà hữu ích cho việc học tiếng Nhật.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 7 · cue 7</span>
+<p class="ja jp"><ruby>学習<rt>がくしゅう</rt></ruby>サイト、<ruby>添削<rt>てんさく</rt></ruby>サービス、ニュース<ruby>登録<rt>とうろく</rt></ruby>は<ruby>全<rt>すべ</rt></ruby>て<ruby>概要欄<rt>がいようらん</rt></ruby>のリンクからできます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0007.mp3')">▶</button></p>
+<p class="ro romaji">Gakushū saito, tensaku sābisu, nyūsu tōroku wa subete gaiyō ran no rinku kara dekimasu.</p>
+<p class="vi">Trang học, dịch vụ chấm bài, đăng ký bản tin — tất cả đều truy cập được qua link ở phần mô tả.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 8 · cue 8</span>
+<p class="ja jp"><ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>楽<rt>たの</rt></ruby>しく<ruby>日本語学習<rt>にほんごがくしゅう</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けていきましょう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0008.mp3')">▶</button></p>
+<p class="ro romaji">Issho ni tanoshiku nihongo gakushū o tsuzukete ikimashō.</p>
+<p class="vi">Hãy cùng nhau tiếp tục học tiếng Nhật thật vui nhé.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 9 · cue 9</span>
+<p class="ja jp"><ruby>今日<rt>きょう</rt></ruby>は<ruby>皆<rt>みな</rt></ruby>さんと<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>東京<rt>とうきょう</rt></ruby>を1<ruby>日<rt>にち</rt></ruby><ruby>旅<rt>たび</rt></ruby>してみたいと<ruby>思<rt>おも</rt></ruby>います。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0009.mp3')">▶</button></p>
+<p class="ro romaji">Kyō wa minasan to issho ni Tōkyō o ichinichi tabi shite mitai to omoimasu.</p>
+<p class="vi">Hôm nay mình muốn cùng mọi người thử làm một chuyến du lịch Tokyo trong 1 ngày.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 10 · cue 10</span>
+<p class="ja jp"><ruby>東京<rt>とうきょう</rt></ruby>は<ruby>日本<rt>にほん</rt></ruby>の<ruby>首都<rt>しゅと</rt></ruby>で<ruby>古<rt>ふる</rt></ruby>い<ruby>街並<rt>まちなみ</rt></ruby>と<ruby>新<rt>あたら</rt></ruby>しい<ruby>街並<rt>まちなみ</rt></ruby>が<ruby>一緒<rt>いっしょ</rt></ruby>にあるとても<ruby>面白<rt>おもしろ</rt></ruby>い<ruby>町<rt>まち</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0010.mp3')">▶</button></p>
+<p class="ro romaji">Tōkyō wa Nihon no shuto de furui machinami to atarashii machinami ga issho ni aru totemo omoshiroi machi desu.</p>
+<p class="vi">Tokyo là thủ đô của Nhật, nơi phố cổ và phố mới cùng tồn tại, một thành phố rất thú vị.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 11 · cue 11</span>
+<p class="ja jp"><ruby>今回<rt>こんかい</rt></ruby>は<ruby>朝<rt>あさ</rt></ruby>から<ruby>夜<rt>よる</rt></ruby>まで<ruby>有名<rt>ゆうめい</rt></ruby>な<ruby>場所<rt>ばしょ</rt></ruby>をいくつか<ruby>回<rt>まわ</rt></ruby>ってみましょう。まずは<ruby>朝<rt>あさ</rt></ruby>9<ruby>時<rt>じ</rt></ruby>に<ruby>浅草<rt>あさくさ</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0011.mp3')">▶</button></p>
+<p class="ro romaji">Konkai wa asa kara yoru made yūmei na basho o ikutsuka mawatte mimashō. Mazu wa asa kyūji ni Asakusa ni ikimasu.</p>
+<p class="vi">Lần này hãy ghé qua vài nơi nổi tiếng từ sáng đến tối. Đầu tiên, ta đến Asakusa lúc 9 giờ sáng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 12 · cue 12</span>
+<p class="ja jp"><ruby>浅草<rt>あさくさ</rt></ruby>は<ruby>昔<rt>むかし</rt></ruby>ながらの<ruby>東京<rt>とうきょう</rt></ruby>の<ruby>雰囲気<rt>ふんいき</rt></ruby>が<ruby>残<rt>のこ</rt></ruby>っている<ruby>人気<rt>にんき</rt></ruby>の<ruby>観光地<rt>かんこうち</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0012.mp3')">▶</button></p>
+<p class="ro romaji">Asakusa wa mukashi nagara no Tōkyō no fun'iki ga nokotte iru ninki no kankōchi desu.</p>
+<p class="vi">Asakusa là điểm du lịch nổi tiếng còn lưu giữ không khí Tokyo xưa.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 13 · cue 13</span>
+<p class="ja jp"><ruby>大<rt>おお</rt></ruby>きな<ruby>赤<rt>あか</rt></ruby>い<ruby>門<rt>もん</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>にはたくさんの<ruby>人<rt>ひと</rt></ruby>が<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>っています。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0013.mp3')">▶</button></p>
+<p class="ro romaji">Ōkina akai mon no mae ni wa takusan no hito ga shashin o totte imasu.</p>
+<p class="vi">Trước cổng lớn màu đỏ có rất nhiều người đang chụp ảnh.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 14 · cue 14</span>
+<p class="ja jp"><ruby>門<rt>もん</rt></ruby>をくぐるとお<ruby>土産屋<rt>みやげや</rt></ruby>さんがずらりと<ruby>並<rt>なら</rt></ruby>んだ<ruby>通<rt>とお</rt></ruby>りがあってその<ruby>先<rt>さき</rt></ruby>に<ruby>古<rt>ふる</rt></ruby>いお<ruby>寺<rt>てら</rt></ruby>が<ruby>見<rt>み</rt></ruby>えます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0014.mp3')">▶</button></p>
+<p class="ro romaji">Mon o kuguru to omiyage-ya-san ga zurari to naranda tōri ga atte sono saki ni furui o-tera ga miemasu.</p>
+<p class="vi">Bước qua cổng là con phố xếp đầy tiệm quà lưu niệm, phía cuối phố thấp thoáng ngôi chùa cổ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 15 · cue 15</span>
+<p class="ja jp"><ruby>焼<rt>や</rt></ruby>きたてのおせべいやあんこの<ruby>入<rt>はい</rt></ruby>ったおまんじゅうのいい<ruby>匂<rt>にお</rt></ruby>いがしてきます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0015.mp3')">▶</button></p>
+<p class="ro romaji">Yakitate no o-sebei ya anko no haitta o-manjū no ii nioi ga shite kimasu.</p>
+<p class="vi">Mùi thơm của bánh senbei nướng giòn và bánh manju nhân anko bay tới.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 16 · cue 16</span>
+<p class="ja jp"><ruby>次<rt>つぎ</rt></ruby>は<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>って<ruby>東京<rt>とうきょう</rt></ruby>スカイツリーに<ruby>向<rt>むか</rt></ruby>います。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0016.mp3')">▶</button></p>
+<p class="ro romaji">Tsugi wa densha ni notte Tōkyō Sukaitsurī ni mukaimasu.</p>
+<p class="vi">Tiếp theo mình lên tàu điện đi tới Tokyo Skytree.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 17 · cue 17</span>
+<p class="ja jp">スカイツリーは<ruby>高<rt>たか</rt></ruby>さが634mもあるとても<ruby>高<rt>たか</rt></ruby>いタワーです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0017.mp3')">▶</button></p>
+<p class="ro romaji">Sukaitsurī wa takasa ga roppyaku sanjūyon mētoru mo aru totemo takai tawā desu.</p>
+<p class="vi">Skytree là ngọn tháp rất cao, cao tới 634 mét.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 18 · cue 18</span>
+<p class="ja jp">エレベーターはたったの50<ruby>秒<rt>びょう</rt></ruby>くらいで<ruby>地上<rt>ちじょう</rt></ruby>350mの<ruby>展望台<rt>てんぼうだい</rt></ruby>まで<ruby>一気<rt>いっき</rt></ruby>に<ruby>上<rt>あ</rt></ruby>がります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0018.mp3')">▶</button></p>
+<p class="ro romaji">Erebētā wa tatta no gojūbyō kurai de chijō sanbyaku gojū mētoru no tenbōdai made ikki ni agarimasu.</p>
+<p class="vi">Thang máy chỉ mất khoảng 50 giây để lên thẳng đài quan sát ở độ cao 350 mét.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 19 · cue 19</span>
+<p class="ja jp">1<ruby>番<rt>ばん</rt></ruby><ruby>上<rt>うえ</rt></ruby>から<ruby>下<rt>した</rt></ruby>を<ruby>見<rt>み</rt></ruby>ると<ruby>東京<rt>とうきょう</rt></ruby>の<ruby>町<rt>まち</rt></ruby>がどこまでも<ruby>広<rt>ひろ</rt></ruby>がっていて<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>感動<rt>かんどう</rt></ruby>します。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0019.mp3')">▶</button></p>
+<p class="ro romaji">Ichiban ue kara shita o miru to Tōkyō no machi ga dokomademo hirogatte ite hontō ni kandō shimasu.</p>
+<p class="vi">Từ trên cao nhất nhìn xuống, thành phố Tokyo trải dài bất tận, thật sự xúc động.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 20 · cue 20</span>
+<p class="ja jp"><ruby>天気<rt>てんき</rt></ruby>がいい<ruby>日<rt>ひ</rt></ruby>には<ruby>遠<rt>とお</rt></ruby>くに<ruby>富士山<rt>ふじさん</rt></ruby>が<ruby>見<rt>み</rt></ruby>えることもあります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0020.mp3')">▶</button></p>
+<p class="ro romaji">Tenki ga ii hi ni wa tōku ni Fujisan ga mieru koto mo arimasu.</p>
+<p class="vi">Vào ngày đẹp trời, đôi khi còn nhìn thấy núi Phú Sĩ từ xa.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 21 · cue 21</span>
+<p class="ja jp">タワーの<ruby>下<rt>した</rt></ruby>には<ruby>大<rt>おお</rt></ruby>きなショッピングモールもあって、お<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>も<ruby>楽<rt>たの</rt></ruby>しめます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0021.mp3')">▶</button></p>
+<p class="ro romaji">Tawā no shita ni wa ōkina shoppingu mōru mo atte, okaimono mo tanoshimemasu.</p>
+<p class="vi">Dưới tháp còn có trung tâm mua sắm lớn, cũng rất vui khi mua sắm.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 22 · cue 22</span>
+<p class="ja jp">お<ruby>昼<rt>ひる</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>になりました。<ruby>今日<rt>きょう</rt></ruby>はお<ruby>寿司<rt>すし</rt></ruby>を<ruby>食<rt>た</rt></ruby>べることにします。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0022.mp3')">▶</button></p>
+<p class="ro romaji">Ohiru no jikan ni narimashita. Kyō wa o-sushi o taberu koto ni shimasu.</p>
+<p class="vi">Đã đến giờ trưa. Hôm nay mình quyết định ăn sushi.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 23 · cue 23</span>
+<p class="ja jp"><ruby>新鮮<rt>しんせん</rt></ruby>なマグロやサーモンがお<ruby>皿<rt>さら</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>でつやつや<ruby>光<rt>ひか</rt></ruby>っています。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0023.mp3')">▶</button></p>
+<p class="ro romaji">Shinsen na maguro ya sāmon ga sara no ue de tsuyatsuya hikatte imasu.</p>
+<p class="vi">Cá ngừ và cá hồi tươi sáng bóng trên đĩa.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 24 · cue 24</span>
+<p class="ja jp"><ruby>回転寿司<rt>かいてんずし</rt></ruby>のお<ruby>店<rt>みせ</rt></ruby>なら1<ruby>皿<rt>さら</rt></ruby>100<ruby>円<rt>えん</rt></ruby>くらいから<ruby>食<rt>た</rt></ruby>べられるので<ruby>学生<rt>がくせい</rt></ruby>や<ruby>外国人<rt>がいこくじん</rt></ruby>にも<ruby>人気<rt>にんき</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0024.mp3')">▶</button></p>
+<p class="ro romaji">Kaitenzushi no omise nara hitosara hyaku-en kurai kara taberareru node gakusei ya gaikokujin ni mo ninki desu.</p>
+<p class="vi">Nếu là quán sushi băng chuyền thì có thể ăn từ khoảng 100 yên một đĩa, nên được học sinh và người nước ngoài ưa chuộng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 25 · cue 25</span>
+<p class="ja jp"><ruby>最近<rt>さいきん</rt></ruby>は<ruby>画面<rt>がめん</rt></ruby>で<ruby>注文<rt>ちゅうもん</rt></ruby>するとお<ruby>寿司<rt>すし</rt></ruby>が<ruby>席<rt>せき</rt></ruby>まで<ruby>運<rt>はこ</rt></ruby>ばれてくるお<ruby>店<rt>みせ</rt></ruby>も<ruby>増<rt>ふ</rt></ruby>えました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0025.mp3')">▶</button></p>
+<p class="ro romaji">Saikin wa gamen de chūmon suru to o-sushi ga seki made hakobarete kuru omise mo fuemashita.</p>
+<p class="vi">Gần đây cũng có nhiều quán mà gọi món trên màn hình thì sushi sẽ được mang tới tận chỗ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 26 · cue 26</span>
+<p class="ja jp"><ruby>温<rt>あたた</rt></ruby>かいお<ruby>茶<rt>ちゃ</rt></ruby>は<ruby>無料<rt>むりょう</rt></ruby>なので<ruby>好<rt>す</rt></ruby>きなだけ<ruby>飲<rt>の</rt></ruby>むことができます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0026.mp3')">▶</button></p>
+<p class="ro romaji">Atatakai o-cha wa muryō nanode suki na dake nomu koto ga dekimasu.</p>
+<p class="vi">Trà nóng miễn phí nên bạn có thể uống bao nhiêu tùy thích.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 27 · cue 27</span>
+<p class="ja jp">お<ruby>腹<rt>なか</rt></ruby>がいっぱいになったら<ruby>午後<rt>ごご</rt></ruby>の<ruby>観光<rt>かんこう</rt></ruby>に<ruby>出発<rt>しゅっぱつ</rt></ruby>です。<ruby>午後<rt>ごご</rt></ruby>は<ruby>若者<rt>わかもの</rt></ruby>に<ruby>人気<rt>にんき</rt></ruby>の<ruby>渋谷<rt>しぶや</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0027.mp3')">▶</button></p>
+<p class="ro romaji">Onaka ga ippai ni nattara gogo no kankō ni shuppatsu desu. Gogo wa wakamono ni ninki no Shibuya ni ikimasu.</p>
+<p class="vi">Khi bụng no nê rồi thì lên đường tham quan buổi chiều. Chiều đến Shibuya, nơi giới trẻ ưa chuộng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 28 · cue 28</span>
+<p class="ja jp"><ruby>駅<rt>えき</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>にある<ruby>大<rt>おお</rt></ruby>きな<ruby>交差点<rt>こうさてん</rt></ruby>は<ruby>信号<rt>しんごう</rt></ruby>が<ruby>青<rt>あお</rt></ruby>になると<ruby>四方<rt>しかた</rt></ruby>からたくさんの<ruby>人<rt>ひと</rt></ruby>が<ruby>一斉<rt>いっせい</rt></ruby>に<ruby>歩<rt>ある</rt></ruby>き<ruby>出<rt>だ</rt></ruby>します。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0028.mp3')">▶</button></p>
+<p class="ro romaji">Eki no mae ni aru ōkina kōsaten wa shingō ga ao ni naru to shikata kara takusan no hito ga issei ni arukidashimasu.</p>
+<p class="vi">Ngã tư lớn trước ga, khi đèn xanh bật lên, rất nhiều người từ bốn phía đồng loạt bắt đầu đi bộ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 29 · cue 29</span>
+<p class="ja jp">1<ruby>度<rt>ど</rt></ruby>に3000<ruby>人<rt>にん</rt></ruby>が<ruby>渡<rt>わた</rt></ruby>ることもあると<ruby>言<rt>い</rt></ruby>われていて、<ruby>世界<rt>せかい</rt></ruby>で1<ruby>番<rt>ばん</rt></ruby><ruby>有名<rt>ゆうめい</rt></ruby>な<ruby>交差点<rt>こうさてん</rt></ruby>の1つです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0029.mp3')">▶</button></p>
+<p class="ro romaji">Ichido ni sanzen nin ga wataru koto mo aru to iwarete ite, sekai de ichiban yūmei na kōsaten no hitotsu desu.</p>
+<p class="vi">Người ta nói có lúc 3000 người qua đường cùng lúc, đây là một trong những ngã tư nổi tiếng nhất thế giới.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 30 · cue 30</span>
+<p class="ja jp">みんなぶつからずに<ruby>上手<rt>じょうず</rt></ruby>に<ruby>歩<rt>ある</rt></ruby>いていくのが<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>不思議<rt>ふしぎ</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0030.mp3')">▶</button></p>
+<p class="ro romaji">Minna butsukarazu ni jōzu ni aruite iku no ga hontō ni fushigi desu.</p>
+<p class="vi">Mọi người tránh nhau thật khéo khi đi bộ, thật là kỳ diệu.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 31 · cue 31</span>
+<p class="ja jp"><ruby>渋谷<rt>しぶや</rt></ruby>から<ruby>歩<rt>ある</rt></ruby>いて<ruby>原宿<rt>はらじゅく</rt></ruby>にも<ruby>行<rt>い</rt></ruby>ってみましょう。<ruby>竹下通<rt>たけしたど</rt></ruby>りという<ruby>細<rt>ほそ</rt></ruby>い<ruby>通<rt>とお</rt></ruby>りには<ruby>可愛<rt>かわ</rt></ruby>い<ruby>洋服<rt>ようふく</rt></ruby>の<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0031.mp3')">▶</button></p>
+<p class="ro romaji">Shibuya kara aruite Harajuku ni mo itte mimashō. Takeshita dōri to iu hosoi tōri ni wa kawaii yōfuku no</p>
+<p class="vi">Từ Shibuya hãy đi bộ sang cả Harajuku nữa. Trên con phố nhỏ gọi là Takeshita có những cửa hàng quần áo dễ thương</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 32 · cue 32</span>
+<p class="ja jp"><ruby>店<rt>みせ</rt></ruby>やカラフルなスイーツの<ruby>店<rt>みせ</rt></ruby>がたくさん<ruby>並<rt>なら</rt></ruby>んでいます。<ruby>大<rt>おお</rt></ruby>きな<ruby>綿飴<rt>わたあめ</rt></ruby>や<ruby>色<rt>いろ</rt></ruby>々な<ruby>色<rt>いろ</rt></ruby>の<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0032.mp3')">▶</button></p>
+<p class="ro romaji">Mise ya karafuru na suītsu no mise ga takusan narande imasu. Ōkina wataame ya iroiro na iro no</p>
+<p class="vi">và tiệm bánh ngọt đầy màu sắc san sát nhau. Kẹo bông lớn và đủ loại màu</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 33 · cue 33</span>
+<p class="ja jp">クレープは<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>るのにぴったりです。<ruby>日本<rt>にほん</rt></ruby>の<ruby>若者<rt>わかもの</rt></ruby>の<ruby>最新<rt>さいしん</rt></ruby>の<ruby>流行<rt>りゅうこう</rt></ruby>を<ruby>感<rt>かん</rt></ruby>じることが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0033.mp3')">▶</button></p>
+<p class="ro romaji">Kurēpu wa shashin o toru no ni pittari desu. Nihon no wakamono no saishin no ryūkō o kanjiru koto ga</p>
+<p class="vi">của bánh crepe rất hợp để chụp ảnh. Có thể cảm nhận được xu hướng mới nhất của giới trẻ Nhật</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 34 · cue 34</span>
+<p class="ja jp">できる<ruby>場所<rt>ばしょ</rt></ruby>です。<ruby>夜<rt>よる</rt></ruby>になったら<ruby>新宿<rt>しんじゅく</rt></ruby>で<ruby>締<rt>し</rt></ruby>めくくります。ビル<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0034.mp3')">▶</button></p>
+<p class="ro romaji">Dekiru basho desu. Yoru ni nattara Shinjuku de shimekukurimasu. Biru</p>
+<p class="vi">nơi có thể cảm nhận. Khi đêm xuống, ta kết thúc ở Shinjuku. Những tòa nhà</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 35 · cue 35</span>
+<p class="ja jp">の<ruby>明<rt>あか</rt></ruby>りやネオンサインがキラキラ<ruby>光<rt>ひか</rt></ruby>って<ruby>昼<rt>ひる</rt></ruby>とは<ruby>全<rt>まった</rt></ruby>く<ruby>違<rt>ちが</rt></ruby>う<ruby>景色<rt>けしき</rt></ruby>になります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0035.mp3')">▶</button></p>
+<p class="ro romaji">No akari ya neon sain ga kirakira hikatte hiru to wa mattaku chigau keshiki ni narimasu.</p>
+<p class="vi">ánh sáng và biển neon lấp lánh, tạo nên cảnh sắc hoàn toàn khác ban ngày.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 36 · cue 36</span>
+<p class="ja jp"><ruby>小<rt>ちい</rt></ruby>さな<ruby>居酒屋<rt>いざかや</rt></ruby>がたくさん<ruby>集<rt>あつ</rt></ruby>まった<ruby>通<rt>とお</rt></ruby>りもあって、<ruby>仕事<rt>しごと</rt></ruby><ruby>帰<rt>かえ</rt></ruby>りの<ruby>人<rt>ひと</rt></ruby>たちがお<ruby>酒<rt>さけ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>み<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0036.mp3')">▶</button></p>
+<p class="ro romaji">Chīsana izakaya ga takusan atsumatta tōri mo atte, shigoto-gaeri no hito-tachi ga sake o nomi</p>
+<p class="vi">Cũng có con phố tập trung nhiều quán nhậu nhỏ, những người tan sở vừa uống rượu</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 37 · cue 37</span>
+<p class="ja jp">ながら<ruby>楽<rt>たの</rt></ruby>しそうに<ruby>話<rt>はな</rt></ruby>しています。<ruby>焼<rt>や</rt></ruby>き<ruby>鳥<rt>とり</rt></ruby>のいい<ruby>匂<rt>にお</rt></ruby>いが<ruby>通<rt>とお</rt></ruby>りいっぱいに<ruby>広<rt>ひろ</rt></ruby>がっています。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0037.mp3')">▶</button></p>
+<p class="ro romaji">nagara tanoshisō ni hanashite imasu. Yakitori no ii nioi ga tōri ippai ni hirogatte imasu.</p>
+<p class="vi">vừa nói chuyện vui vẻ. Mùi thơm của thịt nướng lan tỏa khắp con phố.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 38 · cue 38</span>
+<p class="ja jp">1<ruby>日<rt>にち</rt></ruby>でこんなに<ruby>色<rt>いろ</rt></ruby>々な<ruby>東京<rt>とうきょう</rt></ruby>を<ruby>見<rt>み</rt></ruby>ることができました。<ruby>古<rt>ふる</rt></ruby>いお<ruby>寺<rt>てら</rt></ruby>から<ruby>高<rt>たか</rt></ruby>いタワー、<ruby>賑<rt>にぎ</rt></ruby>やかな<ruby>交差点<rt>こうさてん</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0038.mp3')">▶</button></p>
+<p class="ro romaji">Ichinichi de konna ni iroiro na Tōkyō o miru koto ga dekimashita. Furui o-tera kara takai tawā, nigiyaka na kōsaten</p>
+<p class="vi">Trong 1 ngày ta đã thấy được nhiều mặt của Tokyo như vậy. Từ chùa cổ tới tháp cao, ngã tư nhộn nhịp</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 39 · cue 39</span>
+<p class="ja jp">まで<ruby>東京<rt>とうきょう</rt></ruby>には<ruby>本当<rt>ほんとう</rt></ruby>にたくさんの<ruby>顔<rt>かお</rt></ruby>があります。<ruby>皆<rt>みな</rt></ruby>さんは<ruby>東京<rt>とうきょう</rt></ruby>でどこに<ruby>行<rt>い</rt></ruby>ってみたいですか?<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0039.mp3')">▶</button></p>
+<p class="ro romaji">Made Tōkyō ni wa hontō ni takusan no kao ga arimasu. Minasan wa Tōkyō de doko ni itte mitai desu ka?</p>
+<p class="vi">Tokyo thật sự có rất nhiều gương mặt. Các bạn muốn thử đi đâu ở Tokyo?</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 40 · cue 40</span>
+<p class="ja jp"><ruby>次<rt>つぎ</rt></ruby>に<ruby>日本<rt>にほん</rt></ruby>へ<ruby>来<rt>き</rt></ruby>た<ruby>時<rt>とき</rt></ruby>に<ruby>行<rt>い</rt></ruby>きたい<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>是非<rt>ぜひ</rt></ruby>コメントで<ruby>教<rt>おし</rt></ruby>えてください。<ruby>是非<rt>ぜひ</rt></ruby>グッド<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0040.mp3')">▶</button></p>
+<p class="ro romaji">Tsugi ni Nihon e kita toki ni ikitai basho o zehi komento de oshiete kudasai. Zehi guddo</p>
+<p class="vi">Lần tới khi đến Nhật, hãy cho mình biết nơi bạn muốn đến qua comment nhé. Hãy nhấn nút Good</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 41 · cue 41</span>
+<p class="ja jp">ボタンとチャンネル<ruby>登録<rt>とうろく</rt></ruby>をしてくださいね。<ruby>応援<rt>おうえん</rt></ruby>よろしくお<ruby>願<rt>ねが</rt></ruby>いします。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0041.mp3')">▶</button></p>
+<p class="ro romaji">Botan to channeru tōroku o shite kudasai ne. Ōen yoroshiku onegai shimasu.</p>
+<p class="vi">và đăng ký kênh nhé. Mong mọi người ủng hộ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 42 · cue 42</span>
+<p class="ja jp"><ruby>今日<rt>きょう</rt></ruby>は<ruby>皆<rt>みな</rt></ruby>さんと<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>東京<rt>とうきょう</rt></ruby>を1<ruby>日<rt>にち</rt></ruby><ruby>旅<rt>たび</rt></ruby>してみたいと<ruby>思<rt>おも</rt></ruby>います。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0042.mp3')">▶</button></p>
+<p class="ro romaji">Kyō wa minasan to issho ni Tōkyō o ichinichi tabi shite mitai to omoimasu.</p>
+<p class="vi">Hôm nay mình muốn cùng mọi người thử làm một chuyến du lịch Tokyo trong 1 ngày.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 43 · cue 43</span>
+<p class="ja jp"><ruby>東京<rt>とうきょう</rt></ruby>は<ruby>日本<rt>にほん</rt></ruby>の<ruby>首都<rt>しゅと</rt></ruby>で<ruby>古<rt>ふる</rt></ruby>い<ruby>街並<rt>まちなみ</rt></ruby>と<ruby>新<rt>あたら</rt></ruby>しい<ruby>街並<rt>まちなみ</rt></ruby>が<ruby>一緒<rt>いっしょ</rt></ruby>にあるとても<ruby>面白<rt>おもしろ</rt></ruby>い<ruby>町<rt>まち</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0043.mp3')">▶</button></p>
+<p class="ro romaji">Tōkyō wa Nihon no shuto de furui machinami to atarashii machinami ga issho ni aru totemo omoshiroi machi desu.</p>
+<p class="vi">Tokyo là thủ đô của Nhật, nơi phố cổ và phố mới cùng tồn tại, một thành phố rất thú vị.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 44 · cue 44</span>
+<p class="ja jp"><ruby>今回<rt>こんかい</rt></ruby>は<ruby>朝<rt>あさ</rt></ruby>から<ruby>夜<rt>よる</rt></ruby>まで<ruby>有名<rt>ゆうめい</rt></ruby>な<ruby>場所<rt>ばしょ</rt></ruby>をいくつか<ruby>回<rt>まわ</rt></ruby>ってみましょう。まずは<ruby>朝<rt>あさ</rt></ruby>9<ruby>時<rt>じ</rt></ruby>に<ruby>浅草<rt>あさくさ</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0044.mp3')">▶</button></p>
+<p class="ro romaji">Konkai wa asa kara yoru made yūmei na basho o ikutsuka mawatte mimashō. Mazu wa asa kyūji ni Asakusa ni ikimasu.</p>
+<p class="vi">Lần này hãy ghé qua vài nơi nổi tiếng từ sáng đến tối. Đầu tiên, ta đến Asakusa lúc 9 giờ sáng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 45 · cue 45</span>
+<p class="ja jp"><ruby>浅草<rt>あさくさ</rt></ruby>は<ruby>昔<rt>むかし</rt></ruby>ながらの<ruby>東京<rt>とうきょう</rt></ruby>の<ruby>雰囲気<rt>ふんいき</rt></ruby>が<ruby>残<rt>のこ</rt></ruby>っている<ruby>人気<rt>にんき</rt></ruby>の<ruby>観光地<rt>かんこうち</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0045.mp3')">▶</button></p>
+<p class="ro romaji">Asakusa wa mukashi nagara no Tōkyō no fun'iki ga nokotte iru ninki no kankōchi desu.</p>
+<p class="vi">Asakusa là điểm du lịch nổi tiếng còn lưu giữ không khí Tokyo xưa.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 46 · cue 46</span>
+<p class="ja jp"><ruby>大<rt>おお</rt></ruby>きな<ruby>赤<rt>あか</rt></ruby>い<ruby>門<rt>もん</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>にはたくさんの<ruby>人<rt>ひと</rt></ruby>が<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>っています。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0046.mp3')">▶</button></p>
+<p class="ro romaji">Ōkina akai mon no mae ni wa takusan no hito ga shashin o totte imasu.</p>
+<p class="vi">Trước cổng lớn màu đỏ có rất nhiều người đang chụp ảnh.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 47 · cue 47</span>
+<p class="ja jp"><ruby>門<rt>もん</rt></ruby>をくぐるとお<ruby>土産屋<rt>みやげや</rt></ruby>さんがずらりと<ruby>並<rt>なら</rt></ruby>んだ<ruby>通<rt>とお</rt></ruby>りがあって、その<ruby>先<rt>さき</rt></ruby>に<ruby>古<rt>ふる</rt></ruby>いお<ruby>寺<rt>てら</rt></ruby>が<ruby>見<rt>み</rt></ruby>えます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0047.mp3')">▶</button></p>
+<p class="ro romaji">Mon o kuguru to omiyage-ya-san ga zurari to naranda tōri ga atte, sono saki ni furui o-tera ga miemasu.</p>
+<p class="vi">Bước qua cổng là con phố san sát tiệm quà lưu niệm, phía cuối phố thấp thoáng ngôi chùa cổ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 48 · cue 48</span>
+<p class="ja jp"><ruby>焼<rt>や</rt></ruby>きたてのおせべいやあんこの<ruby>入<rt>はい</rt></ruby>ったおまんじゅうのいい<ruby>匂<rt>にお</rt></ruby>いがしてきます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0048.mp3')">▶</button></p>
+<p class="ro romaji">Yakitate no o-sebei ya anko no haitta o-manjū no ii nioi ga shite kimasu.</p>
+<p class="vi">Mùi thơm của bánh senbei nướng giòn và bánh manju nhân anko bay tới.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 49 · cue 49</span>
+<p class="ja jp"><ruby>次<rt>つぎ</rt></ruby>は<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>って<ruby>東京<rt>とうきょう</rt></ruby>スカイツリーに<ruby>向<rt>むか</rt></ruby>います。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0049.mp3')">▶</button></p>
+<p class="ro romaji">Tsugi wa densha ni notte Tōkyō Sukaitsurī ni mukaimasu.</p>
+<p class="vi">Tiếp theo mình lên tàu điện đi tới Tokyo Skytree.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 50 · cue 50</span>
+<p class="ja jp">スカイツリーは<ruby>高<rt>たか</rt></ruby>さが634mもあるとても<ruby>高<rt>たか</rt></ruby>いタワーです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0050.mp3')">▶</button></p>
+<p class="ro romaji">Sukaitsurī wa takasa ga roppyaku sanjūyon mētoru mo aru totemo takai tawā desu.</p>
+<p class="vi">Skytree là ngọn tháp rất cao, cao tới 634 mét.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 51 · cue 51</span>
+<p class="ja jp">エレベーターはたったの50<ruby>秒<rt>びょう</rt></ruby>くらいで<ruby>地上<rt>ちじょう</rt></ruby>350mの<ruby>展望台<rt>てんぼうだい</rt></ruby>まで<ruby>一気<rt>いっき</rt></ruby>に<ruby>上<rt>あ</rt></ruby>がります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0051.mp3')">▶</button></p>
+<p class="ro romaji">Erebētā wa tatta no gojūbyō kurai de chijō sanbyaku gojū mētoru no tenbōdai made ikki ni agarimasu.</p>
+<p class="vi">Thang máy chỉ mất khoảng 50 giây để lên thẳng đài quan sát ở độ cao 350 mét.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 52 · cue 52</span>
+<p class="ja jp">1<ruby>番<rt>ばん</rt></ruby><ruby>上<rt>うえ</rt></ruby>から<ruby>下<rt>した</rt></ruby>を<ruby>見<rt>み</rt></ruby>ると<ruby>東京<rt>とうきょう</rt></ruby>の<ruby>町<rt>まち</rt></ruby>がどこまでも<ruby>広<rt>ひろ</rt></ruby>がっていて<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>感動<rt>かんどう</rt></ruby>します。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0052.mp3')">▶</button></p>
+<p class="ro romaji">Ichiban ue kara shita o miru to Tōkyō no machi ga dokomademo hirogatte ite hontō ni kandō shimasu.</p>
+<p class="vi">Từ trên cao nhất nhìn xuống, thành phố Tokyo trải dài bất tận, thật sự xúc động.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 53 · cue 53</span>
+<p class="ja jp"><ruby>天気<rt>てんき</rt></ruby>がいい<ruby>日<rt>ひ</rt></ruby>には<ruby>遠<rt>とお</rt></ruby>くに<ruby>富士山<rt>ふじさん</rt></ruby>が<ruby>見<rt>み</rt></ruby>えることもあります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0053.mp3')">▶</button></p>
+<p class="ro romaji">Tenki ga ii hi ni wa tōku ni Fujisan ga mieru koto mo arimasu.</p>
+<p class="vi">Vào ngày đẹp trời, đôi khi còn nhìn thấy núi Phú Sĩ từ xa.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 54 · cue 54</span>
+<p class="ja jp">タワーの<ruby>下<rt>した</rt></ruby>には<ruby>大<rt>おお</rt></ruby>きなショッピングモールもあって、お<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>も<ruby>楽<rt>たの</rt></ruby>しめます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0054.mp3')">▶</button></p>
+<p class="ro romaji">Tawā no shita ni wa ōkina shoppingu mōru mo atte, okaimono mo tanoshimemasu.</p>
+<p class="vi">Dưới tháp còn có trung tâm mua sắm lớn, cũng rất vui khi mua sắm.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 55 · cue 55</span>
+<p class="ja jp">お<ruby>昼<rt>ひる</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>になりました。<ruby>今日<rt>きょう</rt></ruby>はお<ruby>寿司<rt>すし</rt></ruby>を<ruby>食<rt>た</rt></ruby>べることにします。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0055.mp3')">▶</button></p>
+<p class="ro romaji">Ohiru no jikan ni narimashita. Kyō wa o-sushi o taberu koto ni shimasu.</p>
+<p class="vi">Đã đến giờ trưa. Hôm nay mình quyết định ăn sushi.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 56 · cue 56</span>
+<p class="ja jp"><ruby>新鮮<rt>しんせん</rt></ruby>なマグロやサーモンがお<ruby>皿<rt>さら</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>でつやつや<ruby>光<rt>ひか</rt></ruby>っています。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0056.mp3')">▶</button></p>
+<p class="ro romaji">Shinsen na maguro ya sāmon ga sara no ue de tsuyatsuya hikatte imasu.</p>
+<p class="vi">Cá ngừ và cá hồi tươi sáng bóng trên đĩa.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 57 · cue 57</span>
+<p class="ja jp"><ruby>回転寿司<rt>かいてんずし</rt></ruby>のお<ruby>店<rt>みせ</rt></ruby>なら1<ruby>皿<rt>さら</rt></ruby>100<ruby>円<rt>えん</rt></ruby>くらいから<ruby>食<rt>た</rt></ruby>べられるので<ruby>学生<rt>がくせい</rt></ruby>や<ruby>外国人<rt>がいこくじん</rt></ruby>にも<ruby>人気<rt>にんき</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0057.mp3')">▶</button></p>
+<p class="ro romaji">Kaitenzushi no omise nara hitosara hyaku-en kurai kara taberareru node gakusei ya gaikokujin ni mo ninki desu.</p>
+<p class="vi">Nếu là quán sushi băng chuyền thì có thể ăn từ khoảng 100 yên một đĩa, nên được học sinh và người nước ngoài ưa chuộng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 58 · cue 58</span>
+<p class="ja jp"><ruby>最近<rt>さいきん</rt></ruby>は<ruby>画面<rt>がめん</rt></ruby>で<ruby>注文<rt>ちゅうもん</rt></ruby>するとお<ruby>寿司<rt>すし</rt></ruby>が<ruby>席<rt>せき</rt></ruby>まで<ruby>運<rt>はこ</rt></ruby>ばれてくるお<ruby>店<rt>みせ</rt></ruby>も<ruby>増<rt>ふ</rt></ruby>えました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0058.mp3')">▶</button></p>
+<p class="ro romaji">Saikin wa gamen de chūmon suru to o-sushi ga seki made hakobarete kuru omise mo fuemashita.</p>
+<p class="vi">Gần đây cũng có nhiều quán mà gọi món trên màn hình thì sushi sẽ được mang tới tận chỗ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 59 · cue 59</span>
+<p class="ja jp"><ruby>温<rt>あたた</rt></ruby>かいお<ruby>茶<rt>ちゃ</rt></ruby>は<ruby>無料<rt>むりょう</rt></ruby>なので<ruby>好<rt>す</rt></ruby>きなだけ<ruby>飲<rt>の</rt></ruby>むことができます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0059.mp3')">▶</button></p>
+<p class="ro romaji">Atatakai o-cha wa muryō nanode suki na dake nomu koto ga dekimasu.</p>
+<p class="vi">Trà nóng miễn phí nên bạn có thể uống bao nhiêu tùy thích.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 60 · cue 60</span>
+<p class="ja jp">お<ruby>腹<rt>なか</rt></ruby>がいっぱいになったら<ruby>午後<rt>ごご</rt></ruby>の<ruby>観光<rt>かんこう</rt></ruby>に<ruby>出発<rt>しゅっぱつ</rt></ruby>です。<ruby>午後<rt>ごご</rt></ruby>は<ruby>若者<rt>わかもの</rt></ruby>に<ruby>人気<rt>にんき</rt></ruby>の<ruby>渋谷<rt>しぶや</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0060.mp3')">▶</button></p>
+<p class="ro romaji">Onaka ga ippai ni nattara gogo no kankō ni shuppatsu desu. Gogo wa wakamono ni ninki no Shibuya ni ikimasu.</p>
+<p class="vi">Khi bụng no nê rồi thì lên đường tham quan buổi chiều. Chiều đến Shibuya, nơi giới trẻ ưa chuộng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 61 · cue 61</span>
+<p class="ja jp"><ruby>駅<rt>えき</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>にある<ruby>大<rt>おお</rt></ruby>きな<ruby>交差点<rt>こうさてん</rt></ruby>は<ruby>信号<rt>しんごう</rt></ruby>が<ruby>青<rt>あお</rt></ruby>になると<ruby>四方<rt>しかた</rt></ruby>からたくさんの<ruby>人<rt>ひと</rt></ruby>が<ruby>一斉<rt>いっせい</rt></ruby>に<ruby>歩<rt>ある</rt></ruby>き<ruby>出<rt>だ</rt></ruby>します。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0061.mp3')">▶</button></p>
+<p class="ro romaji">Eki no mae ni aru ōkina kōsaten wa shingō ga ao ni naru to shikata kara takusan no hito ga issei ni arukidashimasu.</p>
+<p class="vi">Ngã tư lớn trước ga, khi đèn xanh bật lên, rất nhiều người từ bốn phía đồng loạt bắt đầu đi bộ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 62 · cue 62</span>
+<p class="ja jp">1<ruby>度<rt>ど</rt></ruby>に3000<ruby>人<rt>にん</rt></ruby>が<ruby>渡<rt>わた</rt></ruby>ることもあると<ruby>言<rt>い</rt></ruby>われていて、<ruby>世界<rt>せかい</rt></ruby>で1<ruby>番<rt>ばん</rt></ruby><ruby>有名<rt>ゆうめい</rt></ruby>な<ruby>交差点<rt>こうさてん</rt></ruby>の1つです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0062.mp3')">▶</button></p>
+<p class="ro romaji">Ichido ni sanzen nin ga wataru koto mo aru to iwarete ite, sekai de ichiban yūmei na kōsaten no hitotsu desu.</p>
+<p class="vi">Người ta nói có lúc 3000 người qua đường cùng lúc, đây là một trong những ngã tư nổi tiếng nhất thế giới.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 63 · cue 63</span>
+<p class="ja jp">みんなぶつからずに<ruby>上手<rt>じょうず</rt></ruby>に<ruby>歩<rt>ある</rt></ruby>いていくのが<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>不思議<rt>ふしぎ</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0063.mp3')">▶</button></p>
+<p class="ro romaji">Minna butsukarazu ni jōzu ni aruite iku no ga hontō ni fushigi desu.</p>
+<p class="vi">Mọi người tránh nhau thật khéo khi đi bộ, thật là kỳ diệu.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 64 · cue 64</span>
+<p class="ja jp"><ruby>渋谷<rt>しぶや</rt></ruby>から<ruby>歩<rt>ある</rt></ruby>いて<ruby>原宿<rt>はらじゅく</rt></ruby>にも<ruby>行<rt>い</rt></ruby>ってみましょう。<ruby>竹下通<rt>たけしたど</rt></ruby>りという<ruby>細<rt>ほそ</rt></ruby>い<ruby>通<rt>とお</rt></ruby>りには<ruby>可愛<rt>かわ</rt></ruby>い<ruby>洋服<rt>ようふく</rt></ruby>の<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0064.mp3')">▶</button></p>
+<p class="ro romaji">Shibuya kara aruite Harajuku ni mo itte mimashō. Takeshita dōri to iu hosoi tōri ni wa kawaii yōfuku no</p>
+<p class="vi">Từ Shibuya hãy đi bộ sang cả Harajuku nữa. Trên con phố nhỏ gọi là Takeshita có những cửa hàng quần áo dễ thương</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 65 · cue 65</span>
+<p class="ja jp"><ruby>店<rt>みせ</rt></ruby>やカラフルなスイーツの<ruby>店<rt>みせ</rt></ruby>がたくさん<ruby>並<rt>なら</rt></ruby>んでいます。<ruby>大<rt>おお</rt></ruby>きな<ruby>綿飴<rt>わたあめ</rt></ruby>や<ruby>色<rt>いろ</rt></ruby>々な<ruby>色<rt>いろ</rt></ruby>の<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0065.mp3')">▶</button></p>
+<p class="ro romaji">Mise ya karafuru na suītsu no mise ga takusan narande imasu. Ōkina wataame ya iroiro na iro no</p>
+<p class="vi">và tiệm bánh ngọt đầy màu sắc san sát nhau. Kẹo bông lớn và đủ loại màu</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 66 · cue 66</span>
+<p class="ja jp">クレープは<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>るのにぴったりです。<ruby>日本<rt>にほん</rt></ruby>の<ruby>若者<rt>わかもの</rt></ruby>の<ruby>最新<rt>さいしん</rt></ruby>の<ruby>流行<rt>りゅうこう</rt></ruby>を<ruby>感<rt>かん</rt></ruby>じることが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0066.mp3')">▶</button></p>
+<p class="ro romaji">Kurēpu wa shashin o toru no ni pittari desu. Nihon no wakamono no saishin no ryūkō o kanjiru koto ga</p>
+<p class="vi">của bánh crepe rất hợp để chụp ảnh. Có thể cảm nhận được xu hướng mới nhất của giới trẻ Nhật</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 67 · cue 67</span>
+<p class="ja jp">できる<ruby>場所<rt>ばしょ</rt></ruby>です。<ruby>夜<rt>よる</rt></ruby>になったら<ruby>新宿<rt>しんじゅく</rt></ruby>で<ruby>締<rt>し</rt></ruby>めくくります。ビル<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0067.mp3')">▶</button></p>
+<p class="ro romaji">Dekiru basho desu. Yoru ni nattara Shinjuku de shimekukurimasu. Biru</p>
+<p class="vi">nơi có thể cảm nhận. Khi đêm xuống, ta kết thúc ở Shinjuku. Những tòa nhà</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 68 · cue 68</span>
+<p class="ja jp">の<ruby>明<rt>あか</rt></ruby>りやネオンサインがキラキラ<ruby>光<rt>ひか</rt></ruby>って<ruby>昼<rt>ひる</rt></ruby>とは<ruby>全<rt>まった</rt></ruby>く<ruby>違<rt>ちが</rt></ruby>う<ruby>景色<rt>けしき</rt></ruby>になります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0068.mp3')">▶</button></p>
+<p class="ro romaji">No akari ya neon sain ga kirakira hikatte hiru to wa mattaku chigau keshiki ni narimasu.</p>
+<p class="vi">ánh sáng và biển neon lấp lánh, tạo nên cảnh sắc hoàn toàn khác ban ngày.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 69 · cue 69</span>
+<p class="ja jp"><ruby>小<rt>ちい</rt></ruby>さな<ruby>居酒屋<rt>いざかや</rt></ruby>がたくさん<ruby>集<rt>あつ</rt></ruby>まった<ruby>通<rt>とお</rt></ruby>りもあって、<ruby>仕事<rt>しごと</rt></ruby><ruby>帰<rt>かえ</rt></ruby>りの<ruby>人<rt>ひと</rt></ruby>たちがお<ruby>酒<rt>さけ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>み<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0069.mp3')">▶</button></p>
+<p class="ro romaji">Chīsana izakaya ga takusan atsumatta tōri mo atte, shigoto-gaeri no hito-tachi ga sake o nomi</p>
+<p class="vi">Cũng có con phố tập trung nhiều quán nhậu nhỏ, những người tan sở vừa uống rượu</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 70 · cue 70</span>
+<p class="ja jp">ながら<ruby>楽<rt>たの</rt></ruby>しそうに<ruby>話<rt>はな</rt></ruby>しています。<ruby>焼<rt>や</rt></ruby>き<ruby>鳥<rt>とり</rt></ruby>のいい<ruby>匂<rt>にお</rt></ruby>いが<ruby>通<rt>とお</rt></ruby>りいっぱいに<ruby>広<rt>ひろ</rt></ruby>がっています。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0070.mp3')">▶</button></p>
+<p class="ro romaji">nagara tanoshisō ni hanashite imasu. Yakitori no ii nioi ga tōri ippai ni hirogatte imasu.</p>
+<p class="vi">vừa nói chuyện vui vẻ. Mùi thơm của thịt nướng lan tỏa khắp con phố.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 71 · cue 71</span>
+<p class="ja jp">1<ruby>日<rt>にち</rt></ruby>でこんなに<ruby>色<rt>いろ</rt></ruby>々な<ruby>東京<rt>とうきょう</rt></ruby>を<ruby>見<rt>み</rt></ruby>ることができました。<ruby>古<rt>ふる</rt></ruby>いお<ruby>寺<rt>てら</rt></ruby>から<ruby>高<rt>たか</rt></ruby>いタワー、<ruby>賑<rt>にぎ</rt></ruby>やかな<ruby>交差点<rt>こうさてん</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0071.mp3')">▶</button></p>
+<p class="ro romaji">Ichinichi de konna ni iroiro na Tōkyō o miru koto ga dekimashita. Furui o-tera kara takai tawā, nigiyaka na kōsaten</p>
+<p class="vi">Trong 1 ngày ta đã thấy được nhiều mặt của Tokyo như vậy. Từ chùa cổ tới tháp cao, ngã tư nhộn nhịp</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 72 · cue 72</span>
+<p class="ja jp">まで<ruby>東京<rt>とうきょう</rt></ruby>には<ruby>本当<rt>ほんとう</rt></ruby>にたくさんの<ruby>顔<rt>かお</rt></ruby>があります。<ruby>皆<rt>みな</rt></ruby>さんは<ruby>東京<rt>とうきょう</rt></ruby>でどこに<ruby>行<rt>い</rt></ruby>ってみたいですか?<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0072.mp3')">▶</button></p>
+<p class="ro romaji">Made Tōkyō ni wa hontō ni takusan no kao ga arimasu. Minasan wa Tōkyō de doko ni itte mitai desu ka?</p>
+<p class="vi">Tokyo thật sự có rất nhiều gương mặt. Các bạn muốn thử đi đâu ở Tokyo?</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 73 · cue 73</span>
+<p class="ja jp"><ruby>次<rt>つぎ</rt></ruby>に<ruby>日本<rt>にほん</rt></ruby>へ<ruby>来<rt>き</rt></ruby>た<ruby>時<rt>とき</rt></ruby>に<ruby>行<rt>い</rt></ruby>きたい<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>是非<rt>ぜひ</rt></ruby>コメントで<ruby>教<rt>おし</rt></ruby>えてください。<ruby>是非<rt>ぜひ</rt></ruby>グッド<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0073.mp3')">▶</button></p>
+<p class="ro romaji">Tsugi ni Nihon e kita toki ni ikitai basho o zehi komento de oshiete kudasai. Zehi guddo</p>
+<p class="vi">Lần tới khi đến Nhật, hãy cho mình biết nơi bạn muốn đến qua comment nhé. Hãy nhấn nút Good</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 74 · cue 74</span>
+<p class="ja jp">ボタンとチャンネル<ruby>登録<rt>とうろく</rt></ruby>をしてくださいね。<ruby>応援<rt>おうえん</rt></ruby>よろしくお<ruby>願<rt>ねが</rt></ruby>いします。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0074.mp3')">▶</button></p>
+<p class="ro romaji">Botan to channeru tōroku o shite kudasai ne. Ōen yoroshiku onegai shimasu.</p>
+<p class="vi">và đăng ký kênh nhé. Mong mọi người ủng hộ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 75 · cue 75</span>
+<p class="ja jp"><ruby>今日<rt>きょう</rt></ruby>は<ruby>皆<rt>みな</rt></ruby>さんと<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>東京<rt>とうきょう</rt></ruby>を1<ruby>日<rt>にち</rt></ruby><ruby>旅<rt>たび</rt></ruby>してみたいと<ruby>思<rt>おも</rt></ruby>います。<ruby>東京<rt>とうきょう</rt></ruby>は<ruby>日本<rt>にほん</rt></ruby>の<ruby>首都<rt>しゅと</rt></ruby>で<ruby>古<rt>ふる</rt></ruby>い<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0075.mp3')">▶</button></p>
+<p class="ro romaji">Kyō wa minasan to issho ni Tōkyō o ichinichi tabi shite mitai to omoimasu. Tōkyō wa Nihon no shuto de furui</p>
+<p class="vi">Hôm nay mình muốn cùng mọi người thử một chuyến du lịch Tokyo trong 1 ngày. Tokyo là thủ đô Nhật, khu cổ kính</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 76 · cue 76</span>
+<p class="ja jp"><ruby>街並<rt>まちなみ</rt></ruby>と<ruby>新<rt>あたら</rt></ruby>しい<ruby>街並<rt>まちなみ</rt></ruby>が<ruby>一緒<rt>いっしょ</rt></ruby>にあるとても<ruby>面白<rt>おもしろ</rt></ruby>い<ruby>町<rt>まち</rt></ruby>です。<ruby>今回<rt>こんかい</rt></ruby>は<ruby>朝<rt>あさ</rt></ruby>から<ruby>夜<rt>よる</rt></ruby>まで<ruby>有名<rt>ゆうめい</rt></ruby>な<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0076.mp3')">▶</button></p>
+<p class="ro romaji">machinami to atarashii machinami ga issho ni aru totemo omoshiroi machi desu. Konkai wa asa kara yoru made yūmei na</p>
+<p class="vi">và phố mới cùng tồn tại, thành phố rất thú vị. Lần này từ sáng đến tối, những nơi nổi tiếng</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 77 · cue 77</span>
+<p class="ja jp"><ruby>場所<rt>ばしょ</rt></ruby>をいくつか<ruby>回<rt>まわ</rt></ruby>ってみましょう。まずは<ruby>朝<rt>あさ</rt></ruby>9<ruby>時<rt>じ</rt></ruby>に<ruby>浅草<rt>あさくさ</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。<ruby>浅草<rt>あさくさ</rt></ruby>は<ruby>昔<rt>むかし</rt></ruby>ながら<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0077.mp3')">▶</button></p>
+<p class="ro romaji">basho o ikutsuka mawatte mimashō. Mazu wa asa kyūji ni Asakusa ni ikimasu. Asakusa wa mukashi nagara</p>
+<p class="vi">hãy ghé qua vài nơi. Đầu tiên đến Asakusa lúc 9 giờ sáng. Asakusa là nơi còn giữ nét xưa</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 78 · cue 78</span>
+<p class="ja jp">の<ruby>東京<rt>とうきょう</rt></ruby>の<ruby>雰囲気<rt>ふんいき</rt></ruby>が<ruby>残<rt>のこ</rt></ruby>っている<ruby>人気<rt>にんき</rt></ruby>の<ruby>観光地<rt>かんこうち</rt></ruby>です。<ruby>大<rt>おお</rt></ruby>きな<ruby>赤<rt>あか</rt></ruby>い<ruby>門<rt>もん</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>にはたくさんの<ruby>人<rt>ひと</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0078.mp3')">▶</button></p>
+<p class="ro romaji">no Tōkyō no fun'iki ga nokotte iru ninki no kankōchi desu. Ōkina akai mon no mae ni wa takusan no hito</p>
+<p class="vi">không khí Tokyo xưa, là điểm du lịch nổi tiếng. Trước cổng lớn màu đỏ có rất nhiều người</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 79 · cue 79</span>
+<p class="ja jp">が<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>っています。<ruby>門<rt>もん</rt></ruby>をくぐるとお<ruby>土産屋<rt>みやげや</rt></ruby>さんがずらりと<ruby>並<rt>なら</rt></ruby>んだ<ruby>通<rt>とお</rt></ruby>りがあって<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0079.mp3')">▶</button></p>
+<p class="ro romaji">ga shashin o totte imasu. Mon o kuguru to omiyage-ya-san ga zurari to naranda tōri ga atte</p>
+<p class="vi">đang chụp ảnh. Bước qua cổng là con phố san sát các tiệm quà lưu niệm</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 80 · cue 80</span>
+<p class="ja jp">その<ruby>先<rt>さき</rt></ruby>に<ruby>古<rt>ふる</rt></ruby>いお<ruby>寺<rt>てら</rt></ruby>が<ruby>見<rt>み</rt></ruby>えます。<ruby>焼<rt>や</rt></ruby>きたてのおせべいやあんこの<ruby>入<rt>はい</rt></ruby>ったまんじゅうの<ruby>匂<rt>にお</rt></ruby>いがします。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0080.mp3')">▶</button></p>
+<p class="ro romaji">Sono saki ni furui o-tera ga miemasu. Yakitate no o-sebei ya anko no haitta manjū no nioi ga shimasu.</p>
+<p class="vi">phía cuối phố thấp thoáng ngôi chùa cổ. Mùi thơm bánh senbei nướng và bánh manju nhân anko bay tới.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 81 · cue 81</span>
+<p class="ja jp"><ruby>次<rt>つぎ</rt></ruby>は<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>って<ruby>東京<rt>とうきょう</rt></ruby>スカイツリーに<ruby>向<rt>むか</rt></ruby>います。スカイツリーは<ruby>高<rt>たか</rt></ruby>さが634m<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0081.mp3')">▶</button></p>
+<p class="ro romaji">Tsugi wa densha ni notte Tōkyō Sukaitsurī ni mukaimasu. Sukaitsurī wa takasa ga roppyaku sanjūyon mētoru</p>
+<p class="vi">Tiếp theo lên tàu đi Tokyo Skytree. Skytree cao 634 mét</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 82 · cue 82</span>
+<p class="ja jp">もあるとても<ruby>高<rt>たか</rt></ruby>いタワーです。エレベーターはたったの50<ruby>秒<rt>びょう</rt></ruby>くらいで<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0082.mp3')">▶</button></p>
+<p class="ro romaji">mo aru totemo takai tawā desu. Erebētā wa tatta no gojūbyō kurai de</p>
+<p class="vi">là ngọn tháp rất cao. Thang máy chỉ mất khoảng 50 giây</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 83 · cue 83</span>
+<p class="ja jp"><ruby>地上<rt>ちじょう</rt></ruby>350mの<ruby>展望台<rt>てんぼうだい</rt></ruby>まで<ruby>一気<rt>いっき</rt></ruby>に<ruby>上<rt>あ</rt></ruby>がります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0083.mp3')">▶</button></p>
+<p class="ro romaji">chijō sanbyaku gojū mētoru no tenbōdai made ikki ni agarimasu.</p>
+<p class="vi">để lên thẳng đài quan sát ở độ cao 350 mét.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 84 · cue 84</span>
+<p class="ja jp">1<ruby>番<rt>ばん</rt></ruby><ruby>上<rt>うえ</rt></ruby>から<ruby>下<rt>した</rt></ruby>を<ruby>見<rt>み</rt></ruby>ると、<ruby>東京<rt>とうきょう</rt></ruby>の<ruby>町<rt>まち</rt></ruby>がどこまでも<ruby>広<rt>ひろ</rt></ruby>がっていて、<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>感動<rt>かんどう</rt></ruby>します。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0084.mp3')">▶</button></p>
+<p class="ro romaji">Ichiban ue kara shita o miru to, Tōkyō no machi ga dokomademo hirogatte ite, hontō ni kandō shimasu.</p>
+<p class="vi">Từ trên cao nhất nhìn xuống, thành phố Tokyo trải dài bất tận, thật sự xúc động.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 85 · cue 85</span>
+<p class="ja jp"><ruby>天気<rt>てんき</rt></ruby>がいい<ruby>日<rt>ひ</rt></ruby>には<ruby>遠<rt>とお</rt></ruby>くに<ruby>富士山<rt>ふじさん</rt></ruby>が<ruby>見<rt>み</rt></ruby>えることもあります。タワーの<ruby>下<rt>した</rt></ruby>には<ruby>大<rt>おお</rt></ruby>きな<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0085.mp3')">▶</button></p>
+<p class="ro romaji">Tenki ga ii hi ni wa tōku ni Fujisan ga mieru koto mo arimasu. Tawā no shita ni wa ōkina</p>
+<p class="vi">Vào ngày đẹp trời đôi khi nhìn thấy núi Phú Sĩ từ xa. Dưới tháp có</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 86 · cue 86</span>
+<p class="ja jp">ショッピングモールもあって、お<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>も<ruby>楽<rt>たの</rt></ruby>しめます。お<ruby>昼<rt>ひる</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>になりました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0086.mp3')">▶</button></p>
+<p class="ro romaji">shoppingu mōru mo atte, okaimono mo tanoshimemasu. Ohiru no jikan ni narimashita.</p>
+<p class="vi">trung tâm mua sắm, cũng vui khi mua sắm. Đã đến giờ trưa.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 87 · cue 87</span>
+<p class="ja jp"><ruby>今日<rt>きょう</rt></ruby>はお<ruby>寿司<rt>すし</rt></ruby>を<ruby>食<rt>た</rt></ruby>べることにします。<ruby>新鮮<rt>しんせん</rt></ruby>なマグロや<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0087.mp3')">▶</button></p>
+<p class="ro romaji">Kyō wa o-sushi o taberu koto ni shimasu. Shinsen na maguro ya</p>
+<p class="vi">Hôm nay mình quyết định ăn sushi. Cá ngừ tươi và</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 88 · cue 88</span>
+<p class="ja jp">サーモンがお<ruby>皿<rt>さら</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>でつやつや<ruby>光<rt>ひか</rt></ruby>っています。<ruby>回転寿司<rt>かいてんずし</rt></ruby>のお<ruby>店<rt>みせ</rt></ruby>なら1<ruby>皿<rt>さら</rt></ruby>100<ruby>円<rt>えん</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0088.mp3')">▶</button></p>
+<p class="ro romaji">sāmon ga sara no ue de tsuyatsuya hikatte imasu. Kaitenzushi no omise nara hitosara hyaku-en</p>
+<p class="vi">cá hồi tươi sáng bóng trên đĩa. Nếu là quán sushi băng chuyền thì từ 1 đĩa 100 yên</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 89 · cue 89</span>
+<p class="ja jp">くらいから<ruby>食<rt>た</rt></ruby>べられるので<ruby>学生<rt>がくせい</rt></ruby>や<ruby>外国人<rt>がいこくじん</rt></ruby>にも<ruby>人気<rt>にんき</rt></ruby>です。<ruby>最近<rt>さいきん</rt></ruby>は<ruby>画面<rt>がめん</rt></ruby>で<ruby>注文<rt>ちゅうもん</rt></ruby>するとお<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0089.mp3')">▶</button></p>
+<p class="ro romaji">kurai kara taberareru node gakusei ya gaikokujin ni mo ninki desu. Saikin wa gamen de chūmon suru to o</p>
+<p class="vi">có thể ăn được nên được học sinh và người nước ngoài ưa chuộng. Gần đây khi gọi món trên màn hình thì</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 90 · cue 90</span>
+<p class="ja jp"><ruby>寿司<rt>すし</rt></ruby>が<ruby>席<rt>せき</rt></ruby>まで<ruby>運<rt>はこ</rt></ruby>ばれてくるお<ruby>店<rt>みせ</rt></ruby>も<ruby>増<rt>ふ</rt></ruby>えました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0090.mp3')">▶</button></p>
+<p class="ro romaji">sushi ga seki made hakobarete kuru omise mo fuemashita.</p>
+<p class="vi">cũng có nhiều quán sushi được mang tới tận chỗ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 91 · cue 91</span>
+<p class="ja jp"><ruby>温<rt>あたた</rt></ruby>かいお<ruby>茶<rt>ちゃ</rt></ruby>は<ruby>無料<rt>むりょう</rt></ruby>なので<ruby>好<rt>す</rt></ruby>きなだけ<ruby>飲<rt>の</rt></ruby>むことができます。お<ruby>腹<rt>なか</rt></ruby>がいっぱいになっ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0091.mp3')">▶</button></p>
+<p class="ro romaji">Atatakai o-cha wa muryō nanode suki na dake nomu koto ga dekimasu. Onaka ga ippai ni natt</p>
+<p class="vi">Trà nóng miễn phí nên uống bao nhiêu tùy thích. Khi bụng no nê</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 92 · cue 92</span>
+<p class="ja jp">たら<ruby>午後<rt>ごご</rt></ruby>の<ruby>観光<rt>かんこう</rt></ruby>に<ruby>出発<rt>しゅっぱつ</rt></ruby>です。<ruby>午後<rt>ごご</rt></ruby>は<ruby>若者<rt>わかもの</rt></ruby>に<ruby>人気<rt>にんき</rt></ruby>の<ruby>渋谷<rt>しぶや</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。<ruby>駅<rt>えき</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>にある<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0092.mp3')">▶</button></p>
+<p class="ro romaji">tara gogo no kankō ni shuppatsu desu. Gogo wa wakamono ni ninki no Shibuya ni ikimasu. Eki no mae ni aru</p>
+<p class="vi">thì lên đường tham quan buổi chiều. Chiều đến Shibuya nơi giới trẻ ưa chuộng. Trước ga có</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 93 · cue 93</span>
+<p class="ja jp"><ruby>大<rt>おお</rt></ruby>きな<ruby>交差点<rt>こうさてん</rt></ruby>は<ruby>信号<rt>しんごう</rt></ruby>が<ruby>青<rt>あお</rt></ruby>になると<ruby>四方<rt>しかた</rt></ruby>からたくさんの<ruby>人<rt>ひと</rt></ruby>が<ruby>一斉<rt>いっせい</rt></ruby>に<ruby>歩<rt>ある</rt></ruby>き<ruby>出<rt>だ</rt></ruby>します。1<ruby>度<rt>ど</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0093.mp3')">▶</button></p>
+<p class="ro romaji">ōkina kōsaten wa shingō ga ao ni naru to shikata kara takusan no hito ga issei ni arukidashimasu. Ichido</p>
+<p class="vi">ngã tư lớn, khi đèn xanh bật lên, rất nhiều người từ bốn phía đồng loạt đi bộ. Một lần</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 94 · cue 94</span>
+<p class="ja jp">に3000<ruby>人<rt>にん</rt></ruby>が<ruby>渡<rt>わた</rt></ruby>ることもあると<ruby>言<rt>い</rt></ruby>われていて、<ruby>世界<rt>せかい</rt></ruby>で1<ruby>番<rt>ばん</rt></ruby><ruby>有名<rt>ゆうめい</rt></ruby>な<ruby>交差点<rt>こうさてん</rt></ruby>の1つです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0094.mp3')">▶</button></p>
+<p class="ro romaji">ni sanzen nin ga wataru koto mo aru to iwarete ite, sekai de ichiban yūmei na kōsaten no hitotsu desu.</p>
+<p class="vi">có lúc 3000 người qua đường, đây là một trong những ngã tư nổi tiếng nhất thế giới.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 95 · cue 95</span>
+<p class="ja jp">みんなぶつからずに<ruby>上手<rt>じょうず</rt></ruby>に<ruby>歩<rt>ある</rt></ruby>いていくのが<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>不思議<rt>ふしぎ</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0095.mp3')">▶</button></p>
+<p class="ro romaji">Minna butsukarazu ni jōzu ni aruite iku no ga hontō ni fushigi desu.</p>
+<p class="vi">Mọi người tránh nhau thật khéo khi đi bộ, thật là kỳ diệu.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 96 · cue 96</span>
+<p class="ja jp"><ruby>渋谷<rt>しぶや</rt></ruby>から<ruby>歩<rt>ある</rt></ruby>いて<ruby>原宿<rt>はらじゅく</rt></ruby>にも<ruby>行<rt>い</rt></ruby>ってみましょう。<ruby>竹下通<rt>たけしたど</rt></ruby>りという<ruby>細<rt>ほそ</rt></ruby>い<ruby>通<rt>とお</rt></ruby>りには<ruby>可愛<rt>かわ</rt></ruby>い<ruby>洋服<rt>ようふく</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0096.mp3')">▶</button></p>
+<p class="ro romaji">Shibuya kara aruite Harajuku ni mo itte mimashō. Takeshita dōri to iu hosoi tōri ni wa kawaii yōfuku</p>
+<p class="vi">Từ Shibuya hãy đi bộ sang Harajuku nữa. Trên con phố nhỏ gọi là Takeshita có quần áo dễ thương</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 97 · cue 97</span>
+<p class="ja jp">の<ruby>店<rt>みせ</rt></ruby>やカラフルなスイーツの<ruby>店<rt>みせ</rt></ruby>がたくさん<ruby>並<rt>なら</rt></ruby>んでいます。<ruby>大<rt>おお</rt></ruby>きな<ruby>綿飴<rt>わたあめ</rt></ruby>や<ruby>色<rt>いろ</rt></ruby>々な<ruby>色<rt>いろ</rt></ruby>の<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0097.mp3')">▶</button></p>
+<p class="ro romaji">no mise ya karafuru na suītsu no mise ga takusan narande imasu. Ōkina wataame ya iroiro na iro no</p>
+<p class="vi">và tiệm bánh ngọt san sát nhau. Kẹo bông lớn và đủ loại màu</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 98 · cue 98</span>
+<p class="ja jp">クレープは<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>るのにぴったりです。<ruby>日本<rt>にほん</rt></ruby>の<ruby>若者<rt>わかもの</rt></ruby>の<ruby>最新<rt>さいしん</rt></ruby>の<ruby>流行<rt>りゅうこう</rt></ruby>を<ruby>感<rt>かん</rt></ruby>じることが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0098.mp3')">▶</button></p>
+<p class="ro romaji">Kurēpu wa shashin o toru no ni pittari desu. Nihon no wakamono no saishin no ryūkō o kanjiru koto ga</p>
+<p class="vi">của bánh crepe rất hợp để chụp ảnh. Có thể cảm nhận được xu hướng mới nhất của giới trẻ Nhật</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 99 · cue 99</span>
+<p class="ja jp">できる<ruby>場所<rt>ばしょ</rt></ruby>です。<ruby>夜<rt>よる</rt></ruby>になったら<ruby>新宿<rt>しんじゅく</rt></ruby>で<ruby>締<rt>し</rt></ruby>めくくります。ビルの<ruby>明<rt>あか</rt></ruby>りやネオン<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0099.mp3')">▶</button></p>
+<p class="ro romaji">Dekiru basho desu. Yoru ni nattara Shinjuku de shimekukurimasu. Biru no akari ya neon</p>
+<p class="vi">nơi có thể cảm nhận. Khi đêm xuống, kết thúc ở Shinjuku. Ánh sáng tòa nhà và biển neon</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 100 · cue 100</span>
+<p class="ja jp">サインがキラキラ<ruby>光<rt>ひか</rt></ruby>って<ruby>昼<rt>ひる</rt></ruby>とは<ruby>全<rt>まった</rt></ruby>く<ruby>違<rt>ちが</rt></ruby>う<ruby>景色<rt>けしき</rt></ruby>になります。<ruby>小<rt>ちい</rt></ruby>さな<ruby>居酒屋<rt>いざかや</rt></ruby>がたくさん<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0100.mp3')">▶</button></p>
+<p class="ro romaji">sain ga kirakira hikatte hiru to wa mattaku chigau keshiki ni narimasu. Chīsana izakaya ga takusan</p>
+<p class="vi">lấp lánh, tạo nên cảnh sắc hoàn toàn khác ban ngày. Rất nhiều quán nhậu nhỏ</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 101 · cue 101</span>
+<p class="ja jp"><ruby>集<rt>あつ</rt></ruby>まった<ruby>通<rt>とお</rt></ruby>りもあって、<ruby>仕事<rt>しごと</rt></ruby><ruby>帰<rt>かえ</rt></ruby>りの<ruby>人<rt>ひと</rt></ruby>たちがお<ruby>酒<rt>さけ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みながら<ruby>楽<rt>たの</rt></ruby>しそうに<ruby>話<rt>はな</rt></ruby>しています。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0101.mp3')">▶</button></p>
+<p class="ro romaji">Atsumatta tōri mo atte, shigoto-gaeri no hito-tachi ga sake o nomi nagara tanoshisō ni hanashite imasu.</p>
+<p class="vi">cũng có con phố tập trung, những người tan sở vừa uống rượu vừa nói chuyện vui vẻ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 102 · cue 102</span>
+<p class="ja jp"><ruby>焼<rt>や</rt></ruby>き<ruby>鳥<rt>とり</rt></ruby>のいい<ruby>匂<rt>にお</rt></ruby>いが<ruby>通<rt>とお</rt></ruby>りいっぱいに<ruby>広<rt>ひろ</rt></ruby>がっています。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0102.mp3')">▶</button></p>
+<p class="ro romaji">Yakitori no ii nioi ga tōri ippai ni hirogatte imasu.</p>
+<p class="vi">Mùi thơm của thịt nướng lan tỏa khắp con phố.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 103 · cue 103</span>
+<p class="ja jp">1<ruby>日<rt>にち</rt></ruby>でこんなに<ruby>色<rt>いろ</rt></ruby>々な<ruby>東京<rt>とうきょう</rt></ruby>を<ruby>見<rt>み</rt></ruby>ることができました。<ruby>古<rt>ふる</rt></ruby>いお<ruby>寺<rt>てら</rt></ruby>から<ruby>高<rt>たか</rt></ruby>いタワー、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0103.mp3')">▶</button></p>
+<p class="ro romaji">Ichinichi de konna ni iroiro na Tōkyō o miru koto ga dekimashita. Furui o-tera kara takai tawā,</p>
+<p class="vi">Trong 1 ngày ta đã thấy được nhiều mặt của Tokyo. Từ chùa cổ tới tháp cao,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 104 · cue 104</span>
+<p class="ja jp"><ruby>賑<rt>にぎ</rt></ruby>やかな<ruby>交差点<rt>こうさてん</rt></ruby>まで<ruby>東京<rt>とうきょう</rt></ruby>には<ruby>本当<rt>ほんとう</rt></ruby>にたくさんの<ruby>顔<rt>かお</rt></ruby>があります。<ruby>皆<rt>みな</rt></ruby>さんは<ruby>東京<rt>とうきょう</rt></ruby>で<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0104.mp3')">▶</button></p>
+<p class="ro romaji">Nigiyaka na kōsaten made Tōkyō ni wa hontō ni takusan no kao ga arimasu. Minasan wa Tōkyō de</p>
+<p class="vi">đến ngã tư nhộn nhịp, Tokyo thật sự có rất nhiều gương mặt. Các bạn ở Tokyo</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 105 · cue 105</span>
+<p class="ja jp">どこに<ruby>行<rt>い</rt></ruby>ってみたいですか?<ruby>次<rt>つぎ</rt></ruby>に<ruby>日本<rt>にほん</rt></ruby>へ<ruby>来<rt>き</rt></ruby>た<ruby>時<rt>とき</rt></ruby>に<ruby>行<rt>い</rt></ruby>きたい<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>是非<rt>ぜひ</rt></ruby>コメントで<ruby>教<rt>おし</rt></ruby>えてください。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0105.mp3')">▶</button></p>
+<p class="ro romaji">Doko ni itte mitai desu ka? Tsugi ni Nihon e kita toki ni ikitai basho o zehi komento de oshiete kudasai.</p>
+<p class="vi">muốn đi đâu? Lần tới khi đến Nhật, hãy cho mình biết nơi bạn muốn đến qua comment nhé.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 106 · cue 106</span>
+<p class="ja jp"><ruby>是非<rt>ぜひ</rt></ruby>グッドボタンとチャンネル<ruby>登録<rt>とうろく</rt></ruby>をしてくださいね。<ruby>応援<rt>おうえん</rt></ruby>よろしくお<ruby>願<rt>ねが</rt></ruby>いします。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0106.mp3')">▶</button></p>
+<p class="ro romaji">Zehi guddo botan to channeru tōroku o shite kudasai ne. Ōen yoroshiku onegai shimasu.</p>
+<p class="vi">Hãy nhấn nút Good và đăng ký kênh nhé. Mong mọi người ủng hộ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 107 · cue 107</span>
+<p class="ja jp"><ruby>今日<rt>きょう</rt></ruby>は<ruby>皆<rt>みな</rt></ruby>さんと<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>東京<rt>とうきょう</rt></ruby>を1<ruby>日<rt>にち</rt></ruby><ruby>旅<rt>たび</rt></ruby>してみたいと<ruby>思<rt>おも</rt></ruby>います。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0107.mp3')">▶</button></p>
+<p class="ro romaji">Kyō wa minasan to issho ni Tōkyō o ichinichi tabi shite mitai to omoimasu.</p>
+<p class="vi">Hôm nay mình muốn cùng mọi người thử làm một chuyến du lịch Tokyo trong 1 ngày.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 108 · cue 108</span>
+<p class="ja jp"><ruby>東京<rt>とうきょう</rt></ruby>は<ruby>日本<rt>にほん</rt></ruby>の<ruby>首都<rt>しゅと</rt></ruby>で<ruby>古<rt>ふる</rt></ruby>い<ruby>街並<rt>まちなみ</rt></ruby>と<ruby>新<rt>あたら</rt></ruby>しい<ruby>街並<rt>まちなみ</rt></ruby>が<ruby>一緒<rt>いっしょ</rt></ruby>にあるとても<ruby>面白<rt>おもしろ</rt></ruby>い<ruby>町<rt>まち</rt></ruby>です。<ruby>今回<rt>こんかい</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0108.mp3')">▶</button></p>
+<p class="ro romaji">Tōkyō wa Nihon no shuto de furui machinami to atarashii machinami ga issho ni aru totemo omoshiroi machi desu. Konkai wa</p>
+<p class="vi">Tokyo là thủ đô Nhật, phố cổ và phố mới cùng tồn tại, thành phố rất thú vị. Lần này</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 109 · cue 109</span>
+<p class="ja jp"><ruby>朝<rt>あさ</rt></ruby>から<ruby>夜<rt>よる</rt></ruby>まで<ruby>有名<rt>ゆうめい</rt></ruby>な<ruby>場所<rt>ばしょ</rt></ruby>をいくつか<ruby>回<rt>まわ</rt></ruby>ってみましょう。まずは<ruby>朝<rt>あさ</rt></ruby>9<ruby>時<rt>じ</rt></ruby>に<ruby>浅草<rt>あさくさ</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0109.mp3')">▶</button></p>
+<p class="ro romaji">Asa kara yoru made yūmei na basho o ikutsuka mawatte mimashō. Mazu wa asa kyūji ni Asakusa ni ikimasu.</p>
+<p class="vi">từ sáng đến tối hãy ghé vài nơi nổi tiếng. Đầu tiên đến Asakusa lúc 9 giờ sáng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 110 · cue 110</span>
+<p class="ja jp"><ruby>浅草<rt>あさくさ</rt></ruby>は<ruby>昔<rt>むかし</rt></ruby>ながらの<ruby>東京<rt>とうきょう</rt></ruby>の<ruby>雰囲気<rt>ふんいき</rt></ruby>が<ruby>残<rt>のこ</rt></ruby>っている<ruby>人気<rt>にんき</rt></ruby>の<ruby>観光地<rt>かんこうち</rt></ruby>です。<ruby>大<rt>おお</rt></ruby>きな<ruby>赤<rt>あか</rt></ruby>い<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0110.mp3')">▶</button></p>
+<p class="ro romaji">Asakusa wa mukashi nagara no Tōkyō no fun'iki ga nokotte iru ninki no kankōchi desu. Ōkina akai</p>
+<p class="vi">Asakusa là điểm du lịch nổi tiếng còn giữ không khí Tokyo xưa. Cổng lớn màu đỏ</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 111 · cue 111</span>
+<p class="ja jp"><ruby>門<rt>もん</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>にはたくさんの<ruby>人<rt>ひと</rt></ruby>が<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>っています。<ruby>門<rt>もん</rt></ruby>をくぐるとお<ruby>土産屋<rt>みやげや</rt></ruby>さんがずらり<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0111.mp3')">▶</button></p>
+<p class="ro romaji">Mon no mae ni wa takusan no hito ga shashin o totte imasu. Mon o kuguru to omiyage-ya-san ga zurari</p>
+<p class="vi">trước cổng có rất nhiều người chụp ảnh. Bước qua cổng là tiệm quà lưu niệm san sát</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 112 · cue 112</span>
+<p class="ja jp">と<ruby>並<rt>なら</rt></ruby>んだ<ruby>通<rt>とお</rt></ruby>りがあってその<ruby>先<rt>さき</rt></ruby>に<ruby>古<rt>ふる</rt></ruby>いお<ruby>寺<rt>てら</rt></ruby>が<ruby>見<rt>み</rt></ruby>えます。<ruby>焼<rt>や</rt></ruby>きたてのおせべいやあんこの<ruby>入<rt>はい</rt></ruby>っ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0112.mp3')">▶</button></p>
+<p class="ro romaji">to naranda tōri ga atte sono saki ni furui o-tera ga miemasu. Yakitate no o-sebei ya anko no hait</p>
+<p class="vi">con phố xếp đầy, phía cuối thấp thoáng chùa cổ. Bánh senbei nướng và bánh nhân anko</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 113 · cue 113</span>
+<p class="ja jp">たおまんじゅうのいい<ruby>匂<rt>にお</rt></ruby>いがしてきます。<ruby>次<rt>つぎ</rt></ruby>は<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>って<ruby>東京<rt>とうきょう</rt></ruby>スカイツリーに<ruby>向<rt>むか</rt></ruby>います。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0113.mp3')">▶</button></p>
+<p class="ro romaji">tta o-manjū no ii nioi ga shite kimasu. Tsugi wa densha ni notte Tōkyō Sukaitsurī ni mukaimasu.</p>
+<p class="vi">…manju, mùi thơm bay tới. Tiếp theo lên tàu đi Tokyo Skytree.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 114 · cue 114</span>
+<p class="ja jp">スカイツリーは<ruby>高<rt>たか</rt></ruby>さが634mもあるとても<ruby>高<rt>たか</rt></ruby>いタワーです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0114.mp3')">▶</button></p>
+<p class="ro romaji">Sukaitsurī wa takasa ga roppyaku sanjūyon mētoru mo aru totemo takai tawā desu.</p>
+<p class="vi">Skytree là ngọn tháp rất cao, cao tới 634 mét.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 115 · cue 115</span>
+<p class="ja jp">エレベーターはたったの50<ruby>秒<rt>びょう</rt></ruby>くらいで<ruby>地上<rt>ちじょう</rt></ruby>350mの<ruby>展望台<rt>てんぼうだい</rt></ruby>まで<ruby>一気<rt>いっき</rt></ruby>に<ruby>上<rt>あ</rt></ruby>がります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0115.mp3')">▶</button></p>
+<p class="ro romaji">Erebētā wa tatta no gojūbyō kurai de chijō sanbyaku gojū mētoru no tenbōdai made ikki ni agarimasu.</p>
+<p class="vi">Thang máy chỉ mất khoảng 50 giây để lên thẳng đài quan sát ở độ cao 350 mét.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 116 · cue 116</span>
+<p class="ja jp">1<ruby>番<rt>ばん</rt></ruby><ruby>上<rt>うえ</rt></ruby>から<ruby>下<rt>した</rt></ruby>を<ruby>見<rt>み</rt></ruby>ると<ruby>東京<rt>とうきょう</rt></ruby>の<ruby>町<rt>まち</rt></ruby>がどこまでも<ruby>広<rt>ひろ</rt></ruby>がっていて<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>感動<rt>かんどう</rt></ruby>します。<ruby>天気<rt>てんき</rt></ruby>が<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0116.mp3')">▶</button></p>
+<p class="ro romaji">Ichiban ue kara shita o miru to Tōkyō no machi ga dokomademo hirogatte ite hontō ni kandō shimasu. Tenki ga</p>
+<p class="vi">Từ trên cao nhìn xuống, Tokyo trải dài bất tận, thật xúc động. Thời tiết</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 117 · cue 117</span>
+<p class="ja jp">いい<ruby>日<rt>ひ</rt></ruby>には<ruby>遠<rt>とお</rt></ruby>くに<ruby>富士山<rt>ふじさん</rt></ruby>が<ruby>見<rt>み</rt></ruby>えることもあります。タワーの<ruby>下<rt>した</rt></ruby>には<ruby>大<rt>おお</rt></ruby>きな<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0117.mp3')">▶</button></p>
+<p class="ro romaji">ii hi ni wa tōku ni Fujisan ga mieru koto mo arimasu. Tawā no shita ni wa ōkina</p>
+<p class="vi">đẹp đôi khi thấy núi Phú Sĩ từ xa. Dưới tháp có</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 118 · cue 118</span>
+<p class="ja jp">ショッピングモールもあって、お<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>も<ruby>楽<rt>たの</rt></ruby>しめます。お<ruby>昼<rt>ひる</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>になりました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0118.mp3')">▶</button></p>
+<p class="ro romaji">shoppingu mōru mo atte, okaimono mo tanoshimemasu. Ohiru no jikan ni narimashita.</p>
+<p class="vi">trung tâm mua sắm, cũng vui khi mua sắm. Đã đến giờ trưa.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 119 · cue 119</span>
+<p class="ja jp"><ruby>今日<rt>きょう</rt></ruby>はお<ruby>寿司<rt>すし</rt></ruby>を<ruby>食<rt>た</rt></ruby>べることにします。<ruby>新鮮<rt>しんせん</rt></ruby>なマグロや<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0119.mp3')">▶</button></p>
+<p class="ro romaji">Kyō wa o-sushi o taberu koto ni shimasu. Shinsen na maguro ya</p>
+<p class="vi">Hôm nay mình quyết định ăn sushi. Cá ngừ tươi và</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 120 · cue 120</span>
+<p class="ja jp">サーモンがお<ruby>皿<rt>さら</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>でつやつや<ruby>光<rt>ひか</rt></ruby>っています。<ruby>回転寿司<rt>かいてんずし</rt></ruby>のお<ruby>店<rt>みせ</rt></ruby>なら1<ruby>皿<rt>さら</rt></ruby>100<ruby>円<rt>えん</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0120.mp3')">▶</button></p>
+<p class="ro romaji">sāmon ga sara no ue de tsuyatsuya hikatte imasu. Kaitenzushi no omise nara hitosara hyaku-en</p>
+<p class="vi">cá hồi tươi sáng bóng trên đĩa. Nếu là quán sushi băng chuyền thì từ 1 đĩa 100 yên</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 121 · cue 121</span>
+<p class="ja jp">くらいから<ruby>食<rt>た</rt></ruby>べられるので<ruby>学生<rt>がくせい</rt></ruby>や<ruby>外国人<rt>がいこくじん</rt></ruby>にも<ruby>人気<rt>にんき</rt></ruby>です。<ruby>最近<rt>さいきん</rt></ruby>は<ruby>画面<rt>がめん</rt></ruby>で<ruby>注文<rt>ちゅうもん</rt></ruby>するとお<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0121.mp3')">▶</button></p>
+<p class="ro romaji">kurai kara taberareru node gakusei ya gaikokujin ni mo ninki desu. Saikin wa gamen de chūmon suru to o</p>
+<p class="vi">có thể ăn được nên được học sinh và người nước ngoài ưa chuộng. Gần đây khi gọi món trên màn hình thì</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 122 · cue 122</span>
+<p class="ja jp"><ruby>寿司<rt>すし</rt></ruby>が<ruby>席<rt>せき</rt></ruby>まで<ruby>運<rt>はこ</rt></ruby>ばれてくるお<ruby>店<rt>みせ</rt></ruby>も<ruby>増<rt>ふ</rt></ruby>えました。<ruby>温<rt>あたた</rt></ruby>かいお<ruby>茶<rt>ちゃ</rt></ruby>は<ruby>無料<rt>むりょう</rt></ruby>なので<ruby>好<rt>す</rt></ruby>きなだけ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0122.mp3')">▶</button></p>
+<p class="ro romaji">sushi ga seki made hakobarete kuru omise mo fuemashita. Atatakai o-cha wa muryō nanode suki na dake</p>
+<p class="vi">cũng có nhiều quán sushi được mang tới tận chỗ. Trà nóng miễn phí nên bao nhiêu tùy thích</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 123 · cue 123</span>
+<p class="ja jp"><ruby>飲<rt>の</rt></ruby>むことができます。お<ruby>腹<rt>なか</rt></ruby>がいっぱいになったら<ruby>午後<rt>ごご</rt></ruby>の<ruby>観光<rt>かんこう</rt></ruby>に<ruby>出発<rt>しゅっぱつ</rt></ruby>です。<ruby>午後<rt>ごご</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0123.mp3')">▶</button></p>
+<p class="ro romaji">nomu koto ga dekimasu. Onaka ga ippai ni nattara gogo no kankō ni shuppatsu desu. Gogo wa</p>
+<p class="vi">uống được. Khi bụng no thì lên đường tham quan buổi chiều. Buổi chiều</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 124 · cue 124</span>
+<p class="ja jp"><ruby>若者<rt>わかもの</rt></ruby>に<ruby>人気<rt>にんき</rt></ruby>の<ruby>渋谷<rt>しぶや</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。<ruby>駅<rt>えき</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>にある<ruby>大<rt>おお</rt></ruby>きな<ruby>交差点<rt>こうさてん</rt></ruby>は<ruby>信号<rt>しんごう</rt></ruby>が<ruby>青<rt>あお</rt></ruby>に<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0124.mp3')">▶</button></p>
+<p class="ro romaji">wakamono ni ninki no Shibuya ni ikimasu. Eki no mae ni aru ōkina kōsaten wa shingō ga ao ni</p>
+<p class="vi">đến Shibuya nơi giới trẻ ưa chuộng. Ngã tư lớn trước ga khi đèn chuyển xanh</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 125 · cue 125</span>
+<p class="ja jp">なると<ruby>四方<rt>しかた</rt></ruby>からたくさんの<ruby>人<rt>ひと</rt></ruby>が<ruby>一斉<rt>いっせい</rt></ruby>に<ruby>歩<rt>ある</rt></ruby>き<ruby>出<rt>だ</rt></ruby>します。1<ruby>度<rt>ど</rt></ruby>に3000<ruby>人<rt>にん</rt></ruby>が<ruby>渡<rt>わた</rt></ruby>る<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0125.mp3')">▶</button></p>
+<p class="ro romaji">naru to shikata kara takusan no hito ga issei ni arukidashimasu. Ichido ni sanzen nin ga wataru</p>
+<p class="vi">thì rất nhiều người từ bốn phía đồng loạt đi bộ. Một lần có tới 3000 người qua</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 126 · cue 126</span>
+<p class="ja jp">こともあると<ruby>言<rt>い</rt></ruby>われていて、<ruby>世界<rt>せかい</rt></ruby>で1<ruby>番<rt>ばん</rt></ruby><ruby>有名<rt>ゆうめい</rt></ruby>な<ruby>交差点<rt>こうさてん</rt></ruby>の1つです。みんなぶつから<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0126.mp3')">▶</button></p>
+<p class="ro romaji">koto mo aru to iwarete ite, sekai de ichiban yūmei na kōsaten no hitotsu desu. Minna butsukara</p>
+<p class="vi">được cho là một trong những ngã tư nổi tiếng nhất thế giới. Mọi người tránh nhau</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 127 · cue 127</span>
+<p class="ja jp">ずに<ruby>上手<rt>じょうず</rt></ruby>に<ruby>歩<rt>ある</rt></ruby>いていくのが<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>不思議<rt>ふしぎ</rt></ruby>です。<ruby>渋谷<rt>しぶや</rt></ruby>から<ruby>歩<rt>ある</rt></ruby>いて<ruby>原宿<rt>はらじゅく</rt></ruby>にも<ruby>行<rt>い</rt></ruby>ってみましょう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0127.mp3')">▶</button></p>
+<p class="ro romaji">zu ni jōzu ni aruite iku no ga hontō ni fushigi desu. Shibuya kara aruite Harajuku ni mo itte mimashō.</p>
+<p class="vi">thật khéo, thật kỳ diệu. Từ Shibuya hãy đi bộ sang cả Harajuku nữa.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 128 · cue 128</span>
+<p class="ja jp"><ruby>竹下通<rt>たけしたど</rt></ruby>りという<ruby>細<rt>ほそ</rt></ruby>い<ruby>通<rt>とお</rt></ruby>りには<ruby>可愛<rt>かわ</rt></ruby>い<ruby>洋服<rt>ようふく</rt></ruby>の<ruby>店<rt>みせ</rt></ruby>やカラフルなスイーツの<ruby>店<rt>みせ</rt></ruby>がたくさん<ruby>並<rt>なら</rt></ruby>んでいます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0128.mp3')">▶</button></p>
+<p class="ro romaji">Takeshita dōri to iu hosoi tōri ni wa kawaii yōfuku no mise ya karafuru na suītsu no mise ga takusan narande imasu.</p>
+<p class="vi">Trên con phố nhỏ gọi là Takeshita có rất nhiều tiệm quần áo dễ thương và tiệm bánh ngọt đầy màu sắc.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 129 · cue 129</span>
+<p class="ja jp"><ruby>大<rt>おお</rt></ruby>きな<ruby>綿飴<rt>わたあめ</rt></ruby>や<ruby>色<rt>いろ</rt></ruby>々な<ruby>色<rt>いろ</rt></ruby>のクレープは<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>るのにぴったりです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0129.mp3')">▶</button></p>
+<p class="ro romaji">Ōkina wataame ya iroiro na iro no kurēpu wa shashin o toru no ni pittari desu.</p>
+<p class="vi">Kẹo bông lớn và bánh crepe đủ màu rất hợp để chụp ảnh.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 130 · cue 130</span>
+<p class="ja jp"><ruby>日本<rt>にほん</rt></ruby>の<ruby>若者<rt>わかもの</rt></ruby>の<ruby>最新<rt>さいしん</rt></ruby>の<ruby>流行<rt>りゅうこう</rt></ruby>を<ruby>感<rt>かん</rt></ruby>じることができる<ruby>場所<rt>ばしょ</rt></ruby>です。<ruby>夜<rt>よる</rt></ruby>になったら<ruby>新宿<rt>しんじゅく</rt></ruby>で<ruby>締<rt>し</rt></ruby>めくくります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0130.mp3')">▶</button></p>
+<p class="ro romaji">Nihon no wakamono no saishin no ryūkō o kanjiru koto ga dekiru basho desu. Yoru ni nattara Shinjuku de shimekukurimasu.</p>
+<p class="vi">Là nơi cảm nhận được xu hướng mới nhất của giới trẻ Nhật. Khi đêm xuống, kết thúc ở Shinjuku.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 131 · cue 131</span>
+<p class="ja jp">ビルの<ruby>明<rt>あか</rt></ruby>りやネオンサインがキラキラ<ruby>光<rt>ひか</rt></ruby>って<ruby>昼<rt>ひる</rt></ruby>とは<ruby>全<rt>まった</rt></ruby>く<ruby>違<rt>ちが</rt></ruby>う<ruby>景色<rt>けしき</rt></ruby>になります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0131.mp3')">▶</button></p>
+<p class="ro romaji">Biru no akari ya neon sain ga kirakira hikatte hiru to wa mattaku chigau keshiki ni narimasu.</p>
+<p class="vi">Ánh sáng tòa nhà và biển neon lấp lánh, tạo nên cảnh sắc hoàn toàn khác ban ngày.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 132 · cue 132</span>
+<p class="ja jp"><ruby>小<rt>ちい</rt></ruby>さな<ruby>居酒屋<rt>いざかや</rt></ruby>がたくさん<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0132.mp3')">▶</button></p>
+<p class="ro romaji">Chīsana izakaya ga takusan</p>
+<p class="vi">Rất nhiều quán nhậu nhỏ</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 133 · cue 133</span>
+<p class="ja jp"><ruby>集<rt>あつ</rt></ruby>まった<ruby>通<rt>とお</rt></ruby>りもあって、<ruby>仕事<rt>しごと</rt></ruby><ruby>帰<rt>かえ</rt></ruby>りの<ruby>人<rt>ひと</rt></ruby>たちがお<ruby>酒<rt>さけ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みながら<ruby>楽<rt>たの</rt></ruby>しそうに<ruby>話<rt>はな</rt></ruby>しています。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0133.mp3')">▶</button></p>
+<p class="ro romaji">Atsumatta tōri mo atte, shigoto-gaeri no hito-tachi ga sake o nomi nagara tanoshisō ni hanashite imasu.</p>
+<p class="vi">cũng có con phố tập trung, những người tan sở vừa uống rượu vừa nói chuyện vui vẻ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 134 · cue 134</span>
+<p class="ja jp"><ruby>焼<rt>や</rt></ruby>き<ruby>鳥<rt>とり</rt></ruby>のいい<ruby>匂<rt>にお</rt></ruby>いが<ruby>通<rt>とお</rt></ruby>りいっぱいに<ruby>広<rt>ひろ</rt></ruby>がっています。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0134.mp3')">▶</button></p>
+<p class="ro romaji">Yakitori no ii nioi ga tōri ippai ni hirogatte imasu.</p>
+<p class="vi">Mùi thơm của thịt nướng lan tỏa khắp con phố.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 135 · cue 135</span>
+<p class="ja jp">1<ruby>日<rt>にち</rt></ruby>でこんなに<ruby>色<rt>いろ</rt></ruby>々な<ruby>東京<rt>とうきょう</rt></ruby>を<ruby>見<rt>み</rt></ruby>ることができました。<ruby>古<rt>ふる</rt></ruby>いお<ruby>寺<rt>てら</rt></ruby>から<ruby>高<rt>たか</rt></ruby>いタワー、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0135.mp3')">▶</button></p>
+<p class="ro romaji">Ichinichi de konna ni iroiro na Tōkyō o miru koto ga dekimashita. Furui o-tera kara takai tawā,</p>
+<p class="vi">Trong 1 ngày ta đã thấy được nhiều mặt của Tokyo. Từ chùa cổ tới tháp cao,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 136 · cue 136</span>
+<p class="ja jp"><ruby>賑<rt>にぎ</rt></ruby>やかな<ruby>交差点<rt>こうさてん</rt></ruby>まで<ruby>東京<rt>とうきょう</rt></ruby>には<ruby>本当<rt>ほんとう</rt></ruby>にたくさんの<ruby>顔<rt>かお</rt></ruby>があります。<ruby>皆<rt>みな</rt></ruby>さんは<ruby>東京<rt>とうきょう</rt></ruby>で<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0136.mp3')">▶</button></p>
+<p class="ro romaji">Nigiyaka na kōsaten made Tōkyō ni wa hontō ni takusan no kao ga arimasu. Minasan wa Tōkyō de</p>
+<p class="vi">đến ngã tư nhộn nhịp, Tokyo thật sự có rất nhiều gương mặt. Các bạn ở Tokyo</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 137 · cue 137</span>
+<p class="ja jp">どこに<ruby>行<rt>い</rt></ruby>ってみたいですか?<ruby>次<rt>つぎ</rt></ruby>に<ruby>日本<rt>にほん</rt></ruby>へ<ruby>来<rt>き</rt></ruby>た<ruby>時<rt>とき</rt></ruby>に<ruby>行<rt>い</rt></ruby>きたい<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>是非<rt>ぜひ</rt></ruby>コメントで<ruby>教<rt>おし</rt></ruby>えてください。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0137.mp3')">▶</button></p>
+<p class="ro romaji">Doko ni itte mitai desu ka? Tsugi ni Nihon e kita toki ni ikitai basho o zehi komento de oshiete kudasai.</p>
+<p class="vi">muốn đi đâu? Lần tới khi đến Nhật, hãy cho mình biết nơi bạn muốn đến qua comment nhé.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 138 · cue 138</span>
+<p class="ja jp"><ruby>是非<rt>ぜひ</rt></ruby>グッドボタンとチャンネル<ruby>登録<rt>とうろく</rt></ruby>をしてくださいね。<ruby>応援<rt>おうえん</rt></ruby>よろしくお<ruby>願<rt>ねが</rt></ruby>いします。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0138.mp3')">▶</button></p>
+<p class="ro romaji">Zehi guddo botan to channeru tōroku o shite kudasai ne. Ōen yoroshiku onegai shimasu.</p>
+<p class="vi">Hãy nhấn nút Good và đăng ký kênh nhé. Mong mọi người ủng hộ.</p>
+</div>
+<h3>Ngữ pháp thường gặp trong đoạn (3 mẫu)</h3>
+<div class="grammar-note"><strong>Mẫu 1 · <span class="jp">〜てみる</span></strong> — "thử làm xem sao"; dạng mời gọi <span class="jp">〜てみましょう</span>, dạng muốn <span class="jp">〜てみたい</span>. Trong bài: <span class="jp">旅してみたい</span> (cue 9 — muốn thử đi du lịch), <span class="jp">回ってみましょう</span> (cue 11 — hãy thử ghé qua). Hán Việt: <span class="jp">旅</span> = Lữ — <em>đi du lịch</em> · <span class="jp">回</span> = Hồi — <em>quay, ghé (回る)</em>.</div>
+<div class="grammar-note"><strong>Mẫu 2 · <span class="jp">〜ながら</span></strong> — "vừa…vừa…": hai hành động diễn ra song song. Trong bài: <span class="jp">お酒を飲みながら楽しそうに話しています</span> (cue 36/101 — vừa uống rượu vừa nói chuyện vui vẻ). Hán Việt: <span class="jp">酒</span> = Tửu — <em>rượu (お酒)</em> · <span class="jp">飲</span> = Ẩm — <em>uống (飲む)</em> · <span class="jp">話</span> = Thoại — <em>chuyện; nói (話す)</em> · <span class="jp">楽</span> = Lạc — <em>vui (楽しい)</em>.</div>
+<div class="grammar-note"><strong>Mẫu 3 · <span class="jp">〜ことができる</span></strong> — "có thể làm được…", nhấn mạnh khả năng. Trong bài: <span class="jp">無料で受け取ることができます</span> (cue 6 — nhận miễn phí được), <span class="jp">好きなだけ飲むことができます</span> (cue 26 — uống bao nhiêu tùy thích), <span class="jp">見ることができました</span> (cue 38 — đã có thể thấy). Hán Việt: <span class="jp">無</span> = Vô — <em>không (無料)</em> · <span class="jp">料</span> = Liêu — <em>phí, vật liệu</em> · <span class="jp">受</span> = Thụ — <em>nhận (受ける)</em> · <span class="jp">取</span> = Thủ — <em>lấy (取る)</em> · <span class="jp">好</span> = Hảo — <em>thích (好き)</em> · <span class="jp">飲</span> = Ẩm — <em>uống (飲む)</em> · <span class="jp">見</span> = Kiến — <em>nhìn (見る)</em> · <span class="jp">可</span> = Khả — <em>được, có thể (可)</em>.</div>
+</section>
+<section class="card" id="s3">
+<h2><span class="num">03</span> 3. Từ vựng — Vocabulary (12 từ)</h2>
+<p class="small">12 từ rút ra từ 138 câu của video này. Cột cuối ghi câu/cue xuất hiện.</p>
+<table class="data">
+<thead>
+<tr><th style="width:16%">漢字 / Từ</th><th style="width:14%">Kana</th><th style="width:14%">Romaji</th><th style="width:18%">Hán Việt</th><th style="width:38%">Nghĩa VI &amp; trong bài</th></tr>
+</thead>
+<tbody>
+<tr><td class="jp">東京</td><td class="kana">とうきょう</td><td class="romaji">tōkyō</td><td class="hv">Đông - Kinh</td><td>Tokyo — thủ đô Nhật Bản — <span class="jp">東京を1日旅してみたい</span> (cue 9)</td></tr>
+<tr><td class="jp">首都</td><td class="kana">しゅと</td><td class="romaji">shuto</td><td class="hv">Thủ - Đô</td><td>Thủ đô — <span class="jp">東京は日本の首都で</span> (cue 10)</td></tr>
+<tr><td class="jp">浅草</td><td class="kana">あさくさ</td><td class="romaji">asakusa</td><td class="hv">Thiển - Thảo</td><td>Asakusa — khu phố cổ Tokyo — <span class="jp">朝9時に浅草に行きます</span> (cue 11)</td></tr>
+<tr><td class="jp">観光地</td><td class="kana">かんこうち</td><td class="romaji">kankōchi</td><td class="hv">Quan - Quang - Địa</td><td>Điểm du lịch — <span class="jp">人気の観光地です</span> (cue 12)</td></tr>
+<tr><td class="jp">土産</td><td class="kana">みやげ</td><td class="romaji">miyage</td><td class="hv">Thổ - Sản</td><td>Quà lưu niệm — <span class="jp">お土産屋さんがずらりと</span> (cue 14)</td></tr>
+<tr><td class="jp">展望台</td><td class="kana">てんぼうだい</td><td class="romaji">tenbōdai</td><td class="hv">Triển - Vọng - Đài</td><td>Đài quan sát — <span class="jp">地上350mの展望台まで</span> (cue 18)</td></tr>
+<tr><td class="jp">回転寿司</td><td class="kana">かいてんずし</td><td class="romaji">kaitenzushi</td><td class="hv">Hồi - Chuyển - Thọ - Tư</td><td>Sushi băng chuyền — <span class="jp">回転寿司のお店なら</span> (cue 24)</td></tr>
+<tr><td class="jp">交差点</td><td class="kana">こうさてん</td><td class="romaji">kōsaten</td><td class="hv">Giao - Xoa - Điểm</td><td>Ngã tư — <span class="jp">大きな交差点は</span> (cue 28)</td></tr>
+<tr><td class="jp">渋谷</td><td class="kana">しぶや</td><td class="romaji">shibuya</td><td class="hv">Thiệp - Cốc</td><td>Shibuya — quận đông giới trẻ — <span class="jp">若者に人気の渋谷に</span> (cue 27)</td></tr>
+<tr><td class="jp">原宿</td><td class="kana">はらじゅく</td><td class="romaji">harajuku</td><td class="hv">Nguyên - Túc</td><td>Harajuku — khu thời trang — <span class="jp">歩いて原宿にも行ってみましょう</span> (cue 31)</td></tr>
+<tr><td class="jp">新宿</td><td class="kana">しんじゅく</td><td class="romaji">shinjuku</td><td class="hv">Tân - Túc</td><td>Shinjuku — sống về đêm — <span class="jp">夜になったら新宿で</span> (cue 34)</td></tr>
+<tr><td class="jp">居酒屋</td><td class="kana">いざかや</td><td class="romaji">izakaya</td><td class="hv">Cư - Tửu - Ốc</td><td>Quán nhậu kiểu Nhật — <span class="jp">小さな居酒屋がたくさん</span> (cue 36)</td></tr>
+</tbody>
+</table>
+<div class="grammar-note" style="margin-top:12px">
+<strong>Hán Việt (漢越) — đọc theo Hán ngữ, tra từng chữ để nhớ gốc Hán:</strong><br>
+<span class="jp">東京</span> = Đông Kinh — <em>Tokyo</em> · <span class="jp">首都</span> = Thủ Đô — <em>thủ đô</em> · <span class="jp">浅草</span> = Thiển Thảo — <em>Asakusa</em> · <span class="jp">観光</span> = Quan Quang — <em>du lịch</em> · <span class="jp">土産</span> = Thổ Sản — <em>quà lưu niệm</em><br>
+<span class="jp">展望台</span> = Triển Vọng Đài — <em>đài quan sát</em> · <span class="jp">回転</span> = Hồi Chuyển — <em>xoay vòng</em> · <span class="jp">寿司</span> = Thọ Tư — <em>sushi</em> · <span class="jp">交差点</span> = Giao Xoa Điểm — <em>ngã tư</em> · <span class="jp">信号</span> = Tín Hiệu — <em>đèn giao thông</em><br>
+<span class="jp">渋谷</span> = Thiệp Cốc — <em>Shibuya</em> · <span class="jp">原宿</span> = Nguyên Túc — <em>Harajuku</em> · <span class="jp">竹下</span> = Trúc Hạ — <em>dưới tre (竹下通り)</em> · <span class="jp">新宿</span> = Tân Túc — <em>Shinjuku</em> · <span class="jp">居酒屋</span> = Cư Tửu Ốc — <em>quán nhậu</em><br>
+<span class="jp">街並</span> = Nhai Bính — <em>dàn phố, phố xá</em> · <span class="jp">雰囲気</span> = Phân Vi Khí — <em>không khí, dư vị</em> · <span class="jp">人気</span> = Nhân Khí — <em>nổi tiếng, được ưa chuộng</em> · <span class="jp">写真</span> = Tả Chân — <em>chụp ảnh (写真を撮る)</em> · <span class="jp">新鮮</span> = Tân Tiên — <em>tươi mới</em><br>
+<span class="jp">注文</span> = Chú Văn — <em>gọi món, đặt hàng</em> · <span class="jp">画面</span> = Họa Diện — <em>màn hình</em> · <span class="jp">無料</span> = Vô Liêu — <em>miễn phí</em> · <span class="jp">登録</span> = Đăng Lục — <em>đăng ký</em> · <span class="jp">応援</span> = Ứng Viện — <em>cổ vũ, ủng hộ</em><br>
+<span class="jp">感動</span> = Cảm Động — <em>xúc động</em> · <span class="jp">景色</span> = Cảnh Sắc — <em>phong cảnh</em> · <span class="jp">不思議</span> = Bất Tư Nghĩ — <em>kỳ diệu, khó hiểu</em> · <span class="jp">料理</span> = Liêu Lý — <em>món ăn</em> · <span class="jp">出発</span> = Xuất Phát — <em>xuất phát, lên đường</em>
+</div>
+</section>
+<section class="card" id="s4">
+<h2><span class="num">04</span> 4. Bài tập — Exercises (5 câu)</h2>
+<p class="small">Làm hết rồi mới bấm <em>Xem đáp án</em>. Các dạng: điền kana (2 câu), chọn nghĩa (2 câu), romaji → JA (1 câu).</p>
+<div class="question">
+<div class="q-text"><span class="q-no">B1</span> <strong>Điền kana:</strong> 東京スカイツリーの展望〈 <span class="blank">&nbsp;</span> 〉まで一気に上がります。（だい — đài, sàn quan sát）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">だい</span></li>
+<li><span class="opt">B.</span> <span class="jp">たい</span></li>
+<li><span class="opt">C.</span> <span class="jp">だえ</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — だい (dai)</p>
+<p><span class="jp">展望台</span> đọc <span class="kana">てんぼうだい</span>: 展 = てん, 望 = ぼう, 台 = だい. Chữ B <span class="jp">たい</span> là cách đọc của 台 khi đứng một mình (たい) — nhưng trong từ ghép này là だい. Hán Việt: 展 = Triển, 望 = Vọng, 台 = Đài.</p>
+</div></details>
+</div>
+<div class="question">
+<div class="q-text"><span class="q-no">B2</span> <strong>Điền kana cho từ được bold:</strong> 信号が〈 <span class="blank">&nbsp;</span> 〉になると、人が一斉に歩き出します。（あお — đèn xanh）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">あお</span></li>
+<li><span class="opt">B.</span> <span class="jp">あう</span></li>
+<li><span class="opt">C.</span> <span class="jp">あおい</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — あお (ao)</p>
+<p><span class="jp">青</span> đọc <span class="kana">あお</span> (đèn giao thông màu xanh = được đi). Chữ B <span class="jp">あう</span> là "gặp" (会う); chữ C <span class="jp">あおい</span> là tính từ "xanh" (青い) — câu cần danh từ đứng sau が. Hán Việt: 青 = Thanh.</p>
+</div></details>
+</div>
+<div class="question">
+<div class="q-text"><span class="q-no">B3</span> <strong>Chọn nghĩa đúng:</strong> お酒を飲みながら楽しそうに話しています。</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Sau khi uống rượu xong thì họ nói chuyện vui vẻ.</li>
+<li><span class="opt">B.</span> Họ vừa uống rượu vừa nói chuyện vui vẻ.</li>
+<li><span class="opt">C.</span> Vì uống rượu nên họ nói chuyện vui vẻ.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p><span class="jp">〜ながら</span> = "vừa…vừa…" (hai hành động đồng thời): <span class="jp">飲みながら話しています</span> = vừa uống vừa nói. A là nghĩa của <span class="jp">〜たら</span> (sau khi); C là nghĩa của <span class="jp">〜から</span> (vì). Hán Việt: 飲 = Ẩm, 話 = Thoại.</p>
+</div></details>
+</div>
+<div class="question">
+<div class="q-text"><span class="q-no">B4</span> <strong>Chọn nghĩa đúng:</strong> 東京を1日旅してみたいと思います。</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Mình nghĩ mình sẽ đi du lịch Tokyo mỗi ngày.</li>
+<li><span class="opt">B.</span> Mình muốn thử làm một chuyến du lịch Tokyo trong 1 ngày.</li>
+<li><span class="opt">C.</span> Mình đã thử du lịch Tokyo 1 ngày rồi.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p><span class="jp">〜てみたい</span> = muốn thử làm; <span class="jp">〜と思います</span> = mình nghĩ/mình muốn. A nhầm <span class="jp">1日</span> (ichi-nichi, "1 ngày") thành "mỗi ngày"; C nhầm <span class="jp">〜たい</span> (muốn) với dạng quá khứ. Hán Việt: 旅 = Lữ — <em>du lịch</em>.</p>
+</div></details>
+</div>
+<div class="question">
+<div class="q-text"><span class="q-no">B5</span> <strong>Chọn JA đúng từ romaji:</strong> <em>"Zehi guddo botan to channeru tōroku o shite kudasai ne."</em></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">是非グッドボタンとチャンネル登録をしてくださいね。</span></li>
+<li><span class="opt">B.</span> <span class="jp">是非グッドボタンとチャンネル登録できますね。</span></li>
+<li><span class="opt">C.</span> <span class="jp">是非グッドボタンとチャンネル登録をしますね。</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — 是非グッドボタンとチャンネル登録をしてくださいね。</p>
+<p><span class="jp">〜してくださいね</span> = "hãy làm… nhé": <span class="jp">登録をしてください</span> = hãy đăng ký. B dùng <span class="jp">〜できますね</span> (có thể), C dùng <span class="jp">〜をしますね</span> (làm) — đều sai ngữ pháp với ý "hãy nhấn nút và đăng ký". Hán Việt: 登録 = Đăng Lục — <em>đăng ký</em>, 是非 = Thị Phỉ — <em>nhất định (ぜひ)</em>.</p>
+</div></details>
+</div>
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>5/5 bài tập → chuyển sang bài tiếp theo · làm sai 1–2 câu → đọc lại câu tương ứng ở mục 02 rồi làm lại · sai ≥3 → ôn lại 12 từ vựng (mục 03).</p>
+</div></div>
+</section>
+<section class="card" id="s5">
+<h2><span class="num">05</span> 5. Đoán hiểu — Comprehension (2 câu)</h2>
+<p class="small">Trả lời theo nội dung 138 câu ở mục 02. Bấm mở đáp án để đối chiếu.</p>
+<div class="question">
+<div class="q-text"><span class="q-no">H1</span> Theo video, tháp Tokyo Skytree cao bao nhiêu mét?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> 350 mét</li>
+<li><span class="opt">B.</span> 634 mét</li>
+<li><span class="opt">C.</span> 500 mét</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B — 634 mét</p>
+<p>Cue 17 nguyên văn: <span class="jp">スカイツリーは高さが634mもあるとても高いタワーです。</span> — "Skytree là ngọn tháp rất cao, cao tới 634 mét." Con số 350m (cue 18) là <span class="jp">地上350mの展望台</span> — độ cao của đài quan sát, không phải chiều cao tháp.</p>
+</div></details>
+</div>
+<div class="question">
+<div class="q-text"><span class="q-no">H2</span> Buổi chiều, tour Tokyo dừng ở đâu đầu tiên?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> 浅草 (Asakusa)</li>
+<li><span class="opt">B.</span> 渋谷 (Shibuya)</li>
+<li><span class="opt">C.</span> 新宿 (Shinjuku)</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B — 渋谷 (Shibuya)</p>
+<p>Cue 27/60: <span class="jp">午後は若者に人気の渋谷に行きます。</span> — "Chiều đến Shibuya, nơi giới trẻ ưa chuộng." Asakusa là điểm <strong>buổi sáng</strong> (cue 11), Shinjuku là điểm <strong>buổi đêm</strong> để kết thúc (cue 34: <span class="jp">夜になったら新宿で締めくくります</span>).</p>
+</div></details>
+</div>
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>2/2 hiểu → hoàn thành bài 23 · sai 1 câu → nghe lại cue tương ứng rồi trả lời lại · sai cả 2 → đọc lại toàn bộ 138 khối (mục 02) trước khi qua bài mới.</p>
+</div></div>
+</section>
+<nav class="pager">
+<a class="home" href="https://nguyenluunhatminh02.github.io/japanese-vlog-lessons/"><span class="dir">📚 Về trang tổng quan</span><span class="ttl">Danh sách bài — Japanese Vlog Lessons</span></a>
+</nav>
+<footer class="end">Japanese YouTube · Bài 23 / cues 1–138 — 【JLPT N3】 東京を旅しよう #227 · Notion-ready HTML</footer>
+</div>
+<script>
+var _au=null;
+function playSeg(btn,id){
+  if(_au){_au.pause();document.querySelectorAll(".play-btn.playing").forEach(function(b){b.classList.remove("playing");b.textContent="▶";});}
+  if(btn.classList.contains("playing")){_au=null;return;}
+  _au=new Audio("audio/"+id);
+  _au.onended=function(){btn.classList.remove("playing");btn.textContent="▶";};
+  btn.classList.add("playing");btn.textContent="⏸";
+  _au.play();
+}
+</script>
+</body>
+</html>

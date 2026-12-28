@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 17 — 朝の過ごし方</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --hl: #fff4c8;
+  --hl-line: #e8c65a;
+  --code-bg: #111a26;
+  --code-fg: #e6edf5;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --jp-serif: "Noto Serif JP", "Hiragino Mincho", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --hl: #4a4216;
+    --hl-line: #a58b2e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 22px 80px;
+}
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.hero .badge-level {
+  display: inline-block;
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+h3 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+h4 { font-family: "Space Grotesk", sans-serif; font-size: 15px; margin: 18px 0 6px; }
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+.callout.tip { border-left-color: var(--purple); background: var(--purple-soft); }
+table.data { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.2px; background: var(--paper); }
+table.data th { text-align: left; background: var(--paper-2); border-bottom: 2px solid var(--line); padding: 8px 10px; font-size: 13px; letter-spacing: .01em; }
+table.data td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data td.hv { color: var(--purple, #5b4bbd); font-weight: 600; white-space: nowrap; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.badge.good { background: var(--green-soft); color: var(--green); }
+.badge.warn { background: var(--amber-soft); color: var(--amber); }
+.badge.soft { background: var(--accent-soft); color: var(--accent); }
+.badge.muted { background: var(--paper-2); color: var(--muted); }
+.badge.level { background: var(--purple-soft); color: var(--purple); }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+/* ===== Japanese-specific ===== */
+.jp { font-family: var(--jp); }
+.jp-serif { font-family: var(--jp-serif); }
+ruby { ruby-align: center; }
+rt {
+  font-family: var(--jp);
+  font-size: .55em;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+.kana { font-family: var(--jp); }
+/* Romaji: italic + muted + letter-spacing */
+.romaji {
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: .9em;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+.jp-sent {
+  font-family: var(--jp);
+  font-size: 1.12em;
+  line-height: 2.0;
+  margin: 4px 0;
+}
+/* New vocab highlight */
+.vocab-hl {
+  background: var(--hl);
+  border-bottom: 2px solid var(--hl-line);
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+/* ===== Lesson sentence block ===== */
+.line-block {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+.line-block .line-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.line-block .ja {
+  font-family: var(--jp);
+  font-size: 1.18em;
+  line-height: 2.05;
+  margin: 6px 0 2px;
+}
+.line-block .ro { margin: 2px 0; }
+.line-block .vi {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.seg-title {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin: 20px 0 6px;
+  color: var(--accent);
+}
+
+/* Grammar cards */
+.grammar-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  padding: 18px 20px;
+  margin: 14px 0;
+}
+.grammar-card .pattern {
+  font-family: var(--jp);
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+}
+.grammar-card .example {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0;
+}
+.grammar-card .example .ja {
+  font-family: var(--jp);
+  font-size: 1.08em;
+  line-height: 1.9;
+}
+.grammar-card .example .vi { font-size: 13.5px; color: var(--muted); }
+
+/* Question blocks */
+.question {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+.question .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.question .q-text { font-weight: 600; margin-bottom: 8px; }
+.question .q-text .jp-sent { font-weight: 500; }
+.choices { list-style: none; margin: 8px 0 0; padding: 0; }
+.choices li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.choices li .opt {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.choices li .jp { font-size: 1.02em; }
+.blank {
+  display: inline-block;
+  min-width: 90px;
+  border-bottom: 2px dashed var(--accent);
+  text-align: center;
+  font-family: var(--jp);
+  padding: 0 6px;
+}
+/* Answer reveal (details) */
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+details.answer .body ul { margin: 6px 0; }
+details.answer .body ul li { margin: 3px 0; }
+
+/* Prev / next navigation */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.pager a {
+  flex: 1 1 220px;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pager a .dir { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a .ttl { font-weight: 600; color: var(--accent); display: block; margin-top: 2px; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; flex: 1 1 100%; }
+
+/* ===== Audio play button ===== */
+.play-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:8px; border:none; border-radius:50%; background:var(--accent,#c94b3f); color:#fff; font-size:13px; cursor:pointer; vertical-align:middle; transition:transform .1s; }
+.play-btn:hover{transform:scale(1.15)}
+.play-btn.playing{background:#1f6a43}
+
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 26px; }
+  .card { padding: 20px 16px; }
+  .choices li { flex-wrap: wrap; }
+}
+
+
+/* Grammar notes */
+.grammar-note {
+  margin: 8px 0 0 0;
+  padding: 10px 14px;
+  background: #fff8e1;
+  border-left: 3px solid #ffa726;
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.grammar-note strong {
+  color: #e65100;
+  font-weight: 600;
+}
+.grammar-note .pattern {
+  font-family: var(--jp);
+  font-size: 14px;
+  color: #bf360c;
+  margin: 2px 0;
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  .grammar-note {
+    background: #2a2520;
+    border-left-color: #ff9800;
+  }
+  .grammar-note strong { color: #ffb74d; }
+  .grammar-note .pattern { color: #ffcc80; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<header class="hero">
+<div class="eyebrow">Japanese Vlog · Bài 17 · Cues 1–68 · Morning Routine Vlog</div>
+<span class="badge-level">🎓 N3 — 68 khối · 68 câu</span>
+<h1>Bài 17 — 朝の過ごし方</h1>
+<p class="lead">Vlog <span class="jp">私の日本での朝の過ごし方</span> của <span class="jp">さくら</span>: sáng ngày nghỉ dậy lúc 6 giờ, rửa mặt, đi dạo công viên, rồi tự làm bữa sáng Nhật (<span class="jp">お味噌汁・鮭・白米</span>) — ôn ngữ pháp <span class="jp">〜たら / 〜前に / 〜ために</span> ngay trong câu thật.</p>
+<div class="chips">
+<span class="chip">Cue range: <strong>1–68</strong> (68 câu)</span>
+<span class="chip">Thời lượng: <strong>08:58</strong> (0:00 → 8:58)</span>
+<span class="chip">🔊 Audio placeholder s301–s368 — mỗi khối 1 nút ▶</span>
+<span class="chip">📖 Thứ tự đọc: JA (có furigana) → romaji → nghĩa VI</span>
+</div>
+</header>
+
+<!-- ============================================================
+     01 — MỤC TIÊU
+     ============================================================ -->
+<section class="card" id="s1">
+<h2><span class="num">01</span> 1. Mục tiêu bài học</h2>
+<ul class="checklist">
+<li>Nghe–đọc được <strong>68 câu (68 khối)</strong> của vlog về buổi sáng ở Nhật: thức dậy, rửa mặt, đi dạo, làm bữa sáng — nghe audio thật rồi tự đọc lại theo romaji.</li>
+<li>Ghi nhớ <strong>12 từ vựng</strong> quanh buổi sáng &amp; bếp Nhật: <span class="jp">起きる・朝食・体重計・散歩・公園・季節・豆腐・包丁・昆布・水道水…</span></li>
+<li>Nắm <strong>3 mẫu câu</strong> xuất hiện thật trong đoạn này: <span class="jp">〜たら</span> (sau khi…), <span class="jp">〜前に</span> (trước khi…) và <span class="jp">〜ために／〜ように</span> (để…).</li>
+</ul>
+</section>
+
+<!-- ============================================================
+     02 — BÀI HỌC (cues 1–68)
+     ============================================================ -->
+<section class="card" id="s2">
+<div class="line-block">
+<span class="line-tag">Câu 1 · cue 1</span>
+<p class="ja jp">こんにちは。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s301.mp3')">▶</button></p>
+<p class="ro romaji">Konnichiwa.</p>
+<p class="vi">Xin chào mọi người.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 2 · cue 2</span>
+<p class="ja jp">Japanese in Japanのさくらです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s302.mp3')">▶</button></p>
+<p class="ro romaji">Japanese in Japan no Sakura desu.</p>
+<p class="vi">Mình là Sakura từ kênh Japanese in Japan.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 3 · cue 3</span>
+<p class="ja jp"><ruby>今日<rt>きょう</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>の<ruby>休日<rt>きゅうじつ</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>の<ruby>過<rt>す</rt></ruby>ごし方を<ruby>紹介<rt>しょうかい</rt></ruby>します。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s303.mp3')">▶</button></p>
+<p class="ro romaji">Kyō wa watashi no kyūjitsu no asa no sugoshikata o shōkai shimasu.</p>
+<p class="vi">Hôm nay mình sẽ giới thiệu cách mình trải qua buổi sáng ngày nghỉ.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 4 · cue 4</span>
+<p class="ja jp"><ruby>日本語<rt>にほんご</rt></ruby>の<ruby>字幕<rt>じまく</rt></ruby>と<ruby>翻訳<rt>ほんやく</rt></ruby>をつけていますので<ruby>是非<rt>ぜひ</rt></ruby><ruby>日本語<rt>にほんご</rt></ruby>の<ruby>勉強<rt>べんきょう</rt></ruby>としても<ruby>使<rt>つか</rt></ruby>ってみてください。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s304.mp3')">▶</button></p>
+<p class="ro romaji">Nihongo no jimaku to honyaku o tsukete iru node, zehi nihongo no benkyō toshite mo tsukatte mite kudasai.</p>
+<p class="vi">Mình đã gắn phụ đề và bản dịch tiếng Nhật, nên các bạn cứ dùng để học tiếng Nhật nhé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 5 · cue 5</span>
+<p class="ja jp">この<ruby>日<rt>にち</rt></ruby>は<ruby>朝<rt>あさ</rt></ruby>6<ruby>時<rt>とき</rt></ruby>に<ruby>起<rt>お</rt></ruby>きました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s305.mp3')">▶</button></p>
+<p class="ro romaji">Kono hi wa asa rokuji ni okimashita.</p>
+<p class="vi">Hôm đó mình dậy lúc 6 giờ sáng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 6 · cue 6</span>
+<p class="ja jp">カーテンを<ruby>開<rt>ひら</rt></ruby>けて<ruby>日光<rt>にっこう</rt></ruby>を<ruby>浴<rt>あ</rt></ruby>びます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s306.mp3')">▶</button></p>
+<p class="ro romaji">Kāten o hiraite nikkō o abimasu.</p>
+<p class="vi">Mình mở rèm cửa và đón ánh nắng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 7 · cue 7</span>
+<p class="ja jp"><ruby>空<rt>そら</rt></ruby>は<ruby>晴<rt>は</rt></ruby>れていて<ruby>窓<rt>まど</rt></ruby>から<ruby>綺麗<rt>きれい</rt></ruby>な<ruby>青空<rt>あおぞら</rt></ruby>が<ruby>見<rt>み</rt></ruby>えました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s307.mp3')">▶</button></p>
+<p class="ro romaji">Sora wa harete ite, mado kara kirei na aozora ga miemashita.</p>
+<p class="vi">Trời quang, nhìn qua cửa sổ thấy bầu trời xanh trong vắt.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 8 · cue 8</span>
+<p class="ja jp"><ruby>私<rt>わたし</rt></ruby>は<ruby>家<rt>いえ</rt></ruby>ではスリッパを<ruby>履<rt>は</rt></ruby>きます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s308.mp3')">▶</button></p>
+<p class="ro romaji">Watashi wa ie de wa surippa o hakimasu.</p>
+<p class="vi">Ở nhà mình lúc nào cũng đi giày trong (slipper) nhé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 9 · cue 9</span>
+<p class="ja jp"><ruby>起<rt>お</rt></ruby>きたら、<ruby>電気<rt>でんき</rt></ruby>をつけて<ruby>手<rt>て</rt></ruby>と<ruby>顔<rt>かお</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>います。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s309.mp3')">▶</button></p>
+<p class="ro romaji">Okitara, denki o tsukete te to kao o araimasu.</p>
+<p class="vi">Dậy rồi mình bật đèn, rửa tay và rửa mặt.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 10 · cue 10</span>
+<p class="ja jp"><ruby>石鹸<rt>せっけん</rt></ruby>をつけて<ruby>手<rt>て</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>います。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s310.mp3')">▶</button></p>
+<p class="ro romaji">Sekken o tsukete te o araimasu.</p>
+<p class="vi">Mình xoa xà phòng rồi rửa tay.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 11 · cue 11</span>
+<p class="ja jp"><ruby>冬<rt>ふゆ</rt></ruby>は<ruby>寒<rt>さむ</rt></ruby>いのでちょっぴり<ruby>辛<rt>つら</rt></ruby>いです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s311.mp3')">▶</button></p>
+<p class="ro romaji">Fuyu wa samui node choppiri tsurai desu.</p>
+<p class="vi">Mùa đông lạnh nên làm hơi cực tí.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 12 · cue 12</span>
+<p class="ja jp">タオルで<ruby>手<rt>て</rt></ruby>を<ruby>拭<rt>ぬぐ</rt></ruby>いたら<ruby>歯<rt>は</rt></ruby>を<ruby>磨<rt>みが</rt></ruby>きます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s312.mp3')">▶</button></p>
+<p class="ro romaji">Taoru de te o nuguitara wa o migakimasu.</p>
+<p class="vi">Lau tay bằng khăn xong thì mình đánh răng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 13 · cue 13</span>
+<p class="ja jp"><ruby>夜<rt>よる</rt></ruby>は<ruby>歯<rt>は</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にバイ<ruby>菌<rt>きん</rt></ruby>がたくさん<ruby>溜<rt>た</rt></ruby>まっていると<ruby>聞<rt>き</rt></ruby>いたので<ruby>朝<rt>あさ</rt></ruby>ご<ruby>飯<rt>めし</rt></ruby>を<ruby>食<rt>た</rt></ruby>べる<ruby>前<rt>まえ</rt></ruby>に<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s313.mp3')">▶</button></p>
+<p class="ro romaji">Yoru wa wa no naka ni baikin ga takusan tamaru to kiita node, asagohan o taberu mae ni</p>
+<p class="vi">Nghe nói ban đêm vi khuẩn tích tụ nhiều trong răng nên trước khi ăn sáng...</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 14 · cue 14</span>
+<p class="ja jp">1<ruby>度<rt>ど</rt></ruby><ruby>磨<rt>みが</rt></ruby>きます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s314.mp3')">▶</button></p>
+<p class="ro romaji">Ichido migakimasu.</p>
+<p class="vi">...mình đánh răng một lần.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 15 · cue 15</span>
+<p class="ja jp"><ruby>大体<rt>だいたい</rt></ruby>2<ruby>分間<rt>ふんかん</rt></ruby><ruby>磨<rt>みが</rt></ruby>きます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s315.mp3')">▶</button></p>
+<p class="ro romaji">Daitai nifunkan migakimasu.</p>
+<p class="vi">Thường mình đánh răng khoảng 2 phút.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 16 · cue 16</span>
+<p class="ja jp"><ruby>歯<rt>は</rt></ruby>を<ruby>磨<rt>みが</rt></ruby>いたら<ruby>体重計<rt>たいじゅうけい</rt></ruby>で<ruby>体重<rt>たいじゅう</rt></ruby>を<ruby>測<rt>はか</rt></ruby>ります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s316.mp3')">▶</button></p>
+<p class="ro romaji">Ha o migaitara taijūkei de taijū o hakarimasu.</p>
+<p class="vi">Đánh răng xong thì mình lên cân đo cân nặng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 17 · cue 17</span>
+<p class="ja jp"><ruby>私<rt>わたし</rt></ruby>の<ruby>体重<rt>たいじゅう</rt></ruby>は<ruby>秘密<rt>ひみつ</rt></ruby>です…<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s317.mp3')">▶</button></p>
+<p class="ro romaji">Watashi no taijū wa himitsu desu...</p>
+<p class="vi">Cân nặng của mình là bí mật...</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 18 · cue 18</span>
+<p class="ja jp">まだ<ruby>日本<rt>にっぽん</rt></ruby>は<ruby>冬<rt>ふゆ</rt></ruby>なのでエアコンをつけます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s318.mp3')">▶</button></p>
+<p class="ro romaji">Mada Nippon wa fuyu na node eakon o tsukemasu.</p>
+<p class="vi">Nhật vẫn còn mùa đông nên mình bật điều hòa.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 19 · cue 19</span>
+<p class="ja jp">その<ruby>後<rt>のち</rt></ruby>は<ruby>水<rt>みず</rt></ruby>を1<ruby>杯<rt>はい</rt></ruby><ruby>飲<rt>の</rt></ruby>みます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s319.mp3')">▶</button></p>
+<p class="ro romaji">Sono nochi wa mizu o ippai nomimasu.</p>
+<p class="vi">Sau đó mình uống một cốc nước.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 20 · cue 20</span>
+<p class="ja jp"><ruby>日本<rt>にっぽん</rt></ruby>では<ruby>水道水<rt>すいどうすい</rt></ruby>を<ruby>飲<rt>の</rt></ruby>むこともできますがやっぱり、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s320.mp3')">▶</button></p>
+<p class="ro romaji">Nippon de wa suidōsui o nomu koto mo dekimasu ga yappari,</p>
+<p class="vi">Ở Nhật có thể uống nước máy nhưng mà...</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 21 · cue 21</span>
+<p class="ja jp">ペットボトルの<ruby>水<rt>みず</rt></ruby>の<ruby>方<rt>ほう</rt></ruby>がおいしいです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s321.mp3')">▶</button></p>
+<p class="ro romaji">Petto botoru no mizu no hō ga oishii desu.</p>
+<p class="vi">Nước đóng chai vẫn ngon hơn.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 22 · cue 22</span>
+<p class="ja jp"><ruby>散歩<rt>さんぽ</rt></ruby>のために<ruby>服<rt>ふく</rt></ruby>を<ruby>着替<rt>きが</rt></ruby>えます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s322.mp3')">▶</button></p>
+<p class="ro romaji">Sanpo no tame ni fuku o kigaemasu.</p>
+<p class="vi">Mình thay đồ để đi dạo.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 23 · cue 23</span>
+<p class="ja jp"><ruby>家<rt>いえ</rt></ruby>から<ruby>少<rt>すこ</rt></ruby>し<ruby>離<rt>はな</rt></ruby>れた<ruby>公園<rt>こうえん</rt></ruby>に<ruby>向<rt>む</rt></ruby>かいます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s323.mp3')">▶</button></p>
+<p class="ro romaji">Ie kara sukoshi hanareta kōen ni mukaimasu.</p>
+<p class="vi">Mình tới công viên cách nhà một chút.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 24 · cue 24</span>
+<p class="ja jp"><ruby>公園<rt>こうえん</rt></ruby>に<ruby>着<rt>つ</rt></ruby>きました！<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s324.mp3')">▶</button></p>
+<p class="ro romaji">Kōen ni tsukimashita!</p>
+<p class="vi">Tới công viên rồi!</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 25 · cue 25</span>
+<p class="ja jp"><ruby>時間<rt>じかん</rt></ruby>がある<ruby>朝<rt>あさ</rt></ruby>は<ruby>散歩<rt>さんぽ</rt></ruby>をしてます。<ruby>今日<rt>きょう</rt></ruby>はとても<ruby>天気<rt>てんき</rt></ruby>がいいですね。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s325.mp3')">▶</button></p>
+<p class="ro romaji">Jikan ga aru asa wa sanpo o shitemasu. Kyō wa totemo tenki ga ii desu ne.</p>
+<p class="vi">Sáng nào rảnh rỗi mình đều đi dạo. Hôm nay trời đẹp quá nhỉ.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 26 · cue 26</span>
+<p class="ja jp"><ruby>青空<rt>あおぞら</rt></ruby>が<ruby>広<rt>ひろ</rt></ruby>がっていて、<ruby>鳥<rt>とり</rt></ruby>のさえずりも<ruby>聞<rt>き</rt></ruby>こえてきますね。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s326.mp3')">▶</button></p>
+<p class="ro romaji">Aozora ga hirogatte ite, tori no saezuri mo kikoete kimasu ne.</p>
+<p class="vi">Bầu trời xanh trải rộng, còn nghe cả tiếng chim hót nữa.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 27 · cue 27</span>
+<p class="ja jp"><ruby>朝<rt>あさ</rt></ruby>は<ruby>人<rt>にん</rt></ruby>があまりいないので、<ruby>公園<rt>こうえん</rt></ruby>を1<ruby>人<rt>にん</rt></ruby><ruby>占<rt>し</rt></ruby>めすることができます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s327.mp3')">▶</button></p>
+<p class="ro romaji">Asa wa hito ga amari inai node, kōen o hitorishime suru koto ga dekimasu.</p>
+<p class="vi">Sáng sớm ít người nên mình có nguyên công viên cho riêng mình.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 28 · cue 28</span>
+<p class="ja jp"><ruby>日本<rt>にっぽん</rt></ruby>には<ruby>春<rt>はる</rt></ruby>・<ruby>夏<rt>なつ</rt></ruby>・<ruby>秋<rt>あき</rt></ruby>・<ruby>冬<rt>ふゆ</rt></ruby>の4つの<ruby>季節<rt>きせつ</rt></ruby>があります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s328.mp3')">▶</button></p>
+<p class="ro romaji">Nippon ni wa haru, natsu, aki, fuyu no yotsu no kisetsu ga arimasu.</p>
+<p class="vi">Nhật có bốn mùa: xuân, hạ, thu, đông.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 29 · cue 29</span>
+<p class="ja jp">この4つの<ruby>季節<rt>きせつ</rt></ruby>のことを<ruby>四季<rt>しき</rt></ruby>または<ruby>春夏秋冬<rt>しゅんかしゅうとう</rt></ruby>といいます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s329.mp3')">▶</button></p>
+<p class="ro romaji">Kono yotsu no kisetsu no koto o shiki matawa shunkashūtō to iimasu.</p>
+<p class="vi">Bốn mùa này được gọi là Tứ Tiết hay Xuân Hạ Thu Đông.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 30 · cue 30</span>
+<p class="ja jp"><ruby>冬<rt>ふゆ</rt></ruby>は<ruby>緑<rt>みどり</rt></ruby>が<ruby>少<rt>すく</rt></ruby>なく、<ruby>景色<rt>けしき</rt></ruby>も<ruby>寂<rt>さび</rt></ruby>しいですがその<ruby>分<rt>ぶん</rt></ruby>、<ruby>空気<rt>くうき</rt></ruby>が<ruby>澄<rt>す</rt></ruby>んでいて、<ruby>空<rt>そら</rt></ruby>が<ruby>綺麗<rt>きれい</rt></ruby>に<ruby>見<rt>み</rt></ruby>えます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s330.mp3')">▶</button></p>
+<p class="ro romaji">Fuyu wa midori ga sukunaku, keshiki mo sabishii desu ga sono bun, kūki ga sunde ite, sora ga kirei ni miemasu.</p>
+<p class="vi">Mùa đông ít lá xanh, cảnh cũng vắng vẻ, nhưng bù lại không khí trong veo, trời xanh đẹp lắm.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 31 · cue 31</span>
+<p class="ja jp">ちなみに<ruby>私<rt>わたし</rt></ruby>は<ruby>秋<rt>あき</rt></ruby>が<ruby>一番好<rt>いちばんす</rt></ruby>きです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s331.mp3')">▶</button></p>
+<p class="ro romaji">Chinamini watashi wa aki ga ichiban suki desu.</p>
+<p class="vi">Nhân tiện, mình thích mùa thu nhất.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 32 · cue 32</span>
+<p class="ja jp">その<ruby>理由<rt>りゆう</rt></ruby>は、<ruby>過<rt>す</rt></ruby>ごしやすい<ruby>気温<rt>きおん</rt></ruby>で、<ruby>旬<rt>しゅん</rt></ruby>の<ruby>食<rt>たべもの</rt></ruby>べ物が<ruby>多<rt>おお</rt></ruby>いからです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s332.mp3')">▶</button></p>
+<p class="ro romaji">Sono riyū wa, sugoshiyasui kion de, shun no tabemono ga ōi kara desu.</p>
+<p class="vi">Vì nhiệt độ dễ chịu, lại nhiều món ăn đúng mùa.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 33 · cue 33</span>
+<p class="ja jp"><ruby>皆<rt>みな</rt></ruby>さんの<ruby>国<rt>くに</rt></ruby>はどんな<ruby>気候<rt>きこう</rt></ruby>ですか？<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s333.mp3')">▶</button></p>
+<p class="ro romaji">Minasan no kuni wa donna kikō desu ka?</p>
+<p class="vi">Ở quê hương các bạn khí hậu thế nào nhỉ?</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 34 · cue 34</span>
+<p class="ja jp"><ruby>是非<rt>ぜひ</rt></ruby>コメント<ruby>欄<rt>らん</rt></ruby>で<ruby>教<rt>おし</rt></ruby>えてください。そろそろ、お<ruby>腹<rt>はら</rt></ruby>が<ruby>空<rt>あ</rt></ruby>いてきたので<ruby>家<rt>いえ</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>ります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s334.mp3')">▶</button></p>
+<p class="ro romaji">Zehi komento ran de oshiete kudasai. Sorosoro, onaka ga aite kita node ie ni kaerimasu.</p>
+<p class="vi">Hãy comment cho mình biết nhé. À, đói bụng rồi nên mình về nhà đây.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 35 · cue 35</span>
+<p class="ja jp"><ruby>家<rt>いえ</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>ったら<ruby>朝<rt>あさ</rt></ruby>ご<ruby>飯<rt>めし</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s335.mp3')">▶</button></p>
+<p class="ro romaji">Ie ni modottara asagohan o tsukurimasu.</p>
+<p class="vi">Về nhà là mình làm bữa sáng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 36 · cue 36</span>
+<p class="ja jp"><ruby>服<rt>ふく</rt></ruby>が<ruby>汚<rt>よご</rt></ruby>れないようにエプロンをつけます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s336.mp3')">▶</button></p>
+<p class="ro romaji">Fuku ga yogorenai yō ni epuron o tsukemasu.</p>
+<p class="vi">Mình buộc tạp dề để áo không bị bẩn.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 37 · cue 37</span>
+<p class="ja jp"><ruby>日本<rt>にっぽん</rt></ruby>では<ruby>朝<rt>あさ</rt></ruby>にパンを<ruby>食<rt>た</rt></ruby>べる<ruby>人<rt>にん</rt></ruby>も<ruby>多<rt>おお</rt></ruby>いですが<ruby>私<rt>わたし</rt></ruby>はお<ruby>米<rt>こめ</rt></ruby>を<ruby>食<rt>た</rt></ruby>べることが<ruby>多<rt>おお</rt></ruby>いです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s337.mp3')">▶</button></p>
+<p class="ro romaji">Nippon de wa asa ni pan o taberu hito mo ōi desu ga, watashi wa okome o taberu koto ga ōi desu.</p>
+<p class="vi">Ở Nhật nhiều người ăn bánh mì buổi sáng nhưng mình thì hay ăn cơm hơn.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 38 · cue 38</span>
+<p class="ja jp">まずはお<ruby>味噌汁<rt>みそしる</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s338.mp3')">▶</button></p>
+<p class="ro romaji">Mazu wa misoshiru o tsukurimasu.</p>
+<p class="vi">Trước hết mình làm súp miso.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 39 · cue 39</span>
+<p class="ja jp"><ruby>出汁<rt>でじる</rt></ruby>を<ruby>取<rt>と</rt></ruby>るために<ruby>鍋<rt>なべ</rt></ruby>にお<ruby>水<rt>みず</rt></ruby>を<ruby>入<rt>い</rt></ruby>れて<ruby>昆布<rt>こんぶ</rt></ruby>を<ruby>入<rt>い</rt></ruby>れて、しばらく<ruby>置<rt>お</rt></ruby>いておきます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s339.mp3')">▶</button></p>
+<p class="ro romaji">Dashi o toru tame ni nabe ni o-mizu o irete konbu o irete, shibaraku oite okimasu.</p>
+<p class="vi">Để nấu nước dùng dashi, mình đổ nước vào nồi, cho rong biển vào rồi để một lát.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 40 · cue 40</span>
+<p class="ja jp">その<ruby>間<rt>ま</rt></ruby>に<ruby>包丁<rt>ほうちょう</rt></ruby>を<ruby>使<rt>つか</rt></ruby>って<ruby>玉<rt>たま</rt></ruby>ねぎを<ruby>切<rt>き</rt></ruby>ります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s340.mp3')">▶</button></p>
+<p class="ro romaji">Sono aida ni hōchō o tsukatte tamanegi o kirimasu.</p>
+<p class="vi">Trong lúc đó mình dùng dao bếp thái hành tây.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 41 · cue 41</span>
+<p class="ja jp"><ruby>続<rt>つづ</rt></ruby>いては、<ruby>日本<rt>にっぽん</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>の<ruby>定番<rt>ていばん</rt></ruby>、<ruby>鮭<rt>さけ</rt></ruby>を<ruby>焼<rt>や</rt></ruby>きます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s341.mp3')">▶</button></p>
+<p class="ro romaji">Tsuzuite wa, nippon no asa no teiban, sake o yakimasu.</p>
+<p class="vi">Tiếp theo là món quen thuộc buổi sáng Nhật Bản — nướng cá hồi.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 42 · cue 42</span>
+<p class="ja jp"><ruby>魚<rt>さかな</rt></ruby><ruby>焼<rt>や</rt></ruby>きグリルに<ruby>鮭<rt>さけ</rt></ruby>を<ruby>入<rt>い</rt></ruby>れて<ruby>火<rt>ひ</rt></ruby>をかけます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s342.mp3')">▶</button></p>
+<p class="ro romaji">Sakana yaki guriru ni sake o irete hi o kakemasu.</p>
+<p class="vi">Mình cho cá hồi vào lò nướng cá rồi bật lửa.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 43 · cue 43</span>
+<p class="ja jp">そろそろ<ruby>昆布<rt>こんぶ</rt></ruby>をとり<ruby>出<rt>だ</rt></ruby>す<ruby>時間<rt>じかん</rt></ruby>になりました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s343.mp3')">▶</button></p>
+<p class="ro romaji">Sorosoro konbu o toridasu jikan ni narimashita.</p>
+<p class="vi">Cũng tới lúc vớt rong biển ra rồi.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 44 · cue 44</span>
+<p class="ja jp">このように<ruby>出汁<rt>でじる</rt></ruby>を<ruby>取<rt>と</rt></ruby>ることで<ruby>旨味<rt>うまみ</rt></ruby>が<ruby>加<rt>く</rt></ruby>わるので、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s344.mp3')">▶</button></p>
+<p class="ro romaji">Kono yō ni dashi o toru koto de umami ga kuwawaru node,</p>
+<p class="vi">Làm như vậy nước dùng mới có vị umami...</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 45 · cue 45</span>
+<p class="ja jp"><ruby>日本食<rt>にほんしょく</rt></ruby>には<ruby>出汁<rt>でじる</rt></ruby>を<ruby>使<rt>つか</rt></ruby>った<ruby>料理<rt>りょうり</rt></ruby>が<ruby>多<rt>おお</rt></ruby>いです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s345.mp3')">▶</button></p>
+<p class="ro romaji">Nihonshoku ni wa dashi o tsukatta ryōri ga ōi desu.</p>
+<p class="vi">Món Nhật dùng nước dùng dashi rất nhiều.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 46 · cue 46</span>
+<p class="ja jp">そして<ruby>先<rt>さき</rt></ruby>ほど<ruby>切<rt>き</rt></ruby>った<ruby>玉<rt>たま</rt></ruby>ねぎを<ruby>入<rt>い</rt></ruby>れます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s346.mp3')">▶</button></p>
+<p class="ro romaji">Soshite sakihodo kitta tamanegi o iremasu.</p>
+<p class="vi">Rồi cho hành tây vừa thái vào.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 47 · cue 47</span>
+<p class="ja jp"><ruby>次<rt>つぎ</rt></ruby>に、あらかじめ<ruby>切<rt>き</rt></ruby>っておいた<ruby>油揚<rt>あぶらあ</rt></ruby>げも<ruby>入<rt>い</rt></ruby>れます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s347.mp3')">▶</button></p>
+<p class="ro romaji">Tsugi ni, arakajime kitte oita aburaage mo iremasu.</p>
+<p class="vi">Kế tiếp cho cả aburaage (đậu hũ chiên) đã cắt sẵn vào nữa.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 48 · cue 48</span>
+<p class="ja jp"><ruby>玉<rt>たま</rt></ruby>ねぎに<ruby>火<rt>ひ</rt></ruby>が<ruby>通<rt>とお</rt></ruby>ってきたのでここで<ruby>火<rt>ひ</rt></ruby>を<ruby>止<rt>と</rt></ruby>めて、<ruby>味噌<rt>みそ</rt></ruby>を<ruby>入<rt>い</rt></ruby>れます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s348.mp3')">▶</button></p>
+<p class="ro romaji">Tamanegi ni hi ga tootte kita node koko de hi o tomete, miso o iremasu.</p>
+<p class="vi">Hành tây chín tới rồi, tắt bếp và cho miso vào.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 49 · cue 49</span>
+<p class="ja jp"><ruby>味噌<rt>みそ</rt></ruby>も<ruby>日本<rt>にっぽん</rt></ruby>ならではの<ruby>調味料<rt>ちょうみりょう</rt></ruby>ですね。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s349.mp3')">▶</button></p>
+<p class="ro romaji">Miso mo Nippon nara de wa no chōmiryō desu ne.</p>
+<p class="vi">Miso cũng là gia vị đặc trưng của Nhật đúng không?</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 50 · cue 50</span>
+<p class="ja jp"><ruby>味噌<rt>みそ</rt></ruby>は<ruby>原料<rt>げんりょう</rt></ruby>や<ruby>作<rt>つく</rt></ruby>られる<ruby>場所<rt>ばしょ</rt></ruby>の<ruby>気候<rt>きこう</rt></ruby>により、たくさんの<ruby>種類<rt>しゅるい</rt></ruby>があります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s350.mp3')">▶</button></p>
+<p class="ro romaji">Miso wa genryō ya tsukareru basho no kikō ni yori, takusan no shurui ga arimasu.</p>
+<p class="vi">Tùy nguyên liệu và khí hậu nơi sản xuất mà miso có rất nhiều loại.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 51 · cue 51</span>
+<p class="ja jp"><ruby>日本<rt>にっぽん</rt></ruby>のスーパーにはいろんな<ruby>種類<rt>しゅるい</rt></ruby>の<ruby>味噌<rt>みそ</rt></ruby>が<ruby>売<rt>う</rt></ruby>られていますので、<ruby>日本<rt>にっぽん</rt></ruby>に<ruby>来<rt>き</rt></ruby>た<ruby>時<rt>とき</rt></ruby>は、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s351.mp3')">▶</button></p>
+<p class="ro romaji">Nippon no sūpā ni wa ironna shurui no miso ga urarete iru node, Nippon ni kita toki wa,</p>
+<p class="vi">Siêu thị Nhật bán đủ loại miso, nên khi nào tới Nhật...</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 52 · cue 52</span>
+<p class="ja jp"><ruby>是非<rt>ぜひ</rt></ruby><ruby>見<rt>み</rt></ruby>てみてくださいね。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s352.mp3')">▶</button></p>
+<p class="ro romaji">Zehi mite mite kudasai ne.</p>
+<p class="vi">Nhớ ghé xem nhé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 53 · cue 53</span>
+<p class="ja jp"><ruby>最後<rt>さいご</rt></ruby>に<ruby>豆腐<rt>とうふ</rt></ruby>を<ruby>切<rt>き</rt></ruby>って、お<ruby>鍋<rt>なべ</rt></ruby>に<ruby>投入<rt>とうにゅう</rt></ruby>！<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s353.mp3')">▶</button></p>
+<p class="ro romaji">Saigo ni tōfu o kitte, o-nabe ni tōnyū!</p>
+<p class="vi">Cuối cùng cắt đậu phụ rồi thả vào nồi!</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 54 · cue 54</span>
+<p class="ja jp">お<ruby>味噌汁<rt>みそしる</rt></ruby>によく<ruby>合<rt>あ</rt></ruby>います。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s354.mp3')">▶</button></p>
+<p class="ro romaji">O-misoshiru ni yoku aimasu.</p>
+<p class="vi">Vào súp miso hợp lắm.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 55 · cue 55</span>
+<p class="ja jp">これで<ruby>完成<rt>かんせい</rt></ruby>です！<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s355.mp3')">▶</button></p>
+<p class="ro romaji">Kore de kansei desu!</p>
+<p class="vi">Vậy là xong!</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 56 · cue 56</span>
+<p class="ja jp"><ruby>鮭<rt>さけ</rt></ruby>も<ruby>綺麗<rt>きれい</rt></ruby>な<ruby>色<rt>いろ</rt></ruby>に<ruby>焼<rt>や</rt></ruby>けましたね。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s356.mp3')">▶</button></p>
+<p class="ro romaji">Sake mo kirei na iro ni yakemashita ne.</p>
+<p class="vi">Cá hồi cũng nướng lên màu đẹp ghê.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 57 · cue 57</span>
+<p class="ja jp">ほら<ruby>見<rt>み</rt></ruby>てみてください。ご<ruby>飯<rt>めし</rt></ruby>も<ruby>炊<rt>た</rt></ruby>き<ruby>上<rt>あ</rt></ruby>がったようです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s357.mp3')">▶</button></p>
+<p class="ro romaji">Hora mite mite kudasai. Gohan mo takiagatta yō desu.</p>
+<p class="vi">Nhìn nè, cơm cũng nấu chín rồi hình như.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 58 · cue 58</span>
+<p class="ja jp"><ruby>開<rt>ひら</rt></ruby>けてみましょう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s358.mp3')">▶</button></p>
+<p class="ro romaji">Hirakete mimashō.</p>
+<p class="vi">Mở ra xem nào.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 59 · cue 59</span>
+<p class="ja jp"><ruby>真<rt>まっしろ</rt></ruby>っ白で<ruby>美味<rt>おい</rt></ruby>しそうですね。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s359.mp3')">▶</button></p>
+<p class="ro romaji">Masshiro de oishisō desu ne.</p>
+<p class="vi">Trắng tinh, trông ngon ghê.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 60 · cue 60</span>
+<p class="ja jp">お<ruby>茶碗<rt>ちゃわん</rt></ruby>によそっていきます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s360.mp3')">▶</button></p>
+<p class="ro romaji">O-chawan ni yosotte ikimasu.</p>
+<p class="vi">Mình múc ra bát cơm.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 61 · cue 61</span>
+<p class="ja jp"><ruby>今日<rt>きょう</rt></ruby>の<ruby>朝食<rt>ちょうしょく</rt></ruby>はこんな<ruby>感<rt>かん</rt></ruby>じです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s361.mp3')">▶</button></p>
+<p class="ro romaji">Kyō no chōshoku wa konna kanji desu.</p>
+<p class="vi">Bữa sáng hôm nay là như vậy.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 62 · cue 62</span>
+<p class="ja jp"><ruby>白米<rt>はくまい</rt></ruby>、お<ruby>味噌汁<rt>みそしる</rt></ruby>、<ruby>鮭<rt>さけ</rt></ruby>と<ruby>昨日<rt>きのう</rt></ruby><ruby>作<rt>つく</rt></ruby>ったほうれん<ruby>草<rt>そう</rt></ruby>の<ruby>胡麻<rt>ごま</rt></ruby><ruby>和<rt>あ</rt></ruby>えも<ruby>加<rt>く</rt></ruby>わりました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s362.mp3')">▶</button></p>
+<p class="ro romaji">Hakumai, o-misoshiru, sake to kinō tsukutta hōrensō no goma-ae mo kuwarimashita.</p>
+<p class="vi">Cơm trắng, súp miso, cá hồi, thêm cả rau trộn mè làm hôm qua nữa.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 63 · cue 63</span>
+<p class="ja jp"><ruby>朝<rt>あさ</rt></ruby>は<ruby>散歩<rt>さんぽ</rt></ruby>をしたのでお<ruby>腹<rt>はら</rt></ruby>がペコペコです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s363.mp3')">▶</button></p>
+<p class="ro romaji">Asa wa sanpo o shita node onaka ga pekopeko desu.</p>
+<p class="vi">Sáng nay đi dạo nên đói meo meo.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 64 · cue 64</span>
+<p class="ja jp">それではいただきます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s364.mp3')">▶</button></p>
+<p class="ro romaji">Sore de wa itadakimasu.</p>
+<p class="vi">Vậy mình ăn đây.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 65 · cue 65</span>
+<p class="ja jp"><ruby>最後<rt>さいご</rt></ruby>まで<ruby>動画<rt>どうが</rt></ruby>を<ruby>見<rt>み</rt></ruby>ていただき、ありがとうございました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s365.mp3')">▶</button></p>
+<p class="ro romaji">Saigo made dōga o mite itadaki, arigatō gozaimashita.</p>
+<p class="vi">Cảm ơn mọi người đã xem video tới hết.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 66 · cue 66</span>
+<p class="ja jp"><ruby>皆<rt>みな</rt></ruby>さんのコメントや<ruby>高評価<rt>こうひょうか</rt></ruby>チャンネル<ruby>登録<rt>とうろく</rt></ruby>がとっても<ruby>励<rt>はげ</rt></ruby>みになるので、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s366.mp3')">▶</button></p>
+<p class="ro romaji">Minasan no komento ya kōhyōka channeru tōroku ga tottemo hagemi ni naru node,</p>
+<p class="vi">Comment, like và đăng ký kênh của mọi người là niềm động viên lớn...</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 67 · cue 67</span>
+<p class="ja jp"><ruby>是非<rt>ぜひ</rt></ruby>よろしくお<ruby>願<rt>ねが</rt></ruby>いします。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s367.mp3')">▶</button></p>
+<p class="ro romaji">Zehi yoroshiku onegai shimasu.</p>
+<p class="vi">Nên mình rất mong mọi người ủng hộ nhé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 68 · cue 68</span>
+<p class="ja jp">それでは<ruby>次回<rt>じかい</rt></ruby>の<ruby>動画<rt>どうが</rt></ruby>でお<ruby>会<rt>あ</rt></ruby>いしましょう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s368.mp3')">▶</button></p>
+<p class="ro romaji">Sore de wa jikai no dōga de o-ai shimashō.</p>
+<p class="vi">Hẹn gặp lại ở video lần sau.</p>
+</div>
+</section>
+
+<!-- ============================================================
+     03 — TỪ VỰNG
+     ============================================================ -->
+<section class="card" id="s3">
+<h2><span class="num">03</span> 3. Từ vựng — Vocabulary (12 từ)</h2>
+<p class="small">12 từ rút ra từ 68 câu của đoạn này. Cột cuối ghi câu/cue xuất hiện.</p>
+
+<table class="data">
+<thead>
+<tr><th style="width:16%">漢字 / Từ</th><th style="width:14%">Kana</th><th style="width:14%">Romaji</th><th style="width:18%">Hán Việt</th><th style="width:38%">Nghĩa VI &amp; trong bài</th></tr>
+</thead>
+<tbody>
+<tr><td class="jp">起きる</td><td class="kana">おきる</td><td class="romaji">okiru</td><td class="hv">Khởi</td><td>Thức dậy, tỉnh ngủ — <span class="jp">朝6時に起きました</span> (cue 5)</td></tr>
+<tr><td class="jp">朝食</td><td class="kana">ちょうしょく</td><td class="romaji">chōshoku</td><td class="hv">Triều - Thực</td><td>Bữa sáng (từ Hán) — <span class="jp">今日の朝食はこんな感じです</span> (cue 61)</td></tr>
+<tr><td class="jp">朝ご飯</td><td class="kana">あさごはん</td><td class="romaji">asagohan</td><td class="hv">Triều - Phạn</td><td>Bữa sáng, cơm sáng — <span class="jp">朝ご飯を食べる前に1度磨きます</span> (cue 13–14)</td></tr>
+<tr><td class="jp">体重計</td><td class="kana">たいじゅうけい</td><td class="romaji">taijūkei</td><td class="hv">Thể - Trọng - Kế</td><td>Cân đo cân nặng — <span class="jp">体重計で体重を測ります</span> (cue 16)</td></tr>
+<tr><td class="jp">散歩</td><td class="kana">さんぽ</td><td class="romaji">sanpo</td><td class="hv">Tản - Bộ</td><td>Đi dạo, tản bộ — <span class="jp">散歩のために服を着替えます</span> (cue 22)</td></tr>
+<tr><td class="jp">公園</td><td class="kana">こうえん</td><td class="romaji">kōen</td><td class="hv">Công - Viên</td><td>Công viên — <span class="jp">公園に着きました！</span> (cue 24)</td></tr>
+<tr><td class="jp">季節</td><td class="kana">きせつ</td><td class="romaji">kisetsu</td><td class="hv">Tiết</td><td>Mùa — <span class="jp">4つの季節があります</span> (cue 28)</td></tr>
+<tr><td class="jp">四季</td><td class="kana">しき</td><td class="romaji">shiki</td><td class="hv">Tứ - Tiết</td><td>Bốn mùa (thuần Hán) — <span class="jp">四季または春夏秋冬といいます</span> (cue 29)</td></tr>
+<tr><td class="jp">豆腐</td><td class="kana">とうふ</td><td class="romaji">tōfu</td><td class="hv">Đậu - Phụ</td><td>Đậu phụ — <span class="jp">最後に豆腐を切って…投入！</span> (cue 53)</td></tr>
+<tr><td class="jp">包丁</td><td class="kana">ほうちょう</td><td class="romaji">hōchō</td><td class="hv">Bao - Đinh</td><td>Dao bếp — <span class="jp">包丁を使って玉ねぎを切ります</span> (cue 40)</td></tr>
+<tr><td class="jp">昆布</td><td class="kana">こんぶ</td><td class="romaji">konbu</td><td class="hv">Côn - Bố</td><td>Rong biển (dùng nấu dashi) — <span class="jp">昆布を入れて、しばらく置いておきます</span> (cue 39)</td></tr>
+<tr><td class="jp">水道水</td><td class="kana">すいどうすい</td><td class="romaji">suidōsui</td><td class="hv">Thủy - Đạo - Thủy</td><td>Nước máy (nước vòi) — <span class="jp">水道水を飲むこともできますが</span> (cue 20)</td></tr>
+</tbody>
+</table>
+
+<div class="grammar-note" style="margin-top:12px">
+<strong>Hán Việt (漢越) — đọc theo Hán ngữ, tra từng chữ để nhớ gốc Hán:</strong><br>
+<span class="jp">起</span> = Khởi — <em>thức dậy (起きる)</em> · <span class="jp">朝</span> = Triều — <em>buổi sáng (朝食)</em> · <span class="jp">飯</span> = Phạn — <em>cơm (ご飯)</em> · <span class="jp">体重</span> = Thể Trọng — <em>cân nặng</em> · <span class="jp">計</span> = Kế — <em>cái cân (測る = đo)</em><br>
+<span class="jp">散歩</span> = Tản Bộ — <em>đi dạo</em> · <span class="jp">公園</span> = Công Viên — <em>công viên</em> · <span class="jp">季節</span> = Tiết — <em>mùa</em> · <span class="jp">四季</span> = Tứ Tiết — <em>bốn mùa</em> · <span class="jp">豆腐</span> = Đậu Phụ — <em>đậu phụ</em><br>
+<span class="jp">包丁</span> = Bao Đinh — <em>dao bếp</em> · <span class="jp">昆布</span> = Côn Bố — <em>rong biển kombu</em> · <span class="jp">水道</span> = Thủy Đạo — <em>hệ thống cấp nước (水道水 = nước máy)</em> · <span class="jp">磨</span> = Ma — <em>mài; 歯を磨く = đánh răng</em> · <span class="jp">歯</span> = Xỉ — <em>răng</em><br>
+<span class="jp">拭</span> = Thức — <em>lau (拭く)</em> · <span class="jp">石鹸</span> = Thạch Kiềm — <em>xà phòng</em> · <span class="jp">顔</span> = Nhan — <em>mặt</em> · <span class="jp">日光</span> = Nhật Quang — <em>ánh nắng</em> · <span class="jp">浴</span> = Dục — <em>đón, tắm (浴びる)</em><br>
+<span class="jp">空</span> = Không — <em>trời, không khí (空気)</em> · <span class="jp">青空</span> = Thanh Không — <em>bầu trời xanh</em> · <span class="jp">広</span> = Quảng — <em>rộng (広がる)</em> · <span class="jp">鳥</span> = Điểu — <em>chim</em> · <span class="jp">占</span> = Chiếm — <em>chiếm (1人占め)</em><br>
+<span class="jp">景色</span> = Cảnh Sắc — <em>phong cảnh</em> · <span class="jp">澄</span> = Trừng — <em>trong trẻo</em> · <span class="jp">緑</span> = Lục — <em>màu xanh lá</em> · <span class="jp">寂</span> = Tịch — <em>vắng vẻ (寂しい)</em> · <span class="jp">旬</span> = Tuần — <em>đúng mùa</em><br>
+<span class="jp">気温</span> = Khí Ôn — <em>nhiệt độ</em> · <span class="jp">気候</span> = Khí Hậu — <em>khí hậu</em> · <span class="jp">理由</span> = Lý Do — <em>lý do</em> · <span class="jp">食物</span> = Thực Vật — <em>đồ ăn</em> · <span class="jp">多</span> = Đa — <em>nhiều (多い)</em><br>
+<span class="jp">戻</span> = Lệ — <em>trở lại (戻ったら)</em> · <span class="jp">米</span> = Mễ — <em>gạo (お米)</em> · <span class="jp">汚</span> = Ô — <em>bẩn (汚れない)</em> · <span class="jp">出汁</span> = Xuất Trấp — <em>nước dùng dashi</em> · <span class="jp">鍋</span> = Nồi (Hán: oa) — <em>nồi nấu</em><br>
+<span class="jp">旨味</span> = Chỉ Vị — <em>vị umami</em> · <span class="jp">料理</span> = Liêu Lý — <em>món ăn</em> · <span class="jp">定番</span> = Định Phiên — <em>món tiêu biểu</em> · <span class="jp">調味料</span> = Điều Vị Liêu — <em>gia vị</em> · <span class="jp">原料</span> = Nguyên Liêu — <em>nguyên liệu</em><br>
+<span class="jp">種類</span> = Chủng Loại — <em>loại</em> · <span class="jp">場所</span> = Trường Sở — <em>nơi chốn</em> · <span class="jp">完成</span> = Hoàn Thành — <em>hoàn thành, xong</em> · <span class="jp">投入</span> = Đầu Nhập — <em>cho vào, ném vào</em> · <span class="jp">炊</span> = Xuy — <em>nấu (炊き上がる = chín)</em><br>
+<span class="jp">朝食</span> = Triều Thực — <em>bữa sáng</em> · <span class="jp">白米</span> = Bạch Mễ — <em>cơm trắng</em> · <span class="jp">登録</span> = Đăng Lục — <em>đăng ký</em> · <span class="jp">励</span> = Lệ — <em>động viên (励みになる)</em> · <span class="jp">高評価</span> = Cao Bình Giá — <em>lượt thích (👍)</em><br>
+<span class="jp">動画</span> = Động Họa — <em>video</em> · <span class="jp">昨日</span> = Tịch Nhật — <em>Hôm qua</em> · <span class="jp">胡麻</span> = Hồ Ma — <em>vừng, mè (ごま)</em> · <span class="jp">茶碗</span> = Trà Uyển — <em>chén cơm</em> · <span class="jp">湯</span> = Thang — <em>nước nóng</em>
+</div>
+</section>
+
+<!-- ============================================================
+     04 — BÀI TẬP
+     ============================================================ -->
+<section class="card" id="s4">
+<h2><span class="num">04</span> 4. Bài tập — Exercises (5 câu)</h2>
+<p class="small">Làm hết rồi mới bấm <em>Xem đáp án</em>. Các dạng: điền kana (2 câu), chọn nghĩa (2 câu), romaji → JA (1 câu).</p>
+
+<!-- EX 1 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B1</span> <strong>Điền kana:</strong> 朝ご飯を〈 <span class="blank">&nbsp;</span> 〉前に1度磨きます。（前 — trước khi）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">まえ</span></li>
+<li><span class="opt">B.</span> <span class="jp">まえん</span></li>
+<li><span class="opt">C.</span> <span class="jp">はえ</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — まえ (mae)</p>
+<p><span class="jp">前</span> đọc <span class="kana">まえ</span> (ま + え), nghĩa là "trước, phía trước". Chữ C <span class="kana">はえ</span> là <span class="jp">映え</span>/<span class="jp">腫え</span> — dễ nhầm vì cùng họ は. Mẫu: <span class="jp">Vる前に</span> = trước khi làm V.</p>
+</div></details>
+</div>
+
+<!-- EX 2 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B2</span> <strong>Điền kana cho từ được bold:</strong> まだ日本は冬なのでエアコンを〈 <span class="blank">&nbsp;</span> 〉けます。（つける — bật (điều hòa)）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">つ</span></li>
+<li><span class="opt">B.</span> <span class="jp">ち</span></li>
+<li><span class="opt">C.</span> <span class="jp">つう</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — つ (tsu)</p>
+<p><span class="jp">つける</span> = bật (ánh sáng, thiết bị): る + けません… Ở đây ghép 〜けます → エアコンを<strong>つ</strong>けます (eakon o tsukemasu). Chữ C <span class="kana">つう</span> sẽ tạo「つうけます」— không tồn tại.</p>
+</div></details>
+</div>
+
+<!-- EX 3 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B3</span> <strong>Chọn nghĩa đúng:</strong> タオルで手を拭いたら、歯を磨きます。<span class="small">(Bạn đang dịch câu này cho một người bạn.)</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> Trước khi lau tay bằng khăn, mình đánh răng.</li>
+<li><span class="opt">B.</span> Sau khi lau tay bằng khăn xong thì mình đánh răng.</li>
+<li><span class="opt">C.</span> Mình lau tay bằng bàn chải đánh răng.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p><span class="jp">拭いたら</span> = 拭く (lau) + た + ら → mẫu <strong>〜たら</strong> = "sau khi làm xong". A đảo ngược thứ tự (đó là mẫu <span class="jp">〜前に</span>); C nhầmタオル (khăn) với 歯ブラシ (bàn chải).</p>
+</div></details>
+</div>
+
+<!-- EX 4 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B4</span> <strong>Chọn nghĩa đúng:</strong> 散歩のために服を着替えます。</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Sau khi đi dạo, mình thay đồ.</li>
+<li><span class="opt">B.</span> Mình thay đồ vì áo bị bẩn.</li>
+<li><span class="opt">C.</span> Mình thay đồ để đi dạo.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: C</p>
+<p><span class="jp">〜のために</span> = để, với mục đích: <span class="jp">散歩のために</span> = "để đi dạo". A là nghĩa của 〜たら (sau khi), B dùng 〜ように/〜から — cả hai đều không khớp cấu trúc câu.</p>
+</div></details>
+</div>
+
+<!-- EX 5 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B5</span> <strong>Chọn JA đúng từ romaji:</strong> <em>"Mizu o ippai nomimasu."</em></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">水を2杯飲みます。</span></li>
+<li><span class="opt">B.</span> <span class="jp">水を1杯飲みます。</span></li>
+<li><span class="opt">C.</span> <span class="jp">茶を1杯飲みます。</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B — 水を1杯飲みます。</p>
+<p><span class="jp">1杯</span> đọc <span class="kana">いっぱい</span> (ippai) — số 1 phát âm thành いっ trước ぱ (促音). <span class="jp">水</span> = mizu (nước), <span class="jp">茶</span> = cha (trà) — chữ C nói về trà; chữ A là 2杯 (nihai).</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>5/5 bài tập → chuyển sang <a href="../bai_18/">Bài 18</a> · làm sai 1–2 câu → đọc lại câu tương ứng ở mục 02 rồi làm lại · sai ≥3 → ôn lại 12 từ vựng (mục 03).</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     05 — ĐOÁN HIỂU
+     ============================================================ -->
+<section class="card" id="s5">
+<h2><span class="num">05</span> 5. Đoán hiểu — Comprehension (2 câu)</h2>
+<p class="small">Trả lời theo nội dung 68 câu ở mục 02. Bấm mở đáp án để đối chiếu.</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H1</span> Vlog hôm đó, さくらさん thức dậy lúc mấy giờ?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> 5 giờ sáng</li>
+<li><span class="opt">B.</span> 6 giờ sáng</li>
+<li><span class="opt">C.</span> 7 giờ sáng</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B — 6 giờ</p>
+<p>Cue 5 nguyên văn: <span class="jp">この日は朝6時に起きました。</span> — "Hôm đó mình dậy lúc 6 giờ sáng."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H2</span> Trước khi ăn sáng, さくらさん làm gì trước?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Đi dạo ở công viên</li>
+<li><span class="opt">B.</span> Đánh răng (歯を磨きます)</li>
+<li><span class="opt">C.</span> Đo cân nặng</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B — Đánh răng</p>
+<p>Cue 13–14: <span class="jp">朝ご飯を食べる前に1度磨きます。</span> — "Trước khi ăn sáng mình đánh răng một lần." Đi dạo (cue 22–27) xảy ra <strong>trước</strong> bữa sáng nhưng không phải thứ được gắn bằng <span class="jp">〜前に</span> "trước khi ăn"; đo cân (cue 16) diễn ra sau khi đánh răng, trước khi đi dạo.</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>2/2 hiểu → sang <a href="../bai_18/">Bài 18</a> · sai 1 câu → nghe lại cue tương ứng rồi trả lời lại · sai cả 2 → đọc lại toàn bộ 68 khối (mục 02) trước khi qua bài mới.</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     FOOTER — prev / next
+     ============================================================ -->
+<nav class="pager">
+<a class="prev" href="../bai_16.html"><span class="dir">← Bài trước</span><span class="ttl">Bài 16 — Bữa tiệc cuối &amp; tạm biệt</span></a>
+<a class="next" href="../bai_18/"><span class="dir">Bài tiếp theo →</span><span class="ttl">Bài 18 — 小さなコンビニ便利</span></a>
+<a class="home" href="../index.html"><span class="dir">📚 Về trang tổng quan</span><span class="ttl">Danh sách bài — Japanese Vlog</span></a>
+</nav>
+
+<footer class="end">Japanese Vlog · Bài 17 / cues 1–68 — 朝の過ごし方 · Notion-ready HTML</footer>
+
+</div>
+<script>
+var _au=null;
+function playSeg(btn,id){
+  if(_au){_au.pause();document.querySelectorAll(".play-btn.playing").forEach(function(b){b.classList.remove("playing");b.textContent="▶";});}
+  if(btn.classList.contains("playing")){_au=null;return;}
+  _au=new Audio("audio/"+id);
+  _au.onended=function(){btn.classList.remove("playing");btn.textContent="▶";};
+  btn.classList.add("playing");btn.textContent="⏸";
+  _au.play();
+}
+</script>
+</body>
+</html>
+
+
+
+
+
+

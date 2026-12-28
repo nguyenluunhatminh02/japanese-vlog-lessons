@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 28 — NHK NEWS WEB EASY　富士山についてのニュース</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --hl: #fff4c8;
+  --hl-line: #e8c65a;
+  --code-bg: #111a26;
+  --code-fg: #e6edf5;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --jp-serif: "Noto Serif JP", "Hiragino Mincho", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --hl: #4a4216;
+    --hl-line: #a58b2e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 22px 80px;
+}
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.hero .badge-level {
+  display: inline-block;
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+h3 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+h4 { font-family: "Space Grotesk", sans-serif; font-size: 15px; margin: 18px 0 6px; }
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+.callout.tip { border-left-color: var(--purple); background: var(--purple-soft); }
+table.data { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.2px; background: var(--paper); }
+table.data th { text-align: left; background: var(--paper-2); border-bottom: 2px solid var(--line); padding: 8px 10px; font-size: 13px; letter-spacing: .01em; }
+table.data td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data td.hv { color: var(--purple, #5b4bbd); font-weight: 600; white-space: nowrap; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.badge.good { background: var(--green-soft); color: var(--green); }
+.badge.warn { background: var(--amber-soft); color: var(--amber); }
+.badge.soft { background: var(--accent-soft); color: var(--accent); }
+.badge.muted { background: var(--paper-2); color: var(--muted); }
+.badge.level { background: var(--purple-soft); color: var(--purple); }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+/* ===== Japanese-specific ===== */
+.jp { font-family: var(--jp); }
+.jp-serif { font-family: var(--jp-serif); }
+ruby { ruby-align: center; }
+rt {
+  font-family: var(--jp);
+  font-size: .55em;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+.kana { font-family: var(--jp); }
+.romaji {
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: .9em;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+.jp-sent {
+  font-family: var(--jp);
+  font-size: 1.12em;
+  line-height: 2.0;
+  margin: 4px 0;
+}
+.vocab-hl {
+  background: var(--hl);
+  border-bottom: 2px solid var(--hl-line);
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+/* ===== Lesson sentence block ===== */
+.line-block {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+.line-block .line-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.line-block .ja {
+  font-family: var(--jp);
+  font-size: 1.18em;
+  line-height: 2.05;
+  margin: 6px 0 2px;
+}
+.line-block .ro { margin: 2px 0; }
+.line-block .vi {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.seg-title {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin: 20px 0 6px;
+  color: var(--accent);
+}
+
+/* Grammar cards */
+.grammar-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  padding: 18px 20px;
+  margin: 14px 0;
+}
+.grammar-card .pattern {
+  font-family: var(--jp);
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+}
+.grammar-card .example {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0;
+}
+.grammar-card .example .ja {
+  font-family: var(--jp);
+  font-size: 1.08em;
+  line-height: 1.9;
+}
+.grammar-card .example .vi { font-size: 13.5px; color: var(--muted); }
+
+/* Question blocks */
+.question {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+.question .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.question .q-text { font-weight: 600; margin-bottom: 8px; }
+.question .q-text .jp-sent { font-weight: 500; }
+.choices { list-style: none; margin: 8px 0 0; padding: 0; }
+.choices li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.choices li .opt {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.choices li .jp { font-size: 1.02em; }
+.blank {
+  display: inline-block;
+  min-width: 90px;
+  border-bottom: 2px dashed var(--accent);
+  text-align: center;
+  font-family: var(--jp);
+  padding: 0 6px;
+}
+/* Answer reveal (details) */
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+details.answer .body ul { margin: 6px 0; }
+details.answer .body ul li { margin: 3px 0; }
+
+/* Prev / next navigation */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.pager a {
+  flex: 1 1 220px;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pager a .dir { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a .ttl { font-weight: 600; color: var(--accent); display: block; margin-top: 2px; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; flex: 1 1 100%; }
+
+/* ===== Audio play button ===== */
+.play-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:8px; border:none; border-radius:50%; background:var(--accent,#c94b3f); color:#fff; font-size:13px; cursor:pointer; vertical-align:middle; transition:transform .1s; }
+.play-btn:hover{transform:scale(1.15)}
+.play-btn.playing{background:#1f6a43}
+
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 26px; }
+  .card { padding: 20px 16px; }
+  .choices li { flex-wrap: wrap; }
+}
+
+
+/* Grammar notes */
+.grammar-note {
+  margin: 8px 0 0 0;
+  padding: 10px 14px;
+  background: #fff8e1;
+  border-left: 3px solid #ffa726;
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.grammar-note strong {
+  color: #e65100;
+  font-weight: 600;
+}
+.grammar-note .pattern {
+  font-family: var(--jp);
+  font-size: 14px;
+  color: #bf360c;
+  margin: 2px 0;
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  .grammar-note {
+    background: #2a2520;
+    border-left-color: #ff9800;
+  }
+  .grammar-note strong { color: #ffb74d; }
+  .grammar-note .pattern { color: #ffcc80; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<header class="hero">
+<div class="eyebrow">Japanese YouTube · Bài 28 · Cues 1–40 · NHK NEWS WEB EASY 富士山</div>
+<span class="badge-level">🎓 N3 — 40 khối · 40 câu</span>
+<h1>Bài 28 — NHK NEWS WEB EASY　富士山についてのニュース</h1>
+<p class="lead">Video đọc bản tin <span class="jp">NHK NEWS WEB EASY</span> về <span class="jp">富士山</span>: luật leo núi đổi, dựng <span class="jp">ゲート</span> ở lối vào, giới hạn 4000 người/ngày, thu 2000 yên/người — số người leo giảm khoảng 30.000 so với năm ngoái. Kèm phần giải thích từ vựng (<span class="jp">シーズン・山小屋・ゲート・環境省・ルール</span>) và 2 câu hỏi kiểm tra hiểu bài ngay trong video.</p>
+<div class="chips">
+<span class="chip">Cue range: <strong>1–40</strong> (40 câu)</span>
+<span class="chip">Thời lượng: <strong>08:50</strong> (0:00 → 8:50)</span>
+<span class="chip">🔊 Audio s0001–s0040 — mỗi khối 1 nút ▶</span>
+<span class="chip">📖 Thứ tự đọc: JA (có furigana) → romaji → nghĩa VI</span>
+<span class="chip">🎬 <a href="https://www.youtube.com/watch?v=ACjDXZ5lHpM" style="color:#fff;text-decoration:underline;">youtube.com/watch?v=ACjDXZ5lHpM</a></span>
+</div>
+</header>
+
+<!-- ============================================================
+     01 — MỤC TIÊU
+     ============================================================ -->
+<section class="card" id="s1">
+<h2><span class="num">01</span> 1. Mục tiêu bài học</h2>
+<ul class="checklist">
+<li>Nghe–đọc được <strong>40 câu (40 khối)</strong> của video đọc tin NHK Easy về <span class="jp">富士山</span> — nghe audio thật rồi tự đọc lại theo romaji.</li>
+<li>Ghi nhớ <strong>12 từ vựng</strong> quanh tin Phú Sĩ: <span class="jp">富士山・山梨県・静岡県・環境省・山小屋・ゲート・登録・質問・準備・体調・記事・規則</span></li>
+<li>Nắm <strong>3 mẫu câu</strong> xuất hiện thật trong đoạn này: <span class="jp">〜なければならない</span> (bắt buộc phải…), <span class="jp">〜かどうか</span> (liệu có… hay không) và <span class="jp">〜たことがある</span> (đã từng…).</li>
+</ul>
+</section>
+
+<!-- ============================================================
+     02 — BÀI HỌC (cues 1–40)
+     ============================================================ -->
+<section class="card" id="s2">
+<h2><span class="num">02</span> 2. Bài học — 40 câu</h2>
+<div class="line-block">
+<span class="line-tag">Câu 1 · cue 1</span>
+<p class="ja jp">こんにちは。まめちゃんです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0001.mp3')">▶</button></p>
+<p class="ro romaji">Konnichiwa. Mamechan desu.</p>
+<p class="vi">Xin chào. Mình là Mame-chan.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 2 · cue 2</span>
+<p class="ja jp"><ruby>今日<rt>きょう</rt></ruby>は、NHKのEASY NEWSを、<ruby>読<rt>よ</rt></ruby>んでいきたいと思います。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0002.mp3')">▶</button></p>
+<p class="ro romaji">Kyō wa, NHK no EASY NEWS o, yonde ikitai to omoimasu.</p>
+<p class="vi">Hôm nay mình muốn đọc tin NHK EASY NEWS.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 3 · cue 3</span>
+<p class="ja jp"><ruby>富士山<rt>ふじさん</rt></ruby>についてのニュースです。<ruby>簡単<rt>かんたん</rt></ruby>な<ruby>日本語<rt>にほんご</rt></ruby>で<ruby>書<rt>か</rt></ruby>いたニュースです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0003.mp3')">▶</button></p>
+<p class="ro romaji">Fujisan ni tsuite no nyūsu desu. Kantan na nihongo de kaita nyūsu desu.</p>
+<p class="vi">Đây là tin về núi Phú Sĩ. Tin viết bằng tiếng Nhật đơn giản.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 4 · cue 4</span>
+<p class="ja jp">これを1<ruby>度<rt>ど</rt></ruby><ruby>読<rt>よ</rt></ruby>んで、<ruby>その後<rt>そのあと</rt></ruby>に<ruby>質問<rt>しつもん</rt></ruby>をします。では、<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>読<rt>よ</rt></ruby>んでいきましょう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0004.mp3')">▶</button></p>
+<p class="ro romaji">Kore o ichido yonde, sono ato ni shitsumon o shimasu. Dewa, issho ni yonde ikimashō.</p>
+<p class="vi">Đọc một lần, rồi sau đó mình sẽ hỏi. Vậy cùng đọc nào.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 5 · cue 5</span>
+<p class="ja jp"><ruby>富士山<rt>ふじさん</rt></ruby> ルールが<ruby>変<rt>か</rt></ruby>わって<ruby>登<rt>のぼ</rt></ruby>る<ruby>人<rt>ひと</rt></ruby>が<ruby>去年<rt>きょねん</rt></ruby>より<ruby>少<rt>すく</rt></ruby>なくなった<ruby>記事<rt>きじ</rt></ruby>を<ruby>読<rt>よ</rt></ruby>みます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0005.mp3')">▶</button></p>
+<p class="ro romaji">Fujisan Rūru ga kawatte noboru hito ga kyonen yori sukunaku natta kiji o yomimasu.</p>
+<p class="vi">Bài báo về việc luật đổi nên số người leo giảm so với năm ngoái — mình sẽ đọc bài này.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 6 · cue 6</span>
+<p class="ja jp">10<ruby>日<rt>とおか</rt></ruby>、<ruby>富士山<rt>ふじさん</rt></ruby>に<ruby>登<rt>のぼ</rt></ruby>るシーズンが<ruby>終<rt>お</rt></ruby>わって、<ruby>山梨県<rt>やまなしけん</rt></ruby>と<ruby>静岡県<rt>しずおかけん</rt></ruby>から<ruby>登<rt>のぼ</rt></ruby>る<ruby>道<rt>みち</rt></ruby>を<ruby>通<rt>とお</rt></ruby>ることができなくなりま<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0006.mp3')">▶</button></p>
+<p class="ro romaji">Tōka, Fujisan ni noboru shīzun ga owatte, Yamanashi-ken to Shizuoka-ken kara noboru michi o tōru koto ga dekinaku narima...</p>
+<p class="vi">Ngày 10, mùa leo Phú Sĩ kết thúc, và đường leo từ Yamanashi cùng Shizuoka thì không...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 7 · cue 7</span>
+<p class="ja jp">した。<ruby>富士山<rt>ふじさん</rt></ruby>では、<ruby>山小屋<rt>やまごや</rt></ruby>に<ruby>泊<rt>とま</rt></ruby>まらないで<ruby>夜<rt>よる</rt></ruby>に<ruby>登<rt>のぼ</rt></ruby>る<ruby>人<rt>ひと</rt></ruby>がいることなどが<ruby>問題<rt>もんだい</rt></ruby>になっています。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0007.mp3')">▶</button></p>
+<p class="ro romaji">...shita. Fujisan de wa, yamagoya ni tomaranai de yoru ni noboru hito ga iru koto nado ga mondai ni natte imasu.</p>
+<p class="vi">...thể đi qua được nữa. Ở Phú Sĩ, có người leo đêm mà không ở trại núi — đó đang là vấn đề.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 8 · cue 8</span>
+<p class="ja jp">このため、<ruby>山梨県<rt>やまなしけん</rt></ruby>は今年、<ruby>道<rt>みち</rt></ruby>の<ruby>入<rt>い</rt></ruby>り<ruby>口<rt>ぐち</rt></ruby>にゲートを作って、<ruby>夜<rt>よる</rt></ruby>はゲートを<ruby>閉<rt>と</rt></ruby>めました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0008.mp3')">▶</button></p>
+<p class="ro romaji">Kono tame, Yamanashi-ken wa kotoshi, michi no iriguchi ni gēto o tsukutte, yoru wa gēto o shimemashita.</p>
+<p class="vi">Vì vậy, năm nay tỉnh Yamanashi dựng cổng ở lối vào đường, ban đêm đóng cổng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 9 · cue 9</span>
+<p class="ja jp">そして、<ruby>登<rt>のぼ</rt></ruby>る<ruby>人<rt>ひと</rt></ruby>を1<ruby>日<rt>にち</rt></ruby>4000<ruby>人<rt>にん</rt></ruby>までにして、1<ruby>人<rt>ひとり</rt></ruby>2000<ruby>円<rt>えん</rt></ruby><ruby>払<rt>はら</rt></ruby>わなければならないことにしました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0009.mp3')">▶</button></p>
+<p class="ro romaji">Soshite, noboru hito o ichinichi yonsen-nin made ni shite, hitori nisen-en harawanakereba naranai koto ni shimashita.</p>
+<p class="vi">Và quyết định giới hạn 4000 người leo mỗi ngày, mỗi người phải trả 2000 yên.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 10 · cue 10</span>
+<p class="ja jp">。<ruby>静岡県<rt>しずおかけん</rt></ruby>から<ruby>登<rt>のぼ</rt></ruby>る<ruby>人<rt>ひと</rt></ruby>は、<ruby>山小屋<rt>やまごや</rt></ruby>に<ruby>泊<rt>とま</rt></ruby>まるかどうか<ruby>登録<rt>とうろく</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>になりました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0010.mp3')">▶</button></p>
+<p class="ro romaji">Shizuoka-ken kara noboru hito wa, yamagoya ni tomaru ka dōka tōroku ga hitsuyō ni narimashita.</p>
+<p class="vi">Còn người leo từ Shizuoka thì phải đăng ký xem có ở trại núi hay không.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 11 · cue 11</span>
+<p class="ja jp"><ruby>環境省<rt>かんきょうしょう</rt></ruby>によると、今年7<ruby>月<rt>がつ</rt></ruby>から9<ruby>月<rt>がつ</rt></ruby>までに<ruby>約<rt>やく</rt></ruby>17<ruby>万<rt>まん</rt></ruby>8000<ruby>人<rt>にん</rt></ruby>が<ruby>富士山<rt>ふじさん</rt></ruby>に<ruby>登<rt>のぼ</rt></ruby>りました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0011.mp3')">▶</button></p>
+<p class="ro romaji">Kankyō-shō ni yoru to, kotoshi shichi-gatsu kara ku-gatsu made ni yaku jūnana-man hassen-nin ga Fujisan ni noborimashita.</p>
+<p class="vi">Theo Bộ Môi trường, khoảng 178.000 người leo Phú Sĩ từ tháng 7 đến tháng 9 năm nay.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 12 · cue 12</span>
+<p class="ja jp"><ruby>去年<rt>きょねん</rt></ruby>より<ruby>約<rt>やく</rt></ruby>3<ruby>万<rt>まん</rt></ruby><ruby>人<rt>にん</rt></ruby><ruby>少<rt>すく</rt></ruby>なくなりました。<ruby>環境省<rt>かんきょうしょう</rt></ruby>は、ルールが<ruby>変<rt>か</rt></ruby>わったことが<ruby>理由<rt>りゆう</rt></ruby>だと<ruby>考<rt>かんが</rt></ruby>えています。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0012.mp3')">▶</button></p>
+<p class="ro romaji">Kyonen yori yaku san-man-nin sukunaku narimashita. Kankyō-shō wa, rūru ga kawatta koto ga riyū da to kangaete imasu.</p>
+<p class="vi">Giảm khoảng 30.000 người so với năm ngoái. Bộ Môi trường nghĩ lý do là luật đã thay đổi.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 13 · cue 13</span>
+<p class="ja jp"><ruby>静岡県<rt>しずおかけん</rt></ruby>も、<ruby>夜<rt>よる</rt></ruby>に<ruby>登<rt>のぼ</rt></ruby>る<ruby>人<rt>ひと</rt></ruby>がいなくなるように、<ruby>来年<rt>らいねん</rt></ruby>から<ruby>山梨県<rt>やまなしけん</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じようなルールを<ruby>作<rt>つく</rt></ruby>ることを<ruby>考<rt>かんが</rt></ruby>えて<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0013.mp3')">▶</button></p>
+<p class="ro romaji">Shizuoka-ken mo, yoru ni noboru hito ga inaku naru yō ni, rainen kara Yamanashi-ken to onaji yō na rūru o tsukuru koto o kangaete</p>
+<p class="vi">Shizuoka cũng đang cân nhắc làm luật giống Yamanashi từ năm sau, để không còn người leo đêm...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 14 · cue 14</span>
+<p class="ja jp">います。これから、ニュースに<ruby>出<rt>で</rt></ruby>てきた<ruby>言葉<rt>ことば</rt></ruby>を<ruby>説明<rt>せつめい</rt></ruby>します。シーズン。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0014.mp3')">▶</button></p>
+<p class="ro romaji">imasu. Korekara, nyūsu ni dete kita kotoba o setsumei shimasu. Shīzun.</p>
+<p class="vi">...để. Giờ mình sẽ giải thích các từ xuất hiện trong tin. Đầu tiên là "shīzun".</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 15 · cue 15</span>
+<p class="ja jp">これは<ruby>英語<rt>えいご</rt></ruby>のシーズンですね。<ruby>季節<rt>きせつ</rt></ruby>（きせつ）のことです。<ruby>山小屋<rt>やまごや</rt></ruby>（やまごや）<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0015.mp3')">▶</button></p>
+<p class="ro romaji">Kore wa eigo no shīzun desu ne. Kisetsu no koto desu. Yamagoya</p>
+<p class="vi">Đây là từ tiếng Anh "season" nhỉ. Nghĩa là mùa. Tiếp theo: "yamagoya" (trại ngủ trên núi)...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 16 · cue 16</span>
+<p class="ja jp"><ruby>山<rt>やま</rt></ruby><ruby>登<rt>のぼ</rt></ruby>りをする、<ruby>登山<rt>とざん</rt></ruby>をする<ruby>人<rt>ひと</rt></ruby>が、<ruby>休<rt>やす</rt></ruby>んだりする<ruby>場所<rt>ばしょ</rt></ruby>です。<ruby>山<rt>やま</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>の<ruby>方<rt>ほう</rt></ruby>にあります。ゲート<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0016.mp3')">▶</button></p>
+<p class="ro romaji">Yamanobori o suru, tozan suru hito ga, yasundari suru basho desu. Yama no ue no hō ni arimasu. Gēto</p>
+<p class="vi">Nơi người leo núi dừng nghỉ, nằm ở trên cao của ngọn núi. Tiếp theo: "gēto"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 17 · cue 17</span>
+<p class="ja jp"><ruby>門<rt>もん</rt></ruby>のことです。今、ニュースの<ruby>写真<rt>しゃしん</rt></ruby>に<ruby>写<rt>うつ</rt></ruby>っているこれが、ゲートです。<ruby>環境省<rt>かんきょうしょう</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0017.mp3')">▶</button></p>
+<p class="ro romaji">Mon no koto desu. Ima, nyūsu no shashin ni utsutte iru kore ga, gēto desu. Kankyō-shō</p>
+<p class="vi">Nghĩa là cổng. Cái đang hiện trong ảnh tin này chính là cổng. Tiếp theo: "kankyō-shō"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 18 · cue 18</span>
+<p class="ja jp">これは、<ruby>日本<rt>にほん</rt></ruby>の<ruby>国<rt>くに</rt></ruby>の<ruby>役所<rt>やくしょ</rt></ruby>ですね。<ruby>色<rt>いろ</rt></ruby>々な〜<ruby>省<rt>しょう</rt></ruby>というのがあります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0018.mp3')">▶</button></p>
+<p class="ro romaji">Kore wa, Nihon no kuni no yakusho desu ne. Ironna ~shō to iu no ga arimasu.</p>
+<p class="vi">Đây là cơ quan nhà nước của Nhật đấy. Có đủ loại "~ Bộ" (shō) khác nhau.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 19 · cue 19</span>
+<p class="ja jp"><ruby>環境省<rt>かんきょうしょう</rt></ruby>は、<ruby>公害<rt>こうがい</rt></ruby>をなくし、<ruby>自然<rt>しぜん</rt></ruby>を<ruby>守<rt>まも</rt></ruby>る<ruby>仕事<rt>しごと</rt></ruby>をする<ruby>国<rt>くに</rt></ruby>の<ruby>役所<rt>やくしょ</rt></ruby>です。ルール<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0019.mp3')">▶</button></p>
+<p class="ro romaji">Kankyō-shō wa, kōgai o nakushi, shizen o mamoru shigoto o suru kuni no yakusho desu. Rūru</p>
+<p class="vi">"Kankyō-shō" (Bộ Môi trường) là cơ quan nhà nước làm việc xóa ô nhiễm và bảo vệ thiên nhiên. Tiếp theo: "rūru"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 20 · cue 20</span>
+<p class="ja jp">これも、<ruby>英語<rt>えいご</rt></ruby>から<ruby>来<rt>き</rt></ruby>ています。<ruby>規則<rt>きそく</rt></ruby>（きそく）や<ruby>決<rt>きま</rt></ruby>まり（きまり）のことです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0020.mp3')">▶</button></p>
+<p class="ro romaji">Kore mo, eigo kara kite imasu. Kisoku ya kimari no koto desu.</p>
+<p class="vi">Cái này cũng đến từ tiếng Anh. Nghĩa là quy tắc hay luật lệ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 21 · cue 21</span>
+<p class="ja jp">では、みなさんに、<ruby>質問<rt>しつもん</rt></ruby>をしたいと思います。質問1<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0021.mp3')">▶</button></p>
+<p class="ro romaji">Dewa, minasan ni, shitsumon o shitai to omoimasu. Shitsumon 1</p>
+<p class="vi">Vậy mình muốn hỏi mọi người. Câu hỏi 1.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 22 · cue 22</span>
+<p class="ja jp">今年<ruby>富士山<rt>ふじさん</rt></ruby>に<ruby>登<rt>のぼ</rt></ruby>る<ruby>人<rt>ひと</rt></ruby>は<ruby>去年<rt>きょねん</rt></ruby>より<ruby>少<rt>すく</rt></ruby>なくなりましたか？こたえはい<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0022.mp3')">▶</button></p>
+<p class="ro romaji">Kotoshi Fujisan ni noboru hito wa kyonen yori sukunaku narimashita ka? kotae wa hai</p>
+<p class="vi">Số người leo Phú Sĩ năm nay có ít hơn năm ngoái không? Đáp án: có.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 23 · cue 23</span>
+<p class="ja jp">こちらのニュースのタイトルを<ruby>見<rt>み</rt></ruby>てください。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0023.mp3')">▶</button></p>
+<p class="ro romaji">Kochira no nyūsu no taitoru o mite kudasai.</p>
+<p class="vi">Hãy xem tiêu đề của tin này.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 24 · cue 24</span>
+<p class="ja jp"><ruby>富士山<rt>ふじさん</rt></ruby> ルールが<ruby>変<rt>か</rt></ruby>わって<ruby>登<rt>のぼ</rt></ruby>る<ruby>人<rt>ひと</rt></ruby>が<ruby>去年<rt>きょねん</rt></ruby>より<ruby>少<rt>すく</rt></ruby>なくなった少なくなったんですね。質問2<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0024.mp3')">▶</button></p>
+<p class="ro romaji">Fujisan Rūru ga kawatte noboru hito ga kyonen yori sukunaku natta sukunaku natta n desu ne. Shitsumon 2</p>
+<p class="vi">Phú Sĩ — luật đổi, số người leo giảm so với năm ngoái, giảm rồi nhỉ. Câu hỏi 2.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 25 · cue 25</span>
+<p class="ja jp">今年<ruby>富士山<rt>ふじさん</rt></ruby>の<ruby>道<rt>みち</rt></ruby>の<ruby>入<rt>い</rt></ruby>り<ruby>口<rt>ぐち</rt></ruby>に、ゲートを<ruby>作<rt>つく</rt></ruby>ったのは<ruby>何県<rt>なんけん</rt></ruby>ですか？こたえ<ruby>山梨県<rt>やまなしけん</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0025.mp3')">▶</button></p>
+<p class="ro romaji">Kotoshi Fujisan no michi no iriguchi ni, gēto o tsukutta no wa nan-ken desu ka? kotae Yamanashi-ken desu.</p>
+<p class="vi">Tỉnh nào đã dựng cổng ở lối vào đường Phú Sĩ năm nay? Đáp án: tỉnh Yamanashi.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 26 · cue 26</span>
+<p class="ja jp">ニュースの<ruby>真<rt>まん</rt></ruby>ん<ruby>中<rt>なか</rt></ruby>あたりを<ruby>見<rt>み</rt></ruby>てください。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0026.mp3')">▶</button></p>
+<p class="ro romaji">Nyūsu no manaka atari o mite kudasai.</p>
+<p class="vi">Hãy xem khoảng giữa bài tin.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 27 · cue 27</span>
+<p class="ja jp"><ruby>山梨県<rt>やまなしけん</rt></ruby>は今年、<ruby>道<rt>みち</rt></ruby>の<ruby>入<rt>い</rt></ruby>り<ruby>口<rt>ぐち</rt></ruby>にゲートを作って、<ruby>夜<rt>よる</rt></ruby>はゲートを<ruby>閉<rt>と</rt></ruby>めましたと<ruby>書<rt>か</rt></ruby>いてあります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0027.mp3')">▶</button></p>
+<p class="ro romaji">Yamanashi-ken wa kotoshi, michi no iriguchi ni gēto o tsukutte, yoru wa gēto o shimemashita to kaite arimasu.</p>
+<p class="vi">Viết rằng tỉnh Yamanashi năm nay đã dựng cổng ở lối vào, ban đêm đóng cổng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 28 · cue 28</span>
+<p class="ja jp"><ruby>山梨県<rt>やまなしけん</rt></ruby>が、ゲートを<ruby>作<rt>つく</rt></ruby>りました。これからは、このニュースを<ruby>読<rt>よ</rt></ruby>んで<ruby>思<rt>おも</rt></ruby>ったことを<ruby>言<rt>い</rt></ruby>います。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0028.mp3')">▶</button></p>
+<p class="ro romaji">Yamanashi-ken ga, gēto o tsukurimashita. Korekara wa, kono nyūsu o yonde omotta koto o iimasu.</p>
+<p class="vi">Tỉnh Yamanashi đã dựng cổng. Giờ mình sẽ nói suy nghĩ sau khi đọc tin này.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 29 · cue 29</span>
+<p class="ja jp"><ruby>私<rt>わたし</rt></ruby>は、<ruby>数年<rt>すうねん</rt></ruby>前、<ruby>富士山<rt>ふじさん</rt></ruby>に<ruby>登<rt>のぼ</rt></ruby>りました。<ruby>昼間<rt>ひるま</rt></ruby>は、<ruby>富士山<rt>ふじさん</rt></ruby>は、すごい<ruby>暑<rt>あつ</rt></ruby>いです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0029.mp3')">▶</button></p>
+<p class="ro romaji">Watashi wa, sūnen mae, Fujisan ni noborimashita. Hiruma wa, Fujisan wa, sugoi atsui desu.</p>
+<p class="vi">Mình đã leo Phú Sĩ vài năm trước. Ban ngày trên Phú Sĩ thì nóng kinh khủng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 30 · cue 30</span>
+<p class="ja jp">そして、<ruby>夜<rt>よる</rt></ruby>は、<ruby>富士山<rt>ふじさん</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>はすごく<ruby>寒<rt>さむ</rt></ruby>いんです。<ruby>富士山<rt>ふじさん</rt></ruby>に<ruby>登<rt>のぼ</rt></ruby>れるのは、<ruby>夏<rt>なつ</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>だけです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0030.mp3')">▶</button></p>
+<p class="ro romaji">Soshite, yoru wa, Fujisan no ue wa sugoku samui n desu. Fujisan ni noboreru no wa, natsu no aida dake desu.</p>
+<p class="vi">Ban đêm thì trên Phú Sĩ lạnh lắm. Chỉ leo được Phú Sĩ vào mùa hè mà thôi.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 31 · cue 31</span>
+<p class="ja jp">それくらい<ruby>富士山<rt>ふじさん</rt></ruby>は、<ruby>危<rt>あぶ</rt></ruby>ない<ruby>場所<rt>ばしょ</rt></ruby>でもあります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0031.mp3')">▶</button></p>
+<p class="ro romaji">Sore kurai Fujisan wa, abunai basho demo arimasu.</p>
+<p class="vi">Phú Sĩ cũng là một nơi nguy hiểm cỡ đó.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 32 · cue 32</span>
+<p class="ja jp">それなので、<ruby>富士山<rt>ふじさん</rt></ruby>に<ruby>登<rt>のぼ</rt></ruby>る<ruby>時<rt>とき</rt></ruby>は、きちんと<ruby>準備<rt>じゅんび</rt></ruby>をして<ruby>登<rt>のぼ</rt></ruby>るように！と<ruby>言<rt>い</rt></ruby>われています。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0032.mp3')">▶</button></p>
+<p class="ro romaji">Sore na no de, Fujisan ni noboru toki wa, kichinto junbi o shite noboru yō ni! to iwarete imasu.</p>
+<p class="vi">Vì vậy, người ta nói rằng khi leo Phú Sĩ phải chuẩn bị chu đáo rồi mới leo!</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 33 · cue 33</span>
+<p class="ja jp"><ruby>安全<rt>あんぜん</rt></ruby>に<ruby>山<rt>やま</rt></ruby>に<ruby>登<rt>のぼ</rt></ruby>るために、<ruby>準備<rt>じゅんび</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0033.mp3')">▶</button></p>
+<p class="ro romaji">Anzen ni yama ni noboru tame ni, junbi ga hitsuyō desu.</p>
+<p class="vi">Để leo núi an toàn thì cần phải chuẩn bị.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 34 · cue 34</span>
+<p class="ja jp"><ruby>最近<rt>さいきん</rt></ruby>、ニュースでは、<ruby>準備<rt>じゅんび</rt></ruby>をしないで<ruby>富士山<rt>ふじさん</rt></ruby>に<ruby>登<rt>のぼ</rt></ruby>って、<ruby>体調<rt>たいちょう</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>くなって大変なことになっている<ruby>人<rt>ひと</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0034.mp3')">▶</button></p>
+<p class="ro romaji">Saikin, nyūsu de wa, junbi o shinaide Fujisan ni nobotte, taichō ga waruku natte taihen na koto ni natte iru hito</p>
+<p class="vi">Gần đây trên tin có nhiều người leo Phú Sĩ không chuẩn bị, rồi sức khỏe xấu đi, gặp chuyện rắc rối lớn...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 35 · cue 35</span>
+<p class="ja jp"><ruby>達<rt>たち</rt></ruby>がいます。ニュースで、たくさん<ruby>見<rt>み</rt></ruby>ました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0035.mp3')">▶</button></p>
+<p class="ro romaji">Tachi ga imasu. Nyūsu de, takusan mimashita.</p>
+<p class="vi">...những người như vậy. Mình xem tin thấy nhiều lắm.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 36 · cue 36</span>
+<p class="ja jp">それなので、<ruby>今回<rt>こんかい</rt></ruby>のようなニュースなったんですね。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0036.mp3')">▶</button></p>
+<p class="ro romaji">Sore na no de, konkai no yō na nyūsu ni natta n desu ne.</p>
+<p class="vi">Vì vậy nên mới có tin như lần này nhỉ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 37 · cue 37</span>
+<p class="ja jp"><ruby>山梨県<rt>やまなしけん</rt></ruby>と<ruby>静岡県<rt>しずおかけん</rt></ruby>は、<ruby>富士山<rt>ふじさん</rt></ruby>がある<ruby>場所<rt>ばしょ</rt></ruby>です。<ruby>富士山<rt>ふじさん</rt></ruby>には、<ruby>山梨県<rt>やまなしけん</rt></ruby>からも<ruby>静岡県<rt>しずおかけん</rt></ruby>からも<ruby>登<rt>のぼ</rt></ruby>れます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0037.mp3')">▶</button></p>
+<p class="ro romaji">Yamanashi-ken to Shizuoka-ken wa, Fujisan ga aru basho desu. Fujisan ni wa, Yamanashi-ken kara mo Shizuoka-ken kara mo noboremasu.</p>
+<p class="vi">Yamanashi và Shizuoka đều là nơi có Phú Sĩ. Phú Sĩ leo được từ cả Yamanashi lẫn Shizuoka.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 38 · cue 38</span>
+<p class="ja jp">ぜひ<ruby>興味<rt>きょうみ</rt></ruby>がある<ruby>方<rt>かた</rt></ruby>は、<ruby>来年<rt>らいねん</rt></ruby><ruby>登<rt>のぼ</rt></ruby>ってみるのもいいかもしれません。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0038.mp3')">▶</button></p>
+<p class="ro romaji">Zehi kyōmi ga aru kata wa, rainen nobotte miru mo ii kamo shiremasen.</p>
+<p class="vi">Ai quan tâm thì năm sau thử leo một lần cũng hay đấy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 39 · cue 39</span>
+<p class="ja jp">みなさんは、<ruby>富士山<rt>ふじさん</rt></ruby>に<ruby>登<rt>のぼ</rt></ruby>ったことがありますか？ぜひコメント<ruby>欄<rt>らん</rt></ruby>に、コメントお<ruby>願<rt>ねが</rt></ruby>いします。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0039.mp3')">▶</button></p>
+<p class="ro romaji">Minasan wa, Fujisan ni nobotta koto ga arimasu ka? Zehi komento ran ni, komento onegai shimasu.</p>
+<p class="vi">Các bạn đã từng leo Phú Sĩ chưa? Hãy comment cho mình nhé.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 40 · cue 40</span>
+<p class="ja jp">では、<ruby>今日<rt>きょう</rt></ruby>はこの<ruby>辺<rt>へん</rt></ruby>で。またね！<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0040.mp3')">▶</button></p>
+<p class="ro romaji">Dewa, kyō wa kono hen de. Mata ne!</p>
+<p class="vi">Vậy hôm nay dừng ở đây thôi. Hẹn gặp lại!</p>
+</div>
+
+<h3>📝 Ngữ pháp trong bài — 3 mẫu xuất hiện thật</h3>
+
+<div class="grammar-note">
+<strong>① <span class="pattern">〜なければならない</span> — “bắt buộc phải làm X”</strong>
+<span class="pattern">登る人を1日4000人までにして、1人2000円払わなければならないことにしました。(cue 9)</span>
+<p>Diễn tả nghĩa vụ bắt buộc: động từ ở thể phủ định (<span class="jp">払<em>わ</em></span> = không trả → dạng ば) + <span class="jp">ならない</span> = “không thể không…”, tức là <strong>phải</strong>. Khác <span class="jp">〜てはいけない</span> (cấm làm). HV: <span class="jp">払</span> = Phất — <em>trả tiền (払う)</em> · <span class="jp">必要</span> = Tất Yếu — <em>cần thiết</em>.</p>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">登 — Hán Việt: Đăng</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">人 — Hán Việt: Nhân</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">日 — Hán Việt: Nhật</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">円 — Hán Việt: Viên</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">事 — Hán Việt: Sự</span>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">必 — Hán Việt: Tất</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">払 — Hán Việt: Phất</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">要 — Hán Việt: Yếu</span>
+</div>
+
+<div class="grammar-note">
+<strong>② <span class="pattern">〜かどうか</span> — “liệu có… hay không”</strong>
+<span class="pattern">山小屋に泊まるかどうか登録が必要になりました。(cue 10)</span>
+<p>Câu hỏi tuỳ nghi làm tân ngữ/chủ ngữ: động từ nguyên形 + <span class="jp">かどうか</span> = “hay là…”. Ở đây <span class="jp">泊まる<em>かどうか</em></span> = “có ở trại núi hay không” — người leo phải đăng ký điều này. HV: <span class="jp">登録</span> = Đăng Lục — <em>đăng ký (登録する)</em> · <span class="jp">必要</span> = Tất Yếu — <em>cần thiết (必要になった = trở nên cần)</em>.</p>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">山 — Hán Việt: Sơn</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">小 — Hán Việt: Tiểu</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">屋 — Hán Việt: Ốc</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">泊 — Hán Việt: Bạc</span>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">必 — Hán Việt: Tất</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">登 — Hán Việt: Đăng</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">要 — Hán Việt: Yếu</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">録 — Hán Việt: Lục</span>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">形 — Hán Việt: Hình</span>
+</div>
+
+<div class="grammar-note">
+<strong>③ <span class="pattern">〜たことがある</span> — “đã từng làm X (một lần)”</strong>
+<span class="pattern">富士山に登ったことがありますか？(cue 39)</span>
+<p>Thể trải nghiệm quá khứ: quá khứ động từ (<span class="jp">登った</span>) + <span class="jp">こと</span> + <span class="jp">が</span> + <span class="jp">ある</span> → “đã từng leo”. Phủ định: <span class="jp">〜たことがない</span> (chưa từng). HV: <span class="jp">登</span> = Đăng — <em>leo (登る)</em> · <span class="jp">富士山</span> = Phú Sĩ Sơn — <em>núi Phú Sĩ</em>.</p>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">富 — Hán Việt: Phú</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">士 — Hán Việt: Sĩ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">山 — Hán Việt: Sơn</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">登 — Hán Việt: Đăng</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">事 — Hán Việt: Sự</span></div>
+</section>
+
+<!-- ============================================================
+     03 — TỪ VỰNG
+     ============================================================ -->
+<section class="card" id="s3">
+<h2><span class="num">03</span> 3. Từ vựng — Vocabulary (12 từ)</h2>
+<p class="small">12 từ rút ra từ 40 câu của video. Cột cuối ghi câu/cue xuất hiện.</p>
+
+<table class="data">
+<thead>
+<tr><th style="width:16%">漢字 / Từ</th><th style="width:14%">Kana</th><th style="width:14%">Romaji</th><th style="width:18%">Hán Việt</th><th style="width:38%">Nghĩa VI &amp; trong bài</th></tr>
+</thead>
+<tbody>
+<tr><td class="jp">富士山</td><td class="kana">ふじさん</td><td class="romaji">fujisan</td><td class="hv">Phú Sĩ Sơn</td><td>Núi Phú Sĩ — <span class="jp">富士山についてのニュースです</span> (cue 3)</td></tr>
+<tr><td class="jp">山梨県</td><td class="kana">やまなしけん</td><td class="romaji">yamanashi-ken</td><td class="hv">Sơn - Lê - Huyện</td><td>Tỉnh Yamanashi (phía đông Phú Sĩ) — <span class="jp">山梨県は今年、道の入り口にゲートを作って</span> (cue 8)</td></tr>
+<tr><td class="jp">静岡県</td><td class="kana">しずおかけん</td><td class="romaji">shizuoka-ken</td><td class="hv">Tĩnh - Cương - Huyện</td><td>Tỉnh Shizuoka (phía tây Phú Sĩ) — <span class="jp">静岡県から登る人は…登録が必要になりました</span> (cue 10)</td></tr>
+<tr><td class="jp">環境省</td><td class="kana">かんきょうしょう</td><td class="romaji">kankyō-shō</td><td class="hv">Hoàn - Cảnh - Tỉnh</td><td>Bộ Môi trường Nhật Bản — <span class="jp">環境省によると…約17万8000人</span> (cue 11)</td></tr>
+<tr><td class="jp">山小屋</td><td class="kana">やまごや</td><td class="romaji">yamagoya</td><td class="hv">Sơn - Tiểu - Ốc</td><td>Trại ngủ trên núi (nơi leo nghỉ qua đêm) — <span class="jp">山小屋に泊まらないで夜に登る人がいる</span> (cue 7)</td></tr>
+<tr><td class="jp">ゲート</td><td class="kana">ゲート</td><td class="romaji">gēto</td><td class="hv">— (từ mượn EN "gate")</td><td>Cổng kiểm soát ở lối vào đường leo — <span class="jp">道の入り口にゲートを作って</span> (cue 8)</td></tr>
+<tr><td class="jp">登録</td><td class="kana">とうろく</td><td class="romaji">tōroku</td><td class="hv">Đăng - Lục</td><td>Đăng ký (xem có ở trại núi không) — <span class="jp">泊まるかどうか登録が必要になりました</span> (cue 10)</td></tr>
+<tr><td class="jp">質問</td><td class="kana">しつもん</td><td class="romaji">shitsumon</td><td class="hv">Chất - Vấn</td><td>Câu hỏi (chất vấn) — <span class="jp">質問をしたいと思います</span> (cue 21)</td></tr>
+<tr><td class="jp">準備</td><td class="kana">じゅんび</td><td class="romaji">junbi</td><td class="hv">Chuẩn - Bị</td><td>Chuẩn bị trước khi leo — <span class="jp">きちんと準備をして登るように</span> (cue 32)</td></tr>
+<tr><td class="jp">体調</td><td class="kana">たいちょう</td><td class="romaji">taichō</td><td class="hv">Thể - Điều</td><td>Thể trạng, tình trạng sức khỏe — <span class="jp">体調が悪くなって大変なこと</span> (cue 34)</td></tr>
+<tr><td class="jp">記事</td><td class="kana">きじ</td><td class="romaji">kiji</td><td class="hv">Ký - Sự</td><td>Bài báo (bản tin viết) — <span class="jp">少なくなった記事を読みます</span> (cue 5)</td></tr>
+<tr><td class="jp">規則</td><td class="kana">きそく</td><td class="romaji">kisoku</td><td class="hv">Quy - Tắc</td><td>Quy tắc, luật lệ (giải thích từ ルール) — <span class="jp">規則や決まりのことです</span> (cue 20)</td></tr>
+</tbody>
+</table>
+
+<div class="grammar-note" style="margin-top:12px">
+<strong>Hán Việt (漢越) — đọc theo Hán ngữ, tra từng chữ để nhớ gốc Hán:</strong><br>
+<span class="jp">富士山</span> = Phú Sĩ Sơn — <em>núi Phú Sĩ (富 = Phú, 士 = Sĩ, 山 = Sơn)</em> · <span class="jp">山</span> = Sơn — <em>núi (山小屋 = trại núi)</em> · <span class="jp">梨</span> = Lê — <em>lê (山梨)</em> · <span class="jp">静</span> = Tĩnh — <em>tĩnh (静岡)</em> · <span class="jp">岡</span> = Cương — <em>đồi (静岡)</em> · <span class="jp">県</span> = Huyện — <em>tỉnh (từ Hán-Việt cho chữ 県)</em><br>
+<span class="jp">環</span> = Hoàn — <em>vòng, môi trường (環境)</em> · <span class="jp">境</span> = Cảnh — <em>biên giới, quang cảnh</em> · <span class="jp">省</span> = Tỉnh — <em>bộ ngành (環境省 = Bộ Môi trường)</em> · <span class="jp">小</span> = Tiểu — <em>nhỏ (山小屋)</em> · <span class="jp">屋</span> = Ốc — <em>phòng, lán (屋 = ốc)</em><br>
+<span class="jp">登</span> = Đăng — <em>leo (登る)</em> · <span class="jp">録</span> = Lục — <em>ghi chép (登録 = đăng ký)</em> · <span class="jp">質</span> = Chất — <em>bản chất (質問 = chất vấn)</em> · <span class="jp">問</span> = Vấn — <em>hỏi (問題 = vấn đề)</em> · <span class="jp">題</span> = Đề — <em>đề mục (問題)</em><br>
+<span class="jp">準</span> = Chuẩn — <em>chuẩn (準備 = chuẩn bị)</em> · <span class="jp">備</span> = Bị — <em>sẵn sàng</em> · <span class="jp">体</span> = Thể — <em>cơ thể (体調)</em> · <span class="jp">調</span> = Điều — <em>sự điều hòa, tình trạng</em> · <span class="jp">記</span> = Ký — <em>ghi chép (記事 = bài báo)</em><br>
+<span class="jp">事</span> = Sự — <em>việc, sự (記事)</em> · <span class="jp">規</span> = Quy — <em>quy định (規則)</em> · <span class="jp">則</span> = Tắc — <em>nguyên tắc (規則 = quy tắc)</em> · <span class="jp">言</span> = Ngôn — <em>nói (言葉 = từ ngữ)</em> · <span class="jp">葉</span> = Diệp — <em>lá (言葉)</em><br>
+<span class="jp">説</span> = Thuyết — <em>giải thích (説明)</em> · <span class="jp">明</span> = Minh — <em>sáng tỏ</em> · <span class="jp">季</span> = Kỷ — <em>mùa (季節)</em> · <span class="jp">節</span> = Tiết — <em>tiết, khúc (季節 = mùa)</em> · <span class="jp">公</span> = Công — <em>công cộng (公害 = ô nhiễm)</em><br>
+<span class="jp">害</span> = Hại — <em>tác hại (公害 = ô nhiễm)</em> · <span class="jp">自</span> = Tự — <em>tự mình (自然 = thiên nhiên)</em> · <span class="jp">然</span> = Nhiên — <em>như vậy (自然)</em> · <span class="jp">理</span> = Lý — <em>lý lẽ (理由 = lý do)</em> · <span class="jp">由</span> = Do — <em>nguyên cớ (理由)</em><br>
+<span class="jp">興</span> = Hưng — <em>ham (興味 = hứng thú)</em> · <span class="jp">味</span> = Vị — <em>vị (興味)</em> · <span class="jp">安</span> = An — <em>an (安全 = an toàn)</em> · <span class="jp">全</span> = Toàn — <em>trọn vẹn (安全)</em> · <span class="jp">泊</span> = Bạc — <em>qua đêm (泊まる)</em><br>
+<span class="jp">夜</span> = Dạ — <em>đêm (夜に登る)</em> · <span class="jp">昼</span> = Trú — <em>ban ngày (昼間)</em> · <span class="jp">間</span> = Gian — <em>giữa, khoảng (昼間 / 夏の間)</em> · <span class="jp">変</span> = Biến — <em>đổi thay (変わる)</em> · <span class="jp">少</span> = Thiểu — <em>ít (少ない)</em><br>
+<span class="jp">終</span> = Chung — <em>hết (終わる = kết thúc)</em> · <span class="jp">入</span> = Nhập — <em>vào (入口 = lối vào)</em> · <span class="jp">口</span> = Khẩu — <em>lối, miệng (入り口)</em> · <span class="jp">閉</span> = Bế — <em>đóng (閉める)</em> · <span class="jp">守</span> = Thủ — <em>bảo vệ (守る)</em>
+</div>
+</section>
+
+<!-- ============================================================
+     04 — BÀI TẬP
+     ============================================================ -->
+<section class="card" id="s4">
+<h2><span class="num">04</span> 4. Bài tập — Exercises (5 câu)</h2>
+<p class="small">Làm hết rồi mới bấm <em>Xem đáp án</em>. Các dạng: điền kana (2 câu), chọn nghĩa (2 câu), romaji → JA (1 câu).</p>
+
+<!-- EX 1 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B1</span> <strong>Điền kana:</strong> 1人2000〈 <span class="blank">&nbsp;</span> 〉払わなければならない。（えん — đồng yên）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">えん</span></li>
+<li><span class="opt">B.</span> <span class="jp">ねん</span></li>
+<li><span class="opt">C.</span> <span class="jp">せん</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — えん (en)</p>
+<p><span class="jp">円</span> đọc <span class="kana">えん</span> = yên (tiền Nhật): <span class="jp">2000円</span> = nisen-en. Chữ B <span class="kana">ねん</span> là 年 (năm); chữ C <span class="kana">せん</span> là 千 (nghìn) — cả hai đều sai nghĩa. Mẫu <span class="jp">〜なければならない</span> = “bắt buộc phải” (cue 9).</p>
+</div></details>
+</div>
+
+<!-- EX 2 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B2</span> <strong>Điền kana cho 小屋 (phần sau 山):</strong> 山〈 <span class="blank">&nbsp;</span> 〉に泊まらないで夜に登る人がいる。（ごや — trại ngủ trên núi）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">ごや</span></li>
+<li><span class="opt">B.</span> <span class="jp">こや</span></li>
+<li><span class="opt">C.</span> <span class="jp">やま</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — ごや (goya)</p>
+<p><span class="jp">山小屋</span> đọc <span class="kana">やまごや</span>: 山 = やま, 小屋 = ごや (か行 + や行 → が行: こや → ごや, không phải こや). Chữ B <span class="kana">こや</span> là cách đọc sai; chữ C <span class="kana">やま</span> chỉ là phần 山. Nghĩa: trại ngủ trên núi, nơi người leo nghỉ qua đêm (cue 7).</p>
+</div></details>
+</div>
+
+<!-- EX 3 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B3</span> <strong>Chọn nghĩa đúng:</strong> このため、山梨県は今年、道の入り口にゲートを作って、夜はゲートを閉めました。</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Vì vậy, năm nay tỉnh Yamanashi dựng cổng ở lối vào đường, ban đêm đóng cổng.</li>
+<li><span class="opt">B.</span> Vì vậy, năm nay tỉnh Shizuoka mở cổng ở lối vào đường, ban đêm giữ cổng mở.</li>
+<li><span class="opt">C.</span> Vì vậy, tỉnh Yamanashi dựng trại núi ở lối vào, ban đêm đóng cửa trại.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="jp">このため</span> = vì vậy. <span class="jp">山梨県</span> = tỉnh Yamanashi (không phải Shizuoka). <span class="jp">ゲートを<em>閉め</em>ました</span> = <span class="jp">閉</span> = Bế — <em>đóng</em> → “đóng cổng” chứ không phải mở (開ける). <span class="jp">山小屋</span> (trại núi) là từ khác với ゲート (cổng).</p>
+</div></details>
+</div>
+
+<!-- EX 4 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B4</span> <strong>Chọn nghĩa đúng:</strong> それなので、富士山に登る時は、きちんと準備をして登るように！と言われています。</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Vì vậy, người ta nói rằng leo Phú Sĩ lúc nào cũng được, khỏi cần chuẩn bị.</li>
+<li><span class="opt">B.</span> Vì vậy, người ta nói rằng khi leo Phú Sĩ phải chuẩn bị chu đáo rồi mới leo.</li>
+<li><span class="opt">C.</span> Vì vậy, người ta nói rằng không chuẩn bị thì không được leo Phú Sĩ vào mùa đông.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p><span class="jp">きちんと<em>準備</em>をして</span> = chuẩn bị chu đáo. <span class="jp">〜ように！と<em>言われて</em>います</span> = “người ta nói rằng nên làm sao cho…” (thể bị động tường thuật). A đảo nghĩa (không cần chuẩn bị); C bịa thêm “mùa đông” không có trong câu — video chỉ nói leo được mùa hè (cue 30).</p>
+</div></details>
+</div>
+
+<!-- EX 5 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B5</span> <strong>Chọn JA đúng từ romaji:</strong> <em>"Fujisan ni nobotta koto ga arimasu ka?"</em></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">富士山に登ったことがありますか？</span></li>
+<li><span class="opt">B.</span> <span class="jp">富士山に登る時がありますか？</span></li>
+<li><span class="opt">C.</span> <span class="jp">富士山に登れたことがありますか？</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — 富士山に登ったことがありますか？</p>
+<p><span class="jp">登った</span> = quá khứ 登る (nobotta) → mẫu <span class="jp">〜たことがある</span> = “đã từng”. Chữ B dịch “登る時” (lúc leo) — không khớp <span class="jp">nobotta koto ga aru</span>; chữ C dùng <span class="jp">登れる</span> (登れる = có thể leo, noboreru) — sai dạng động từ.</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>5/5 bài tập → chuyển sang bài tiếp theo · làm sai 1–2 câu → đọc lại câu tương ứng ở mục 02 rồi làm lại · sai ≥3 → ôn lại 12 từ vựng (mục 03).</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     05 — ĐOÁN HIỂU
+     ============================================================ -->
+<section class="card" id="s5">
+<h2><span class="num">05</span> 5. Đoán hiểu — Comprehension (2 câu)</h2>
+<p class="small">Trả lời theo nội dung 40 câu ở mục 02. Bấm mở đáp án để đối chiếu.</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H1</span> Năm nay, tỉnh Yamanashi đã làm gì ở lối vào đường leo Phú Sĩ?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Dựng cổng (ゲート) và ban đêm đóng cổng</li>
+<li><span class="opt">B.</span> Dựng trại núi (山小屋) cho người leo ở</li>
+<li><span class="opt">C.</span> Đặt trạm đăng ký (登録) cho người leo</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p>Cue 8 nguyên văn: <span class="jp">このため、山梨県は今年、道の入り口にゲートを作って、夜はゲートを閉めました。</span> — “Vì vậy, năm nay tỉnh Yamanashi dựng cổng ở lối vào, ban đêm đóng cổng.” Đăng ký (登録) là yêu cầu của tỉnh Shizuoka (cue 10), không phải việc dựng gì ở lối vào.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H2</span> Số người leo Phú Sĩ năm nay (tháng 7–9) so với năm ngoái ra sao?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Giảm khoảng 30.000 người</li>
+<li><span class="opt">B.</span> Tăng khoảng 30.000 người</li>
+<li><span class="opt">C.</span> Không đổi</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — Giảm khoảng 30.000 người</p>
+<p>Cue 11–12: <span class="jp">約17万8000人が富士山に登りました。去年より約3万人少なくなりました。</span> — khoảng 178.000 người leo, <span class="jp">少なくなりました</span> = 少 = Thiểu — <em>ít</em> → giảm ~30.000 so với năm ngoái (khoảng 208.000).</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>2/2 hiểu → chuyển sang bài tiếp theo · sai 1 câu → nghe lại cue tương ứng rồi trả lời lại · sai cả 2 → đọc lại toàn bộ 40 khối (mục 02) trước khi qua bài mới.</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     FOOTER — home only
+     ============================================================ -->
+<nav class="pager">
+<a class="home" href="https://nguyenluunhatminh02.github.io/japanese-vlog-lessons/"><span class="dir">📚 Về trang tổng quan</span><span class="ttl">Danh sách bài — Japanese YouTube Lessons</span></a>
+</nav>
+
+<footer class="end">Japanese YouTube · Bài 28 / cues 1–40 — NHK NEWS WEB EASY 富士山についてのニュース · Notion-ready HTML</footer>
+
+</div>
+<script>
+var _au=null;
+function playSeg(btn,id){
+  if(_au){_au.pause();document.querySelectorAll(".play-btn.playing").forEach(function(b){b.classList.remove("playing");b.textContent="▶";});}
+  if(btn.classList.contains("playing")){_au=null;return;}
+  _au=new Audio("audio/"+id);
+  _au.onended=function(){btn.classList.remove("playing");btn.textContent="▶";};
+  btn.classList.add("playing");btn.textContent="⏸";
+  _au.play();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,2220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 76 — 講義「語の意味論」（松本曜）／言語学レクチャーシリーズVol.7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --hl: #fff4c8;
+  --hl-line: #e8c65a;
+  --code-bg: #111a26;
+  --code-fg: #e6edf5;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --jp-serif: "Noto Serif JP", "Hiragino Mincho", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --hl: #4a4216;
+    --hl-line: #a58b2e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 22px 80px;
+}
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.hero .badge-level {
+  display: inline-block;
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+h3 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+h4 { font-family: "Space Grotesk", sans-serif; font-size: 15px; margin: 18px 0 6px; }
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+.callout.tip { border-left-color: var(--purple); background: var(--purple-soft); }
+table.data { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.2px; background: var(--paper); }
+table.data th { text-align: left; background: var(--paper-2); border-bottom: 2px solid var(--line); padding: 8px 10px; font-size: 13px; letter-spacing: .01em; }
+table.data td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data td.hv { color: var(--purple, #5b4bbd); font-weight: 600; white-space: nowrap; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.badge.good { background: var(--green-soft); color: var(--green); }
+.badge.warn { background: var(--amber-soft); color: var(--amber); }
+.badge.soft { background: var(--accent-soft); color: var(--accent); }
+.badge.muted { background: var(--paper-2); color: var(--muted); }
+.badge.level { background: var(--purple-soft); color: var(--purple); }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+/* ===== Japanese-specific ===== */
+.jp { font-family: var(--jp); }
+.jp-serif { font-family: var(--jp-serif); }
+ruby { ruby-align: center; }
+rt {
+  font-family: var(--jp);
+  font-size: .55em;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+.kana { font-family: var(--jp); }
+/* Romaji: italic + muted + letter-spacing */
+.romaji {
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: .9em;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+.jp-sent {
+  font-family: var(--jp);
+  font-size: 1.12em;
+  line-height: 2.0;
+  margin: 4px 0;
+}
+/* New vocab highlight */
+.vocab-hl {
+  background: var(--hl);
+  border-bottom: 2px solid var(--hl-line);
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+/* ===== Lesson sentence block ===== */
+.line-block {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+.line-block .line-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.line-block .ja {
+  font-family: var(--jp);
+  font-size: 1.18em;
+  line-height: 2.05;
+  margin: 6px 0 2px;
+}
+.line-block .ro { margin: 2px 0; }
+.line-block .vi {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.seg-title {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin: 20px 0 6px;
+  color: var(--accent);
+}
+
+/* Grammar cards */
+.grammar-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  padding: 18px 20px;
+  margin: 14px 0;
+}
+.grammar-card .pattern {
+  font-family: var(--jp);
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+}
+.grammar-card .example {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0;
+}
+.grammar-card .example .ja {
+  font-family: var(--jp);
+  font-size: 1.08em;
+  line-height: 1.9;
+}
+.grammar-card .example .vi { font-size: 13.5px; color: var(--muted); }
+
+/* Question blocks */
+.question {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+.question .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.question .q-text { font-weight: 600; margin-bottom: 8px; }
+.question .q-text .jp-sent { font-weight: 500; }
+.choices { list-style: none; margin: 8px 0 0; padding: 0; }
+.choices li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.choices li .opt {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.choices li .jp { font-size: 1.02em; }
+.blank {
+  display: inline-block;
+  min-width: 90px;
+  border-bottom: 2px dashed var(--accent);
+  text-align: center;
+  font-family: var(--jp);
+  padding: 0 6px;
+}
+/* Answer reveal (details) */
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+details.answer .body ul { margin: 6px 0; }
+details.answer .body ul li { margin: 3px 0; }
+
+/* Prev / next navigation */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.pager a {
+  flex: 1 1 220px;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pager a .dir { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a .ttl { font-weight: 600; color: var(--accent); display: block; margin-top: 2px; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; flex: 1 1 100%; }
+
+/* ===== Audio play button ===== */
+.play-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:8px; border:none; border-radius:50%; background:var(--accent,#c94b3f); color:#fff; font-size:13px; cursor:pointer; vertical-align:middle; transition:transform .1s; }
+.play-btn:hover{transform:scale(1.15)}
+.play-btn.playing{background:#1f6a43}
+
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 26px; }
+  .card { padding: 20px 16px; }
+  .choices li { flex-wrap: wrap; }
+}
+
+
+/* Grammar notes */
+.grammar-note {
+  margin: 8px 0 0 0;
+  padding: 10px 14px;
+  background: #fff8e1;
+  border-left: 3px solid #ffa726;
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.grammar-note strong {
+  color: #e65100;
+  font-weight: 600;
+}
+.grammar-note .pattern {
+  font-family: var(--jp);
+  font-size: 14px;
+  color: #bf360c;
+  margin: 2px 0;
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  .grammar-note {
+    background: #2a2520;
+    border-left-color: #ff9800;
+  }
+  .grammar-note strong { color: #ffb74d; }
+  .grammar-note .pattern { color: #ffcc80; }
+}
+
+</style>
+</head>
+<body>
+<div class="page">
+<header class="hero">
+<div class="eyebrow">Japanese Linguistics · Bài 76 · Cues 1–265 · Semantic Lecture</div>
+<span class="badge-level">🎓 N1 — 265 khối · 265 câu</span>
+<h1>Bài 76 — 講義「語の意味論」（松本曜）／言語学レクチャーシリーズVol.7</h1>
+<p class="lead">Bài giảng ngôn ngữ học về ngữ nghĩa học của <span class="jp">松本曜</span>: phân tích ý nghĩa từ vựng thông qua khái niệm nguyên mẫu (prototype) và khung (frame).</p>
+<div class="chips">
+<span class="chip">Cue range: <strong>1–265</strong> (265 câu)</span>
+<span class="chip">🔊 Audio placeholder s0001–s0265 — mỗi khối 1 nút ▶</span>
+<span class="chip">📖 Thứ tự đọc: JA (có furigana) → romaji → nghĩa VI</span>
+</div>
+</header>
+<section class="card" id="s1">
+<h2><span class="num">01</span> 1. Mục tiêu bài học</h2>
+<ul class="checklist">
+<li>Nghe–đọc được <strong>265 câu (265 khối)</strong> của bài giảng ngôn ngữ học về ngữ nghĩa học.</li>
+<li>Ghi nhớ <strong>12 từ vựng</strong> quanh chủ đề ngữ nghĩa học: <span class="jp">意味・記号・概念化・プロトタイプ・フレーム・認知・典型・条件・知識・解釈・范畴・事象参与者</span></li>
+<li>Nắm <strong>2 khái niệm</strong> xuất hiện thật trong đoạn này: <span class="jp">プロトタイプ</span> (nguyên mẫu) và <span class="jp">フレーム</span> (khung).</li>
+</ul>
+</section>
+<section class="card" id="s2">
+<div class="line-block">
+<span class="line-tag">Câu 1 · cue 1</span>
+<p class="ja jp"><ruby>国立<rt>こくりつ</rt></ruby><ruby>国語<rt>こくご</rt></ruby><ruby>研究<rt>けんきゅう</rt></ruby><ruby>所<rt>しょ</rt></ruby>の<ruby>松本<rt>まつもと</rt></ruby><ruby>曜<rt>よう</rt></ruby>と<ruby>申<rt>もう</rt></ruby>します<ruby>今日<rt>きょう</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>では<ruby>語<rt>ご</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>について<ruby>考<rt>かんが</rt></ruby>えてみたいと<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0001.mp3')">▶</button></p>
+<p class="ro romaji">kokuritsu kokugo kenkyū sho no matsumoto yō to mōshi masu kyō no jugyō de wago no imi ni tsui te kangae te mi tai to omoi masu</p>
+<p class="vi">Tôi là Matsumoto Yō từ Viện Nghiên cứu Ngôn ngữ Quốc gia. Hôm nay trong giờ học, tôi muốn suy nghĩ về ý nghĩa của từ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 2 · cue 2</span>
+<p class="ja jp"><ruby>言語<rt>げんご</rt></ruby><ruby>研究<rt>けんきゅう</rt></ruby>にはさまざまな<ruby>分野<rt>ぶんや</rt></ruby>があります<ruby>音声<rt>おんせい</rt></ruby><ruby>学<rt>がく</rt></ruby>・<ruby>音韻<rt>おんいん</rt></ruby><ruby>論<rt>ろん</rt></ruby>というのは<ruby>音<rt>おと</rt></ruby>について<ruby>研究<rt>けんきゅう</rt></ruby>する<ruby>分野<rt>ぶんや</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0002.mp3')">▶</button></p>
+<p class="ro romaji">gengo kenkyū ni wasamazama na bun'ya ga ari masu onsei gaku-on'in ron to iu no waoto ni tsui te kenkyū suru bun'ya desu</p>
+<p class="vi">Nghiên cứu ngôn ngữ có nhiều lĩnh vực khác nhau. Ngữ âm học và Âm vị luận là lĩnh vực nghiên cứu về âm thanh.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 3 · cue 3</span>
+<p class="ja jp">また<ruby>形態<rt>けいたい</rt></ruby><ruby>論<rt>ろん</rt></ruby>・<ruby>文法<rt>ぶんぽう</rt></ruby><ruby>論<rt>ろん</rt></ruby>というのは<ruby>言語<rt>げんご</rt></ruby>の<ruby>形式<rt>けいしき</rt></ruby>の<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせについて<ruby>研究<rt>けんきゅう</rt></ruby>する<ruby>分野<rt>ぶんや</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0003.mp3')">▶</button></p>
+<p class="ro romaji">mata keitai ron bunpō ron to iu no wagengo no keishiki no kumiawase ni tsui te kenkyū suru bun'ya desu</p>
+<p class="vi">Ngoài ra, Hình thái học và Cú pháp học là lĩnh vực nghiên cứu về sự kết hợp hình thức của ngôn ngữ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 4 · cue 4</span>
+<p class="ja jp">それに<ruby>対<rt>たい</rt></ruby>して<ruby>意味<rt>いみ</rt></ruby><ruby>論<rt>ろん</rt></ruby>・<ruby>語用<rt>ごよう</rt></ruby><ruby>論<rt>ろん</rt></ruby>という<ruby>分野<rt>ぶんや</rt></ruby>は<ruby>意味<rt>いみ</rt></ruby>について<ruby>研究<rt>けんきゅう</rt></ruby>する<ruby>分野<rt>ぶんや</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0004.mp3')">▶</button></p>
+<p class="ro romaji">sore ni taishi te imi ron goyō ron to iu bun'ya waimi ni tsui te kenkyū suru bun'ya desu</p>
+<p class="vi">Trong khi đó, Ngữ nghĩa học và Ngữ dụng học là lĩnh vực nghiên cứu về ý nghĩa.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 5 · cue 5</span>
+<p class="ja jp"><ruby>今日<rt>きょう</rt></ruby>はその<ruby>意味<rt>いみ</rt></ruby><ruby>論<rt>ろん</rt></ruby>について<ruby>取<rt>と</rt></ruby>り<ruby>上<rt>あ</rt></ruby>げその<ruby>中<rt>なか</rt></ruby>でも<ruby>認知<rt>にんち</rt></ruby><ruby>意味<rt>いみ</rt></ruby><ruby>論<rt>ろん</rt></ruby>という<ruby>考<rt>かんが</rt></ruby>え<ruby>方<rt>かた</rt></ruby>に<ruby>従<rt>したが</rt></ruby>って<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0005.mp3')">▶</button></p>
+<p class="ro romaji">kyō wa son'o imi ron ni tsui te toriage son'o naka de mo ninchi imi ron to iu kangae kata ni shitagatte</p>
+<p class="vi">Hôm nay, tôi sẽ đề cập đến ngữ nghĩa học, và dựa trên cách tiếp cận gọi là ngữ nghĩa học nhận thức,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 6 · cue 6</span>
+<p class="ja jp">プロトタイプとフレームという<ruby>概念<rt>がいねん</rt></ruby>を<ruby>使<rt>つか</rt></ruby>っていくつかの<ruby>単語<rt>たんご</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>を<ruby>分析<rt>ぶんせき</rt></ruby>していきたいと<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0006.mp3')">▶</button></p>
+<p class="ro romaji">purototaipu to furēmu to iu gain'en o tsukatsu te iku tsu ka no tango no imi o bunseki shi te iki tai to omoi masu</p>
+<p class="vi">tôi muốn phân tích ý nghĩa của một số từ bằng cách sử dụng các khái niệm nguyên mẫu (prototype) và khung (frame).</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 7 · cue 7</span>
+<p class="ja jp">まず<ruby>意味<rt>いみ</rt></ruby>と<ruby>意味<rt>いみ</rt></ruby><ruby>論<rt>ろん</rt></ruby>ということについて<ruby>考<rt>かんが</rt></ruby>えてみたいんですけれども<ruby>意味<rt>いみ</rt></ruby>とはなんでしょうか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0007.mp3')">▶</button></p>
+<p class="ro romaji">mazu imi to imi ron to iu koto ni tsui te kangae te mi tai n desu keredo mo imi to wan'an deshō ka</p>
+<p class="vi">Trước hết, tôi muốn suy nghĩ về ý nghĩa và ngữ nghĩa học. Ý nghĩa là gì?</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 8 · cue 8</span>
+<p class="ja jp">そのことを<ruby>考<rt>かんが</rt></ruby>えるためにまず<ruby>知<rt>し</rt></ruby>らなければならないことは<ruby>言語<rt>げんご</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>というのが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0008.mp3')">▶</button></p>
+<p class="ro romaji">son'o koto o kangaeru tame ni mazu shira nakere ba nara nai koto wagengo hyōgen to iu no ga</p>
+<p class="vi">Để suy nghĩ về điều đó, trước tiên chúng ta phải biết rằng biểu đạt ngôn ngữ là</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 9 · cue 9</span>
+<p class="ja jp"><ruby>記号<rt>きごう</rt></ruby>の<ruby>一種<rt>いっしゅ</rt></ruby>だということです<ruby>記号<rt>きごう</rt></ruby>とは<ruby>形式<rt>けいしき</rt></ruby>と<ruby>意味<rt>いみ</rt></ruby>のペアです<ruby>例<rt>たと</rt></ruby>えば「<ruby>木<rt>き</rt></ruby>」という<ruby>言語<rt>げんご</rt></ruby><ruby>形式<rt>けいしき</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0009.mp3')">▶</button></p>
+<p class="ro romaji">kigō no isshu da to iu koto desu kigō to wakeishiki to imi no pea desu tatoeba ki to iu gengo keishiki wa</p>
+<p class="vi">một loại ký hiệu. Ký hiệu là cặp gồm hình thức và ý nghĩa. Ví dụ, hình thức ngôn ngữ 'ki' (cây)</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 10 · cue 10</span>
+<p class="ja jp">あることを<ruby>表<rt>あらわ</rt></ruby>していますその<ruby>表<rt>あらわ</rt></ruby>されているものが<ruby>意味<rt>いみ</rt></ruby>ということになりますつまり<ruby>意味<rt>いみ</rt></ruby>の<ruby>定義<rt>ていぎ</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0010.mp3')">▶</button></p>
+<p class="ro romaji">aru koto o arawashi te i masu son'o arawasa re te iru mon'o ga imi to iu koto ni nari masu tsumari imi no teigi wa</p>
+<p class="vi">biểu thị một điều gì đó. Điều được biểu thị đó chính là ý nghĩa. Nói cách khác, định nghĩa của ý nghĩa là</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 11 · cue 11</span>
+<p class="ja jp"><ruby>記号<rt>きごう</rt></ruby>が<ruby>表<rt>あらわ</rt></ruby>すものあるいは<ruby>記号<rt>きごう</rt></ruby>が<ruby>伝<rt>つた</rt></ruby>えるものということができます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0011.mp3')">▶</button></p>
+<p class="ro romaji">kigō ga arawasu mon'o aruiwa kigō ga tsutaeru mon'o to iu koto ga deki masu</p>
+<p class="vi">thứ mà ký hiệu biểu thị hoặc truyền đạt.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 12 · cue 12</span>
+<p class="ja jp">ではその<ruby>記号<rt>きごう</rt></ruby>が<ruby>表<rt>あらわ</rt></ruby>すものというのはどういう<ruby>特徴<rt>とくちょう</rt></ruby>をもっているのでしょうか<ruby>認知<rt>にんち</rt></ruby><ruby>意味<rt>いみ</rt></ruby><ruby>論<rt>ろん</rt></ruby>においては<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0012.mp3')">▶</button></p>
+<p class="ro romaji">de wa son'o kigō ga arawasu mon'o to iu no wadō iu tokuchō o motsu te iru no deshō ka ninchi imi ron ni oi te wa</p>
+<p class="vi">Vậy thì những thứ mà ký hiệu biểu thị có đặc điểm gì? Trong ngữ nghĩa học nhận thức,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 13 · cue 13</span>
+<p class="ja jp"><ruby>意味<rt>いみ</rt></ruby>とは<ruby>認識<rt>にんしき</rt></ruby><ruby>主体<rt>しゅたい</rt></ruby>による<ruby>概念<rt>がいねん</rt></ruby><ruby>化<rt>か</rt></ruby>の<ruby>産物<rt>さんぶつ</rt></ruby>であると<ruby>考<rt>かんが</rt></ruby>えます<ruby>認識<rt>にんしき</rt></ruby><ruby>主体<rt>しゅたい</rt></ruby>というのは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0013.mp3')">▶</button></p>
+<p class="ro romaji">imi to wan'inshiki shutai ni yoru gain'en ka no sanbutsu de aru to kangae masu ninshiki shutai to iu no wa</p>
+<p class="vi">người ta cho rằng ý nghĩa là sản phẩm của quá trình khái niệm hóa bởi chủ thể nhận thức. Chủ thể nhận thức là</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 14 · cue 14</span>
+<p class="ja jp"><ruby>外界<rt>がいかい</rt></ruby>を<ruby>認識<rt>にんしき</rt></ruby>して<ruby>言語<rt>げんご</rt></ruby>で<ruby>表現<rt>ひょうげん</rt></ruby>する<ruby>人<rt>ひと</rt></ruby>のことですそしてその<ruby>概念<rt>がいねん</rt></ruby><ruby>化<rt>か</rt></ruby>の<ruby>産物<rt>さんぶつ</rt></ruby>が<ruby>言語<rt>げんご</rt></ruby><ruby>共同<rt>きょうどう</rt></ruby><ruby>体<rt>たい</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0014.mp3')">▶</button></p>
+<p class="ro romaji">gaikai o ninshiki shi te gengo de hyōgen suru hito no koto desu soshite son'o gain'en ka no sanbutsu ga gengo kyōdō tai no naka de</p>
+<p class="vi">người nhận thức thế giới bên ngoài và biểu đạt bằng ngôn ngữ. Và sản phẩm khái niệm hóa đó được chia sẻ</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 15 · cue 15</span>
+<p class="ja jp"><ruby>特定<rt>とくてい</rt></ruby>の<ruby>形式<rt>けいしき</rt></ruby>と<ruby>結<rt>むす</rt></ruby>びつくものとして<ruby>共有<rt>きょうゆう</rt></ruby>されているそのように<ruby>考<rt>かんが</rt></ruby>えます<ruby>先<rt>さき</rt></ruby>ほどの<ruby>記号<rt>きごう</rt></ruby>の<ruby>解説<rt>かいせつ</rt></ruby>で<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0015.mp3')">▶</button></p>
+<p class="ro romaji">tokutei no keishiki to musubitsuku mon'o to shi te kyōyū sa re te iru son'o yō ni kangae masu sakihodo no kigō no kaisetsu de</p>
+<p class="vi">trong cộng đồng ngôn ngữ như một thứ gắn liền với một hình thức cụ thể. Như đã giải thích về ký hiệu trước đó,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 16 · cue 16</span>
+<p class="ja jp"><ruby>形式<rt>けいしき</rt></ruby>と<ruby>意味<rt>いみ</rt></ruby>のペアがあると<ruby>言<rt>い</rt></ruby>いましたけれどもその<ruby>背後<rt>はいご</rt></ruby>には<ruby>認識<rt>にんしき</rt></ruby><ruby>主体<rt>しゅたい</rt></ruby>が<ruby>存在<rt>そんざい</rt></ruby>しています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0016.mp3')">▶</button></p>
+<p class="ro romaji">keishiki to imi no pea ga aru to ī mashi ta keredo mo son'o haigo ni wan'inshiki shutai ga sonzai shi te i masu</p>
+<p class="vi">tôi đã nói có một cặp hình thức và ý nghĩa, nhưng đằng sau đó có sự tồn tại của chủ thể nhận thức.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 17 · cue 17</span>
+<p class="ja jp">この<ruby>認識<rt>にんしき</rt></ruby><ruby>主体<rt>しゅたい</rt></ruby>が<ruby>伝<rt>つた</rt></ruby>える<ruby>意味<rt>いみ</rt></ruby>にはその<ruby>人<rt>ひと</rt></ruby>の<ruby>外界<rt>がいかい</rt></ruby><ruby>認識<rt>にんしき</rt></ruby>が<ruby>反映<rt>はんえい</rt></ruby>されているとされます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0017.mp3')">▶</button></p>
+<p class="ro romaji">kon'o ninshiki shutai ga tsutaeru imi ni wason'o hito no gaikai ninshiki ga han'ei sa re te iru to sa re masu</p>
+<p class="vi">Ý nghĩa mà chủ thể nhận thức này truyền đạt được cho là phản ánh nhận thức thế giới bên ngoài của người đó.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 18 · cue 18</span>
+<p class="ja jp"><ruby>意味<rt>いみ</rt></ruby>が<ruby>外界<rt>がいかい</rt></ruby><ruby>認識<rt>にんしき</rt></ruby>の<ruby>反映<rt>はんえい</rt></ruby>であるという<ruby>証拠<rt>しょうこ</rt></ruby>としては<ruby>同<rt>おな</rt></ruby>じものについて<ruby>複数<rt>ふくすう</rt></ruby>の<ruby>異<rt>こと</rt></ruby>なる<ruby>表現<rt>ひょうげん</rt></ruby>ができる<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0018.mp3')">▶</button></p>
+<p class="ro romaji">imi ga gaikai ninshiki no han'ei de aru to iu shōko to shi te waon'aji mon'o ni tsui te fukusū no koton'aru hyōgen ga dekiru</p>
+<p class="vi">Bằng chứng cho thấy ý nghĩa là sự phản ánh nhận thức thế giới bên ngoài là hiện tượng có thể có nhiều biểu đạt khác nhau</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 19 · cue 19</span>
+<p class="ja jp">という<ruby>現象<rt>げんしょう</rt></ruby>がありますそのような<ruby>複数<rt>ふくすう</rt></ruby>の<ruby>表現<rt>ひょうげん</rt></ruby>というのは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0019.mp3')">▶</button></p>
+<p class="ro romaji">to iu genshō ga ari masu son'o yō na fukusū no hyōgen to iu no wa</p>
+<p class="vi">cho cùng một sự vật. Những biểu đạt khác nhau như vậy phản ánh</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 20 · cue 20</span>
+<p class="ja jp"><ruby>同一<rt>どういつ</rt></ruby>のものの<ruby>異<rt>こと</rt></ruby>なる<ruby>捉<rt>とら</rt></ruby>え<ruby>方<rt>かた</rt></ruby>を<ruby>反映<rt>はんえい</rt></ruby>しています<ruby>例<rt>たと</rt></ruby>えば<ruby>坂<rt>さか</rt></ruby>というものがありますけれどもその<ruby>坂<rt>さか</rt></ruby>を<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0020.mp3')">▶</button></p>
+<p class="ro romaji">dōitsu no mon'o no koton'aru torae kata o han'ei shi te i masu tatoeba saka to iu mon'o ga ari masu keredo mo son'o saka o</p>
+<p class="vi">những cách nhìn nhận khác nhau về cùng một sự vật. Ví dụ, có một con dốc, nhưng cùng một con dốc đó</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 21 · cue 21</span>
+<p class="ja jp"><ruby>同<rt>おな</rt></ruby>じ<ruby>坂<rt>さか</rt></ruby>を「<ruby>上<rt>のぼ</rt></ruby>り<ruby>坂<rt>ざか</rt></ruby>」とも「<ruby>下<rt>くだ</rt></ruby>り<ruby>坂<rt>ざか</rt></ruby>」とも<ruby>呼<rt>よ</rt></ruby>ぶことができますそれはその<ruby>二<rt>ふた</rt></ruby>つは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0021.mp3')">▶</button></p>
+<p class="ro romaji">on'aji saka o noborizaka to mo kudarizaka to mo yobu koto ga deki masu sore wason'o futa tsu wa</p>
+<p class="vi">có thể được gọi là 'dốc lên' hoặc 'dốc xuống'. Điều đó có nghĩa là hai cách gọi này</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 22 · cue 22</span>
+<p class="ja jp">その<ruby>坂<rt>さか</rt></ruby>をどのように<ruby>捉<rt>とら</rt></ruby>えるかが<ruby>異<rt>こと</rt></ruby>なっているということができますこのような<ruby>認知<rt>にんち</rt></ruby><ruby>意味<rt>いみ</rt></ruby><ruby>論<rt>ろん</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0022.mp3')">▶</button></p>
+<p class="ro romaji">son'o saka o don'o yō ni toraeru ka ga koton'atsu te iru to iu koto ga deki masu kon'o yō na ninchi imi ron wa</p>
+<p class="vi">khác nhau ở cách nhìn nhận con dốc. Ngữ nghĩa học nhận thức như vậy</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 23 · cue 23</span>
+<p class="ja jp">1970<ruby>年<rt>ねん</rt></ruby><ruby>代<rt>だい</rt></ruby><ruby>後半<rt>こうはん</rt></ruby>にフィルモアとレイコフという<ruby>二人<rt>ふたり</rt></ruby>の<ruby>学者<rt>がくしゃ</rt></ruby>が<ruby>考<rt>かんが</rt></ruby>えたことが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0023.mp3')">▶</button></p>
+<p class="ro romaji">1970 nen dai kōhan ni firumoa to reikofu to iu futari no gakusha ga kangae ta koto ga</p>
+<p class="vi">bắt nguồn từ ý tưởng của hai học giả Fillmore và Lakoff vào nửa sau thập niên 1970.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 24 · cue 24</span>
+<p class="ja jp"><ruby>発端<rt>ほったん</rt></ruby>となって<ruby>始<rt>はじ</rt></ruby>まりました<ruby>特<rt>とく</rt></ruby>にフィルモアはプロトタイプとフレームという<ruby>二<rt>ふた</rt></ruby>つの<ruby>概念<rt>がいねん</rt></ruby>を<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0024.mp3')">▶</button></p>
+<p class="ro romaji">hottan to natte hajimari mashi ta tokun'i firumoa wapurototaipu to furēmu to iu futa tsu no gain'en o</p>
+<p class="vi">Đặc biệt, Fillmore đã đưa hai khái niệm nguyên mẫu (prototype) và khung (frame)</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 25 · cue 25</span>
+<p class="ja jp"><ruby>意味<rt>いみ</rt></ruby><ruby>論<rt>ろん</rt></ruby>に<ruby>導入<rt>どうにゅう</rt></ruby>しました<ruby>今日<rt>きょう</rt></ruby>はその<ruby>二<rt>ふた</rt></ruby>つの<ruby>概念<rt>がいねん</rt></ruby>について<ruby>考<rt>かんが</rt></ruby>えそれに<ruby>基<rt>もと</rt></ruby>づいて<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0025.mp3')">▶</button></p>
+<p class="ro romaji">imi ron ni dōn'yū shi mashi ta kyō wason'o futa tsu no gain'en ni tsui te kangae sore ni motozui te</p>
+<p class="vi">vào ngữ nghĩa học. Hôm nay, tôi muốn suy nghĩ về hai khái niệm này và dựa trên đó</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 26 · cue 26</span>
+<p class="ja jp"><ruby>日本<rt>にっぽん</rt></ruby><ruby>語<rt>ご</rt></ruby>の<ruby>語<rt>ご</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>を<ruby>分析<rt>ぶんせき</rt></ruby>してみたいと<ruby>思<rt>おも</rt></ruby>いますではまず<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0026.mp3')">▶</button></p>
+<p class="ro romaji">nippon go no go no imi o bunseki shi te mi tai to omoi masu de wamazu</p>
+<p class="vi">phân tích ý nghĩa của từ tiếng Nhật.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 27 · cue 27</span>
+<p class="ja jp">プロトタイプによる<ruby>分析<rt>ぶんせき</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>上<rt>あ</rt></ruby>げますプロトタイプの<ruby>考<rt>かんが</rt></ruby>えのなかで<ruby>主張<rt>しゅちょう</rt></ruby>されていることは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0027.mp3')">▶</button></p>
+<p class="ro romaji">purototaipu ni yoru bunseki o toriage masu purototaipu no kangae no naka de shuchō sa re te iru koto wa</p>
+<p class="vi">Trước hết, hãy xem xét phân tích bằng nguyên mẫu. Điều được khẳng định trong cách tiếp cận nguyên mẫu là</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 28 · cue 28</span>
+<p class="ja jp"><ruby>認識<rt>にんしき</rt></ruby><ruby>主体<rt>しゅたい</rt></ruby>は<ruby>典型<rt>てんけい</rt></ruby><ruby>例<rt>れい</rt></ruby>を<ruby>中心<rt>ちゅうしん</rt></ruby>として<ruby>概念<rt>がいねん</rt></ruby>カテゴリーを<ruby>作<rt>つく</rt></ruby>るというものですそこから<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0028.mp3')">▶</button></p>
+<p class="ro romaji">ninshiki shutai watenkei rei o chūshin to shi te gain'en kategorī o tsukuru to iu mon'o desu soko kara</p>
+<p class="vi">chủ thể nhận thức tạo ra phạm trù khái niệm xoay quanh ví dụ điển hình. Từ đó,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 29 · cue 29</span>
+<p class="ja jp"><ruby>単語<rt>たんご</rt></ruby>の<ruby>適用<rt>てきよう</rt></ruby>の<ruby>典型<rt>てんけい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>例<rt>れい</rt></ruby>に<ruby>注目<rt>ちゅうもく</rt></ruby>してその<ruby>意味<rt>いみ</rt></ruby>カテゴリーを<ruby>分析<rt>ぶんせき</rt></ruby>することになります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0029.mp3')">▶</button></p>
+<p class="ro romaji">tango no tekiyō no tenkei teki na rei ni chūmoku shi te son'o imi kategorī o bunseki suru koto ni nari masu</p>
+<p class="vi">chúng ta tập trung vào ví dụ điển hình của việc áp dụng từ để phân tích phạm trù ý nghĩa của nó.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 30 · cue 30</span>
+<p class="ja jp">プロトタイプの<ruby>考<rt>かんが</rt></ruby>え<ruby>方<rt>かた</rt></ruby>が<ruby>登場<rt>とうじょう</rt></ruby>する<ruby>以前<rt>いぜん</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby><ruby>論<rt>ろん</rt></ruby>では<ruby>認識<rt>にんしき</rt></ruby><ruby>主体<rt>しゅたい</rt></ruby>の<ruby>存在<rt>そんざい</rt></ruby>を<ruby>考<rt>かんが</rt></ruby>えずに<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0030.mp3')">▶</button></p>
+<p class="ro romaji">purototaipu no kangae kata ga tōjō suru izen no imi ron de wan'inshiki shutai no sonzai o kangae zu ni</p>
+<p class="vi">Trước khi cách tiếp cận nguyên mẫu xuất hiện, trong ngữ nghĩa học, người ta không xem xét sự tồn tại của chủ thể nhận thức mà</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 31 · cue 31</span>
+<p class="ja jp"><ruby>語<rt>ご</rt></ruby>と<ruby>語<rt>ご</rt></ruby>が<ruby>作<rt>つく</rt></ruby>り<ruby>出<rt>だ</rt></ruby>す<ruby>構造<rt>こうぞう</rt></ruby>に<ruby>注目<rt>ちゅうもく</rt></ruby>して<ruby>意味<rt>いみ</rt></ruby>の<ruby>成分<rt>せいぶん</rt></ruby>を<ruby>抽出<rt>ちゅうしゅつ</rt></ruby>していました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0031.mp3')">▶</button></p>
+<p class="ro romaji">go to go ga tsukuridasu kōzō ni chūmoku shi te imi no seibun o chūshutsu shi te i mashi ta</p>
+<p class="vi">tập trung vào cấu trúc do các từ tạo ra để trích xuất thành phần ý nghĩa.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 32 · cue 32</span>
+<p class="ja jp">そしてその<ruby>成分<rt>せいぶん</rt></ruby>は<ruby>語<rt>ご</rt></ruby>の<ruby>適用<rt>てきよう</rt></ruby>の<ruby>必要<rt>ひつよう</rt></ruby><ruby>十<rt>じゅう</rt></ruby><ruby>分<rt>ふん</rt></ruby><ruby>条件<rt>じょうけん</rt></ruby>であると<ruby>考<rt>かんが</rt></ruby>えられていました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0032.mp3')">▶</button></p>
+<p class="ro romaji">soshite son'o seibun wago no tekiyō no hitsuyō jū fun jōken de aru to kangae rare te i mashi ta</p>
+<p class="vi">Và các thành phần đó được coi là điều kiện cần và đủ để áp dụng từ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 33 · cue 33</span>
+<p class="ja jp"><ruby>例<rt>たと</rt></ruby>えば<ruby>英語<rt>えいご</rt></ruby>のgirlという<ruby>単語<rt>たんご</rt></ruby>を<ruby>考<rt>かんが</rt></ruby>えてみるとboyやwomanという<ruby>単語<rt>たんご</rt></ruby>と<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0033.mp3')">▶</button></p>
+<p class="ro romaji">tatoeba eigo no girl to iu tango o kangae te miru to boy ya woman to iu tango to</p>
+<p class="vi">Ví dụ, khi xem xét từ 'girl' trong tiếng Anh, so với các từ 'boy', 'woman'</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 34 · cue 34</span>
+<p class="ja jp">あるいはmanという<ruby>単語<rt>たんご</rt></ruby>と<ruby>合<rt>あ</rt></ruby>わせて<ruby>一<rt>ひと</rt></ruby>つの<ruby>構造<rt>こうぞう</rt></ruby>を<ruby>作<rt>つく</rt></ruby>り<ruby>出<rt>だ</rt></ruby>しています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0034.mp3')">▶</button></p>
+<p class="ro romaji">aruiwa man to iu tango to awase te hito tsu no kōzō o tsukuridashi te i masu</p>
+<p class="vi">hoặc 'man', chúng tạo thành một cấu trúc.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 35 · cue 35</span>
+<p class="ja jp">その<ruby>四<rt>よん</rt></ruby>つの<ruby>単語<rt>たんご</rt></ruby>の<ruby>比較<rt>ひかく</rt></ruby>の<ruby>中<rt>なか</rt></ruby>からその<ruby>単語<rt>たんご</rt></ruby>にはHUMANである〈<ruby>人間<rt>にんげん</rt></ruby>である〉<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0035.mp3')">▶</button></p>
+<p class="ro romaji">son'o yon tsu no tango no hikaku no naka kara son'o tango ni waHUMAN de aru 〈 ningen de aru 〉</p>
+<p class="vi">Từ sự so sánh bốn từ này, người ta phân tích rằng từ này có các thành phần ý nghĩa như HUMAN (con người),</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 36 · cue 36</span>
+<p class="ja jp">あるいは〈<ruby>子<rt>こ</rt></ruby>どもである〉そして〈<ruby>女性<rt>じょせい</rt></ruby>である〉という<ruby>意味<rt>いみ</rt></ruby>の<ruby>成分<rt>せいぶん</rt></ruby>があるのだ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0036.mp3')">▶</button></p>
+<p class="ro romaji">aruiwa 〈 kodomo de aru 〉 soshite 〈 josei de aru 〉 to iu imi no seibun ga aru no da</p>
+<p class="vi">CHILD (trẻ em) và FEMALE (nữ).</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 37 · cue 37</span>
+<p class="ja jp">というような<ruby>分析<rt>ぶんせき</rt></ruby>がなされていました<ruby>同<rt>おな</rt></ruby>じようにcatという<ruby>語<rt>ご</rt></ruby>であればdogや<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0037.mp3')">▶</button></p>
+<p class="ro romaji">to iu yō na bunseki ga nasa re te i mashi ta on'aji yō ni cat to iu go de are ba dog ya</p>
+<p class="vi">Tương tự, với từ 'cat', từ sự đối lập với các từ 'dog' và</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 38 · cue 38</span>
+<p class="ja jp">sheepという<ruby>語<rt>ご</rt></ruby>との<ruby>対立<rt>たいりつ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>からANIMALであるということ<ruby>動物<rt>どうぶつ</rt></ruby>であるという<ruby>要素<rt>ようそ</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0038.mp3')">▶</button></p>
+<p class="ro romaji">sheep to iu go to no tairitsu no naka kara ANIMAL de aru to iu koto dōbutsu de aru to iu yōso</p>
+<p class="vi">'sheep', người ta phân tích rằng nó có yếu tố ANIMAL (động vật),</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 39 · cue 39</span>
+<p class="ja jp"><ruby>更<rt>さら</rt></ruby>にはFELINEであるこれは<ruby>言<rt>い</rt></ruby>わば<ruby>猫<rt>ねこ</rt></ruby><ruby>性<rt>せい</rt></ruby>という<ruby>特性<rt>とくせい</rt></ruby>がある<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0039.mp3')">▶</button></p>
+<p class="ro romaji">saran'i wa FELINE de aru kore waiwaba neko sei to iu tokusei ga aru</p>
+<p class="vi">và hơn nữa là FELINE (mèo), tức là có đặc tính mèo.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 40 · cue 40</span>
+<p class="ja jp">そういうような<ruby>要素<rt>ようそ</rt></ruby>を<ruby>持<rt>も</rt></ruby>っているという<ruby>分析<rt>ぶんせき</rt></ruby>がなされていましたところが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0040.mp3')">▶</button></p>
+<p class="ro romaji">sō iu yō na yōso o motsu te iru to iu bunseki ga nasa re te i mashi ta tokoro ga</p>
+<p class="vi">Tuy nhiên, điều được phát hiện trong nghiên cứu ý nghĩa là các thành viên của phạm trù ý nghĩa</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 41 · cue 41</span>
+<p class="ja jp"><ruby>意味<rt>いみ</rt></ruby>の<ruby>研究<rt>けんきゅう</rt></ruby>においてわかってきたことは<ruby>意味<rt>いみ</rt></ruby>カテゴリーのメンバーは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0041.mp3')">▶</button></p>
+<p class="ro romaji">imi no kenkyū ni oi te wakatsu te ki ta koto waimi kategorī no menbā wa</p>
+<p class="vi">không đồng nhất. 'Chim' có những con chim giống chim và những con không giống.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 42 · cue 42</span>
+<p class="ja jp"><ruby>均一<rt>きんいつ</rt></ruby>なものではないということです「<ruby>鳥<rt>とり</rt></ruby>」には<ruby>鳥<rt>とり</rt></ruby>らしい<ruby>鳥<rt>とり</rt></ruby>もあればそうでないものもあります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0042.mp3')">▶</button></p>
+<p class="ro romaji">kin'itsu na mon'o de wan'ai to iu koto desu tori ni watori rashī tori mo are ba sō de nai mon'o mo ari masu</p>
+<p class="vi">Khi khảo sát từ 'bird' trong tiếng Anh, những con chim như robin bay và hót hay</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 43 · cue 43</span>
+<p class="ja jp"><ruby>英語<rt>えいご</rt></ruby>のbirdという<ruby>語<rt>ご</rt></ruby>を<ruby>調査<rt>ちょうさ</rt></ruby>してみるとrobin(コマツグミ)のように<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0043.mp3')">▶</button></p>
+<p class="ro romaji">eigo no bird to iu go o chōsa shi te miru to robin (komatsu gumi) no yō ni</p>
+<p class="vi">được coi là chim điển hình, còn những con không bay được như đà điểu và chim cánh cụt</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 44 · cue 44</span>
+<p class="ja jp"><ruby>飛<rt>と</rt></ruby>んだりきれいな<ruby>声<rt>こえ</rt></ruby>で<ruby>鳴<rt>な</rt></ruby>いたりする<ruby>鳥<rt>とり</rt></ruby>それが「<ruby>鳥<rt>とり</rt></ruby>」らしい<ruby>鳥<rt>とり</rt></ruby>と<ruby>考<rt>かんが</rt></ruby>えられ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0044.mp3')">▶</button></p>
+<p class="ro romaji">ton dari kirei na koe de nai tari suru tori sore ga tori rashī tori to kangae rare</p>
+<p class="vi">hoặc không hót thì không được coi là chim điển hình.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 45 · cue 45</span>
+<p class="ja jp">ダチョウやペンギンのように<ruby>飛<rt>と</rt></ruby>ばないものあるいは<ruby>鳴<rt>な</rt></ruby>かないものは「<ruby>鳥<rt>とり</rt></ruby>」らしい<ruby>鳥<rt>とり</rt></ruby>ではない<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0045.mp3')">▶</button></p>
+<p class="ro romaji">dachō ya pengin no yō ni toba nai mon'o aruiwa naka nai mon'o watori rashī tori de wan'ai</p>
+<p class="vi">Sự không đồng nhất như vậy không thể nắm bắt được bằng phân tích trước đây.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 46 · cue 46</span>
+<p class="ja jp">そういうようにみなされますそのような<ruby>非<rt>ひ</rt></ruby><ruby>均一<rt>きんいつ</rt></ruby><ruby>性<rt>せい</rt></ruby>が<ruby>先<rt>さき</rt></ruby>のような<ruby>分析<rt>ぶんせき</rt></ruby>では<ruby>捉<rt>とら</rt></ruby>えられません<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0046.mp3')">▶</button></p>
+<p class="ro romaji">sō iu yō ni min'asa re masu son'o yō na hi kin'itsu sei ga saki no yō na bunseki de watorae rare masen</p>
+<p class="vi">Hoặc khi xem xét từ 'aka' (đỏ), từ 'aka' biểu thị</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 47 · cue 47</span>
+<p class="ja jp">あるいは「<ruby>赤<rt>あか</rt></ruby>」という<ruby>単語<rt>たんご</rt></ruby>を<ruby>考<rt>かんが</rt></ruby>えてみると「<ruby>赤<rt>あか</rt></ruby>」という<ruby>単語<rt>たんご</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0047.mp3')">▶</button></p>
+<p class="ro romaji">aruiwa aka to iu tango o kangae te miru to aka to iu tango wa</p>
+<p class="vi">một màu trong một vùng nhất định của màu sắc, nhưng trong đó có đỏ tươi và</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 48 · cue 48</span>
+<p class="ja jp"><ruby>色<rt>いろ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>である<ruby>一定<rt>いってい</rt></ruby>の<ruby>領域<rt>りょういき</rt></ruby>に<ruby>在<rt>あ</rt></ruby>る<ruby>色<rt>いろ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すわけですけれどもその<ruby>中<rt>なか</rt></ruby>には<ruby>真<rt>ま</rt></ruby>っ<ruby>赤<rt>か</rt></ruby>もあれば<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0048.mp3')">▶</button></p>
+<p class="ro romaji">iro no naka de aru ittei no ryōiki ni aru iro o arawasu wake desu keredo mo son'o naka ni wamakka mo are ba</p>
+<p class="vi">đỏ không tươi, ví dụ như đỏ cam hoặc đỏ hồng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 49 · cue 49</span>
+<p class="ja jp"><ruby>真<rt>ま</rt></ruby>っ<ruby>赤<rt>か</rt></ruby>ではない<ruby>赤<rt>あか</rt></ruby><ruby>例<rt>たと</rt></ruby>えばオレンジっぽい<ruby>赤<rt>あか</rt></ruby>であるとかピンクっぽい<ruby>赤<rt>あか</rt></ruby>とか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0049.mp3')">▶</button></p>
+<p class="ro romaji">makka de wan'ai aka tatoeba orenji ppoi aka de aru to ka pinku ppoi aka to ka</p>
+<p class="vi">Những màu đỏ như vậy tồn tại. Như vậy, ngay cả trong cùng màu đỏ, các màu thuộc phạm trù 'aka'</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 50 · cue 50</span>
+<p class="ja jp">そういう<ruby>赤<rt>あか</rt></ruby>が<ruby>存在<rt>そんざい</rt></ruby>しますそのように<ruby>同<rt>おな</rt></ruby>じ<ruby>赤<rt>あか</rt></ruby>でもその「<ruby>赤<rt>あか</rt></ruby>」に<ruby>属<rt>ぞく</rt></ruby>する<ruby>色<rt>いろ</rt></ruby>というのは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0050.mp3')">▶</button></p>
+<p class="ro romaji">sō iu aka ga sonzai shi masu son'o yō ni on'aji aka de mo son'o aka ni zokusuru iro to iu no wa</p>
+<p class="vi">cũng không đồng nhất. Từ đó, ngữ nghĩa học nguyên mẫu đã xuất hiện.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 51 · cue 51</span>
+<p class="ja jp"><ruby>均一<rt>きんいつ</rt></ruby>ではありませんそのような<ruby>中<rt>なか</rt></ruby>で<ruby>出<rt>で</rt></ruby>てきたのがプロトタイプ<ruby>意味<rt>いみ</rt></ruby><ruby>論<rt>ろん</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0051.mp3')">▶</button></p>
+<p class="ro romaji">kin'itsu de waari masen son'o yō na naka de de te ki ta no ga purototaipu imi ron desu</p>
+<p class="vi">Trong ngữ nghĩa học nguyên mẫu, người ta tập trung vào ví dụ điển hình. Và xem xét các điều kiện điển hình cấu thành ví dụ đó.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 52 · cue 52</span>
+<p class="ja jp">プロトタイプ<ruby>意味<rt>いみ</rt></ruby><ruby>論<rt>ろん</rt></ruby>では<ruby>典型<rt>てんけい</rt></ruby>に<ruby>注目<rt>ちゅうもく</rt></ruby>しますそしてその<ruby>典型<rt>てんけい</rt></ruby>を<ruby>構成<rt>こうせい</rt></ruby>している<ruby>典型<rt>てんけい</rt></ruby><ruby>条件<rt>じょうけん</rt></ruby>を<ruby>考<rt>かんが</rt></ruby>えます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0052.mp3')">▶</button></p>
+<p class="ro romaji">purototaipu imi ron de watenkei ni chūmoku shi masu soshite son'o tenkei o kōsei shi te iru tenkei jōken o kangae masu</p>
+<p class="vi">Điều kiện điển hình có hai tính chất. Một là không cần phải là điều kiện cần. Ví dụ,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 53 · cue 53</span>
+<p class="ja jp"><ruby>典型<rt>てんけい</rt></ruby><ruby>条件<rt>じょうけん</rt></ruby>には<ruby>二<rt>ふた</rt></ruby>つの<ruby>性質<rt>せいしつ</rt></ruby>があります<ruby>一<rt>ひと</rt></ruby>つは<ruby>必要<rt>ひつよう</rt></ruby><ruby>条件<rt>じょうけん</rt></ruby>でなくてもよいということです<ruby>例<rt>たと</rt></ruby>えば<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0053.mp3')">▶</button></p>
+<p class="ro romaji">tenkei jōken ni wafuta tsu no seishitsu ga ari masu hito tsu wahitsuyō jōken de naku te mo yoi to iu koto desu tatoeba</p>
+<p class="vi">điều kiện 'bay trên trời' không phải là điều kiện cần cho 'chim'.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 54 · cue 54</span>
+<p class="ja jp">〈<ruby>空<rt>そら</rt></ruby>を<ruby>飛<rt>と</rt></ruby>ぶ〉という<ruby>条件<rt>じょうけん</rt></ruby>は「<ruby>鳥<rt>とり</rt></ruby>」にとって<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>条件<rt>じょうけん</rt></ruby>ではありません<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0054.mp3')">▶</button></p>
+<p class="ro romaji">〈 sora o tobu 〉 to iu jōken watori ni totte hitsuyō na jōken de waari masen</p>
+<p class="vi">Vì có những con chim không bay. Nhưng chim bay trên trời là chim điển hình. Nói cách khác,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 55 · cue 55</span>
+<p class="ja jp"><ruby>空<rt>そら</rt></ruby>を<ruby>飛<rt>と</rt></ruby>ばない<ruby>鳥<rt>とり</rt></ruby>もいるからですでも<ruby>空<rt>そら</rt></ruby>を<ruby>飛<rt>と</rt></ruby>ぶ<ruby>鳥<rt>とり</rt></ruby>は<ruby>典型<rt>てんけい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>鳥<rt>とり</rt></ruby>ですつまり<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0055.mp3')">▶</button></p>
+<p class="ro romaji">sora o toba nai tori mo iru kara desu de mo sora o tobu tori watenkei teki na tori desu tsumari</p>
+<p class="vi">điều kiện 'bay trên trời' không phải là điều kiện cần nhưng là điều kiện điển hình.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 56 · cue 56</span>
+<p class="ja jp">〈<ruby>空<rt>そら</rt></ruby>を<ruby>飛<rt>と</rt></ruby>ぶ〉という<ruby>条件<rt>じょうけん</rt></ruby>は<ruby>必要<rt>ひつよう</rt></ruby><ruby>条件<rt>じょうけん</rt></ruby>ではないけれども<ruby>典型<rt>てんけい</rt></ruby><ruby>条件<rt>じょうけん</rt></ruby>であるということになります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0056.mp3')">▶</button></p>
+<p class="ro romaji">〈 sora o tobu 〉 to iu jōken wahitsuyō jōken de wan'ai keredo mo tenkei jōken de aru to iu koto ni nari masu</p>
+<p class="vi">Tính chất thứ hai là có thể có mức độ. Màu đỏ điển hình là đỏ tươi,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 57 · cue 57</span>
+<p class="ja jp">もう<ruby>一<rt>ひと</rt></ruby>つの<ruby>性質<rt>せいしつ</rt></ruby>は<ruby>程度<rt>ていど</rt></ruby><ruby>性<rt>せい</rt></ruby>があってもよいということです「<ruby>赤<rt>あか</rt></ruby>」の<ruby>典型<rt>てんけい</rt></ruby>である<ruby>真<rt>ま</rt></ruby>っ<ruby>赤<rt>か</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0057.mp3')">▶</button></p>
+<p class="ro romaji">mō hito tsu no seishitsu wateido sei ga atte mo yoi to iu koto desu aka no tenkei de aru makka wa</p>
+<p class="vi">là màu có giá trị sắc thái cụ thể. Càng gần màu đỏ tươi đó về sắc thái thì</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 58 · cue 58</span>
+<p class="ja jp"><ruby>色相<rt>しきそう</rt></ruby>などが<ruby>特定<rt>とくてい</rt></ruby>の<ruby>値<rt>あたい</rt></ruby>をもっている<ruby>色<rt>いろ</rt></ruby>ですその<ruby>真<rt>ま</rt></ruby>っ<ruby>赤<rt>か</rt></ruby>に<ruby>色相<rt>しきそう</rt></ruby>などが<ruby>近<rt>ちか</rt></ruby>ければ<ruby>近<rt>ちか</rt></ruby>いほど<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0058.mp3')">▶</button></p>
+<p class="ro romaji">shikisō nado ga tokutei no atai o motsu te iru iro desu son'o makka ni shikisō nado ga chikakere ba chikai hodo</p>
+<p class="vi">càng trở thành màu đỏ điển hình. Như vậy, điều kiện có mức độ 'càng gần càng tốt'</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 59 · cue 59</span>
+<p class="ja jp"><ruby>典型<rt>てんけい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>赤<rt>あか</rt></ruby>になりますこのように<ruby>近<rt>ちか</rt></ruby>ければ<ruby>近<rt>ちか</rt></ruby>いほどのような<ruby>程度<rt>ていど</rt></ruby><ruby>性<rt>せい</rt></ruby>がある<ruby>条件<rt>じょうけん</rt></ruby>も<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0059.mp3')">▶</button></p>
+<p class="ro romaji">tenkei teki na aka ni nari masu kon'o yō ni chikakere ba chikai hodo no yō na teido sei ga aru jōken mo</p>
+<p class="vi">cũng có thể là điều kiện điển hình.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 60 · cue 60</span>
+<p class="ja jp"><ruby>典型<rt>てんけい</rt></ruby><ruby>条件<rt>じょうけん</rt></ruby>であり<ruby>得<rt>え</rt></ruby>るわけですそれではそのような<ruby>考<rt>かんが</rt></ruby>え<ruby>方<rt>かた</rt></ruby>に<ruby>従<rt>したが</rt></ruby>って<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0060.mp3')">▶</button></p>
+<p class="ro romaji">tenkei jōken de ari eru wake desu sore de wason'o yō na kangae kata ni shitagatte</p>
+<p class="vi">Vậy thì, dựa trên cách tiếp cận như vậy,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 61 · cue 61</span>
+<p class="ja jp"><ruby>日本<rt>にっぽん</rt></ruby><ruby>語<rt>ご</rt></ruby><ruby>名詞<rt>めいし</rt></ruby>の「コップ」「カップ」「グラス」という<ruby>三<rt>みっ</rt></ruby>つの<ruby>単語<rt>たんご</rt></ruby>を<ruby>考<rt>かんが</rt></ruby>えてみたいと<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0061.mp3')">▶</button></p>
+<p class="ro romaji">nippon go meishi no koppu kappu gurasu to iu mitsu tsu no tango o kangae te mi tai to omoi masu</p>
+<p class="vi">hãy xem xét ba từ danh từ tiếng Nhật 'koppu', 'kappu', 'gurasu'.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 62 · cue 62</span>
+<p class="ja jp"><ruby>例<rt>たと</rt></ruby>えば<ruby>辞書<rt>じしょ</rt></ruby>をみるとある<ruby>辞書<rt>じしょ</rt></ruby>では「コップ」は<ruby>水<rt>みず</rt></ruby>・ビール・ジュースなどを<ruby>飲<rt>の</rt></ruby>むのに<ruby>用<rt>もち</rt></ruby>いる<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0062.mp3')">▶</button></p>
+<p class="ro romaji">tatoeba jisho o miru to aru jisho de wakoppu wamizu · bīru · jūsu nado o nomu no ni mochīru</p>
+<p class="vi">Ví dụ, khi xem từ điển, một từ điển viết 'koppu' là vật chứa hình trụ bằng thủy tinh</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 63 · cue 63</span>
+<p class="ja jp"><ruby>円筒<rt>えんとう</rt></ruby><ruby>形<rt>けい</rt></ruby>のガラス<ruby>製<rt>せい</rt></ruby>の<ruby>容器<rt>ようき</rt></ruby>というふうに<ruby>書<rt>か</rt></ruby>いていました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0063.mp3')">▶</button></p>
+<p class="ro romaji">entō kei no garasu sei no yōki to iu fū ni kai te i mashi ta</p>
+<p class="vi">dùng để uống nước, bia, nước trái cây, v.v.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 64 · cue 64</span>
+<p class="ja jp">あるいは「カップ」は<ruby>取<rt>と</rt></ruby>っ<ruby>手<rt>て</rt></ruby>の<ruby>付<rt>つ</rt></ruby>いた<ruby>西洋<rt>せいよう</rt></ruby><ruby>風<rt>ふう</rt></ruby>のうつわというふうに<ruby>書<rt>か</rt></ruby>いていました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0064.mp3')">▶</button></p>
+<p class="ro romaji">aruiwa kappu watotte no tsui ta seiyō fū no utsuwa to iu fū ni kai te i mashi ta</p>
+<p class="vi">Hoặc 'kappu' là bát kiểu phương Tây có quai cầm.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 65 · cue 65</span>
+<p class="ja jp">「コップ」というとこういうものを<ruby>指<rt>さ</rt></ruby>すということかと<ruby>思<rt>おも</rt></ruby>いますあるいは「カップ」というと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0065.mp3')">▶</button></p>
+<p class="ro romaji">koppu to iu to kō iu mon'o o sasu to iu koto ka to omoi masu aruiwa kappu to iu to</p>
+<p class="vi">'Koppu' có lẽ chỉ những thứ như thế này. Hoặc 'kappu' có lẽ chỉ</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 66 · cue 66</span>
+<p class="ja jp">こういうものを<ruby>指<rt>さ</rt></ruby>すということだと<ruby>思<rt>おも</rt></ruby>いますここで<ruby>問題<rt>もんだい</rt></ruby>になるのは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0066.mp3')">▶</button></p>
+<p class="ro romaji">kō iu mon'o o sasu to iu koto da to omoi masu koko de mondai ni naru no wa</p>
+<p class="vi">những thứ như thế này. Vấn đề ở đây là</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 67 · cue 67</span>
+<p class="ja jp"><ruby>先<rt>さき</rt></ruby>ほどの<ruby>定義<rt>ていぎ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>でガラスとか<ruby>取<rt>と</rt></ruby>っ<ruby>手<rt>て</rt></ruby>があるかとか<ruby>洋風<rt>ようふう</rt></ruby>だとか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0067.mp3')">▶</button></p>
+<p class="ro romaji">sakihodo no teigi no naka de garasu to ka totte ga aru ka to ka yōfū da to ka</p>
+<p class="vi">trong định nghĩa trước đó, các yếu tố như thủy tinh, có quai cầm, phong cách phương Tây,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 68 · cue 68</span>
+<p class="ja jp"><ruby>何<rt>なん</rt></ruby>を<ruby>飲<rt>の</rt></ruby>むのに<ruby>使<rt>つか</rt></ruby>うとかいうことが<ruby>出<rt>で</rt></ruby>てきましたけれどもそのような<ruby>材質<rt>ざいしつ</rt></ruby><ruby>形状<rt>けいじょう</rt></ruby><ruby>使用<rt>しよう</rt></ruby><ruby>方法<rt>ほうほう</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0068.mp3')">▶</button></p>
+<p class="ro romaji">nan o nomu no ni tsukau to ka iu koto ga de te ki mashi ta keredo mo son'o yō na zaishitsu keijō shiyō hōhō</p>
+<p class="vi">dùng để uống gì, chất liệu, hình dạng, cách sử dụng,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 69 · cue 69</span>
+<p class="ja jp">あるいは<ruby>和風<rt>わふう</rt></ruby><ruby>洋風<rt>ようふう</rt></ruby>といったスタイルそういうものは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0069.mp3')">▶</button></p>
+<p class="ro romaji">aruiwa wafū yōfū to itsu ta sutairu sō iu mon'o wa</p>
+<p class="vi">hay phong cách Nhật Bản/phương Tây, những thứ đó</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 70 · cue 70</span>
+<p class="ja jp"><ruby>必要<rt>ひつよう</rt></ruby><ruby>条件<rt>じょうけん</rt></ruby>として<ruby>存在<rt>そんざい</rt></ruby>しているものなのだろうかということですあるいは<ruby>典型<rt>てんけい</rt></ruby>があるとすれば<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0070.mp3')">▶</button></p>
+<p class="ro romaji">hitsuyō jōken to shi te sonzai shi te iru mon'o na no darō ka to iu koto desu aruiwa tenkei ga aru to sure ba</p>
+<p class="vi">có phải là điều kiện cần không? Hoặc nếu có ví dụ điển hình thì</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 71 · cue 71</span>
+<p class="ja jp">それはどういうものなのかそのようなことが<ruby>課題<rt>かだい</rt></ruby>となりますそのことを<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0071.mp3')">▶</button></p>
+<p class="ro romaji">sore wa dō iu mon'o na no ka son'o yō na koto ga kadai to nari masu son'o koto o</p>
+<p class="vi">nó là gì? Đó là nhiệm vụ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 72 · cue 72</span>
+<p class="ja jp"><ruby>今日<rt>きょう</rt></ruby>はこのページにあるいくつかの<ruby>容器<rt>ようき</rt></ruby>を<ruby>通<rt>とお</rt></ruby>して<ruby>考<rt>かんが</rt></ruby>えてみたいと<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0072.mp3')">▶</button></p>
+<p class="ro romaji">kyō wa kon'o pēji ni aru iku tsu ka no yōki o tōshi te kangae te mi tai to omoi masu</p>
+<p class="vi">Hôm nay, tôi muốn suy nghĩ về điều này thông qua một số vật chứa trên trang này.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 73 · cue 73</span>
+<p class="ja jp">まず「コップ」ですが<ruby>先<rt>さき</rt></ruby>ほど<ruby>出<rt>で</rt></ruby>てきたように<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0073.mp3')">▶</button></p>
+<p class="ro romaji">mazu koppu desu ga sakihodo de te ki ta yō ni</p>
+<p class="vi">Trước hết là 'koppu'. Như đã đề cập trước đó,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 74 · cue 74</span>
+<p class="ja jp">このようなものが<ruby>典型<rt>てんけい</rt></ruby><ruby>的<rt>てき</rt></ruby>な「コップ」ではないかと<ruby>思<rt>おも</rt></ruby>うわけですけれども<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0074.mp3')">▶</button></p>
+<p class="ro romaji">kon'o yō na mon'o ga tenkei teki na koppu de wan'ai ka to omō wake desu keredo mo</p>
+<p class="vi">tôi nghĩ những thứ như thế này là 'koppu' điển hình, nhưng</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 75 · cue 75</span>
+<p class="ja jp">「コップ」の<ruby>中<rt>なか</rt></ruby>にはこういう<ruby>紙<rt>かみ</rt></ruby>コップもありますそうすると〈ガラスでできている〉というのは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0075.mp3')">▶</button></p>
+<p class="ro romaji">koppu no naka ni wakō iu kami koppu mo ari masu sō suru to 〈 garasu de deki te iru 〉 to iu no wa</p>
+<p class="vi">trong 'koppu' cũng có cốc giấy. Như vậy, 'làm bằng thủy tinh' không phải là</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 76 · cue 76</span>
+<p class="ja jp"><ruby>必要<rt>ひつよう</rt></ruby><ruby>条件<rt>じょうけん</rt></ruby>ではないということがわかります<ruby>一方<rt>いっぽう</rt></ruby>でガラスでできていれば<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0076.mp3')">▶</button></p>
+<p class="ro romaji">hitsuyō jōken de wan'ai to iu koto ga wakari masu ippō de garasu de deki te ire ba</p>
+<p class="vi">điều kiện cần. Mặt khác, nếu làm bằng thủy tinh thì</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 77 · cue 77</span>
+<p class="ja jp"><ruby>全<rt>すべ</rt></ruby>て「コップ」かというとそうとも<ruby>限<rt>かぎ</rt></ruby>りません<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0077.mp3')">▶</button></p>
+<p class="ro romaji">subete koppu ka to iu to sō to mo kagiri masen</p>
+<p class="vi">tất cả đều là 'koppu'? Không hẳn vậy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 78 · cue 78</span>
+<p class="ja jp"><ruby>例<rt>たと</rt></ruby>えばこの<ruby>容器<rt>ようき</rt></ruby>は「コップ」だと<ruby>言<rt>い</rt></ruby>いにくいという<ruby>人<rt>ひと</rt></ruby>がいます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0078.mp3')">▶</button></p>
+<p class="ro romaji">tatoeba kon'o yōki wakoppu da to ī nikui to iu hito ga i masu</p>
+<p class="vi">Ví dụ, có người nói vật chứa này khó gọi là 'koppu'.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 79 · cue 79</span>
+<p class="ja jp">むしろ「グラス」だろうということですつまり<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0079.mp3')">▶</button></p>
+<p class="ro romaji">mushiro gurasu darō to iu koto desu tsumari</p>
+<p class="vi">Thay vào đó, họ nói đó là 'gurasu'. Nói cách khác,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 80 · cue 80</span>
+<p class="ja jp">ガラスでも「コップ」とは<ruby>完全<rt>かんぜん</rt></ruby>に<ruby>言<rt>い</rt></ruby>えないものが<ruby>存在<rt>そんざい</rt></ruby>しているということになります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0080.mp3')">▶</button></p>
+<p class="ro romaji">garasu de mo koppu to wakanzen ni ie nai mon'o ga sonzai shi te iru to iu koto ni nari masu</p>
+<p class="vi">có những thứ làm bằng thủy tinh nhưng không thể nói hoàn toàn là 'koppu'.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 81 · cue 81</span>
+<p class="ja jp">さらにこれだともう「コップ」であるとはほとんど<ruby>言<rt>い</rt></ruby>えなくなるように<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0081.mp3')">▶</button></p>
+<p class="ro romaji">saran'i kore da to mō koppu de aru to wahotondo ie naku naru yō ni omoi masu</p>
+<p class="vi">Hơn nữa, tôi nghĩ cái này hầu như không thể gọi là 'koppu'.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 82 · cue 82</span>
+<p class="ja jp"><ruby>形<rt>かたち</rt></ruby>が<ruby>円筒<rt>えんとう</rt></ruby><ruby>形<rt>けい</rt></ruby>ではないということが<ruby>影響<rt>えいきょう</rt></ruby>しているのではないかと<ruby>思<rt>おも</rt></ruby>われますそれより<ruby>重要<rt>じゅうよう</rt></ruby>なのは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0082.mp3')">▶</button></p>
+<p class="ro romaji">katachi ga entō kei de wan'ai to iu koto ga eikyō shi te iru no de wan'ai ka to omowa re masu sore yori jūyō na no wa</p>
+<p class="vi">Có lẽ hình dạng không phải hình trụ ảnh hưởng đến điều này. Quan trọng hơn là</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 83 · cue 83</span>
+<p class="ja jp">この<ruby>容器<rt>ようき</rt></ruby>を「コップ」と<ruby>呼<rt>よ</rt></ruby>ぶことができるということです<ruby>取<rt>と</rt></ruby>っ<ruby>手<rt>て</rt></ruby>がついていても<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0083.mp3')">▶</button></p>
+<p class="ro romaji">kon'o yōki o koppu to yobu koto ga dekiru to iu koto desu totte ga tsui te i te mo</p>
+<p class="vi">vật chứa này có thể được gọi là 'koppu'. Ngay cả khi có quai cầm,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 84 · cue 84</span>
+<p class="ja jp">これは「コップ」と<ruby>呼<rt>よ</rt></ruby>ぶことができます〈<ruby>取<rt>と</rt></ruby>っ<ruby>手<rt>て</rt></ruby>が<ruby>無<rt>な</rt></ruby>い〉ということは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0084.mp3')">▶</button></p>
+<p class="ro romaji">kore wa koppu to yobu koto ga deki masu 〈 totte ga nai 〉 to iu koto wa</p>
+<p class="vi">nó vẫn có thể được gọi là 'koppu'. 'Không có quai cầm' không phải là</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 85 · cue 85</span>
+<p class="ja jp"><ruby>必要<rt>ひつよう</rt></ruby><ruby>条件<rt>じょうけん</rt></ruby>ではないということがわかりますまたこれはどうでしょうかこのような<ruby>和風<rt>わふう</rt></ruby>のものも<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0085.mp3')">▶</button></p>
+<p class="ro romaji">hitsuyō jōken de wan'ai to iu koto ga wakari masu mata kore wadō deshō ka kon'o yō na wafū no mon'o mo</p>
+<p class="vi">điều kiện cần. Còn cái này thì sao? Những thứ phong cách Nhật Bản như vậy</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 86 · cue 86</span>
+<p class="ja jp">やはり「コップ」であるとは<ruby>言<rt>い</rt></ruby>いにくいように<ruby>思<rt>おも</rt></ruby>います<ruby>次<rt>つぎ</rt></ruby>に「カップ」について<ruby>考<rt>かんが</rt></ruby>えていきますが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0086.mp3')">▶</button></p>
+<p class="ro romaji">yahari koppu de aru to waī nikui yō ni omoi masu tsugi ni kappu ni tsui te kangae te iki masu ga</p>
+<p class="vi">cũng khó nói là 'koppu'. Tiếp theo, hãy suy nghĩ về 'kappu'.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 87 · cue 87</span>
+<p class="ja jp">これが「カップ」の<ruby>典型<rt>てんけい</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>例<rt>れい</rt></ruby>かと<ruby>思<rt>おも</rt></ruby>うわけですがこれでも「カップ」と<ruby>呼<rt>よ</rt></ruby>べるかなと<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0087.mp3')">▶</button></p>
+<p class="ro romaji">kore ga kappu no tenkei teki na rei ka to omō wake desu ga kore de mo kappu to yoberu ka na to omoi masu</p>
+<p class="vi">Đây có lẽ là ví dụ điển hình của 'kappu', nhưng tôi nghĩ cái này cũng có thể gọi là 'kappu'.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 88 · cue 88</span>
+<p class="ja jp">でもこれではどうでしょうかガラスでできていると<ruby>少<rt>すこ</rt></ruby>し「カップ」と<ruby>言<rt>い</rt></ruby>いにくいかな<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0088.mp3')">▶</button></p>
+<p class="ro romaji">de mo kore de wadō deshō ka garasu de deki te iru to sukoshi kappu to ī nikui ka na</p>
+<p class="vi">Nhưng cái này thì sao? Nếu làm bằng thủy tinh, có vẻ hơi khó gọi là 'kappu'.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 89 · cue 89</span>
+<p class="ja jp">「カップ」だろうけれども<ruby>先<rt>さき</rt></ruby>ほどと<ruby>比<rt>くら</rt></ruby>べるとカップらしくないかなという<ruby>気<rt>き</rt></ruby>がすると<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0089.mp3')">▶</button></p>
+<p class="ro romaji">kappu darō keredo mo sakihodo to kuraberu to kappu rashiku nai ka na to iu ki ga suru to omoi masu</p>
+<p class="vi">Có lẽ là 'kappu', nhưng so với trước đó, tôi cảm thấy nó không giống 'kappu' lắm.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 90 · cue 90</span>
+<p class="ja jp">これは<ruby>受<rt>う</rt></ruby>け<ruby>皿<rt>ざら</rt></ruby>がないんですけれどもそうすると「カップ」とは<ruby>言<rt>い</rt></ruby>いにくい<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0090.mp3')">▶</button></p>
+<p class="ro romaji">kore wa ukezara ga nai n desu keredo mo sō suru to kappu to waī nikui</p>
+<p class="vi">Cái này không có đĩa lót. Như vậy, có vẻ khó gọi là 'kappu'.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 91 · cue 91</span>
+<p class="ja jp"><ruby>日本<rt>にっぽん</rt></ruby><ruby>語<rt>ご</rt></ruby>では「マグカップ」というような<ruby>言<rt>い</rt></ruby>い<ruby>方<rt>かた</rt></ruby>もありますけれども<ruby>単<rt>たん</rt></ruby>に「カップ」というのは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0091.mp3')">▶</button></p>
+<p class="ro romaji">nippon go de wamagu kappu to iu yō na ī kata mo ari masu keredo mo tanni kappu to iu no wa</p>
+<p class="vi">Trong tiếng Nhật cũng có cách nói 'magukappu' (cốc mug), nhưng chỉ nói 'kappu' thì</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 92 · cue 92</span>
+<p class="ja jp"><ruby>言<rt>い</rt></ruby>いにくくなるように<ruby>思<rt>おも</rt></ruby>いますまたこれが<ruby>問題<rt>もんだい</rt></ruby>になります<ruby>取<rt>と</rt></ruby>っ<ruby>手<rt>て</rt></ruby>がついているのに<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0092.mp3')">▶</button></p>
+<p class="ro romaji">ī nikuku naru yō ni omoi masu mata kore ga mondai ni nari masu totte ga tsui te iru no ni</p>
+<p class="vi">có vẻ khó nói. Hơn nữa, đây là vấn đề. Dù có quai cầm,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 93 · cue 93</span>
+<p class="ja jp">これになるとさらに「カップ」と<ruby>言<rt>い</rt></ruby>いにくくなるわけです<ruby>同<rt>おな</rt></ruby>じ<ruby>取<rt>と</rt></ruby>っ<ruby>手<rt>て</rt></ruby>がついているものでも<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0093.mp3')">▶</button></p>
+<p class="ro romaji">kore ni naru to saran'i kappu to ī nikuku naru wake desu on'aji totte ga tsui te iru mon'o de mo</p>
+<p class="vi">khi thành như thế này, càng khó gọi là 'kappu'. Dù cùng có quai cầm,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 94 · cue 94</span>
+<p class="ja jp">これは<ruby>子<rt>こ</rt></ruby>ども<ruby>用<rt>よう</rt></ruby>の<ruby>取<rt>と</rt></ruby>っ<ruby>手<rt>て</rt></ruby>で<ruby>熱<rt>あつ</rt></ruby>いものを<ruby>飲<rt>の</rt></ruby>むための<ruby>取<rt>と</rt></ruby>っ<ruby>手<rt>て</rt></ruby>ではないということが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0094.mp3')">▶</button></p>
+<p class="ro romaji">kore wa kodomo yō no totte de atsui mon'o o nomu tame no totte de wan'ai to iu koto ga</p>
+<p class="vi">đây là quai cầm cho trẻ em, không phải quai cầm để uống đồ nóng,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 95 · cue 95</span>
+<p class="ja jp"><ruby>関係<rt>かんけい</rt></ruby>しているんだと<ruby>思<rt>おも</rt></ruby>うわけですけれどもあるいは〈<ruby>食卓<rt>しょくたく</rt></ruby>で<ruby>使<rt>つか</rt></ruby>うものではない〉というあたりが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0095.mp3')">▶</button></p>
+<p class="ro romaji">kankei shi te iru n da to omō wake desu keredo mo aruiwa 〈 shokutaku de tsukau mon'o de wan'ai 〉 to iu atari ga</p>
+<p class="vi">tôi nghĩ điều đó có liên quan. Hoặc có lẽ sự khác biệt là</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 96 · cue 96</span>
+<p class="ja jp"><ruby>違<rt>ちが</rt></ruby>いになるのかなという<ruby>気<rt>き</rt></ruby>がします<ruby>以上<rt>いじょう</rt></ruby>のようなものに<ruby>関<rt>かん</rt></ruby>してこれを「コップ」と<ruby>呼<rt>よ</rt></ruby>べるか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0096.mp3')">▶</button></p>
+<p class="ro romaji">chigai ni naru no ka na to iu ki ga shi masu ijō no yō na mon'o ni kanshi te kore o koppu to yoberu ka</p>
+<p class="vi">'không dùng trên bàn ăn'. Trên đây, liệu có thể gọi là 'koppu' không,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 97 · cue 97</span>
+<p class="ja jp">あるいは「カップ」と<ruby>呼<rt>よ</rt></ruby>べるかということを<ruby>調査<rt>ちょうさ</rt></ruby>します<ruby>例<rt>たと</rt></ruby>えば「コップ」と<ruby>呼<rt>よ</rt></ruby>べるか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0097.mp3')">▶</button></p>
+<p class="ro romaji">aruiwa kappu to yoberu ka to iu koto o chōsa shi masu tatoeba koppu to yoberu ka</p>
+<p class="vi">hoặc có thể gọi là 'kappu' không, chúng ta sẽ khảo sát. Ví dụ, hãy đánh giá trên thang 5 điểm</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 98 · cue 98</span>
+<p class="ja jp">５<ruby>段階<rt>だんかい</rt></ruby>で<ruby>評価<rt>ひょうか</rt></ruby>してくださいというようなことを<ruby>何<rt>なん</rt></ruby><ruby>人<rt>にん</rt></ruby>もの<ruby>人<rt>ひと</rt></ruby>に<ruby>調査<rt>ちょうさ</rt></ruby>をします<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0098.mp3')">▶</button></p>
+<p class="ro romaji">５ dankai de hyōka shi te kudasai to iu yō na koto o nan nin mo no hito ni chōsa o shi masu</p>
+<p class="vi">xem có thể gọi là 'koppu' không, và hỏi nhiều người.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 99 · cue 99</span>
+<p class="ja jp">そうするとこのような<ruby>結果<rt>けっか</rt></ruby>がでます<ruby>真<rt>ま</rt></ruby>ん<ruby>中<rt>なか</rt></ruby>にあるものが「コップ」らしいコップ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0099.mp3')">▶</button></p>
+<p class="ro romaji">sō suru to kon'o yō na kekka ga de masu mannaka ni aru mon'o ga koppu rashī koppu</p>
+<p class="vi">Kết quả sẽ như thế này. Cái ở giữa là 'koppu' giống koppu,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 100 · cue 100</span>
+<p class="ja jp">そして<ruby>外側<rt>そとがわ</rt></ruby>にあるものは<ruby>明<rt>あき</rt></ruby>らかに「コップ」ではないものですところがその<ruby>中間<rt>ちゅうかん</rt></ruby>に<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0100.mp3')">▶</button></p>
+<p class="ro romaji">soshite sotogawa ni aru mon'o waakiraka ni koppu de wan'ai mon'o desu tokoro ga son'o chūkan ni</p>
+<p class="vi">và những cái bên ngoài rõ ràng không phải 'koppu'. Nhưng ở giữa</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 101 · cue 101</span>
+<p class="ja jp">「コップ」かどうか<ruby>微妙<rt>びみょう</rt></ruby>だというものが<ruby>存在<rt>そんざい</rt></ruby>しますつまり「コップ」というカテゴリーには<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0101.mp3')">▶</button></p>
+<p class="ro romaji">koppu ka dō ka bimyō da to iu mon'o ga sonzai shi masu tsumari koppu to iu kategorī ni wa</p>
+<p class="vi">có những thứ mơ hồ không rõ có phải 'koppu' không. Nói cách khác, phạm trù 'koppu' có</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 102 · cue 102</span>
+<p class="ja jp">プロトタイプが<ruby>存在<rt>そんざい</rt></ruby>していてその「コップ」というカテゴリーの<ruby>裾野<rt>すその</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0102.mp3')">▶</button></p>
+<p class="ro romaji">purototaipu ga sonzai shi te i te son'o koppu to iu kategorī no suson'o wa</p>
+<p class="vi">một nguyên mẫu, và phần viền của phạm trù 'koppu' mở rộng</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 103 · cue 103</span>
+<p class="ja jp"><ruby>緩<rt>ゆる</rt></ruby>やかに<ruby>広<rt>ひろ</rt></ruby>がっているということです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0103.mp3')">▶</button></p>
+<p class="ro romaji">yuruyaka ni hirogatte iru to iu koto desu</p>
+<p class="vi">một cách mềm mại.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 104 · cue 104</span>
+<p class="ja jp">では「コップ」の<ruby>典型<rt>てんけい</rt></ruby>を<ruby>決<rt>き</rt></ruby>めている<ruby>条件<rt>じょうけん</rt></ruby>はどういうものでしょうか<ruby>考<rt>かんが</rt></ruby>えられるものは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0104.mp3')">▶</button></p>
+<p class="ro romaji">de wa koppu no tenkei o kime te iru jōken wadō iu mon'o deshō ka kangae rareru mon'o wa</p>
+<p class="vi">Vậy điều kiện quyết định ví dụ điển hình của 'koppu' là gì? Một điều quan trọng có lẽ là</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 105 · cue 105</span>
+<p class="ja jp"><ruby>重要<rt>じゅうよう</rt></ruby>なことの<ruby>一<rt>ひと</rt></ruby>つは〈<ruby>日常<rt>にちじょう</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>使<rt>つか</rt></ruby>う〉かどうかということだと<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0105.mp3')">▶</button></p>
+<p class="ro romaji">jūyō na koto no hito tsu wa〈 nichijō teki ni tsukau 〉 ka dō ka to iu koto da to omoi masu</p>
+<p class="vi">'dùng hàng ngày'. Tức là, những thứ làm bằng thủy tinh nhưng không thể gọi là 'koppu' mà</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 106 · cue 106</span>
+<p class="ja jp">つまり<ruby>先<rt>さき</rt></ruby>ほど「グラス」と<ruby>呼<rt>よ</rt></ruby>んだものガラス<ruby>製<rt>せい</rt></ruby>でも「コップ」と<ruby>呼<rt>よ</rt></ruby>べないものというのは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0106.mp3')">▶</button></p>
+<p class="ro romaji">tsumari sakihodo gurasu to yon da mon'o garasu sei de mo koppu to yobe nai mon'o to iu no wa</p>
+<p class="vi">tôi đã gọi là 'gurasu' trước đó không phải là đồ dùng hàng ngày.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 107 · cue 107</span>
+<p class="ja jp"><ruby>普段<rt>ふだん</rt></ruby><ruby>使<rt>つか</rt></ruby>いのものではないものですまた<ruby>取<rt>と</rt></ruby>っ<ruby>手<rt>て</rt></ruby>のついた<ruby>子<rt>こ</rt></ruby>ども<ruby>用<rt>よう</rt></ruby>の「コップ」なども<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0107.mp3')">▶</button></p>
+<p class="ro romaji">fudan tsukai no mon'o de wan'ai mon'o desu mata totte no tsui ta kodomo yō no koppu nado mo</p>
+<p class="vi">Ngoài ra, 'koppu' có quai cầm cho trẻ em cũng là</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 108 · cue 108</span>
+<p class="ja jp"><ruby>日常<rt>にちじょう</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>使<rt>つか</rt></ruby>うものですすると「コップ」にとって<ruby>重要<rt>じゅうよう</rt></ruby>な<ruby>条件<rt>じょうけん</rt></ruby>の<ruby>一<rt>ひと</rt></ruby>つは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0108.mp3')">▶</button></p>
+<p class="ro romaji">nichijō teki ni tsukau mon'o desu suru to koppu ni totte jūyō na jōken no hito tsu wa</p>
+<p class="vi">đồ dùng hàng ngày. Vậy một điều kiện quan trọng đối với 'koppu' là</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 109 · cue 109</span>
+<p class="ja jp">〈<ruby>日常<rt>にちじょう</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>使<rt>つか</rt></ruby>う〉ものだということですもう<ruby>一<rt>ひと</rt></ruby>つは〈<ruby>和風<rt>わふう</rt></ruby>ではダメだ〉ということです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0109.mp3')">▶</button></p>
+<p class="ro romaji">〈 nichijō teki ni tsukau 〉 mon'o da to iu koto desu mō hito tsu wa〈 wafū de wadame da 〉 to iu koto desu</p>
+<p class="vi">'đồ dùng hàng ngày'. Điều kiện khác là 'không được phong cách Nhật Bản'.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 110 · cue 110</span>
+<p class="ja jp"><ruby>紙<rt>かみ</rt></ruby>コップのように<ruby>洋風<rt>ようふう</rt></ruby>とは<ruby>呼<rt>よ</rt></ruby>べないものもありますので<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0110.mp3')">▶</button></p>
+<p class="ro romaji">kami koppu no yō ni yōfū to wayobe nai mon'o mo ari masu no de</p>
+<p class="vi">Vì có những thứ như cốc giấy không thể gọi là phong cách phương Tây,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 111 · cue 111</span>
+<p class="ja jp">〈<ruby>和風<rt>わふう</rt></ruby>ではダメだ〉という<ruby>言<rt>い</rt></ruby>い<ruby>方<rt>かた</rt></ruby>をしておきますけれども<ruby>和風<rt>わふう</rt></ruby>の<ruby>湯呑<rt>ゆの</rt></ruby>みなどが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0111.mp3')">▶</button></p>
+<p class="ro romaji">〈 wafū de wadame da 〉 to iu ī kata o shi te oki masu keredo mo wafū no yun'omi nado ga</p>
+<p class="vi">tôi sẽ nói 'không được phong cách Nhật Bản', nhưng chén trà phong cách Nhật Bản</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 112 · cue 112</span>
+<p class="ja jp">「コップ」と<ruby>言<rt>い</rt></ruby>いにくいのはそのためのように<ruby>思<rt>おも</rt></ruby>われますそのほか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0112.mp3')">▶</button></p>
+<p class="ro romaji">koppu to ī nikui no wason'o tame no yō ni omowa re masu son'o hoka</p>
+<p class="vi">khó gọi là 'koppu' vì lý do đó. Ngoài ra,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 113 · cue 113</span>
+<p class="ja jp"><ruby>明<rt>あき</rt></ruby>らかに「コップ」ではないものと「コップ」であるかどうかを<ruby>微妙<rt>びみょう</rt></ruby>であるものを<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0113.mp3')">▶</button></p>
+<p class="ro romaji">akiraka ni koppu de wan'ai mon'o to koppu de aru ka dō ka o bimyō de aru mon'o o</p>
+<p class="vi">yếu tố phân biệt giữa những thứ rõ ràng không phải 'koppu' và những thứ mơ hồ</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 114 · cue 114</span>
+<p class="ja jp"><ruby>区別<rt>くべつ</rt></ruby>する<ruby>要因<rt>よういん</rt></ruby>としては<ruby>例<rt>たと</rt></ruby>えば〈<ruby>円筒<rt>えんとう</rt></ruby><ruby>形<rt>けい</rt></ruby>である〉かあるいは〈<ruby>受<rt>う</rt></ruby>け<ruby>皿<rt>ざら</rt></ruby>がない〉ということ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0114.mp3')">▶</button></p>
+<p class="ro romaji">kubetsu suru yōin to shi te watatoeba 〈 entō kei de aru 〉 ka aruiwa 〈 ukezara ga nai 〉 to iu koto</p>
+<p class="vi">có lẽ là 'hình trụ' hoặc 'không có đĩa lót'.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 115 · cue 115</span>
+<p class="ja jp">それが<ruby>関<rt>かか</rt></ruby>わっているように<ruby>思<rt>おも</rt></ruby>われますこれは「カップ」の<ruby>調査<rt>ちょうさ</rt></ruby><ruby>結果<rt>けっか</rt></ruby>です<ruby>右側<rt>みぎがわ</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0115.mp3')">▶</button></p>
+<p class="ro romaji">sore ga kakawatte iru yō ni omowa re masu kore wakappu no chōsa kekka desu migigawa</p>
+<p class="vi">Đó là kết quả khảo sát 'kappu'. Đặc biệt, cái ở góc dưới bên phải</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 116 · cue 116</span>
+<p class="ja jp"><ruby>特<rt>とく</rt></ruby>に<ruby>右下<rt>みぎした</rt></ruby>のものが「カップ」らしいカップ<ruby>左側<rt>ひだりがわ</rt></ruby>のものは「カップ」ではないもの<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0116.mp3')">▶</button></p>
+<p class="ro romaji">tokun'i migishita no mon'o ga kappu rashī kappu hidarigawa no mon'o wakappu de wan'ai mon'o</p>
+<p class="vi">là 'kappu' giống koppu, cái bên trái không phải 'kappu',</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 117 · cue 117</span>
+<p class="ja jp">そしてその<ruby>中間<rt>ちゅうかん</rt></ruby>に「カップ」であるかどうか<ruby>微妙<rt>びみょう</rt></ruby>であるものが<ruby>位置<rt>いち</rt></ruby>しています<ruby>食卓<rt>しょくたく</rt></ruby>で<ruby>使<rt>つか</rt></ruby>うもの<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0117.mp3')">▶</button></p>
+<p class="ro romaji">soshite son'o chūkan ni kappu de aru ka dō ka bimyō de aru mon'o ga ichi shi te i masu shokutaku de tsukau mon'o</p>
+<p class="vi">và ở giữa là những thứ mơ hồ không rõ có phải 'kappu' không. Đồ dùng trên bàn ăn,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 118 · cue 118</span>
+<p class="ja jp">つまり<ruby>受<rt>う</rt></ruby>け<ruby>皿<rt>ざら</rt></ruby>があって<ruby>取<rt>と</rt></ruby>っ<ruby>手<rt>て</rt></ruby>がついているものそして<ruby>熱<rt>あつ</rt></ruby>いものを<ruby>入<rt>い</rt></ruby>れるものそして<ruby>非<rt>ひ</rt></ruby>ガラス<ruby>質<rt>しつ</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0118.mp3')">▶</button></p>
+<p class="ro romaji">tsumari ukezara ga atte totte ga tsui te iru mon'o soshite atsui mon'o o ireru mon'o soshite hi garasu shitsu</p>
+<p class="vi">tức là có đĩa lót và quai cầm, dùng cho đồ nóng, và chất liệu</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 119 · cue 119</span>
+<p class="ja jp"><ruby>磁器<rt>じき</rt></ruby><ruby>性<rt>せい</rt></ruby>のものですねそれが「カップ」らしいカップであるということが<ruby>言<rt>い</rt></ruby>えます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0119.mp3')">▶</button></p>
+<p class="ro romaji">jiki sei no mon'o desu ne sore ga kappu rashī kappu de aru to iu koto ga ie masu</p>
+<p class="vi">không phải thủy tinh, tức là đồ sứ, là 'kappu' điển hình.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 120 · cue 120</span>
+<p class="ja jp">「グラス」であるものはガラスで<ruby>出来<rt>でき</rt></ruby>ているものということが<ruby>大<rt>おお</rt></ruby>きく<ruby>関<rt>かか</rt></ruby>わるんですけれども<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0120.mp3')">▶</button></p>
+<p class="ro romaji">gurasu de aru mon'o wagarasu de deki te iru mon'o to iu koto ga ōkiku kakawaru n desu keredo mo</p>
+<p class="vi">Đối với 'gurasu', yếu tố lớn là làm bằng thủy tinh, nhưng</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 121 · cue 121</span>
+<p class="ja jp">それ<ruby>以外<rt>いがい</rt></ruby>にも<ruby>日常<rt>にちじょう</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>使<rt>つか</rt></ruby>うものではないもの<ruby>特定<rt>とくてい</rt></ruby>の<ruby>用途<rt>ようと</rt></ruby>で<ruby>使<rt>つか</rt></ruby>われるもの<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0121.mp3')">▶</button></p>
+<p class="ro romaji">sore igai ni mo nichijō teki ni tsukau mon'o de wan'ai mon'o tokutei no yōto de tsukawa reru mon'o</p>
+<p class="vi">ngoài ra, những thứ không dùng hàng ngày, dùng cho mục đích cụ thể</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 122 · cue 122</span>
+<p class="ja jp">そういったものが「グラス」らしいグラスになっています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0122.mp3')">▶</button></p>
+<p class="ro romaji">sō itsu ta mon'o ga gurasu rashī gurasu ni natte i masu</p>
+<p class="vi">là 'gurasu' điển hình.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 123 · cue 123</span>
+<p class="ja jp"><ruby>取<rt>と</rt></ruby>っ<ruby>手<rt>て</rt></ruby>があるとガラスでも「グラス」とは<ruby>呼<rt>よ</rt></ruby>べないこともあります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0123.mp3')">▶</button></p>
+<p class="ro romaji">totte ga aru to garasu de mo gurasu to wayobe nai koto mo ari masu</p>
+<p class="vi">Nếu có quai cầm, ngay cả thủy tinh cũng không thể gọi là 'gurasu'.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 124 · cue 124</span>
+<p class="ja jp"><ruby>以上<rt>いじょう</rt></ruby>をまとめるとこういうことになるわけですね「コップ」は〈<ruby>日常<rt>にちじょう</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>使<rt>つか</rt></ruby>う〉<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0124.mp3')">▶</button></p>
+<p class="ro romaji">ijō o matomeru to kō iu koto ni naru wake desu ne koppu wa〈 nichijō teki ni tsukau 〉</p>
+<p class="vi">Tóm lại, như sau. 'Koppu' là 'dùng hàng ngày',</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 125 · cue 125</span>
+<p class="ja jp">〈<ruby>和風<rt>わふう</rt></ruby><ruby>以外<rt>いがい</rt></ruby>〉〈<ruby>円筒<rt>えんとう</rt></ruby><ruby>形<rt>けい</rt></ruby>〉〈<ruby>取<rt>と</rt></ruby>っ<ruby>手<rt>て</rt></ruby>なし〉〈ガラス〉〈<ruby>受<rt>う</rt></ruby>け<ruby>皿<rt>ざら</rt></ruby>なし〉<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0125.mp3')">▶</button></p>
+<p class="ro romaji">〈 wafū igai 〉 〈 entō kei 〉 〈 totte nashi 〉 〈 garasu 〉 〈 ukezara nashi 〉</p>
+<p class="vi">'không phải phong cách Nhật Bản', 'hình trụ', 'không quai cầm', 'thủy tinh', 'không đĩa lót'.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 126 · cue 126</span>
+<p class="ja jp"><ruby>最初<rt>さいしょ</rt></ruby>にあげたものの<ruby>方<rt>ほう</rt></ruby>が<ruby>重要<rt>じゅうよう</rt></ruby>な<ruby>要素<rt>ようそ</rt></ruby>ですけれども<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0126.mp3')">▶</button></p>
+<p class="ro romaji">saisho ni age ta mon'o no hō ga jūyō na yōso desu keredo mo</p>
+<p class="vi">Những điều kiện nêu trước quan trọng hơn, nhưng</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 127 · cue 127</span>
+<p class="ja jp">そういう<ruby>条件<rt>じょうけん</rt></ruby>が<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わされて<ruby>典型<rt>てんけい</rt></ruby>を<ruby>決<rt>き</rt></ruby>めています「カップ」は〈<ruby>食卓<rt>しょくたく</rt></ruby>で<ruby>使<rt>つか</rt></ruby>う〉もの<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0127.mp3')">▶</button></p>
+<p class="ro romaji">sō iu jōken ga kumiawasa re te tenkei o kime te i masu kappu wa〈 shokutaku de tsukau 〉 mon'o</p>
+<p class="vi">các điều kiện kết hợp quyết định ví dụ điển hình. 'Kappu' là đồ 'dùng trên bàn ăn',</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 128 · cue 128</span>
+<p class="ja jp">〈<ruby>洋風<rt>ようふう</rt></ruby>〉で〈<ruby>非<rt>ひ</rt></ruby>ガラス<ruby>質<rt>しつ</rt></ruby>〉で〈<ruby>取<rt>と</rt></ruby>っ<ruby>手<rt>て</rt></ruby>がある〉〈<ruby>熱<rt>あつ</rt></ruby>いもの<ruby>用<rt>よう</rt></ruby>の<ruby>取<rt>と</rt></ruby>っ<ruby>手<rt>て</rt></ruby>があって〉〈<ruby>受<rt>う</rt></ruby>け<ruby>皿<rt>ざら</rt></ruby>がある〉<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0128.mp3')">▶</button></p>
+<p class="ro romaji">〈 yōfū 〉 de 〈 hi garasu shitsu 〉 de 〈 totte ga aru 〉 〈 atsui mon'o yō no totte ga atte 〉 〈 ukezara ga aru 〉</p>
+<p class="vi">'phong cách phương Tây', 'không phải thủy tinh', 'có quai cầm', 'quai cầm cho đồ nóng', 'có đĩa lót'.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 129 · cue 129</span>
+<p class="ja jp">それから「グラス」は〈ガラス<ruby>製<rt>せい</rt></ruby>〉で〈<ruby>取<rt>と</rt></ruby>っ<ruby>手<rt>て</rt></ruby>がなく〉<ruby>日常<rt>にちじょう</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>使<rt>つか</rt></ruby>うものではない<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0129.mp3')">▶</button></p>
+<p class="ro romaji">sore kara gurasu wa〈 garasu sei 〉 de 〈 totte ga naku 〉 nichijō teki ni tsukau mon'o de wan'ai</p>
+<p class="vi">Và 'gurasu' là 'làm bằng thủy tinh', 'không quai cầm', không dùng hàng ngày.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 130 · cue 130</span>
+<p class="ja jp">そういったことが<ruby>言<rt>い</rt></ruby>えますここから<ruby>次<rt>つぎ</rt></ruby>のようなことが<ruby>言<rt>い</rt></ruby>えますまずこの<ruby>三<rt>みっ</rt></ruby>つの<ruby>語<rt>ご</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0130.mp3')">▶</button></p>
+<p class="ro romaji">sō itsu ta koto ga ie masu koko kara tsugi no yō na koto ga ie masu mazu kon'o mitsu tsu no go wa</p>
+<p class="vi">Từ đó, có thể nói như sau. Trước hết, ba từ này</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 131 · cue 131</span>
+<p class="ja jp"><ruby>容器<rt>ようき</rt></ruby>の<ruby>使用<rt>しよう</rt></ruby><ruby>方法<rt>ほうほう</rt></ruby>それから<ruby>形状<rt>けいじょう</rt></ruby>そして<ruby>和風<rt>わふう</rt></ruby><ruby>洋風<rt>ようふう</rt></ruby>といったスタイル<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0131.mp3')">▶</button></p>
+<p class="ro romaji">yōki no shiyō hōhō sore kara keijō soshite wafū yōfū to itsu ta sutairu</p>
+<p class="vi">là phạm trù được tạo ra bằng cách kết hợp phức tạp các điều kiện như cách sử dụng vật chứa,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 132 · cue 132</span>
+<p class="ja jp">そういう<ruby>条件<rt>じょうけん</rt></ruby>が<ruby>複合<rt>ふくごう</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わされて<ruby>作<rt>つく</rt></ruby>り<ruby>出<rt>だ</rt></ruby>されたカテゴリーだということです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0132.mp3')">▶</button></p>
+<p class="ro romaji">sō iu jōken ga fukugō teki ni kumiawasa re te tsukuridasa re ta kategorī da to iu koto desu</p>
+<p class="vi">hình dạng, và phong cách Nhật Bản/phương Tây.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 133 · cue 133</span>
+<p class="ja jp">そして<ruby>典型<rt>てんけい</rt></ruby><ruby>例<rt>れい</rt></ruby>を<ruby>中心<rt>ちゅうしん</rt></ruby>にカテゴリーが<ruby>作<rt>つく</rt></ruby>られていてそれを<ruby>非<rt>ひ</rt></ruby><ruby>典型<rt>てんけい</rt></ruby><ruby>的<rt>てき</rt></ruby>なものまで<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0133.mp3')">▶</button></p>
+<p class="ro romaji">soshite tenkei rei o chūshin ni kategorī ga tsukura re te i te sore o hi tenkei teki na mon'o made</p>
+<p class="vi">Và phạm trù được tạo ra xoay quanh ví dụ điển hình, và được áp dụng mềm mại</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 134 · cue 134</span>
+<p class="ja jp"><ruby>緩<rt>ゆる</rt></ruby>やかに<ruby>適用<rt>てきよう</rt></ruby>させて<ruby>使<rt>つか</rt></ruby>っているそれがこの<ruby>三<rt>みっ</rt></ruby>つの<ruby>単語<rt>たんご</rt></ruby>の<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0134.mp3')">▶</button></p>
+<p class="ro romaji">yuruyaka ni tekiyō sa se te tsukatsu te iru sore ga kon'o mitsu tsu no tango no</p>
+<p class="vi">cho những thứ không điển hình. Đó là</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 135 · cue 135</span>
+<p class="ja jp">プロトタイプ<ruby>的<rt>てき</rt></ruby>な<ruby>意味<rt>いみ</rt></ruby><ruby>構造<rt>こうぞう</rt></ruby>だということになります<ruby>続<rt>つづ</rt></ruby>いてフレームによる<ruby>分析<rt>ぶんせき</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>上<rt>あ</rt></ruby>げます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0135.mp3')">▶</button></p>
+<p class="ro romaji">purototaipu teki na imi kōzō da to iu koto ni nari masu tsuzui te furēmu ni yoru bunseki o toriage masu</p>
+<p class="vi">cấu trúc ý nghĩa nguyên mẫu của ba từ này.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 136 · cue 136</span>
+<p class="ja jp">フレームの<ruby>考<rt>かんが</rt></ruby>え<ruby>方<rt>かた</rt></ruby>では<ruby>次<rt>つぎ</rt></ruby>のように<ruby>考<rt>かんが</rt></ruby>えますそれは<ruby>語<rt>ご</rt></ruby>の<ruby>背景<rt>はいけい</rt></ruby>には<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0136.mp3')">▶</button></p>
+<p class="ro romaji">furēmu no kangae kata de watsugi no yō ni kangae masu sore wago no haikei ni wa</p>
+<p class="vi">Tiếp theo, hãy xem xét phân tích bằng khung. Cách tiếp cận khung suy nghĩ như sau. Đó là</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 137 · cue 137</span>
+<p class="ja jp"><ruby>世界<rt>せかい</rt></ruby>に<ruby>関<rt>かん</rt></ruby>する<ruby>知識<rt>ちしき</rt></ruby>があるというものですそして<ruby>語<rt>ご</rt></ruby>の<ruby>使用<rt>しよう</rt></ruby>はその<ruby>知識<rt>ちしき</rt></ruby>を<ruby>喚起<rt>かんき</rt></ruby>します<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0137.mp3')">▶</button></p>
+<p class="ro romaji">sekai ni kansuru chishiki ga aru to iu mon'o desu soshite go no shiyō wason'o chishiki o kanki shi masu</p>
+<p class="vi">có kiến thức về thế giới đằng sau từ. Và việc sử dụng từ gợi lên kiến thức đó.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 138 · cue 138</span>
+<p class="ja jp">そのような<ruby>知識<rt>ちしき</rt></ruby>をフレームと<ruby>呼<rt>よ</rt></ruby>びます<ruby>一種<rt>いっしゅ</rt></ruby>の「<ruby>百科<rt>ひゃっか</rt></ruby><ruby>事典<rt>じてん</rt></ruby><ruby>的<rt>てき</rt></ruby><ruby>知識<rt>ちしき</rt></ruby>」であるとも<ruby>言<rt>い</rt></ruby>えます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0138.mp3')">▶</button></p>
+<p class="ro romaji">son'o yō na chishiki o furēmu to yobi masu isshu no hyakka jiten teki chishiki de aru to mo ie masu</p>
+<p class="vi">Kiến thức như vậy được gọi là khung. Có thể nói đó là một loại 'kiến thức bách khoa'.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 139 · cue 139</span>
+<p class="ja jp">この<ruby>考<rt>かんが</rt></ruby>え<ruby>方<rt>かた</rt></ruby>の<ruby>背後<rt>はいご</rt></ruby>には<ruby>言語<rt>げんご</rt></ruby>に<ruby>関<rt>かん</rt></ruby>する<ruby>知識<rt>ちしき</rt></ruby>と<ruby>事物<rt>じぶつ</rt></ruby>に<ruby>関<rt>かん</rt></ruby>する<ruby>知識<rt>ちしき</rt></ruby>を<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0139.mp3')">▶</button></p>
+<p class="ro romaji">kon'o kangae kata no haigo ni wagengo ni kansuru chishiki to jibutsu ni kansuru chishiki o</p>
+<p class="vi">Đằng sau cách tiếp cận này là điểm không phân biệt rõ ràng</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 140 · cue 140</span>
+<p class="ja jp"><ruby>明確<rt>めいかく</rt></ruby>に<ruby>区別<rt>くべつ</rt></ruby>しないという<ruby>点<rt>てん</rt></ruby>がありますこのような<ruby>知識<rt>ちしき</rt></ruby>が<ruby>言語<rt>げんご</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>の<ruby>解釈<rt>かいしゃく</rt></ruby>に<ruby>関<rt>かか</rt></ruby>わっている<ruby>証拠<rt>しょうこ</rt></ruby>には<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0140.mp3')">▶</button></p>
+<p class="ro romaji">meikaku ni kubetsu shi nai to iu ten ga ari masu kon'o yō na chishiki ga gengo hyōgen no kaishaku ni kakawatte iru shōko ni wa</p>
+<p class="vi">giữa kiến thức ngôn ngữ và kiến thức về sự vật. Bằng chứng cho thấy kiến thức như vậy tham gia vào việc diễn giải biểu đạt ngôn ngữ là</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 141 · cue 141</span>
+<p class="ja jp">どのようなものがあるでしょうか<ruby>例<rt>たと</rt></ruby>えばここに<ruby>書<rt>か</rt></ruby>かれた<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>考<rt>かんが</rt></ruby>えてみてください<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0141.mp3')">▶</button></p>
+<p class="ro romaji">don'o yō na mon'o ga aru deshō ka tatoeba koko ni kaka re ta bunshō o kangae te mi te kudasai</p>
+<p class="vi">gì? Ví dụ, hãy xem xét câu văn được viết ở đây.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 142 · cue 142</span>
+<p class="ja jp">「<ruby>山田<rt>やまだ</rt></ruby><ruby>君<rt>くん</rt></ruby>は、<ruby>修士<rt>しゅうし</rt></ruby><ruby>論文<rt>ろんぶん</rt></ruby>の<ruby>指導<rt>しどう</rt></ruby>をしてもらうために、<ruby>先生<rt>せんせい</rt></ruby>の<ruby>研究<rt>けんきゅう</rt></ruby><ruby>室<rt>しつ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>っていった。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0142.mp3')">▶</button></p>
+<p class="ro romaji">yamada kun wa, shūshi ronbun no shidō o shi te morau tame ni, sensei no kenkyū shitsu ni haitte itta.</p>
+<p class="vi">'Yamada-kun đã vào phòng thí nghiệm của giáo sư để được hướng dẫn luận văn thạc sĩ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 143 · cue 143</span>
+<p class="ja jp">その<ruby>先生<rt>せんせい</rt></ruby>は<ruby>山田<rt>やまだ</rt></ruby><ruby>君<rt>くん</rt></ruby>の<ruby>説明<rt>せつめい</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いた<ruby>後<rt>あと</rt></ruby>、<ruby>一<rt>いち</rt></ruby><ruby>冊<rt>さつ</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>を<ruby>本棚<rt>ほんだな</rt></ruby>から<ruby>取<rt>と</rt></ruby>って、<ruby>山田<rt>やまだ</rt></ruby><ruby>君<rt>くん</rt></ruby>に<ruby>渡<rt>わた</rt></ruby>した。」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0143.mp3')">▶</button></p>
+<p class="ro romaji">son'o sensei wayamada kun no setsumei o kiita ato, ichi satsu no hon o hondan'a kara totte, yamada kun ni watashi ta.</p>
+<p class="vi">Sau khi nghe Yamada-kun giải thích, giáo sư đã lấy một cuốn sách từ kệ và đưa cho Yamada-kun.'</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 144 · cue 144</span>
+<p class="ja jp">さてみなさんここの<ruby>中<rt>なか</rt></ruby>である<ruby>情景<rt>じょうけい</rt></ruby>が<ruby>思<rt>おも</rt></ruby>い<ruby>浮<rt>う</rt></ruby>かぶと<ruby>思<rt>おも</rt></ruby>うんですけれども<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0144.mp3')">▶</button></p>
+<p class="ro romaji">sate min'a san koko no naka de aru jōkei ga omoiukabu to omō n desu keredo mo</p>
+<p class="vi">Vậy, mọi người có lẽ đang hình dung một cảnh tượng trong đầu, nhưng</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 145 · cue 145</span>
+<p class="ja jp">その<ruby>思<rt>おも</rt></ruby>い<ruby>浮<rt>う</rt></ruby>かんだ<ruby>情景<rt>じょうけい</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>思<rt>おも</rt></ruby>い<ruby>浮<rt>う</rt></ruby>かんだ<ruby>研究<rt>けんきゅう</rt></ruby><ruby>室<rt>しつ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>机<rt>つくえ</rt></ruby>はあったでしょうか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0145.mp3')">▶</button></p>
+<p class="ro romaji">son'o omoiukanda jōkei no naka ni omoiukanda kenkyū shitsu no naka ni tsukue wa atta deshō ka</p>
+<p class="vi">trong cảnh tượng được hình dung đó, có bàn trong phòng thí nghiệm được hình dung không?</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 146 · cue 146</span>
+<p class="ja jp">あるいは<ruby>椅子<rt>いす</rt></ruby>はあったでしょうか<ruby>面白<rt>おもしろ</rt></ruby>いのはこの<ruby>文章<rt>ぶんしょう</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にはどこにも<ruby>机<rt>つくえ</rt></ruby>があったとか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0146.mp3')">▶</button></p>
+<p class="ro romaji">aruiwa isu wa atta deshō ka omoshiroi no wakon'o bunshō no naka ni wadoko ni mo tsukue ga atta to ka</p>
+<p class="vi">Hoặc có ghế không? Điều thú vị là trong câu văn này, không hề viết</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 147 · cue 147</span>
+<p class="ja jp"><ruby>椅子<rt>いす</rt></ruby>があったとか<ruby>書<rt>か</rt></ruby>かれていないんですところがほとんどの<ruby>人<rt>ひと</rt></ruby>はこの<ruby>文<rt>ぶん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んだときに<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0147.mp3')">▶</button></p>
+<p class="ro romaji">isu ga atta to ka kaka re te i nai n desu tokoro ga hotondo no hito wa kon'o bun o yon da toki ni</p>
+<p class="vi">có bàn hay ghế ở đâu. Tuy nhiên, hầu hết mọi người khi đọc câu này đều</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 148 · cue 148</span>
+<p class="ja jp"><ruby>机<rt>つくえ</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>の<ruby>椅子<rt>いす</rt></ruby>に<ruby>座<rt>すわ</rt></ruby>っている<ruby>先生<rt>せんせい</rt></ruby>の<ruby>姿<rt>すがた</rt></ruby>を<ruby>思<rt>おも</rt></ruby>い<ruby>浮<rt>う</rt></ruby>かべたりしますそれはなぜかといえば<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0148.mp3')">▶</button></p>
+<p class="ro romaji">tsukue no mae no isu ni suwatsu te iru sensei no sugata o omoiukabe tari shi masu sore wan'aze ka to ie ba</p>
+<p class="vi">hình dung hình ảnh giáo sư ngồi trên ghế trước bàn. Tại sao? Bởi vì</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 149 · cue 149</span>
+<p class="ja jp">ここで「<ruby>研究<rt>けんきゅう</rt></ruby><ruby>室<rt>しつ</rt></ruby>」のフレームが<ruby>喚起<rt>かんき</rt></ruby>されているからです<ruby>研究<rt>けんきゅう</rt></ruby><ruby>室<rt>しつ</rt></ruby>というのは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0149.mp3')">▶</button></p>
+<p class="ro romaji">koko de kenkyū shitsu no furēmu ga kanki sa re te iru kara desu kenkyū shitsu to iu no wa</p>
+<p class="vi">khung 'phòng thí nghiệm' được gợi lên ở đây. Phòng thí nghiệm là</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 150 · cue 150</span>
+<p class="ja jp"><ruby>大学<rt>だいがく</rt></ruby>の<ruby>研究<rt>けんきゅう</rt></ruby><ruby>室<rt>しつ</rt></ruby>にはどういうものがあるのかどんな<ruby>大<rt>おお</rt></ruby>きさなのか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0150.mp3')">▶</button></p>
+<p class="ro romaji">daigaku no kenkyū shitsu ni wadō iu mon'o ga aru no ka donna ōki sa na no ka</p>
+<p class="vi">phòng thí nghiệm của trường đại học có những gì, kích thước ra sao,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 151 · cue 151</span>
+<p class="ja jp">そういうような<ruby>知識<rt>ちしき</rt></ruby>を<ruby>持<rt>も</rt></ruby>っている<ruby>人<rt>ひと</rt></ruby>はその<ruby>知識<rt>ちしき</rt></ruby>を<ruby>喚起<rt>かんき</rt></ruby>させて<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0151.mp3')">▶</button></p>
+<p class="ro romaji">sō iu yō na chishiki o motsu te iru hito wa son'o chishiki o kanki sa se te</p>
+<p class="vi">người có kiến thức như vậy sẽ gợi lên kiến thức đó và</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 152 · cue 152</span>
+<p class="ja jp"><ruby>書<rt>か</rt></ruby>いていない<ruby>情報<rt>じょうほう</rt></ruby>をここから<ruby>読<rt>よ</rt></ruby>み<ruby>取<rt>と</rt></ruby>るわけです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0152.mp3')">▶</button></p>
+<p class="ro romaji">kai te i nai jōhō o koko kara yomitoru wake desu</p>
+<p class="vi">đọc thông tin không được viết từ đó.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 153 · cue 153</span>
+<p class="ja jp">それはフレームというものが<ruby>活用<rt>かつよう</rt></ruby>されている<ruby>証拠<rt>しょうこ</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0153.mp3')">▶</button></p>
+<p class="ro romaji">sore wa furēmu to iu mon'o ga katsuyō sa re te iru shōko desu</p>
+<p class="vi">Đó là bằng chứng cho thấy khung được sử dụng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 154 · cue 154</span>
+<p class="ja jp">「<ruby>猫<rt>ねこ</rt></ruby>」という<ruby>単語<rt>たんご</rt></ruby>についても<ruby>同<rt>おな</rt></ruby>じことが<ruby>言<rt>い</rt></ruby>えます「<ruby>猫<rt>ねこ</rt></ruby>」という<ruby>単語<rt>たんご</rt></ruby>が<ruby>文章<rt>ぶんしょう</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0154.mp3')">▶</button></p>
+<p class="ro romaji">neko to iu tango ni tsui te mo on'aji koto ga ie masu neko to iu tango ga bunshō no naka de</p>
+<p class="vi">Điều tương tự cũng đúng với từ 'neko' (mèo). Khi từ 'neko' xuất hiện</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 155 · cue 155</span>
+<p class="ja jp"><ruby>文法<rt>ぶんぽう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>繋<rt>つな</rt></ruby>がりの<ruby>中<rt>なか</rt></ruby>でどのように<ruby>現<rt>あらわ</rt></ruby>れるかあるいは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0155.mp3')">▶</button></p>
+<p class="ro romaji">bunpō teki na tsun'agari no naka de don'o yō ni arawareru ka aruiwa</p>
+<p class="vi">trong kết nối ngữ pháp của câu, hoặc</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 156 · cue 156</span>
+<p class="ja jp"><ruby>複合<rt>ふくごう</rt></ruby><ruby>語<rt>ご</rt></ruby>やイディオムの<ruby>中<rt>なか</rt></ruby>でどのように<ruby>使<rt>つか</rt></ruby>われているかということを<ruby>考<rt>かんが</rt></ruby>えていくとそこに<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0156.mp3')">▶</button></p>
+<p class="ro romaji">fukugō go ya idiomu no naka de don'o yō ni tsukawa re te iru ka to iu koto o kangae te iku to soko ni</p>
+<p class="vi">cách nó được sử dụng trong từ ghép và thành ngữ, chúng ta có thể thấy</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 157 · cue 157</span>
+<p class="ja jp"><ruby>私<rt>わたくし</rt></ruby>たちが<ruby>持<rt>も</rt></ruby>っている<ruby>猫<rt>ねこ</rt></ruby>についての<ruby>知識<rt>ちしき</rt></ruby>が<ruby>反映<rt>はんえい</rt></ruby>されていることがわかります<ruby>例<rt>たと</rt></ruby>えばコーパスの<ruby>中<rt>なか</rt></ruby>で<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0157.mp3')">▶</button></p>
+<p class="ro romaji">watakushi tachi ga motsu te iru neko ni tsui te no chishiki ga han'ei sa re te iru koto ga wakari masu tatoeba kōpasu no naka de</p>
+<p class="vi">kiến thức về mèo mà chúng ta có được phản ánh ở đó. Ví dụ, trong kho ngữ liệu,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 158 · cue 158</span>
+<p class="ja jp">「<ruby>猫<rt>ねこ</rt></ruby>のような」とか「<ruby>猫<rt>ねこ</rt></ruby>のように」という<ruby>表現<rt>ひょうげん</rt></ruby>を<ruby>検索<rt>けんさく</rt></ruby>してみてどういう・・・<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0158.mp3')">▶</button></p>
+<p class="ro romaji">neko no yō na to ka neko no yō ni to iu hyōgen o kensaku shi te mi te dō iu---</p>
+<p class="vi">khi tìm kiếm biểu đạt 'neko no yō na' hoặc 'neko no yō ni',</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 159 · cue 159</span>
+<p class="ja jp"><ruby>猫<rt>ねこ</rt></ruby>のように<ruby>何<rt>なん</rt></ruby>がなんなのか<ruby>猫<rt>ねこ</rt></ruby>のようななんなのか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0159.mp3')">▶</button></p>
+<p class="ro romaji">neko no yō ni nan ga nan na no ka neko no yō na nan na no ka</p>
+<p class="vi">mèo giống cái gì, mèo như thế nào,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 160 · cue 160</span>
+<p class="ja jp">どういうことが<ruby>書<rt>か</rt></ruby>かれているかという<ruby>点<rt>てん</rt></ruby>を<ruby>見<rt>み</rt></ruby>ていくと<ruby>面白<rt>おもしろ</rt></ruby>いことがわかります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0160.mp3')">▶</button></p>
+<p class="ro romaji">dō iu koto ga kaka re te iru ka to iu ten o mi te iku to omoshiroi koto ga wakari masu</p>
+<p class="vi">điều gì được viết, chúng ta sẽ thấy điều thú vị.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 161 · cue 161</span>
+<p class="ja jp"><ruby>例<rt>たと</rt></ruby>えば「<ruby>猫<rt>ねこ</rt></ruby>のような<ruby>反射<rt>はんしゃ</rt></ruby><ruby>神経<rt>しんけい</rt></ruby>」とか「<ruby>猫<rt>ねこ</rt></ruby>のように<ruby>忍<rt>しの</rt></ruby>びやかに」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0161.mp3')">▶</button></p>
+<p class="ro romaji">tatoeba neko no yō na han'sha shinkei to ka neko no yō ni shin'obiyaka ni</p>
+<p class="vi">Ví dụ, xuất hiện các biểu đạt như 'phan xạ thần kinh như mèo' hoặc 'lén lút như mèo',</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 162 · cue 162</span>
+<p class="ja jp">といった<ruby>表現<rt>ひょうげん</rt></ruby>が<ruby>出<rt>で</rt></ruby>てくることから<ruby>私<rt>わたくし</rt></ruby>たちは<ruby>猫<rt>ねこ</rt></ruby>は<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>反射<rt>はんしゃ</rt></ruby><ruby>神経<rt>しんけい</rt></ruby>がいいそういう<ruby>生<rt>い</rt></ruby>き<ruby>物<rt>もの</rt></ruby>だ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0162.mp3')">▶</button></p>
+<p class="ro romaji">to itsu ta hyōgen ga de te kuru koto kara watakushi tachi wan'eko wa hijō ni han'sha shinkei ga ī sō iu ikimon'o da</p>
+<p class="vi">từ đó chúng ta biết mèo là sinh vật có phản xạ thần kinh rất tốt,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 163 · cue 163</span>
+<p class="ja jp">あるいは<ruby>音<rt>おと</rt></ruby>を<ruby>立<rt>た</rt></ruby>てずに<ruby>歩<rt>ある</rt></ruby>くそういう<ruby>性質<rt>せいしつ</rt></ruby>を<ruby>持<rt>も</rt></ruby>っているそういうことを<ruby>前提<rt>ぜんてい</rt></ruby>にして<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0163.mp3')">▶</button></p>
+<p class="ro romaji">aruiwa oto o tate zu ni aruku sō iu seishitsu o motsu te iru sō iu koto o zentei ni shi te</p>
+<p class="vi">hoặc có tính chất đi không gây tiếng động. Dựa trên tiền đề đó,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 164 · cue 164</span>
+<p class="ja jp">この<ruby>文<rt>ぶん</rt></ruby>が<ruby>使<rt>つか</rt></ruby>われているということがわかります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0164.mp3')">▶</button></p>
+<p class="ro romaji">kon'o bun ga tsukawa re te iru to iu koto ga wakari masu</p>
+<p class="vi">chúng ta biết câu văn này được sử dụng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 165 · cue 165</span>
+<p class="ja jp">あるいは<ruby>複合<rt>ふくごう</rt></ruby><ruby>語<rt>ご</rt></ruby>の「<ruby>猫背<rt>ねこぜ</rt></ruby>」とか「<ruby>猫舌<rt>ねこじた</rt></ruby>」という<ruby>言葉<rt>ことば</rt></ruby>がどう<ruby>解釈<rt>かいしゃく</rt></ruby>されるかを<ruby>考<rt>かんが</rt></ruby>えてみると<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0165.mp3')">▶</button></p>
+<p class="ro romaji">aruiwa fukugō go no nekoze to ka nekojita to iu kotoba ga dō kaishaku sa reru ka o kangae te miru to</p>
+<p class="vi">Hoặc khi suy nghĩ về cách diễn giải các từ ghép 'nekoze' (lưng gù) và 'nekojita' (lưỡi nhạy cảm với nhiệt),</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 166 · cue 166</span>
+<p class="ja jp"><ruby>私<rt>わたくし</rt></ruby>たちは<ruby>猫<rt>ねこ</rt></ruby>の<ruby>体型<rt>たいけい</rt></ruby>とかあるいは<ruby>猫<rt>ねこ</rt></ruby>がどういうものを<ruby>好<rt>この</rt></ruby>むか<ruby>好<rt>この</rt></ruby>んで<ruby>食<rt>た</rt></ruby>べるか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0166.mp3')">▶</button></p>
+<p class="ro romaji">watakushi tachi wan'eko no taikei to ka aruiwa neko ga dō iu mon'o o kon'omu ka kon'on de taberu ka</p>
+<p class="vi">chúng ta biết hình dáng cơ thể của mèo hoặc loại thức ăn mèo thích,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 167 · cue 167</span>
+<p class="ja jp">あるいはどういうものが<ruby>嫌<rt>きら</rt></ruby>いかそういうことに<ruby>関<rt>かん</rt></ruby>する<ruby>知識<rt>ちしき</rt></ruby>があってそれが<ruby>前提<rt>ぜんてい</rt></ruby>となって<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0167.mp3')">▶</button></p>
+<p class="ro romaji">aruiwa dō iu mon'o ga kirai ka sō iu koto ni kansuru chishiki ga atte sore ga zentei to natte</p>
+<p class="vi">hoặc mèo ghét gì, kiến thức về những điều đó là tiền đề và</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 168 · cue 168</span>
+<p class="ja jp">これらの<ruby>語<rt>ご</rt></ruby>が<ruby>使<rt>つか</rt></ruby>われているということがわかります「<ruby>猫<rt>ねこ</rt></ruby><ruby>派<rt>は</rt></ruby>」という<ruby>言葉<rt>ことば</rt></ruby>の<ruby>背後<rt>はいご</rt></ruby>には<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0168.mp3')">▶</button></p>
+<p class="ro romaji">kore ra no go ga tsukawa re te iru to iu koto ga wakari masu neko wa to iu kotoba no haigo ni wa</p>
+<p class="vi">các từ này được sử dụng. Đằng sau từ 'neko-ha' (người thích mèo),</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 169 · cue 169</span>
+<p class="ja jp">さまざまなことがあることに<ruby>気<rt>き</rt></ruby>がつくでしょうかその<ruby>言葉<rt>ことば</rt></ruby>の<ruby>背後<rt>はいご</rt></ruby>には<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0169.mp3')">▶</button></p>
+<p class="ro romaji">samazama na koto ga aru koto ni ki ga tsuku deshō ka son'o kotoba no haigo ni wa</p>
+<p class="vi">bạn có nhận ra nhiều điều không? Đằng sau từ đó là</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 170 · cue 170</span>
+<p class="ja jp">まず<ruby>猫<rt>ねこ</rt></ruby>はペットであるということあるいは<ruby>犬<rt>いぬ</rt></ruby>と<ruby>並<rt>なら</rt></ruby>んで<ruby>人気<rt>にんき</rt></ruby>のあるペットで<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0170.mp3')">▶</button></p>
+<p class="ro romaji">mazu neko wa petto de aru to iu koto aruiwa in'u to naran de ninki no aru petto de</p>
+<p class="vi">trước hết mèo là thú cưng, và là thú cưng phổ biến ngang hàng với chó,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 171 · cue 171</span>
+<p class="ja jp">どっちが<ruby>好<rt>す</rt></ruby>きか<ruby>人<rt>ひと</rt></ruby>によって<ruby>違<rt>ちが</rt></ruby>うそういったことがこの<ruby>単語<rt>たんご</rt></ruby>の<ruby>背景<rt>はいけい</rt></ruby>にあります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0171.mp3')">▶</button></p>
+<p class="ro romaji">dotchi ga suki ka hito ni yotte chigau sō itsu ta koto ga kon'o tango no haikei ni ari masu</p>
+<p class="vi">tùy người mà thích con nào. Những điều đó nằm ở hậu cảnh của từ này.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 172 · cue 172</span>
+<p class="ja jp"><ruby>逆<rt>ぎゃく</rt></ruby>にそのような<ruby>知識<rt>ちしき</rt></ruby>がないとこのような<ruby>語<rt>ご</rt></ruby>を<ruby>理解<rt>りかい</rt></ruby>することができないわけです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0172.mp3')">▶</button></p>
+<p class="ro romaji">gyaku ni son'o yō na chishiki ga nai to kon'o yō na go o rikai suru koto ga deki nai wake desu</p>
+<p class="vi">Ngược lại, nếu không có kiến thức như vậy, chúng ta không thể hiểu các từ này.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 173 · cue 173</span>
+<p class="ja jp">そのようなかたちで「<ruby>猫<rt>ねこ</rt></ruby>」という<ruby>言葉<rt>ことば</rt></ruby>が<ruby>使<rt>つか</rt></ruby>われるときに<ruby>参照<rt>さんしょう</rt></ruby>されている<ruby>知識<rt>ちしき</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0173.mp3')">▶</button></p>
+<p class="ro romaji">son'o yō na katachi de neko to iu kotoba ga tsukawa reru toki ni sanshō sa re te iru chishiki</p>
+<p class="vi">Kiến thức được tham chiếu khi từ 'neko' được sử dụng,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 174 · cue 174</span>
+<p class="ja jp">そのものがどういうものであるかというのをリストしてみたのが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0174.mp3')">▶</button></p>
+<p class="ro romaji">son'o mon'o ga dō iu mon'o de aru ka to iu no o risuto shi te mi ta no ga</p>
+<p class="vi">tức là bản thân kiến thức đó, được liệt kê ra là</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 175 · cue 175</span>
+<p class="ja jp">このページに<ruby>書<rt>か</rt></ruby>かれているようなことです<ruby>猫<rt>ねこ</rt></ruby>の<ruby>鳴<rt>な</rt></ruby>き<ruby>声<rt>ごえ</rt></ruby><ruby>体<rt>からだ</rt></ruby>の<ruby>性質<rt>せいしつ</rt></ruby><ruby>行動<rt>こうどう</rt></ruby>の<ruby>特性<rt>とくせい</rt></ruby>あるいは<ruby>性格<rt>せいかく</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0175.mp3')">▶</button></p>
+<p class="ro romaji">kon'o pēji ni kaka re te iru yō na koto desu neko no nakigoe karada no seishitsu kōdō no tokusei aruiwa seikaku</p>
+<p class="vi">những điều được viết trên trang này. Tiếng kêu của mèo, tính chất cơ thể, đặc điểm hành vi, tính cách,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 176 · cue 176</span>
+<p class="ja jp"><ruby>人間<rt>にんげん</rt></ruby>との<ruby>関係<rt>かんけい</rt></ruby>さまざまなものが<ruby>私<rt>わたくし</rt></ruby>たちが<ruby>持<rt>も</rt></ruby>っている<ruby>猫<rt>ねこ</rt></ruby>の<ruby>知識<rt>ちしき</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>含<rt>ふく</rt></ruby>まれていてそれを<ruby>用<rt>もち</rt></ruby>いて<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0176.mp3')">▶</button></p>
+<p class="ro romaji">ningen to no kankei samazama na mon'o ga watakushi tachi ga motsu te iru neko no chishiki no naka ni fukuma re te i te sore o mochī te</p>
+<p class="vi">mối quan hệ với con người, nhiều thứ khác nhau được bao gồm trong kiến thức về mèo mà chúng ta có, và sử dụng chúng,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 177 · cue 177</span>
+<p class="ja jp"><ruby>私<rt>わたくし</rt></ruby>たちは<ruby>文<rt>ぶん</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>を<ruby>解釈<rt>かいしゃく</rt></ruby>していますこのフレームというものの<ruby>存在<rt>そんざい</rt></ruby><ruby>語<rt>ご</rt></ruby>の<ruby>背景<rt>はいけい</rt></ruby><ruby>知識<rt>ちしき</rt></ruby>ですけれども<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0177.mp3')">▶</button></p>
+<p class="ro romaji">watakushi tachi wabun no imi o kaishaku shi te i masu kon'o furēmu to iu mon'o no sonzai go no haikei chishiki desu keredo mo</p>
+<p class="vi">chúng ta diễn giải ý nghĩa của câu. Sự tồn tại của khung, tức là kiến thức nền tảng của từ,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 178 · cue 178</span>
+<p class="ja jp">それについていくつか<ruby>確認<rt>かくにん</rt></ruby>すべきことがありますそれは<ruby>常識<rt>じょうしき</rt></ruby>の<ruby>総体<rt>そうたい</rt></ruby>とでも<ruby>呼<rt>よ</rt></ruby>ぶべきものだ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0178.mp3')">▶</button></p>
+<p class="ro romaji">sore ni tsui te iku kka kakun'in su beki koto ga ari masu sore wajōshiki no sōtai to de mo yobu beki mon'o da</p>
+<p class="vi">có một số điều cần xác nhận. Đó là thứ có thể gọi là tổng thể thường thức</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 179 · cue 179</span>
+<p class="ja jp">ということです<ruby>先<rt>さき</rt></ruby>ほど<ruby>一種<rt>いっしゅ</rt></ruby>の<ruby>百科<rt>ひゃっか</rt></ruby><ruby>事典<rt>じてん</rt></ruby><ruby>的<rt>てき</rt></ruby><ruby>知識<rt>ちしき</rt></ruby>と<ruby>呼<rt>よ</rt></ruby>びましたけれども<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0179.mp3')">▶</button></p>
+<p class="ro romaji">to iu koto desu sakihodo isshu no hyakka jiten teki chishiki to yobi mashi ta keredo mo</p>
+<p class="vi">trước đó tôi gọi là kiến thức bách khoa. Bách khoa trong thế giới này khác với</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 180 · cue 180</span>
+<p class="ja jp">この<ruby>世界<rt>せかい</rt></ruby>にある<ruby>百科<rt>ひゃっか</rt></ruby><ruby>事典<rt>じてん</rt></ruby>とは<ruby>異<rt>こと</rt></ruby>なります<ruby>頭<rt>あたま</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にあるものですこの<ruby>世界<rt>せかい</rt></ruby>にある<ruby>百科<rt>ひゃっか</rt></ruby><ruby>事典<rt>じてん</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0180.mp3')">▶</button></p>
+<p class="ro romaji">kon'o sekai ni aru hyakka jiten to wakoton'ari masu atama no naka ni aru mon'o desu kon'o sekai ni aru hyakka jiten wa</p>
+<p class="vi">bách khoa trong đầu. Bách khoa trong thế giới này viết những điều mọi người không biết. Mọi người tra cứu</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 181 · cue 181</span>
+<p class="ja jp"><ruby>皆<rt>みな</rt></ruby>が<ruby>知<rt>し</rt></ruby>らないことが<ruby>書<rt>か</rt></ruby>いてあります<ruby>皆<rt>みな</rt></ruby>が<ruby>知<rt>し</rt></ruby>らないことを<ruby>調<rt>しら</rt></ruby>べるために<ruby>調<rt>しら</rt></ruby>べるのが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0181.mp3')">▶</button></p>
+<p class="ro romaji">min'a ga shira nai koto ga kai te ari masu min'a ga shira nai koto o shiraberu tame ni shiraberu no ga</p>
+<p class="vi">bách khoa để tìm hiểu những điều không biết. Nhưng khung mang tính bách khoa nghĩa là</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 182 · cue 182</span>
+<p class="ja jp"><ruby>百科<rt>ひゃっか</rt></ruby><ruby>事典<rt>じてん</rt></ruby>ですけれどもフレームが<ruby>百科<rt>ひゃっか</rt></ruby><ruby>事典<rt>じてん</rt></ruby><ruby>的<rt>てき</rt></ruby>だというのは<ruby>皆<rt>みな</rt></ruby>が<ruby>知<rt>し</rt></ruby>っていることが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0182.mp3')">▶</button></p>
+<p class="ro romaji">hyakka jiten desu keredo mo furēmu ga hyakka jiten teki da to iu no wamin'a ga shitte iru koto ga</p>
+<p class="vi">nó bao gồm những điều mọi người đều biết. Là điều mọi người đều biết, nhưng</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 183 · cue 183</span>
+<p class="ja jp">そこに<ruby>含<rt>ふく</rt></ruby>まれているという<ruby>意味<rt>いみ</rt></ruby>です<ruby>皆<rt>みな</rt></ruby>が<ruby>知<rt>し</rt></ruby>っていることですけれども<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0183.mp3')">▶</button></p>
+<p class="ro romaji">soko ni fukuma re te iru to iu imi desu min'a ga shitte iru koto desu keredo mo</p>
+<p class="vi">chúng ta biết nhiều điều, nên kiến thức phong phú như vậy</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 184 · cue 184</span>
+<p class="ja jp"><ruby>私<rt>わたくし</rt></ruby>たちは<ruby>多<rt>おお</rt></ruby>くのことを<ruby>知<rt>し</rt></ruby>っているのでそういうような<ruby>豊<rt>ゆた</rt></ruby>かな<ruby>知識<rt>ちしき</rt></ruby>が<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0184.mp3')">▶</button></p>
+<p class="ro romaji">watakushi tachi waōku no koto o shitte iru no de sō iu yō na yutaka na chishiki ga</p>
+<p class="vi">được tham chiếu trong việc diễn giải biểu đạt. Mặt khác, vì chứa thông tin quá lớn,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 185 · cue 185</span>
+<p class="ja jp"><ruby>表現<rt>ひょうげん</rt></ruby>の<ruby>解釈<rt>かいしゃく</rt></ruby>において<ruby>参照<rt>さんしょう</rt></ruby>されているということです<ruby>一方<rt>いっぽう</rt></ruby>であまりにも<ruby>莫大<rt>ばくだい</rt></ruby>な<ruby>情報<rt>じょうほう</rt></ruby>が<ruby>含<rt>ふく</rt></ruby>まれていて<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0185.mp3')">▶</button></p>
+<p class="ro romaji">hyōgen no kaishaku ni oi te sanshō sa re te iru to iu koto desu ippō de amari ni mo bakudai na jōhō ga fukuma re te i te</p>
+<p class="vi">có ý kiến cho rằng ranh giới không rõ ràng, không biết bao gồm đến đâu là ổn.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 186 · cue 186</span>
+<p class="ja jp"><ruby>境界<rt>きょうかい</rt></ruby>がはっきりしないのではないかどこまで<ruby>含<rt>ふく</rt></ruby>めていいのかわからないという<ruby>意見<rt>いけん</rt></ruby>もあります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0186.mp3')">▶</button></p>
+<p class="ro romaji">kyōkai ga hakkiri shi nai no de wan'ai ka doko made fukume te ī no ka wakara nai to iu iken mo ari masu</p>
+<p class="vi">Đúng vậy. Nhưng có những mục được nhiều người chia sẻ và những mục không, và</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 187 · cue 187</span>
+<p class="ja jp"><ruby>確<rt>たし</rt></ruby>かにそうですでも<ruby>多<rt>おお</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>に<ruby>共有<rt>きょうゆう</rt></ruby>されている<ruby>事項<rt>じこう</rt></ruby>とそうでない<ruby>事項<rt>じこう</rt></ruby>があって<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0187.mp3')">▶</button></p>
+<p class="ro romaji">tashika ni sō desu de mo ōku no hito ni kyōyū sa re te iru jikō to sō de nai jikō ga atte</p>
+<p class="vi">những mục được nhiều người chia sẻ có thể được xác định tương đối dễ dàng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 188 · cue 188</span>
+<p class="ja jp"><ruby>多<rt>おお</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>に<ruby>共有<rt>きょうゆう</rt></ruby>されている<ruby>事項<rt>じこう</rt></ruby>というものは<ruby>割合<rt>わりあい</rt></ruby>と<ruby>容易<rt>ようい</rt></ruby>に<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0188.mp3')">▶</button></p>
+<p class="ro romaji">ōku no hito ni kyōyū sa re te iru jikō to iu mon'o wawariai to yōi ni</p>
+<p class="vi">Vậy thì, dựa trên cách tiếp cận đó,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 189 · cue 189</span>
+<p class="ja jp"><ruby>特定<rt>とくてい</rt></ruby>することができるのではないかと<ruby>思<rt>おも</rt></ruby>われますそれではそのような<ruby>考<rt>かんが</rt></ruby>え<ruby>方<rt>かた</rt></ruby>に<ruby>基<rt>もと</rt></ruby>づいて<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0189.mp3')">▶</button></p>
+<p class="ro romaji">tokutei suru koto ga dekiru no de wan'ai ka to omowa re masu sore de wason'o yō na kangae kata ni motozui te</p>
+<p class="vi">hãy phân tích động từ 'naku' (khóc) của tiếng Nhật. Phân tích động từ bằng ngữ nghĩa học khung có</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 190 · cue 190</span>
+<p class="ja jp"><ruby>日本<rt>にっぽん</rt></ruby><ruby>語<rt>ご</rt></ruby>の「<ruby>泣<rt>な</rt></ruby>く」という<ruby>動詞<rt>どうし</rt></ruby>を<ruby>分析<rt>ぶんせき</rt></ruby>してみたいと<ruby>思<rt>おも</rt></ruby>いますフレーム<ruby>意味<rt>いみ</rt></ruby><ruby>論<rt>ろん</rt></ruby>による<ruby>動詞<rt>どうし</rt></ruby>の<ruby>分析<rt>ぶんせき</rt></ruby>には<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0190.mp3')">▶</button></p>
+<p class="ro romaji">nippon go no naku to iu dōshi o bunseki shi te mi tai to omoi masu furēmu imi ron ni yoru dōshi no bunseki ni wa</p>
+<p class="vi">hai đặc điểm. Một là không chỉ xem xét sự kiện cốt lõi do động từ biểu thị.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 191 · cue 191</span>
+<p class="ja jp"><ruby>二<rt>ふた</rt></ruby>つの<ruby>特徴<rt>とくちょう</rt></ruby>があります<ruby>一<rt>ひと</rt></ruby>つは<ruby>考察<rt>こうさつ</rt></ruby>するのが<ruby>動詞<rt>どうし</rt></ruby>の<ruby>表<rt>あらわ</rt></ruby>す<ruby>中核<rt>ちゅうかく</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>事象<rt>じしょう</rt></ruby>だけではないということです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0191.mp3')">▶</button></p>
+<p class="ro romaji">futa tsu no tokuchō ga ari masu hito tsu wakōsatsu suru no ga dōshi no arawasu chūkaku teki na jishō dake de wan'ai to iu koto desu</p>
+<p class="vi">Chúng ta phân tích bao gồm cả nguyên nhân, kết quả của sự kiện đó, và thậm chí cả thông tin được coi là bối cảnh xã hội.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 192 · cue 192</span>
+<p class="ja jp">その<ruby>事象<rt>じしょう</rt></ruby>の<ruby>原因<rt>げんいん</rt></ruby><ruby>結果<rt>けっか</rt></ruby>さらには<ruby>社会<rt>しゃかい</rt></ruby><ruby>的<rt>てき</rt></ruby><ruby>背景<rt>はいけい</rt></ruby>として<ruby>考<rt>かんが</rt></ruby>えられる<ruby>情報<rt>じょうほう</rt></ruby>も<ruby>含<rt>ふく</rt></ruby>めて<ruby>分析<rt>ぶんせき</rt></ruby>します<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0192.mp3')">▶</button></p>
+<p class="ro romaji">son'o jishō no gen'in kekka saran'i washakai teki haikei to shi te kangae rareru jōhō mo fukume te bunseki shi masu</p>
+<p class="vi">Ngoài ra, chúng ta cũng xem xét các người tham gia sự kiện không bắt buộc về mặt ngữ pháp. Ví dụ, động từ 'naku' chỉ</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 193 · cue 193</span>
+<p class="ja jp">また<ruby>文法<rt>ぶんぽう</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>必須<rt>ひっす</rt></ruby>ではない<ruby>事象<rt>じしょう</rt></ruby><ruby>参与<rt>さんよ</rt></ruby><ruby>者<rt>しゃ</rt></ruby>も<ruby>考察<rt>こうさつ</rt></ruby>します<ruby>例<rt>たと</rt></ruby>えば「<ruby>泣<rt>な</rt></ruby>く」という<ruby>動詞<rt>どうし</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0193.mp3')">▶</button></p>
+<p class="ro romaji">mata bunpō teki ni hissu de wan'ai jishō san'yōsha mo kōsatsu shi masu tatoeba naku to iu dōshi wa</p>
+<p class="vi">lấy chủ ngữ, nhưng chúng ta xem xét vai trò của những thứ khác ngoài chủ ngữ đó. Và</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 194 · cue 194</span>
+<p class="ja jp"><ruby>主語<rt>しゅご</rt></ruby>しか<ruby>取<rt>と</rt></ruby>りませんけれどもその<ruby>主語<rt>しゅご</rt></ruby><ruby>以外<rt>いがい</rt></ruby>のものが<ruby>果<rt>は</rt></ruby>たす<ruby>役割<rt>やくわり</rt></ruby>も<ruby>考察<rt>こうさつ</rt></ruby>するということですそして<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0194.mp3')">▶</button></p>
+<p class="ro romaji">shugo shika tori masen keredo mo son'o shugo igai no mon'o ga hatasu yakuwari mo kōsatsu suru to iu koto desu soshite</p>
+<p class="vi">thông tin về những điều trên được phản ánh trong cách sử dụng động từ trong kho ngữ liệu và</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 195 · cue 195</span>
+<p class="ja jp"><ruby>以上<rt>いじょう</rt></ruby>のようなことに<ruby>関<rt>かん</rt></ruby>する<ruby>情報<rt>じょうほう</rt></ruby>がコーパスの<ruby>中<rt>なか</rt></ruby>での<ruby>動詞<rt>どうし</rt></ruby>の<ruby>使<rt>つか</rt></ruby>われ<ruby>方<rt>かた</rt></ruby>や<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0195.mp3')">▶</button></p>
+<p class="ro romaji">ijō no yō na koto ni kansuru jōhō ga kōpasu no naka de no dōshi no tsukawa re kata ya</p>
+<p class="vi">ý nghĩa của từ ghép. Ngược lại, dựa vào đó,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 196 · cue 196</span>
+<p class="ja jp"><ruby>複合<rt>ふくごう</rt></ruby><ruby>語<rt>ご</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>に<ruby>反映<rt>はんえい</rt></ruby>されると<ruby>考<rt>かんが</rt></ruby>えます<ruby>逆<rt>ぎゃく</rt></ruby>にそれを<ruby>手<rt>て</rt></ruby>がかりに<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0196.mp3')">▶</button></p>
+<p class="ro romaji">fukugō go no imi ni han'ei sa reru to kangae masu gyaku ni sore o tegakari ni</p>
+<p class="vi">chúng ta có thể xác định ý nghĩa của từ 'naku'. Đặc biệt, ở đây tôi muốn đề cập đến</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 197 · cue 197</span>
+<p class="ja jp">「<ruby>泣<rt>な</rt></ruby>く」という<ruby>語<rt>ご</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>を<ruby>特定<rt>とくてい</rt></ruby>することができます<ruby>特<rt>とく</rt></ruby>にここで<ruby>取<rt>と</rt></ruby>り<ruby>上<rt>あ</rt></ruby>げてみたいのは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0197.mp3')">▶</button></p>
+<p class="ro romaji">naku to iu go no imi o tokutei suru koto ga deki masu tokun'i koko de toriage te mi tai no wa</p>
+<p class="vi">cách diễn giải dạng Te của tiếng Nhật và cách diễn giải từ ghép. Cách diễn giải dạng Te là</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 198 · cue 198</span>
+<p class="ja jp"><ruby>日本<rt>にっぽん</rt></ruby><ruby>語<rt>ご</rt></ruby>のテ<ruby>形<rt>がた</rt></ruby>の<ruby>解釈<rt>かいしゃく</rt></ruby>そして<ruby>複合<rt>ふくごう</rt></ruby><ruby>語<rt>ご</rt></ruby>の<ruby>解釈<rt>かいしゃく</rt></ruby>ですテ<ruby>形<rt>かたち</rt></ruby>の<ruby>解釈<rt>かいしゃく</rt></ruby>というのは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0198.mp3')">▶</button></p>
+<p class="ro romaji">nippon go no te gata no kaishaku soshite fukugō go no kaishaku desu te katachi no kaishaku to iu no wa</p>
+<p class="vi">liệu dạng Te có thể được diễn giải là nguyên nhân/kết quả không. Ví dụ, chúng ta khóc vì nguyên nhân gì?</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 199 · cue 199</span>
+<p class="ja jp">テ<ruby>形<rt>がた</rt></ruby>が<ruby>原因<rt>げんいん</rt></ruby><ruby>結果<rt>けっか</rt></ruby>として<ruby>解釈<rt>かいしゃく</rt></ruby><ruby>出来<rt>でき</rt></ruby>るかどうかということです<ruby>例<rt>たと</rt></ruby>えば<ruby>僕<rt>ぼく</rt></ruby>たちは<ruby>何<rt>なん</rt></ruby>が<ruby>原因<rt>げんいん</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0199.mp3')">▶</button></p>
+<p class="ro romaji">te gata ga gen'in kekka to shi te kaishaku dekiru ka dō ka to iu koto desu tatoeba boku tachi wan'an ga gen'in</p>
+<p class="vi">Chúng ta có thể nói 'kanashikute naku' (khóc vì buồn), và trong trường hợp đó,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 200 · cue 200</span>
+<p class="ja jp"><ruby>私<rt>わたくし</rt></ruby>たちは<ruby>何<rt>なん</rt></ruby>が<ruby>原因<rt>げんいん</rt></ruby>で<ruby>泣<rt>な</rt></ruby>くのでしょうか「<ruby>悲<rt>かな</rt></ruby>しくて<ruby>泣<rt>な</rt></ruby>く」という<ruby>言<rt>い</rt></ruby>い<ruby>方<rt>かた</rt></ruby>ができて<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0200.mp3')">▶</button></p>
+<p class="ro romaji">watakushi tachi wan'an ga gen'in de naku no deshō ka kan'ashiku te naku to iu ī kata ga deki te</p>
+<p class="vi">'kanashikute' được diễn giải là nguyên nhân. Dạng Te có nhiều nghĩa, nhưng trong số đó,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 201 · cue 201</span>
+<p class="ja jp">その<ruby>場合<rt>ばあい</rt></ruby>の「<ruby>悲<rt>かな</rt></ruby>しくて」というのは<ruby>原因<rt>げんいん</rt></ruby>であると<ruby>解釈<rt>かいしゃく</rt></ruby>されます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0201.mp3')">▶</button></p>
+<p class="ro romaji">son'o bāi no kan'ashiku te to iu no wagen'in de aru to kaishaku sa re masu</p>
+<p class="vi">dạng Te này có thể được diễn giải là nguyên nhân/kết quả. Con người khóc vì buồn. Đó là chuyện thường thấy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 202 · cue 202</span>
+<p class="ja jp">テ<ruby>形<rt>がた</rt></ruby>にはさまざまな<ruby>意味<rt>いみ</rt></ruby>があるわけですけれどもその<ruby>中<rt>なか</rt></ruby>でも<ruby>原因<rt>げんいん</rt></ruby><ruby>結果<rt>けっか</rt></ruby>の<ruby>解釈<rt>かいしゃく</rt></ruby>に<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0202.mp3')">▶</button></p>
+<p class="ro romaji">te gata ni wasamazama na imi ga aru wake desu keredo mo son'o naka de mo gen'in kekka no kaishaku ni</p>
+<p class="vi">Nhưng không chỉ có vậy. Khi xem từ ghép, có các từ 'ureshinaki' (khóc vì vui) và 'kuyashinaki' (khóc vì tiếc),</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 203 · cue 203</span>
+<p class="ja jp">このテ<ruby>形<rt>がた</rt></ruby>を<ruby>解釈<rt>かいしゃく</rt></ruby>することができます<ruby>人<rt>ひと</rt></ruby>は<ruby>悲<rt>かな</rt></ruby>しくて<ruby>泣<rt>な</rt></ruby>くそれがよくあることです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0203.mp3')">▶</button></p>
+<p class="ro romaji">kon'o te gata o kaishaku suru koto ga deki masu hito wa kan'ashiku te naku sore ga yoku aru koto desu</p>
+<p class="vi">chúng ta biết đôi khi chúng ta khóc vì vui hoặc tiếc. Mặt khác,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 204 · cue 204</span>
+<p class="ja jp">でもそれだけではありません<ruby>複合<rt>ふくごう</rt></ruby><ruby>語<rt>ご</rt></ruby>を<ruby>見<rt>み</rt></ruby>てみると「<ruby>嬉<rt>うれ</rt></ruby>し<ruby>泣<rt>な</rt></ruby>き」とか「<ruby>悔<rt>くや</rt></ruby>し<ruby>泣<rt>な</rt></ruby>き」という<ruby>言葉<rt>ことば</rt></ruby>があり<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0204.mp3')">▶</button></p>
+<p class="ro romaji">de mo sore dake de waari masen fukugō go o mi te miru to ureshin'aki to ka kuyashin'aki to iu kotoba ga ari</p>
+<p class="vi">khi nói 'tanoshikute naku' (khóc vì vui vẻ), từ ghép như vậy không tồn tại, và</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 205 · cue 205</span>
+<p class="ja jp"><ruby>嬉<rt>うれ</rt></ruby>しいことあるいは<ruby>悔<rt>くや</rt></ruby>しいことが<ruby>原因<rt>げんいん</rt></ruby>で<ruby>私<rt>わたくし</rt></ruby>たちは<ruby>泣<rt>な</rt></ruby>くこともあるということがわかります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0205.mp3')">▶</button></p>
+<p class="ro romaji">ureshī koto aruiwa kuyashī koto ga gen'in de watakushi tachi wan'aku koto mo aru to iu koto ga wakari masu</p>
+<p class="vi">cách nói 'tanoshikute naku' có vẻ không tự nhiên. Như vậy,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 206 · cue 206</span>
+<p class="ja jp"><ruby>一方<rt>いっぽう</rt></ruby>で<ruby>楽<rt>たの</rt></ruby>しくて<ruby>泣<rt>な</rt></ruby>くかというとそういう<ruby>複合<rt>ふくごう</rt></ruby><ruby>語<rt>ご</rt></ruby>もありませんし<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0206.mp3')">▶</button></p>
+<p class="ro romaji">ippō de tan'oshiku te naku ka to iu to sō iu fukugō go mo ari masen shi</p>
+<p class="vi">dù có khóc vì vui, nhưng cảm xúc vui vẻ không dẫn đến việc khóc. Chúng ta có thể thấy điều đó.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 207 · cue 207</span>
+<p class="ja jp">「<ruby>楽<rt>たの</rt></ruby>しくて<ruby>泣<rt>な</rt></ruby>く」という<ruby>言<rt>い</rt></ruby>い<ruby>方<rt>かた</rt></ruby>は<ruby>何<rt>なん</rt></ruby>か<ruby>不<rt>ふ</rt></ruby><ruby>自然<rt>しぜん</rt></ruby>のように<ruby>思<rt>おも</rt></ruby>われますそうすると<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0207.mp3')">▶</button></p>
+<p class="ro romaji">tan'oshiku te naku to iu ī kata wa nan ka fu shizen no yō ni omowa re masu sō suru to</p>
+<p class="vi">Một điều thú vị khác là có cách nói 'morainaki' (khóc theo). Người ta nói</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 208 · cue 208</span>
+<p class="ja jp"><ruby>嬉<rt>うれ</rt></ruby>しくて<ruby>泣<rt>な</rt></ruby>くことはあっても<ruby>楽<rt>たの</rt></ruby>しいという<ruby>感情<rt>かんじょう</rt></ruby>は<ruby>泣<rt>な</rt></ruby>くことには<ruby>繋<rt>つな</rt></ruby>がらないということがわかります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0208.mp3')">▶</button></p>
+<p class="ro romaji">ureshiku te naku koto waatsu te mo tan'oshī to iu kanjō wa naku koto ni watsun'agara nai to iu koto ga wakari masu</p>
+<p class="vi">'nước mắt lây lan', nghĩa là con người khóc khi thấy người khác khóc.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 209 · cue 209</span>
+<p class="ja jp">もう<ruby>一<rt>ひと</rt></ruby>つ<ruby>面白<rt>おもしろ</rt></ruby>いのは「もらい<ruby>泣<rt>な</rt></ruby>き」という<ruby>言<rt>い</rt></ruby>い<ruby>方<rt>かた</rt></ruby>があることです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0209.mp3')">▶</button></p>
+<p class="ro romaji">mō hito tsu omoshiroi no wamorain'aki to iu ī kata ga aru koto desu</p>
+<p class="vi">Điều đó có thể xảy ra. Ngoài ra, cũng có các từ 'usenaki' (khóc giả) và 'tsukurinaki' (khóc dựng lên).</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 210 · cue 210</span>
+<p class="ja jp">「<ruby>涙<rt>なみだ</rt></ruby>は<ruby>感染<rt>かんせん</rt></ruby>する」というふうに<ruby>言<rt>い</rt></ruby>いますけれども<ruby>他<rt>た</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>泣<rt>な</rt></ruby>いているのを<ruby>見<rt>み</rt></ruby>て<ruby>人<rt>ひと</rt></ruby>は<ruby>泣<rt>な</rt></ruby>く<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0210.mp3')">▶</button></p>
+<p class="ro romaji">namida wa kansen suru to iu fū ni ī masu keredo mo ta no hito ga nai te iru no o mi te hito wa naku</p>
+<p class="vi">Đôi khi chúng ta cố tình khóc, tức là</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 211 · cue 211</span>
+<p class="ja jp">ということがあり<ruby>得<rt>う</rt></ruby>るということですあるいは「<ruby>嘘泣<rt>うそな</rt></ruby>き」「<ruby>作<rt>つく</rt></ruby>り<ruby>泣<rt>な</rt></ruby>き」という<ruby>言葉<rt>ことば</rt></ruby>もあります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0211.mp3')">▶</button></p>
+<p class="ro romaji">to iu koto ga ari uru to iu koto desu aruiwa uson'aki tsukurin'aki to iu kotoba mo ari masu</p>
+<p class="vi">thực hiện hành vi khóc giả vờ. Khi khóc, chúng ta khóc như thế nào? Khi xem từ ghép, có các từ 'susurinaku' (khóc sụt sịt),</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 212 · cue 212</span>
+<p class="ja jp"><ruby>私<rt>わたくし</rt></ruby>たちは<ruby>時<rt>とき</rt></ruby>としてわざと<ruby>泣<rt>な</rt></ruby>く<ruby>見<rt>み</rt></ruby>せかけの<ruby>泣<rt>な</rt></ruby>き・・・<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0212.mp3')">▶</button></p>
+<p class="ro romaji">watakushi tachi watoki to shi te wazato naku misekake no naki---</p>
+<p class="vi">'msebinaku' (khóc nức nở) hoặc 'nakisakebu' (khóc thét).</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 213 · cue 213</span>
+<p class="ja jp"><ruby>泣<rt>な</rt></ruby>く<ruby>行為<rt>こうい</rt></ruby>をするということがあることがわかります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0213.mp3')">▶</button></p>
+<p class="ro romaji">naku kōi o suru to iu koto ga aru koto ga wakari masu</p>
+<p class="vi">Khi khóc, chúng ta chảy nước mắt, nhưng đồng thời cũng hít mũi hoặc</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 214 · cue 214</span>
+<p class="ja jp"><ruby>泣<rt>な</rt></ruby>くときに<ruby>私<rt>わたくし</rt></ruby>たちはどのように<ruby>泣<rt>な</rt></ruby>くでしょうか<ruby>複合<rt>ふくごう</rt></ruby><ruby>語<rt>ご</rt></ruby>を<ruby>見<rt>み</rt></ruby>ていくと「すすり<ruby>泣<rt>な</rt></ruby>く」とか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0214.mp3')">▶</button></p>
+<p class="ro romaji">naku toki ni watakushi tachi wadon'o yō ni naku deshō ka fukugō go o mi te iku to susurin'aku to ka</p>
+<p class="vi">la hét. Hoặc như từ 'nakikuzureru' (khóc gục xuống) cho thấy,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 215 · cue 215</span>
+<p class="ja jp">「むせび<ruby>泣<rt>な</rt></ruby>く」あるいは「<ruby>泣<rt>な</rt></ruby>き<ruby>叫<rt>さけ</rt></ruby>ぶ」という<ruby>言葉<rt>ことば</rt></ruby>があります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0215.mp3')">▶</button></p>
+<p class="ro romaji">musebin'aku aruiwa nakisakebu to iu kotoba ga ari masu</p>
+<p class="vi">đôi khi chúng ta khóc trong tư thế sụp đổ. Kết quả của việc khóc sẽ như thế nào?</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 216 · cue 216</span>
+<p class="ja jp"><ruby>泣<rt>な</rt></ruby>くときは<ruby>涙<rt>なみだ</rt></ruby>を<ruby>流<rt>なが</rt></ruby>すわけですけれどもそれと<ruby>同時<rt>どうじ</rt></ruby>に<ruby>鼻<rt>はな</rt></ruby>をすすったり<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0216.mp3')">▶</button></p>
+<p class="ro romaji">naku toki wa namida o nagasu wake desu keredo mo sore to dōji ni han'a o susuttari</p>
+<p class="vi">Các từ 'nakigao' (mặt khóc) và 'nakittsurra' (bộ mặt khóc) cho thấy sau khi khóc,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 217 · cue 217</span>
+<p class="ja jp">そういうことがあるということですねあるいは<ruby>叫<rt>さけ</rt></ruby>んだりする<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0217.mp3')">▶</button></p>
+<p class="ro romaji">sō iu koto ga aru to iu koto desu ne aruiwa saken dari suru</p>
+<p class="vi">mắt sưng lên, má ướt, tức là khuôn mặt như vậy. Cụ thể, có các biểu đạt như</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 218 · cue 218</span>
+<p class="ja jp">あるいは「<ruby>泣<rt>な</rt></ruby>き<ruby>崩<rt>くず</rt></ruby>れる」という<ruby>言葉<rt>ことば</rt></ruby>があるように<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0218.mp3')">▶</button></p>
+<p class="ro romaji">aruiwa nakikuzureru to iu kotoba ga aru yō ni</p>
+<p class="vi">'me o nakiharasu' (mắt khóc sưng lên) và 'hoho ga nakinureru' (má khóc ướt).</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 219 · cue 219</span>
+<p class="ja jp"><ruby>私<rt>わたくし</rt></ruby>たちは<ruby>姿勢<rt>しせい</rt></ruby>を<ruby>崩<rt>くず</rt></ruby>して<ruby>泣<rt>な</rt></ruby>く<ruby>場合<rt>ばあい</rt></ruby>があるわけです<ruby>泣<rt>な</rt></ruby>いた<ruby>結果<rt>けっか</rt></ruby>どういう<ruby>結果<rt>けっか</rt></ruby>が<ruby>生<rt>しょう</rt></ruby>じるでしょうか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0219.mp3')">▶</button></p>
+<p class="ro romaji">watakushi tachi washisei o kuzushi te naku bāi ga aru wake desu nai ta kekka dō iu kekka ga shōjiru deshō ka</p>
+<p class="vi">Có thể nói 'nakitsukareru' (mệt vì khóc), từ đó chúng ta biết</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 220 · cue 220</span>
+<p class="ja jp">「<ruby>泣<rt>な</rt></ruby>き<ruby>顔<rt>がお</rt></ruby>」「<ruby>泣<rt>な</rt></ruby>きっ<ruby>面<rt>つら</rt></ruby>」という<ruby>言葉<rt>ことば</rt></ruby>は<ruby>私<rt>わたくし</rt></ruby>たちが<ruby>泣<rt>な</rt></ruby>いた<ruby>後<rt>あと</rt></ruby><ruby>泣<rt>な</rt></ruby>いた<ruby>結果<rt>けっか</rt></ruby>として<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0220.mp3')">▶</button></p>
+<p class="ro romaji">nakigao nakittsura to iu kotoba wa watakushi tachi ga nai ta ato nai ta kekka to shi te</p>
+<p class="vi">khi khóc, con người mệt mỏi. Hoặc từ cách nói 'naite ki ga hareta' (khóc xong thấy nhẹ lòng'),</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 221 · cue 221</span>
+<p class="ja jp"><ruby>目<rt>め</rt></ruby>が<ruby>腫<rt>は</rt></ruby>れたり<ruby>頬<rt>ほお</rt></ruby>を<ruby>濡<rt>ぬ</rt></ruby>らしたりそういう<ruby>顔<rt>かお</rt></ruby>つきになるということがわかります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0221.mp3')">▶</button></p>
+<p class="ro romaji">me ga hare tari hō o nurashi tari sō iu kaotsuki ni naru to iu koto ga wakari masu</p>
+<p class="vi">có thể diễn giải theo nghĩa nguyên nhân/kết quả, chúng ta biết rằng kết quả của việc khóc là</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 222 · cue 222</span>
+<p class="ja jp"><ruby>具体<rt>ぐたい</rt></ruby><ruby>的<rt>てき</rt></ruby>に「<ruby>目<rt>め</rt></ruby>を<ruby>泣<rt>な</rt></ruby>き<ruby>腫<rt>は</rt></ruby>らす」とか「<ruby>頬<rt>ほお</rt></ruby>が<ruby>泣<rt>な</rt></ruby>き<ruby>濡<rt>ぬ</rt></ruby>れる」という<ruby>表現<rt>ひょうげん</rt></ruby>があることにも<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0222.mp3')">▶</button></p>
+<p class="ro romaji">gutai teki ni me o nakiharasu to ka hō ga nakin'ureru to iu hyōgen ga aru koto ni mo</p>
+<p class="vi">tâm trạng chúng ta trở nên thoải mái. Cũng có các cách nói '(hito o) nakiotosu' (làm ai đó khóc) và 'naki o ireru' (xen lời khóc),</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 223 · cue 223</span>
+<p class="ja jp">それが<ruby>表<rt>あらわ</rt></ruby>れています「<ruby>泣<rt>な</rt></ruby>き<ruby>疲<rt>つか</rt></ruby>れる」という<ruby>言<rt>い</rt></ruby>い<ruby>方<rt>かた</rt></ruby>ができると<ruby>思<rt>おも</rt></ruby>うんですけれども<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0223.mp3')">▶</button></p>
+<p class="ro romaji">sore ga araware te i masu nakitsukareru to iu ī kata ga dekiru to omō n desu keredo mo</p>
+<p class="vi">từ 'cố tình khóc' trước đó, chúng ta biết đôi khi chúng ta khóc với mục đích</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 224 · cue 224</span>
+<p class="ja jp"><ruby>泣<rt>な</rt></ruby>くと<ruby>人<rt>ひと</rt></ruby>は<ruby>疲<rt>つか</rt></ruby>れるということがわかりますあるいは<ruby>複合<rt>ふくごう</rt></ruby><ruby>語<rt>ご</rt></ruby>にはないんですけれども<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0224.mp3')">▶</button></p>
+<p class="ro romaji">naku to hito wa tsukareru to iu koto ga wakari masu aruiwa fukugō go ni wan'ai n desu keredo mo</p>
+<p class="vi">mong đợi sự cảm thông từ người khác.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 225 · cue 225</span>
+<p class="ja jp">「<ruby>泣<rt>な</rt></ruby>いて<ruby>気<rt>き</rt></ruby>が<ruby>晴<rt>は</rt></ruby>れた」という<ruby>言<rt>い</rt></ruby>い<ruby>方<rt>かた</rt></ruby>もできるところからすると<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0225.mp3')">▶</button></p>
+<p class="ro romaji">nai te ki ga hare ta to iu ī kata mo dekiru tokoro kara suru to</p>
+<p class="vi">Ngoài ra, khóc có ý nghĩa xã hội nào? Đằng sau cách nói</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 226 · cue 226</span>
+<p class="ja jp">これを<ruby>原因<rt>げんいん</rt></ruby><ruby>結果<rt>けっか</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>に<ruby>解釈<rt>かいしゃく</rt></ruby>できるということからすると<ruby>泣<rt>な</rt></ruby>いた<ruby>結果<rt>けっか</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0226.mp3')">▶</button></p>
+<p class="ro romaji">kore o gen'in kekka no imi ni kaishaku dekiru to iu koto kara suru to nai ta kekka</p>
+<p class="vi">'hitome mo habakarazu naku' (khóc không ngại ánh mắt mọi người) là ý niệm rằng</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 227 · cue 227</span>
+<p class="ja jp"><ruby>私<rt>わたくし</rt></ruby>たちが<ruby>気分<rt>きぶん</rt></ruby>を<ruby>晴<rt>は</rt></ruby>らすことができると<ruby>気分<rt>きぶん</rt></ruby>が<ruby>晴<rt>は</rt></ruby>れるということがわかると<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0227.mp3')">▶</button></p>
+<p class="ro romaji">watakushi tachi ga kibun o harasu koto ga dekiru to kibun ga hareru to iu koto ga wakaru to omoi masu</p>
+<p class="vi">khóc là điều không nên để người khác thấy, không phù hợp lắm.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 228 · cue 228</span>
+<p class="ja jp">「(<ruby>人<rt>ひと</rt></ruby>を)<ruby>泣<rt>な</rt></ruby>き<ruby>落<rt>お</rt></ruby>とす」とか「<ruby>泣<rt>な</rt></ruby>きを<ruby>入<rt>い</rt></ruby>れる」という<ruby>言<rt>い</rt></ruby>い<ruby>方<rt>かた</rt></ruby>もあって<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0228.mp3')">▶</button></p>
+<p class="ro romaji">(hito o) nakiotosu to ka naki o ireru to iu ī kata mo atte</p>
+<p class="vi">Hoặc có cách nói 'otokonaki' (khóc kiểu đàn ông), ngụ ý rằng</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 229 · cue 229</span>
+<p class="ja jp"><ruby>先<rt>さき</rt></ruby>ほどの「わざと<ruby>泣<rt>な</rt></ruby>く」とかですね<ruby>人<rt>ひと</rt></ruby>が<ruby>同情<rt>どうじょう</rt></ruby>してくれることを<ruby>期待<rt>きたい</rt></ruby>してそういう<ruby>目的<rt>もくてき</rt></ruby>で<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0229.mp3')">▶</button></p>
+<p class="ro romaji">sakihodo no wazato naku to ka desu ne hito ga dōjō shi te kureru koto o kitai shi te sō iu mokuteki de</p>
+<p class="vi">đàn ông khóc là điều đặc biệt. Tóm lại, động từ 'naku' có thể được phân tích</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 230 · cue 230</span>
+<p class="ja jp"><ruby>私<rt>わたくし</rt></ruby>たちが<ruby>泣<rt>な</rt></ruby>くこともあるということがわかります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0230.mp3')">▶</button></p>
+<p class="ro romaji">watakushi tachi ga naku koto mo aru to iu koto ga wakari masu</p>
+<p class="vi">như bảng dưới đây. Các người tham gia sự kiện trong sự kiện 'khóc' tất nhiên có</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 231 · cue 231</span>
+<p class="ja jp">また<ruby>泣<rt>な</rt></ruby>くことにはどのような<ruby>社会<rt>しゃかい</rt></ruby><ruby>的<rt>てき</rt></ruby><ruby>意味<rt>いみ</rt></ruby>があるでしょうか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0231.mp3')">▶</button></p>
+<p class="ro romaji">mata naku koto ni wadon'o yō na shakai teki imi ga aru deshō ka</p>
+<p class="vi">'người khóc' được biểu thị bằng chủ ngữ, nhưng ngoài ra còn có 'kích thích' gây ra cảm xúc khóc,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 232 · cue 232</span>
+<p class="ja jp">「<ruby>人目<rt>ひとめ</rt></ruby>もはばからず<ruby>泣<rt>な</rt></ruby>く」という<ruby>言<rt>い</rt></ruby>い<ruby>方<rt>かた</rt></ruby>がある<ruby>背後<rt>はいご</rt></ruby>には<ruby>泣<rt>な</rt></ruby>くことというのは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0232.mp3')">▶</button></p>
+<p class="ro romaji">hitome mo habakara zu naku to iu ī kata ga aru haigo ni wan'aku koto to iu no wa</p>
+<p class="vi">'nước mắt' chảy từ mắt, và 'mắt', 'mặt', 'má', 'mũi', 'giọng',</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 233 · cue 233</span>
+<p class="ja jp">できれば<ruby>人<rt>ひと</rt></ruby>に<ruby>見<rt>み</rt></ruby>られたくないそれはあまりふさわしいことではないという<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0233.mp3')">▶</button></p>
+<p class="ro romaji">dekire ba hito ni mi rare taku nai sore waamari fusawashī koto de wan'ai to iu</p>
+<p class="vi">và 'người xung quanh' cũng liên quan. Sự kiện trung tâm do 'naku' biểu thị là</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 234 · cue 234</span>
+<p class="ja jp">そういうような<ruby>観念<rt>かんねん</rt></ruby>があるのかもしれません<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0234.mp3')">▶</button></p>
+<p class="ro romaji">sō iu yō na kannen ga aru no ka mo shire masen</p>
+<p class="vi">'người khóc chảy nước mắt từ mắt'. Nhưng không chỉ có vậy. Là sự kiện liên quan,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 235 · cue 235</span>
+<p class="ja jp">あるいは「<ruby>男泣<rt>おとこな</rt></ruby>き」という<ruby>言<rt>い</rt></ruby>い<ruby>方<rt>かた</rt></ruby>があるということは<ruby>男性<rt>だんせい</rt></ruby>が<ruby>泣<rt>な</rt></ruby>くというのは<ruby>特別<rt>とくべつ</rt></ruby>なことである<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0235.mp3')">▶</button></p>
+<p class="ro romaji">aruiwa otokon'aki to iu ī kata ga aru to iu koto wadansei ga naku to iu no watokubetsu na koto de aru</p>
+<p class="vi">có nguyên nhân. Người khóc cảm thấy nỗi buồn sâu sắc do kích thích,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 236 · cue 236</span>
+<p class="ja jp">といったニュアンスがあるように<ruby>思<rt>おも</rt></ruby>います<ruby>以上<rt>いじょう</rt></ruby>をまとめると「<ruby>泣<rt>な</rt></ruby>く」という<ruby>動詞<rt>どうし</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0236.mp3')">▶</button></p>
+<p class="ro romaji">to itsu ta nyuansu ga aru yō ni omoi masu ijō o matomeru to naku to iu dōshi wa</p>
+<p class="vi">hoặc cảm thấy niềm vui mạnh mẽ, sự tiếc nuối, v.v. Đó là nguyên nhân. Về phương thức,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 237 · cue 237</span>
+<p class="ja jp">この<ruby>表<rt>ひょう</rt></ruby>に<ruby>書<rt>か</rt></ruby>かれたようなかたちで<ruby>分析<rt>ぶんせき</rt></ruby>ができるのではないかと<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0237.mp3')">▶</button></p>
+<p class="ro romaji">kon'o hyō ni kaka re ta yō na katachi de bunseki ga dekiru no de wan'ai ka to omoi masu</p>
+<p class="vi">khóc lặng lẽ, khóc dữ dội, khóc trong tư thế sụp đổ. Và về mục đích,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 238 · cue 238</span>
+<p class="ja jp">「<ruby>泣<rt>な</rt></ruby>く」という<ruby>事象<rt>じしょう</rt></ruby>に<ruby>参加<rt>さんか</rt></ruby>する<ruby>事象<rt>じしょう</rt></ruby><ruby>参与<rt>さんよ</rt></ruby><ruby>者<rt>しゃ</rt></ruby>にはもちろん【<ruby>泣<rt>な</rt></ruby>く<ruby>人<rt>ひと</rt></ruby>】<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0238.mp3')">▶</button></p>
+<p class="ro romaji">naku to iu jishō ni sanka suru jishō san'yōsha ni wamochiron 【 naku hito 】</p>
+<p class="vi">trong một số trường hợp, để lừa dối người khác. Về kết quả,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 239 · cue 239</span>
+<p class="ja jp"><ruby>主語<rt>しゅご</rt></ruby>として<ruby>表<rt>あらわ</rt></ruby>される【<ruby>泣<rt>な</rt></ruby>く<ruby>人<rt>ひと</rt></ruby>】があるわけですけれどもその<ruby>他<rt>た</rt></ruby>にも<ruby>泣<rt>な</rt></ruby>く<ruby>感情<rt>かんじょう</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>き<ruby>起<rt>お</rt></ruby>こす【<ruby>刺激<rt>しげき</rt></ruby>】<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0239.mp3')">▶</button></p>
+<p class="ro romaji">shugo to shi te arawasa reru 【 naku hito 】 ga aru wake desu keredo mo son'o ta ni mo naku kanjō o hikiokosu 【 shigeki 】</p>
+<p class="vi">nước mắt chảy trên bề mặt mặt như má, má ướt, mắt sưng lên,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 240 · cue 240</span>
+<p class="ja jp">そして<ruby>目<rt>め</rt></ruby>から<ruby>出<rt>で</rt></ruby>る【<ruby>涙<rt>なみだ</rt></ruby>】そしてその【<ruby>目<rt>め</rt></ruby>】あるいは【<ruby>顔<rt>かお</rt></ruby>】【<ruby>頬<rt>ほお</rt></ruby>】【<ruby>鼻<rt>はな</rt></ruby>】【<ruby>声<rt>こえ</rt></ruby>】<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0240.mp3')">▶</button></p>
+<p class="ro romaji">soshite me kara deru 【 namida 】 soshite son'o 【 me 】 aruiwa 【 kao 】 【 hō 】 【 han'a 】 【 koe 】</p>
+<p class="vi">tâm trạng người khóc trở nên thoải mái, hoặc ảnh hưởng đến người xung quanh, người xung quanh gửi sự cảm thông.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 241 · cue 241</span>
+<p class="ja jp">そして【<ruby>周<rt>まわ</rt></ruby>りの<ruby>人<rt>ひと</rt></ruby>】も<ruby>関係<rt>かんけい</rt></ruby>します「<ruby>泣<rt>な</rt></ruby>く」が<ruby>表<rt>あらわ</rt></ruby>す<ruby>中心<rt>ちゅうしん</rt></ruby><ruby>事象<rt>じしょう</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0241.mp3')">▶</button></p>
+<p class="ro romaji">soshite 【 mawari no hito 】 mo kankei shi masu naku ga arawasu chūshin jishō wa</p>
+<p class="vi">Các sự kiện đồng hành bao gồm phát ra tiếng, thở hổn hển, chảy nước mũi, hít mũi, v.v.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 242 · cue 242</span>
+<p class="ja jp">〈<ruby>泣<rt>な</rt></ruby>く<ruby>人<rt>ひと</rt></ruby>が<ruby>目<rt>め</rt></ruby>から<ruby>涙<rt>なみだ</rt></ruby>を<ruby>流<rt>なが</rt></ruby>す〉ことですでも<ruby>単<rt>たん</rt></ruby>にそれだけではありません<ruby>関連<rt>かんれん</rt></ruby><ruby>事象<rt>じしょう</rt></ruby>として<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0242.mp3')">▶</button></p>
+<p class="ro romaji">〈 naku hito ga me kara namida o nagasu 〉 koto desu de mo tanni sore dake de waari masen kanren jishō to shi te</p>
+<p class="vi">Và về bối cảnh, người trưởng thành được coi là không nên khóc trước mặt người khác, trong một số trường hợp,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 243 · cue 243</span>
+<p class="ja jp"><ruby>原因<rt>げんいん</rt></ruby>があります<ruby>刺激<rt>しげき</rt></ruby>によって<ruby>泣<rt>な</rt></ruby>く<ruby>人<rt>ひと</rt></ruby>が<ruby>深<rt>ふか</rt></ruby>い<ruby>悲<rt>かな</rt></ruby>しみを<ruby>感<rt>かん</rt></ruby>じる<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0243.mp3')">▶</button></p>
+<p class="ro romaji">gen'in ga ari masu shigeki ni yotte naku hito ga fukai kan'ashimi o kanjiru</p>
+<p class="vi">đặc biệt có thể nói là đàn ông. Hoặc bị coi là kết quả của tâm lý yếu đuối.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 244 · cue 244</span>
+<p class="ja jp">あるいは<ruby>強<rt>つよ</rt></ruby>い<ruby>喜<rt>よろこ</rt></ruby>び<ruby>悔<rt>くや</rt></ruby>しさなどを<ruby>感<rt>かん</rt></ruby>じるそれが<ruby>原因<rt>げんいん</rt></ruby>として<ruby>考<rt>かんが</rt></ruby>えられます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0244.mp3')">▶</button></p>
+<p class="ro romaji">aruiwa tsuyoi yorokobi kuyashi sa nado o kanjiru sore ga gen'in to shi te kangae rare masu</p>
+<p class="vi">Tôi nghĩ những điều đó tồn tại trong kiến thức của chúng ta về việc 'khóc'.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 245 · cue 245</span>
+<p class="ja jp"><ruby>様態<rt>ようたい</rt></ruby>としては<ruby>静<rt>しず</rt></ruby>かにとか<ruby>激<rt>はげ</rt></ruby>しくとか<ruby>姿勢<rt>しせい</rt></ruby>を<ruby>崩<rt>くず</rt></ruby>してとかそして<ruby>目的<rt>もくてき</rt></ruby>としては<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0245.mp3')">▶</button></p>
+<p class="ro romaji">yōtai to shi te washizuka ni to ka hageshiku to ka shisei o kuzushi te to ka soshite mokuteki to shi te wa</p>
+<p class="vi">Và khi động từ 'naku' được sử dụng, hoặc xuất hiện trong từ ghép,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 246 · cue 246</span>
+<p class="ja jp"><ruby>場合<rt>ばあい</rt></ruby>によっては<ruby>人<rt>ひと</rt></ruby>を<ruby>騙<rt>だま</rt></ruby>すためということがあります<ruby>結果<rt>けっか</rt></ruby>としては<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0246.mp3')">▶</button></p>
+<p class="ro romaji">bāi ni yotte wahito o damasu tame to iu koto ga ari masu kekka to shi te wa</p>
+<p class="vi">kiến thức như vậy là nền tảng và việc diễn giải được thực hiện. Phân tích như vậy</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 247 · cue 247</span>
+<p class="ja jp"><ruby>涙<rt>なみだ</rt></ruby>が<ruby>頬<rt>ほお</rt></ruby>などの<ruby>顔<rt>かお</rt></ruby>の<ruby>表面<rt>ひょうめん</rt></ruby>を<ruby>流<rt>なが</rt></ruby>れるそして<ruby>頬<rt>ほお</rt></ruby>が<ruby>濡<rt>ぬ</rt></ruby>れる<ruby>目<rt>め</rt></ruby>が<ruby>腫<rt>は</rt></ruby>れる<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0247.mp3')">▶</button></p>
+<p class="ro romaji">namida ga hō nado no kao no hyōmen o nagareru soshite hō ga nureru me ga hareru</p>
+<p class="vi">có vẻ như không có giới hạn về nội dung, nhưng chỉ bằng cách giả định kiến thức như vậy hoạt động,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 248 · cue 248</span>
+<p class="ja jp"><ruby>泣<rt>な</rt></ruby>く<ruby>人<rt>ひと</rt></ruby>の<ruby>気持<rt>きも</rt></ruby>ちがすっきりするあるいは<ruby>周<rt>まわ</rt></ruby>りの<ruby>人<rt>ひと</rt></ruby>に<ruby>影響<rt>えいきょう</rt></ruby>が<ruby>与<rt>あた</rt></ruby>えられる<ruby>周<rt>まわ</rt></ruby>りの<ruby>人<rt>ひと</rt></ruby>が<ruby>同情<rt>どうじょう</rt></ruby>を<ruby>寄<rt>よ</rt></ruby>せる<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0248.mp3')">▶</button></p>
+<p class="ro romaji">naku hito no kimochi ga sukkiri suru aruiwa mawari no hito ni eikyō ga atae rareru mawari no hito ga dōjō o yoseru</p>
+<p class="vi">nhiều hiện tượng ngôn ngữ mới được giải thích. Trong giờ học hôm nay, chúng ta đã suy nghĩ về ý nghĩa của từ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 249 · cue 249</span>
+<p class="ja jp"><ruby>共起<rt>きょうき</rt></ruby>する<ruby>事象<rt>じしょう</rt></ruby>としては<ruby>声<rt>こえ</rt></ruby>を<ruby>上<rt>あ</rt></ruby>げる<ruby>喘<rt>あえ</rt></ruby>ぐ<ruby>鼻水<rt>はなみず</rt></ruby>が<ruby>出<rt>で</rt></ruby>る<ruby>鼻<rt>はな</rt></ruby>をすするといったことが<ruby>考<rt>かんが</rt></ruby>えられます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0249.mp3')">▶</button></p>
+<p class="ro romaji">kyōki suru jishō to shi te wakoe o ageru aegu han'amizu ga deru han'a o susuru to itsu ta koto ga kangae rare masu</p>
+<p class="vi">Dựa trên cách tiếp cận ngữ nghĩa học nhận thức,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 250 · cue 250</span>
+<p class="ja jp">そして<ruby>背景<rt>はいけい</rt></ruby>としては<ruby>成人<rt>せいじん</rt></ruby>は<ruby>人前<rt>ひとまえ</rt></ruby>ではあまり<ruby>行<rt>おこな</rt></ruby>わないほうが<ruby>良<rt>よ</rt></ruby>いとされる<ruby>場合<rt>ばあい</rt></ruby>によっては<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0250.mp3')">▶</button></p>
+<p class="ro romaji">soshite haikei to shi te waseijin wa hitomae de waamari okon'awa nai hō ga yoi to sa reru bāi ni yotte wa</p>
+<p class="vi">tôi đã giới thiệu hai khái niệm nguyên mẫu và khung. Về nguyên mẫu,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 251 · cue 251</span>
+<p class="ja jp"><ruby>特<rt>とく</rt></ruby>に<ruby>男性<rt>だんせい</rt></ruby>がそうと<ruby>言<rt>い</rt></ruby>えるかもしれませんあるいは<ruby>心<rt>こころ</rt></ruby>が<ruby>弱<rt>よわ</rt></ruby>い<ruby>結果<rt>けっか</rt></ruby>と<ruby>見<rt>み</rt></ruby>なされる<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0251.mp3')">▶</button></p>
+<p class="ro romaji">tokun'i dansei ga sō to ieru ka mo shire masen aruiwa kokoro ga yowai kekka to min'asa reru</p>
+<p class="vi">ý nghĩa của từ tạo thành một phạm trù xoay quanh ví dụ điển hình. Về khung,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 252 · cue 252</span>
+<p class="ja jp">といった<ruby>背景<rt>はいけい</rt></ruby>があるように<ruby>思<rt>おも</rt></ruby>いますこういったことが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0252.mp3')">▶</button></p>
+<p class="ro romaji">to itsu ta haikei ga aru yō ni omoi masu kō itsu ta koto ga</p>
+<p class="vi">có kiến thức rộng rãi đằng sau từ, và nó được sử dụng để diễn giải hình thức ngôn ngữ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 253 · cue 253</span>
+<p class="ja jp">「<ruby>泣<rt>な</rt></ruby>く」ということに<ruby>関<rt>かん</rt></ruby>する<ruby>私<rt>わたくし</rt></ruby>たちの<ruby>知識<rt>ちしき</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>存在<rt>そんざい</rt></ruby>しているのではないでしょうか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0253.mp3')">▶</button></p>
+<p class="ro romaji">naku to iu koto ni kansuru watakushi tachi no chishiki no naka ni sonzai shi te iru no de wan'ai deshō ka</p>
+<p class="vi">Chúng ta đã học những điều đó. Theo cách như vậy,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 254 · cue 254</span>
+<p class="ja jp">そして「<ruby>泣<rt>な</rt></ruby>く」という<ruby>動詞<rt>どうし</rt></ruby>が<ruby>使<rt>つか</rt></ruby>われるときあるいは<ruby>複合<rt>ふくごう</rt></ruby><ruby>語<rt>ご</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>現<rt>あらわ</rt></ruby>れるとき<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0254.mp3')">▶</button></p>
+<p class="ro romaji">soshite naku to iu dōshi ga tsukawa reru toki aruiwa fukugō go no naka de arawareru toki</p>
+<p class="vi">tôi hy vọng các bạn hiểu sâu sắc hơn về ý nghĩa của từ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 255 · cue 255</span>
+<p class="ja jp">そのような<ruby>知識<rt>ちしき</rt></ruby>が<ruby>背景<rt>はいけい</rt></ruby>となって<ruby>解釈<rt>かいしゃく</rt></ruby>がおこなわれています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0255.mp3')">▶</button></p>
+<p class="ro romaji">son'o yō na chishiki ga haikei to natte kaishaku ga okon'awa re te i masu</p>
+<p class="vi">Cảm ơn các bạn đã lắng nghe đến cuối cùng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 256 · cue 256</span>
+<p class="ja jp">このような<ruby>分析<rt>ぶんせき</rt></ruby>は<ruby>内容<rt>ないよう</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>際限<rt>さいげん</rt></ruby>がないのではないかと<ruby>思<rt>おも</rt></ruby>うように<ruby>思<rt>おも</rt></ruby>われるわけですけれども<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0256.mp3')">▶</button></p>
+<p class="ro romaji">kon'o yō na bunseki wa naiyō teki ni saigen ga nai no de wan'ai ka to omō yō ni omowa reru wake desu keredo mo</p>
+<p class="vi">Phân tích như vậy dường như không có giới hạn về mặt nội dung, nhưng ...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 257 · cue 257</span>
+<p class="ja jp">このような<ruby>知識<rt>ちしき</rt></ruby>が<ruby>働<rt>はたら</rt></ruby>いているということを<ruby>仮定<rt>かてい</rt></ruby>して<ruby>初<rt>はじ</rt></ruby>めて<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0257.mp3')">▶</button></p>
+<p class="ro romaji">kon'o yō na chishiki ga hatarai te iru to iu koto o katei shi te hajimete</p>
+<p class="vi">Chỉ khi giả định rằng tri thức như vậy đang hoạt động, thì mới ...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 258 · cue 258</span>
+<p class="ja jp">さまざまな<ruby>言語<rt>げんご</rt></ruby><ruby>現象<rt>げんしょう</rt></ruby>が<ruby>説明<rt>せつめい</rt></ruby>されるわけです<ruby>今日<rt>きょう</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>では<ruby>語<rt>ご</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>について<ruby>考<rt>かんが</rt></ruby>えてきました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0258.mp3')">▶</button></p>
+<p class="ro romaji">samazama na gengo genshō ga setsumei sa reru wake desu kyō no jugyō de wago no imi ni tsui te kangae te ki mashi ta</p>
+<p class="vi">Rồi đủ mọi hiện tượng ngôn ngữ mới được giải thích. Trong buổi học hôm nay, chúng ta đã suy nghĩ về nghĩa của từ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 259 · cue 259</span>
+<p class="ja jp"><ruby>認知<rt>にんち</rt></ruby><ruby>意味<rt>いみ</rt></ruby><ruby>論<rt>ろん</rt></ruby>という<ruby>考<rt>かんが</rt></ruby>え<ruby>方<rt>かた</rt></ruby>に<ruby>基<rt>もと</rt></ruby>づいて<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0259.mp3')">▶</button></p>
+<p class="ro romaji">ninchi imi ron to iu kangae kata ni motozui te</p>
+<p class="vi">Dựa trên quan điểm ngữ nghĩa nhận thức ...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 260 · cue 260</span>
+<p class="ja jp">プロトタイプとフレームという<ruby>二<rt>ふた</rt></ruby>つの<ruby>概念<rt>がいねん</rt></ruby>について<ruby>紹介<rt>しょうかい</rt></ruby>しましたプロトタイプに<ruby>関<rt>かん</rt></ruby>しては<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0260.mp3')">▶</button></p>
+<p class="ro romaji">purototaipu to furēmu to iu futa tsu no gain'en ni tsui te shōkai shi mashi ta purototaipu ni kanshi te wa</p>
+<p class="vi">Đã giới thiệu hai khái niệm nguyên mẫu (prototype) và khung (frame). Riêng về nguyên mẫu ...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 261 · cue 261</span>
+<p class="ja jp"><ruby>語<rt>ご</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>は<ruby>典型<rt>てんけい</rt></ruby>を<ruby>中心<rt>ちゅうしん</rt></ruby>としたカテゴリーをなしているということまたフレームに<ruby>関<rt>かん</rt></ruby>しては<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0261.mp3')">▶</button></p>
+<p class="ro romaji">go no imi wa tenkei o chūshin to shi ta kategorī o nashi te iru to iu koto mata furēmu ni kanshi te wa</p>
+<p class="vi">Ý nghĩa của từ tạo thành một phạm trù lấy điển hình làm trung tâm. Còn về khung ...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 262 · cue 262</span>
+<p class="ja jp"><ruby>語<rt>ご</rt></ruby>の<ruby>背景<rt>はいけい</rt></ruby>には<ruby>幅広<rt>はばひろ</rt></ruby>い<ruby>知識<rt>ちしき</rt></ruby>があってそれが<ruby>言語<rt>げんご</rt></ruby><ruby>形式<rt>けいしき</rt></ruby>の<ruby>解釈<rt>かいしゃく</rt></ruby>に<ruby>使<rt>つか</rt></ruby>われている<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0262.mp3')">▶</button></p>
+<p class="ro romaji">go no haikei ni wahabahiroi chishiki ga atte sore ga gengo keishiki no kaishaku ni tsukawa re te iru</p>
+<p class="vi">Phía sau mỗi từ là một kho kiến thức rộng lớn, và kho kiến thức đó được dùng để giải thích hình thức ngôn ngữ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 263 · cue 263</span>
+<p class="ja jp">そういうことを<ruby>学<rt>まな</rt></ruby>びましたこのようなかたちで<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0263.mp3')">▶</button></p>
+<p class="ro romaji">sō iu koto o man'abi mashi ta kon'o yō na katachi de</p>
+<p class="vi">Chúng ta đã học những điều như vậy theo cách này.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 264 · cue 264</span>
+<p class="ja jp"><ruby>語<rt>ご</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>について<ruby>理解<rt>りかい</rt></ruby>を<ruby>深<rt>ふか</rt></ruby>めていただければ<ruby>幸<rt>さいわ</rt></ruby>いです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0264.mp3')">▶</button></p>
+<p class="ro romaji">go no imi ni tsui te rikai o fukame te itadakere ba saiwai desu</p>
+<p class="vi">Mong rằng các bạn sẽ hiểu sâu hơn về nghĩa của từ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 265 · cue 265</span>
+<p class="ja jp"><ruby>今日<rt>きょう</rt></ruby>は<ruby>最後<rt>さいご</rt></ruby>までお<ruby>聴<rt>き</rt></ruby>きいただきありがとうございました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0265.mp3')">▶</button></p>
+<p class="ro romaji">kyō wa saigo made o kiki itadaki arigatō gozai mashi ta</p>
+<p class="vi">Cảm ơn quý vị đã lắng nghe đến tận cuối ngày hôm nay.</p>
+</div>
+</section>
+<section class="card" id="s3">
+<h2><span class="num">03</span> 3. Từ vựng — Vocabulary (12 từ)</h2>
+<p class="small">12 từ rút ra từ 265 câu của đoạn này. Cột cuối ghi câu/cue xuất hiện.</p>
+
+<table class="data">
+<thead>
+<tr><th style="width:16%">漢字 / Từ</th><th style="width:14%">Kana</th><th style="width:14%">Romaji</th><th style="width:18%">Hán Việt</th><th style="width:38%">Nghĩa VI &amp; trong bài</th></tr>
+</thead>
+<tbody>
+<tr><td class="jp">意味</td><td class="kana">いみ</td><td class="romaji">imi</td><td class="hv">Ý - Vị</td><td>Ý nghĩa — <span class="jp">語の意味について考えてみたいと思います</span> (cue 1)</td></tr>
+<tr><td class="jp">記号</td><td class="kana">きごう</td><td class="romaji">kigō</td><td class="hv">Ký - Hiệu</td><td>Ký hiệu — <span class="jp">記号とは形式と意味のペアです</span> (cue 9)</td></tr>
+<tr><td class="jp">概念化</td><td class="kana">がいねんか</td><td class="romaji">gainenka</td><td class="hv">Khái - Niệm - Hóa</td><td>Khái niệm hóa — <span class="jp">意味とは認識主体による概念化の産物である</span> (cue 13)</td></tr>
+<tr><td class="jp">プロトタイプ</td><td class="kana">プロトタイプ</td><td class="romaji">purototaipu</td><td class="hv">Nguyên mẫu</td><td>Nguyên mẫu (prototype) — <span class="jp">プロトタイプとフレームという概念を使って</span> (cue 6)</td></tr>
+<tr><td class="jp">フレーム</td><td class="kana">フレーム</td><td class="romaji">furēmu</td><td class="hv">Khung</td><td>Khung (frame) — <span class="jp">プロトタイプとフレームという二つの概念を意味論に導入しました</span> (cue 24)</td></tr>
+<tr><td class="jp">認知</td><td class="kana">にんち</td><td class="romaji">ninchi</td><td class="hv">Nhận - Tri</td><td>Nhận thức — <span class="jp">認知意味論という考え方に従って</span> (cue 5)</td></tr>
+<tr><td class="jp">典型</td><td class="kana">てんけい</td><td class="romaji">tenkei</td><td class="hv">Điển - Hình</td><td>Điển hình, nguyên mẫu — <span class="jp">典型例を中心として概念カテゴリーを作る</span> (cue 28)</td></tr>
+<tr><td class="jp">条件</td><td class="kana">じょうけん</td><td class="romaji">jōken</td><td class="hv">Điều - Kiện</td><td>Điều kiện — <span class="jp">典型条件には二つの性質があります</span> (cue 53)</td></tr>
+<tr><td class="jp">知識</td><td class="kana">ちしき</td><td class="romaji">chishiki</td><td class="hv">Tri - Thức</td><td>Kiến thức — <span class="jp">世界に関する知識があるというものです</span> (cue 137)</td></tr>
+<tr><td class="jp">解釈</td><td class="kana">かいしゃく</td><td class="romaji">kaishaku</td><td class="hv">Giải - Thích</td><td>Diễn giải — <span class="jp">そのような知識が言語表現の解釈に関わっている</span> (cue 140)</td></tr>
+<tr><td class="jp">範疇</td><td class="kana">はんちゅう</td><td class="romaji">hanchū</td><td class="hv">Phạm - Trù</td><td>Phạm trù — <span class="jp">意味カテゴリーのメンバーは均一なものではない</span> (cue 41)</td></tr>
+<tr><td class="jp">事象参加者</td><td class="kana">じしょうさんかしゃ</td><td class="romaji">jishō sankasha</td><td class="hv">Sự - Tượng - Tham - Gia - Giả</td><td>Người tham gia sự kiện — <span class="jp">文法的に必須ではない事象参与者も考察します</span> (cue 193)</td></tr>
+</tbody>
+</table>
+
+<div class="grammar-note" style="margin-top:12px">
+<strong>Hán Việt (漢越) — đọc theo Hán ngữ, tra từng chữ để nhớ gốc Hán:</strong><br>
+<span class="jp">意</span> = Ý — <em>ý nghĩa (意味)</em> · <span class="jp">味</span> = Vị — <em>vị (意味)</em> · <span class="jp">記</span> = Ký — <em>ghi chép (記号)</em> · <span class="jp">号</span> = Hiệu — <em>hiệu (記号)</em> · <span class="jp">概</span> = Khái — <em>tổng quát (概念)</em><br>
+<span class="jp">念</span> = Niệm — <em>ý nghĩ (概念)</em> · <span class="jp">化</span> = Hóa — <em>biến đổi (概念化)</em> · <span class="jp">認</span> = Nhận — <em>nhận biết (認知)</em> · <span class="jp">知</span> = Tri — <em>hiểu biết (知識)</em> · <span class="jp">典</span> = Điển — <em>điển hình (典型)</em><br>
+<span class="jp">型</span> = Hình — <em>khuôn mẫu (典型)</em> · <span class="jp">条</span> = Điều — <em>điều khoản (条件)</em> · <span class="jp">件</span> = Kiện — <em>sự việc (条件)</em> · <span class="jp">解</span> = Giải — <em>giải thích (解釈)</em> · <span class="jp">釈</span> = Thích — <em>giải bày (解釈)</em><br>
+<span class="jp">範</span> = Phạm — <em>khuôn phép (范畴)</em> · <span class="jp">畴</span> = Trù — <em>loại (范畴)</em> · <span class="jp">事</span> = Sự — <em>việc (事象)</em> · <span class="jp">象</span> = Tượng — <em>hình ảnh (事象)</em> · <span class="jp">参</span> = Tham — <em>tham gia (参加)</em><br>
+<span class="jp">者</span> = Giả — <em>người (参与者)</em> · <span class="jp">言</span> = Ngôn — <em>ngôn ngữ (言語)</em> · <span class="jp">語</span> = Ngữ — <em>lời nói (語)</em> · <span class="jp">論</span> = Luận — <em>bàn luận (意味論)</em><br>
+<span class="jp">音</span> = Âm — <em>âm thanh (音声)</em> · <span class="jp">声</span> = Thanh — <em>tiếng (音声)</em> · <span class="jp">韻</span> = Vận — <em>vần (音韻)</em> · <span class="jp">形</span> = Hình — <em>hình dạng (形態)</em> · <span class="jp">態</span> = Thái — <em>trạng thái (形態)</em><br>
+<span class="jp">文</span> = Văn — <em>văn chương (文法)</em> · <span class="jp">法</span> = Pháp — <em>phép tắc (文法)</em> · <span class="jp">用</span> = Dụng — <em>sử dụng (語用)</em> · <span class="jp">主</span> = Chủ — <em>chủ thể (主体)</em> · <span class="jp">体</span> = Thể — <em>cơ thể (主体)</em><br>
+<span class="jp">外</span> = Ngoại — <em>bên ngoài (外界)</em> · <span class="jp">界</span> = Giới — <em>thế giới (外界)</em> · <span class="jp">反</span> = Phản — <em>phản ánh (反映)</em> · <span class="jp">映</span> = Ánh — <em>chiếu (反映)</em> · <span class="jp">共</span> = Cộng — <em>chung (共有)</em><br>
+<span class="jp">有</span> = Hữu — <em>có (共有)</em> · <span class="jp">対</span> = Đối — <em>đối lập (対立)</em> · <span class="jp">立</span> = Lập — <em>đứng (対立)</em> · <span class="jp">成</span> = Thành — <em>tạo thành (構成)</em> · <span class="jp">構</span> = Cấu — <em>xây dựng (構成)</em>
+</div>
+</section>
+<section class="card" id="s4">
+<h2><span class="num">04</span> 4. Bài tập — Exercises (5 câu)</h2>
+<p class="small">Làm hết rồi mới bấm <em>Xem đáp án</em>. Các dạng: điền kana (2 câu), chọn nghĩa (2 câu), romaji → JA (1 câu).</p>
+
+<!-- EX 1 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B1</span> <strong>Điền kana:</strong> 〈空を〈 <span class="blank">&nbsp;</span> 〉〉という条件は「鳥」にとって必要な条件ではありません。（飛ぶ — bay）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">とぶ</span></li>
+<li><span class="opt">B.</span> <span class="jp">とおぶ</span></li>
+<li><span class="opt">C.</span> <span class="jp">とうぶ</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — とぶ (tobu)</p>
+<p><span class="jp">飛ぶ</span> đọc <span class="kana">とぶ</span> (to + bu), nghĩa là "bay". Chữ B <span class="kana">とおぶ</span> là sai; chữ C <span class="kana">とうぶ</span> cũng sai. Mẫu: <span class="jp">〜という条件</span> = điều kiện gọi là...</p>
+</div></details>
+</div>
+
+<!-- EX 2 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B2</span> <strong>Điền kana cho từ được bold:</strong> その〈 <span class="blank">&nbsp;</span> 〉を〈 <span class="blank">&nbsp;</span> 〉ている〈 <span class="blank">&nbsp;</span> 〉は〈 <span class="blank">&nbsp;</span> 〉です。（典型 — điển hình）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">てんけい</span></li>
+<li><span class="opt">B.</span> <span class="jp">でんけい</span></li>
+<li><span class="opt">C.</span> <span class="jp">てんげい</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — てんけい (tenkei)</p>
+<p><span class="jp">典型</span> đọc <span class="kana">てんけい</span> (te + n + ke + i), nghĩa là "điển hình". Chữ B <span class="kana">でんけい</span> là sai; chữ C <span class="kana">てんげい</span> là <span class="jp">伝芸</span> — dễ nhầm.</p>
+</div></details>
+</div>
+
+<!-- EX 3 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B3</span> <strong>Chọn nghĩa đúng:</strong> 意味とは認識主体による概念化の産物であると考えます。</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Ý nghĩa là sản phẩm của quá trình khái niệm hóa bởi chủ thể nhận thức.</li>
+<li><span class="opt">B.</span> Ý nghĩa là thứ tồn tại độc lập với con người.</li>
+<li><span class="opt">C.</span> Ý nghĩa là thứ chỉ có trong từ điển.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="jp">認識主体</span> = chủ thể nhận thức, <span class="jp">概念化</span> = khái niệm hóa, <span class="jp">産物</span> = sản phẩm. Câu này nói ý nghĩa là sản phẩm của quá trình khái niệm hóa bởi chủ thể nhận thức.</p>
+</div></details>
+</div>
+
+<!-- EX 4 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B4</span> <strong>Chọn nghĩa đúng:</strong> プロトタイプは典型例を中心としたカテゴリーをなしている。</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Nguyên mẫu tạo thành phạm trù xoay quanh ví dụ điển hình.</li>
+<li><span class="opt">B.</span> Nguyên mẫu là thứ không thay đổi.</li>
+<li><span class="opt">C.</span> Nguyên mẫu là thứ chỉ có một.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="jp">典型例を中心とした</span> = xoay quanh ví dụ điển hình, <span class="jp">カテゴリーをなしている</span> = tạo thành phạm trù. Nguyên mẫu tạo thành phạm trù xoay quanh ví dụ điển hình.</p>
+</div></details>
+</div>
+
+<!-- EX 5 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B5</span> <strong>Chọn JA đúng từ romaji:</strong> <em>"Furēmu to iu gainen o tsukatte imi o bunseki shimasu."</em></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">フレームという概念を使って意味を分析します。</span></li>
+<li><span class="opt">B.</span> <span class="jp">フレームという概念を使わないで意味を分析します。</span></li>
+<li><span class="opt">C.</span> <span class="jp">フレームという概念を使って意味を分析しません。</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — フレームという概念を使って意味を分析します。</p>
+<p><span class="jp">使って</span> = sử dụng, <span class="jp">分析します</span> = phân tích. Câu A đúng nghĩa; câu B nói "không sử dụng"; câu C nói "không phân tích".</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>5/5 bài tập → chuyển sang bài tiếp theo · làm sai 1–2 câu → đọc lại câu tương ứng ở mục 02 rồi làm lại · sai ≥3 → ôn lại 12 từ vựng (mục 03).</p>
+</div></div>
+</section>
+<section class="card" id="s5">
+<h2><span class="num">05</span> 5. Đoán hiểu — Comprehension (2 câu)</h2>
+<p class="small">Trả lời theo nội dung 265 câu ở mục 02. Bấm mở đáp án để đối chiếu.</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H1</span> Bài giảng hôm nay nói về chủ đề gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Ngữ âm học</li>
+<li><span class="opt">B.</span> Ngữ nghĩa học</li>
+<li><span class="opt">C.</span> Cú pháp học</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B — Ngữ nghĩa học</p>
+<p>Cue 1 nguyên văn: <span class="jp">今日の授業では語の意味について考えてみたいと思います。</span> — "Hôm nay trong giờ học, tôi muốn suy nghĩ về ý nghĩa của từ." Đây là chủ đề của ngữ nghĩa học.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H2</span> Hai khái niệm chính được giới thiệu trong bài là gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Âm vị và Hình thái</li>
+<li><span class="opt">B.</span> Nguyên mẫu và Khung</li>
+<li><span class="opt">C.</span> Cú pháp và Ngữ dụng</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B — Nguyên mẫu và Khung</p>
+<p>Cue 6 nguyên văn: <span class="jp">プロトタイプとフレームという概念を使っていくつかの単語の意味を分析していきたいと思います。</span> — "Tôi muốn phân tích ý nghĩa của một số từ bằng cách sử dụng các khái niệm nguyên mẫu và khung."</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>2/2 hiểu → sang bài tiếp theo · sai 1 câu → nghe lại cue tương ứng rồi trả lời lại · sai cả 2 → đọc lại toàn bộ 265 khối (mục 02) trước khi qua bài mới.</p>
+</div></div>
+</section>
+<nav class="pager">
+<a class="home" href="https://nguyenluunhatminh02.github.io/japanese-vlog-lessons/"><span class="dir">📚 Về trang tổng quan</span><span class="ttl">Danh sách bài — Japanese Vlog</span></a>
+</nav>
+
+<footer class="end">Japanese Linguistics · Bài 76 / cues 1–265 — 語の意味論 · Notion-ready HTML</footer>
+
+</div>
+<script>
+var _au=null;
+function playSeg(btn,id){
+  if(_au){_au.pause();document.querySelectorAll(".play-btn.playing").forEach(function(b){b.classList.remove("playing");b.textContent="▶";});}
+  if(btn.classList.contains("playing")){_au=null;return;}
+  _au=new Audio("audio/"+id);
+  _au.onended=function(){btn.classList.remove("playing");btn.textContent="▶";};
+  btn.classList.add("playing");btn.textContent="⏸";
+  _au.play();
+}
+</script>
+</body>
+</html>

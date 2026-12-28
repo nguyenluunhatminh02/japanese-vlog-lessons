@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 72 — AIってなに? ①AIの「本質」を理解すれば恐ろしさがわかる【解説】【人工知能】【ディープラーニング】</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --hl: #fff4c8;
+  --hl-line: #e8c65a;
+  --code-bg: #111a26;
+  --code-fg: #e6edf5;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --jp-serif: "Noto Serif JP", "Hiragino Mincho", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --hl: #4a4216;
+    --hl-line: #a58b2e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 22px 80px;
+}
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.hero .badge-level {
+  display: inline-block;
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+h3 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+h4 { font-family: "Space Grotesk", sans-serif; font-size: 15px; margin: 18px 0 6px; }
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+.callout.tip { border-left-color: var(--purple); background: var(--purple-soft); }
+table.data { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.2px; background: var(--paper); }
+table.data th { text-align: left; background: var(--paper-2); border-bottom: 2px solid var(--line); padding: 8px 10px; font-size: 13px; letter-spacing: .01em; }
+table.data td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data td.hv { color: var(--purple, #5b4bbd); font-weight: 600; white-space: nowrap; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.badge.good { background: var(--green-soft); color: var(--green); }
+.badge.warn { background: var(--amber-soft); color: var(--amber); }
+.badge.soft { background: var(--accent-soft); color: var(--accent); }
+.badge.muted { background: var(--paper-2); color: var(--muted); }
+.badge.level { background: var(--purple-soft); color: var(--purple); }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+/* ===== Japanese-specific ===== */
+.jp { font-family: var(--jp); }
+.jp-serif { font-family: var(--jp-serif); }
+ruby { ruby-align: center; }
+rt {
+  font-family: var(--jp);
+  font-size: .55em;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+.kana { font-family: var(--jp); }
+/* Romaji: italic + muted + letter-spacing */
+.romaji {
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: .9em;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+.jp-sent {
+  font-family: var(--jp);
+  font-size: 1.12em;
+  line-height: 2.0;
+  margin: 4px 0;
+}
+/* New vocab highlight */
+.vocab-hl {
+  background: var(--hl);
+  border-bottom: 2px solid var(--hl-line);
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+/* ===== Lesson sentence block ===== */
+.line-block {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+.line-block .line-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.line-block .ja {
+  font-family: var(--jp);
+  font-size: 1.18em;
+  line-height: 2.05;
+  margin: 6px 0 2px;
+}
+.line-block .ro { margin: 2px 0; }
+.line-block .vi {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.seg-title {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin: 20px 0 6px;
+  color: var(--accent);
+}
+
+/* Grammar cards */
+.grammar-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  padding: 18px 20px;
+  margin: 14px 0;
+}
+.grammar-card .pattern {
+  font-family: var(--jp);
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+}
+.grammar-card .example {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0;
+}
+.grammar-card .example .ja {
+  font-family: var(--jp);
+  font-size: 1.08em;
+  line-height: 1.9;
+}
+.grammar-card .example .vi { font-size: 13.5px; color: var(--muted); }
+
+/* Question blocks */
+.question {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+.question .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.question .q-text { font-weight: 600; margin-bottom: 8px; }
+.question .q-text .jp-sent { font-weight: 500; }
+.choices { list-style: none; margin: 8px 0 0; padding: 0; }
+.choices li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.choices li .opt {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.choices li .jp { font-size: 1.02em; }
+.blank {
+  display: inline-block;
+  min-width: 90px;
+  border-bottom: 2px dashed var(--accent);
+  text-align: center;
+  font-family: var(--jp);
+  padding: 0 6px;
+}
+/* Answer reveal (details) */
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+details.answer .body ul { margin: 6px 0; }
+details.answer .body ul li { margin: 3px 0; }
+
+/* Prev / next navigation */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.pager a {
+  flex: 1 1 220px;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pager a .dir { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a .ttl { font-weight: 600; color: var(--accent); display: block; margin-top: 2px; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; flex: 1 1 100%; }
+
+/* ===== Audio play button ===== */
+.play-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:8px; border:none; border-radius:50%; background:var(--accent,#c94b3f); color:#fff; font-size:13px; cursor:pointer; vertical-align:middle; transition:transform .1s; }
+.play-btn:hover{transform:scale(1.15)}
+.play-btn.playing{background:#1f6a43}
+
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 26px; }
+  .card { padding: 20px 16px; }
+  .choices li { flex-wrap: wrap; }
+}
+
+
+/* Grammar notes */
+.grammar-note {
+  margin: 8px 0 0 0;
+  padding: 10px 14px;
+  background: #fff8e1;
+  border-left: 3px solid #ffa726;
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.grammar-note strong {
+  color: #e65100;
+  font-weight: 600;
+}
+.grammar-note .pattern {
+  font-family: var(--jp);
+  font-size: 14px;
+  color: #bf360c;
+  margin: 2px 0;
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  .grammar-note {
+    background: #2a2520;
+    border-left-color: #ff9800;
+  }
+  .grammar-note strong { color: #ffb74d; }
+  .grammar-note .pattern { color: #ffcc80; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero">
+<div class="eyebrow">Japanese YouTube · Bài 72 · Cues 1–242 · AIってなに? ①</div>
+<span class="badge-level">🎓 N1 — 242 khối · 242 câu</span>
+<h1>Bài 72 — AIってなに? ①AIの「本質」を理解すれば恐ろしさがわかる【解説】【人工知能】【ディープラーニング】</h1>
+<p class="lead">Video giải thích <span class="jp">AIの本質</span> của kênh kỹ thuật: từ lịch sử máy tính (<span class="jp">チューリングマシン・ノイマン型</span>) và 3 lần bùng nổ AI, đến <span class="jp">機械学習</span>, hồi quy tuyến tính <span class="jp">y=ax+b</span>, rồi <span class="jp">人工ニューロン → ニューラルネットワーク → 万能近似定理</span> — luyện N1 với thuật ngữ kỹ thuật dày đặc.</p>
+<div class="chips">
+<span class="chip">Cue range: <strong>1–242</strong> (242 câu)</span>
+<span class="chip">Thời lượng: <strong>23:26</strong> (0:00 → 23:26)</span>
+<span class="chip">🔊 Audio s0001–s0242 — mỗi khối 1 nút ▶</span>
+<span class="chip">📖 Thứ tự đọc: JA (có furigana) → romaji → nghĩa VI</span>
+</div>
+</header>
+
+<section class="card" id="s1">
+<h2><span class="num">01</span> 1. Mục tiêu bài học</h2>
+<ul class="checklist">
+<li>Nghe–đọc được <strong>242 câu (242 khối)</strong> của video giải thích bản chất AI: lịch sử từ Turing, 3 làn sóng AI, học máy, mạng nơ-ron — nghe audio thật rồi tự đọc lại theo romaji.</li>
+<li>Ghi nhớ <strong>12 từ vựng</strong> quanh AI &amp; toán: <span class="jp">人工知能・機械学習・数学・計算・関数・直線・説明変数・目的変数・重み・神経細胞・証拠・遺跡…</span></li>
+<li>Nắm <strong>3 mẫu ngữ pháp</strong> xuất hiện thật trong video: <span class="jp">〜といっても過言ではない</span> (nói vậy cũng không ngoa), <span class="jp">〜という</span> (định nghĩa/tên gọi) và <span class="jp">〜ということは〜わけです</span> (suy luận kết luận).</li>
+</ul>
+</section>
+
+<section class="card" id="s2">
+<h2><span class="num">02</span> 2. Bài học — Cues 1–242</h2>
+<p class="small">242 khối theo đúng phụ đề. Bấm ▶ từng câu để nghe audio thật (s0001–s0242).</p>
+<div class="line-block">
+<span class="line-tag">Câu 1 · cue 1</span>
+<p class="ja jp"><ruby>今回<rt>こんかい</rt></ruby>はAIって<ruby>何<rt>なん</rt></ruby>?というタイトルで<ruby>解説<rt>かいせつ</rt></ruby>をしていきたいと<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0001.mp3')">▶</button></p>
+<p class="ro romaji">Konkai wa AI tte nan? to iu taitoru de kaisetsu o shi te iki tai to omoi masu</p>
+<p class="vi">Lần này, với tiêu đề "AI là gì?", mình muốn giải thích cho mọi người.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 2 · cue 2</span>
+<p class="ja jp">ここ<ruby>数<rt>すう</rt></ruby>ヶ<ruby>月<rt>げつ</rt></ruby>、<ruby>世間<rt>せけん</rt></ruby>のAIに<ruby>対<rt>たい</rt></ruby>する<ruby>関心<rt>かんしん</rt></ruby>は<ruby>一気<rt>いっき</rt></ruby>に<ruby>高<rt>たか</rt></ruby>まってきてますよね<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0002.mp3')">▶</button></p>
+<p class="ro romaji">Koko sū kagetsu, seken no AI ni taisuru kanshin wa ikki ni takamatte ki te masu yo ne</p>
+<p class="vi">Mấy tháng gần đây, sự quan tâm của xã hội đối với AI bỗng tăng vọt, đúng không ạ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 3 · cue 3</span>
+<p class="ja jp"><ruby>一<rt>ひと</rt></ruby>つのきっかけともいえるChatGPTという<ruby>言語<rt>げんご</rt></ruby>AIが<ruby>登場<rt>とうじょう</rt></ruby>し<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0003.mp3')">▶</button></p>
+<p class="ro romaji">Hito tsu no kikkake to mo ieru ChatGPT to iu gengo AI ga tōjō shi</p>
+<p class="vi">Một trong những chất xúc tác có thể nói tới là ChatGPT — một AI ngôn ngữ đã ra đời.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 4 · cue 4</span>
+<p class="ja jp">メディアではある<ruby>種<rt>しゅ</rt></ruby>センセーショナルにAIについての<ruby>様<rt>さまざま</rt></ruby>々な<ruby>情報<rt>じょうほう</rt></ruby>を<ruby>出<rt>だ</rt></ruby>し<ruby>始<rt>はじ</rt></ruby>め<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0004.mp3')">▶</button></p>
+<p class="ro romaji">Media de wa aru shu senseeshonaru ni AI ni tsui te no samazama na jōhō o dashi hajime</p>
+<p class="vi">Trên truyền thông, họ bắt đầu tung ra đủ thứ thông tin về AI theo cách khá giật gân.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 5 · cue 5</span>
+<p class="ja jp">ものによってはAIを<ruby>規制<rt>きせい</rt></ruby>しろだの<ruby>法律<rt>ほうりつ</rt></ruby>がどうだのこのままだと<ruby>人類<rt>じんるい</rt></ruby>は<ruby>滅亡<rt>めつぼう</rt></ruby>するだの<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0005.mp3')">▶</button></p>
+<p class="ro romaji">Mono ni yotte wa AI o kisei shiro da no hōritsu ga dō da no kono mama da to jinrui wa metsubō suru da no</p>
+<p class="vi">Người thì đòi "hãy kiểm soát AI", người thì "luật pháp thế nào", người thì "tiếp tục thế này loài người sẽ diệt vong"…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 6 · cue 6</span>
+<p class="ja jp"><ruby>混乱<rt>こんらん</rt></ruby>を<ruby>極<rt>きわ</rt></ruby>めております<ruby>皆<rt>みな</rt></ruby>さんはAIって<ruby>何<rt>なん</rt></ruby>?と<ruby>聞<rt>き</rt></ruby>かれてどう<ruby>回答<rt>かいとう</rt></ruby>をしますでしょうか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0006.mp3')">▶</button></p>
+<p class="ro romaji">Konran o kiwame te ori masu mina san wa AI tte nan? to kika re te dō kaitō o shi masu deshō ka</p>
+<p class="vi">Tình trạng hỗn loạn lên đến đỉnh điểm. Nếu được hỏi "AI là gì?", các bạn sẽ trả lời thế nào?</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 7 · cue 7</span>
+<p class="ja jp">AIという<ruby>言葉<rt>ことば</rt></ruby><ruby>自体<rt>じたい</rt></ruby>が<ruby>若干<rt>じゃっかん</rt></ruby><ruby>抽象<rt>ちゅうしょう</rt></ruby><ruby>的<rt>てき</rt></ruby>ですが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0007.mp3')">▶</button></p>
+<p class="ro romaji">AI to iu kotoba jitai ga jakkan chūshō teki desu ga</p>
+<p class="vi">Bản thân từ "AI" đã hơi trừu tượng rồi.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 8 · cue 8</span>
+<p class="ja jp">それをさておいたとしても<ruby>説明<rt>せつめい</rt></ruby>できないという<ruby>方<rt>かた</rt></ruby>は<ruby>多<rt>おお</rt></ruby>いのではないでしょうか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0008.mp3')">▶</button></p>
+<p class="ro romaji">Sore o sateoi ta to shi te mo setsumei deki nai to iu kata wa ōi no de wa nai deshō ka</p>
+<p class="vi">Kể cả gạt điều đó sang một bên, có lẽ cũng có nhiều người không giải thích được.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 9 · cue 9</span>
+<p class="ja jp">ということでこの<ruby>動画<rt>どうが</rt></ruby>ではAIについて<ruby>騒<rt>さわ</rt></ruby>ぐ<ruby>前<rt>まえ</rt></ruby>にまずAIって<ruby>一体<rt>いったい</rt></ruby><ruby>何<rt>なん</rt></ruby>なのか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0009.mp3')">▶</button></p>
+<p class="ro romaji">To iu koto de kono dōga de wa AI ni tsui te sawagu mae ni mazu AI tte ittai nan na no ka</p>
+<p class="vi">Vậy nên trong video này, trước khi ồn ào về AI, trước hết hãy cùng xem AI rốt cuộc là gì.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 10 · cue 10</span>
+<p class="ja jp">どういう<ruby>仕組<rt>しく</rt></ruby>みなのかについてちょっとだけ<ruby>深<rt>ふか</rt></ruby>めに<ruby>解説<rt>かいせつ</rt></ruby>していきたいと<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0010.mp3')">▶</button></p>
+<p class="ro romaji">Dō iu shikumi na no ka ni tsui te chotto dake fukame ni kaisetsu shi te iki tai to omoi masu</p>
+<p class="vi">Mình muốn giải thích sâu hơn một chút về cơ chế hoạt động của nó.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 11 · cue 11</span>
+<p class="ja jp"><ruby>今後<rt>こんご</rt></ruby>ChatGPTなどの<ruby>仕組<rt>しく</rt></ruby>みについても<ruby>解説<rt>かいせつ</rt></ruby>したいと<ruby>思<rt>おも</rt></ruby>うのでチャンネル<ruby>登録<rt>とうろく</rt></ruby>お<ruby>願<rt>ねが</rt></ruby>いします<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0011.mp3')">▶</button></p>
+<p class="ro romaji">Kongo ChatGPT nado no shikumi ni tsui te mo kaisetsu shi tai to omō no de channeru tōroku o negai shi masu</p>
+<p class="vi">Sau này mình cũng muốn giải thích về cơ chế của ChatGPT… nên mong mọi người đăng ký kênh nhé.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 12 · cue 12</span>
+<p class="ja jp">まずはこのAIという<ruby>単語<rt>たんご</rt></ruby>が<ruby>生<rt>う</rt></ruby>まれるまでの<ruby>歴史<rt>れきし</rt></ruby>を<ruby>見<rt>み</rt></ruby>ていきましょう<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0012.mp3')">▶</button></p>
+<p class="ro romaji">Mazu wa kono AI to iu tango ga umareru made no rekishi o mi te iki mashō</p>
+<p class="vi">Trước hết, cùng nhìn lại lịch sử cho đến khi từ "AI" ra đời nhé.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 13 · cue 13</span>
+<p class="ja jp"><ruby>我々<rt>われわれ</rt></ruby><ruby>人類<rt>じんるい</rt></ruby>ホモサピエンスは<ruby>大体<rt>だいたい</rt></ruby>10<ruby>万<rt>まん</rt></ruby><ruby>年<rt>ねん</rt></ruby>くらい<ruby>前<rt>まえ</rt></ruby>に<ruby>生<rt>う</rt></ruby>まれたということらしいんですが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0013.mp3')">▶</button></p>
+<p class="ro romaji">Wareware jinrui homo sapiensu wa daitai 10 man nen kurai mae ni umare ta to iu koto rashii n desu ga</p>
+<p class="vi">Loài người chúng ta — Homo sapiens — hình như xuất hiện cách đây khoảng 100 nghìn năm.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 14 · cue 14</span>
+<p class="ja jp"><ruby>紀元<rt>きげん</rt></ruby><ruby>前<rt>まえ</rt></ruby>7<ruby>万<rt>まん</rt></ruby><ruby>年<rt>ねん</rt></ruby><ruby>頃<rt>ころ</rt></ruby>の<ruby>遺跡<rt>いせき</rt></ruby>から<ruby>既<rt>すで</rt></ruby>に<ruby>人類<rt>じんるい</rt></ruby>が<ruby>数<rt>かず</rt></ruby>の<ruby>概念<rt>がいねん</rt></ruby>を<ruby>持<rt>も</rt></ruby>っていたという<ruby>証拠<rt>しょうこ</rt></ruby>が<ruby>見<rt>み</rt></ruby>つかっているらしいで<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0014.mp3')">▶</button></p>
+<p class="ro romaji">Kigen mae 7 man nen koro ni iseki kara sudeni jinrui ga kazu no gainen o motte i ta to iu shōko ga mitsukatte iru rashii de</p>
+<p class="vi">Từ di tích khoảng 70 nghìn năm trước công nguyên, người ta đã tìm được bằng chứng cho thấy loài người đã có khái niệm về số.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 15 · cue 15</span>
+<p class="ja jp">すそう<ruby>考<rt>かんが</rt></ruby>えると<ruby>人類<rt>じんるい</rt></ruby>の<ruby>歴史<rt>れきし</rt></ruby>というのは<ruby>数学<rt>すうがく</rt></ruby>の<ruby>歴史<rt>れきし</rt></ruby>ということもできます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0015.mp3')">▶</button></p>
+<p class="ro romaji">Su sō kangaeru to jinrui no rekishi to iu no wa sūgaku no rekishi to iu koto mo deki masu</p>
+<p class="vi">Nghĩ như vậy thì lịch sử loài người cũng có thể coi là lịch sử toán học.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 16 · cue 16</span>
+<p class="ja jp">その<ruby>後<rt>あと</rt></ruby><ruby>長<rt>なが</rt></ruby>い<ruby>歴史<rt>れきし</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>数<rt>かず</rt></ruby>という<ruby>概念<rt>がいねん</rt></ruby>から<ruby>計算<rt>けいさん</rt></ruby>という<ruby>概念<rt>がいねん</rt></ruby>が<ruby>生<rt>う</rt></ruby>まれました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0016.mp3')">▶</button></p>
+<p class="ro romaji">Sono ato nagai rekishi no naka de kazu to iu gainen kara keisan to iu gainen ga umare mashi ta</p>
+<p class="vi">Sau đó, qua một lịch sử dài, từ khái niệm "số" đã sinh ra khái niệm "tính toán".</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 17 · cue 17</span>
+<p class="ja jp"><ruby>計算<rt>けいさん</rt></ruby>ができるということは<ruby>未来<rt>みらい</rt></ruby><ruby>予知<rt>よち</rt></ruby>ができるといっても<ruby>過言<rt>かごん</rt></ruby>ではありません<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0017.mp3')">▶</button></p>
+<p class="ro romaji">Keisan ga dekiru to iu koto wa mirai yochi ga dekiru to iu tte mo kagon de wa ari mase n</p>
+<p class="vi">Có thể tính toán nghĩa là có thể tiên tri tương lai — nói vậy cũng không ngoa.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 18 · cue 18</span>
+<p class="ja jp">「あとどれくらい<ruby>食料<rt>しょくりょう</rt></ruby>を<ruby>取<rt>と</rt></ruby>ってくればいいのか」「あとどれくらい<ruby>歩<rt>ある</rt></ruby>けば<ruby>仲間<rt>なかま</rt></ruby>のところに<ruby>行<rt>い</rt></ruby>けるの<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0018.mp3')">▶</button></p>
+<p class="ro romaji">(ato dore kurai shokuryō o totte kure ba ii no ka) (ato dore kurai aruke ba nakama ni tokoro no ikeru no</p>
+<p class="vi">"Còn phải lấy bao nhiêu thức ăn nữa?", "Còn phải đi bao lâu nữa thì tới chỗ đồng đội?"…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 19 · cue 19</span>
+<p class="ja jp">か」「あとどれくらい<ruby>立<rt>た</rt></ruby>てば<ruby>日<rt>ひ</rt></ruby>が<ruby>沈<rt>しず</rt></ruby>むのか」これらは<ruby>計算<rt>けいさん</rt></ruby>をすれば<ruby>予測<rt>よそく</rt></ruby>することができます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0019.mp3')">▶</button></p>
+<p class="ro romaji">Ka) (ato dore kurai tate ba hi ga shizumu no ka) kore ra wa keisan o sure ba yosoku suru koto ga deki masu</p>
+<p class="vi">"Còn phải đứng bao lâu nữa thì mặt trời lặn?" — chỉ cần tính là đã dự đoán được.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 20 · cue 20</span>
+<p class="ja jp"><ruby>結果<rt>けっか</rt></ruby>を<ruby>目<rt>ま</rt></ruby>の<ruby>当<rt>あ</rt></ruby>たりにする<ruby>前<rt>まえ</rt></ruby>に<ruby>結果<rt>けっか</rt></ruby>がわかるわけですつまり<ruby>未来<rt>みらい</rt></ruby><ruby>予知<rt>よち</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0020.mp3')">▶</button></p>
+<p class="ro romaji">Kekka o manoatari ni suru mae ni kekka ga wakaru wake desu tsumari mirai yochi desu</p>
+<p class="vi">Tức là biết kết quả trước khi nhìn thấy kết quả bằng mắt. Tóm lại: tiên tri tương lai.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 21 · cue 21</span>
+<p class="ja jp"><ruby>人間<rt>にんげん</rt></ruby>が<ruby>人間<rt>にんげん</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>生活<rt>せいかつ</rt></ruby>ができるのは<ruby>数学<rt>すうがく</rt></ruby>のおかげといっても<ruby>過言<rt>かごん</rt></ruby>ではないわけです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0021.mp3')">▶</button></p>
+<p class="ro romaji">Ningen ga ningen teki na seikatsu ga dekiru no wa sūgaku na okage to iu tte mo kagon de wa nai wake desu</p>
+<p class="vi">Con người sống được đời sống như con người cũng nhờ toán học — nói vậy cũng không ngoa.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 22 · cue 22</span>
+<p class="ja jp">そんな<ruby>便利<rt>べんり</rt></ruby>な<ruby>数学<rt>すうがく</rt></ruby>をより<ruby>便利<rt>べんり</rt></ruby>な<ruby>道具<rt>どうぐ</rt></ruby>として<ruby>使<rt>つか</rt></ruby>うために<ruby>計算<rt>けいさん</rt></ruby><ruby>機<rt>き</rt></ruby>という<ruby>道具<rt>どうぐ</rt></ruby>が<ruby>生<rt>う</rt></ruby>み<ruby>出<rt>だ</rt></ruby>されていくことに<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0022.mp3')">▶</button></p>
+<p class="ro romaji">Sonna benri na sūgaku o yori benri na dōgu to shi te tsukau tame na keisan ki to iu dōgu ga umidasa re te iku koto ni</p>
+<p class="vi">Để dùng môn toán tiện lợi đó thành công cụ còn tiện lợi hơn, công cụ tên là "máy tính" đã dần được sáng tạo ra.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 23 · cue 23</span>
+<p class="ja jp">なります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0023.mp3')">▶</button></p>
+<p class="ro romaji">Nari masu</p>
+<p class="vi">…thành.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 24 · cue 24</span>
+<p class="ja jp">1936<ruby>年<rt>ねん</rt></ruby>に<ruby>天才<rt>てんさい</rt></ruby><ruby>数学<rt>すうがく</rt></ruby><ruby>者<rt>しゃ</rt></ruby>アラン・チューリングが<ruby>現代<rt>げんだい</rt></ruby>のコンピュータの<ruby>基礎<rt>きそ</rt></ruby><ruby>概念<rt>がいねん</rt></ruby>となる<ruby>論文<rt>ろんぶん</rt></ruby>を<ruby>発表<rt>はっぴょう</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0024.mp3')">▶</button></p>
+<p class="ro romaji">1936 nen ni tensai sūgaku sha aran chūringu ga gendai no konpyūtā no kiso gainen to naru ronbun o happyō</p>
+<p class="vi">Năm 1936, nhà toán học thiên tài Alan Turing đã công bố bài báo…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 25 · cue 25</span>
+<p class="ja jp">しました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0025.mp3')">▶</button></p>
+<p class="ro romaji">Shi mashi ta</p>
+<p class="vi">…đã.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 26 · cue 26</span>
+<p class="ja jp"><ruby>数学<rt>すうがく</rt></ruby><ruby>的<rt>てき</rt></ruby>なアルゴリズムを<ruby>実行<rt>じっこう</rt></ruby>することができる<ruby>機械<rt>きかい</rt></ruby>についての<ruby>論文<rt>ろんぶん</rt></ruby>で「チューリングマシン」と<ruby>呼<rt>よ</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0026.mp3')">▶</button></p>
+<p class="ro romaji">Sūgaku teki na arugorizumu o jikkō suru koto ga dekiru kikai ni tsui te no ronbun de (chūringu mashin) to ko</p>
+<p class="vi">…về máy móc có thể thực thi các thuật toán toán học — được gọi là "máy Turing".</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 27 · cue 27</span>
+<p class="ja jp">ばれていますアルゴリズムを<ruby>実行<rt>じっこう</rt></ruby>できる<ruby>機械<rt>きかい</rt></ruby>つまりプログラムを<ruby>動<rt>うご</rt></ruby>かすコンピューターが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0027.mp3')">▶</button></p>
+<p class="ro romaji">Bare te i masu arugorizumu o jikkō dekiru kikai tsumari puroguramu o ugokasu konpyūtā ga</p>
+<p class="vi">…được gọi là. Máy thực thi thuật toán — tức máy tính chạy chương trình —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 28 · cue 28</span>
+<p class="ja jp"><ruby>理論<rt>りろん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>実現<rt>じつげん</rt></ruby><ruby>可能<rt>かのう</rt></ruby>であるということがここで<ruby>証明<rt>しょうめい</rt></ruby>されました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0028.mp3')">▶</button></p>
+<p class="ro romaji">Riron teki ni jitsugen kanō de aru to iu koto ga koko de shōmei sa re mashi ta</p>
+<p class="vi">…đã được chứng minh tại đây là về mặt lý thuyết có thể thực hiện được.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 29 · cue 29</span>
+<p class="ja jp">ただしあくまでこの<ruby>段階<rt>だんかい</rt></ruby>では<ruby>概念<rt>がいねん</rt></ruby>の<ruby>段階<rt>だんかい</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0029.mp3')">▶</button></p>
+<p class="ro romaji">Tadashi akumade kono dankai de wa gainen no dankai desu</p>
+<p class="vi">Tuy nhiên ở giai đoạn này, đó mới chỉ ở mức khái niệm.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 30 · cue 30</span>
+<p class="ja jp">まだそんなマシンが<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>作<rt>つく</rt></ruby>れるのかどうかそんなことは<ruby>分<rt>わ</rt></ruby>かりませんでした<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0030.mp3')">▶</button></p>
+<p class="ro romaji">Mada sonna mashin ga hontō ni tsukureru ka dō ka sonna koto wa wakari mase n deshi ta</p>
+<p class="vi">Liệu có thực sự làm ra được loại máy đó hay không — điều đó vẫn chưa ai biết.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 31 · cue 31</span>
+<p class="ja jp">その<ruby>後<rt>あと</rt></ruby>こちらも<ruby>天才<rt>てんさい</rt></ruby><ruby>数学<rt>すうがく</rt></ruby><ruby>者<rt>しゃ</rt></ruby>であるジョン・フォン・ノイマンによってチューリングマシンが<ruby>実際<rt>じっさい</rt></ruby>に<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0031.mp3')">▶</button></p>
+<p class="ro romaji">Sono ato kochira mo tensai sūgaku sha de aru jon fon noiman ni yotte chūringu mashin ga jissai ni</p>
+<p class="vi">Sau đó, cũng bởi nhà toán học thiên tài John von Neumann, máy Turing đã thực sự…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 32 · cue 32</span>
+<p class="ja jp"><ruby>作<rt>つく</rt></ruby>り<ruby>出<rt>だ</rt></ruby>されました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0032.mp3')">▶</button></p>
+<p class="ro romaji">Tsukuridasa re mashi ta</p>
+<p class="vi">…được tạo ra.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 33 · cue 33</span>
+<p class="ja jp">これはノイマン<ruby>型<rt>がた</rt></ruby>コンピューターと<ruby>呼<rt>よ</rt></ruby>ばれていて<ruby>今<rt>いま</rt></ruby><ruby>現在<rt>げんざい</rt></ruby><ruby>世界<rt>せかい</rt></ruby>に<ruby>出回<rt>でまわ</rt></ruby>っているコンピューター<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0033.mp3')">▶</button></p>
+<p class="ro romaji">Kore wa noiman gata konpyūtā to yoba re te i te ima genzai sekai ni demawatte iru konpyūtā</p>
+<p class="vi">Điều này được gọi là máy tính kiểu Neumann, và hầu hết máy tính…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 34 · cue 34</span>
+<p class="ja jp">ほぼ<ruby>全<rt>すべ</rt></ruby>てWindowsパソコンやMacBook iPhoneに<ruby>至<rt>いた</rt></ruby>るまで<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0034.mp3')">▶</button></p>
+<p class="ro romaji">Hobo subete Windows pasokon ya MacBook iPhone ni itaru made</p>
+<p class="vi">…gần như tất cả — từ máy tính Windows, MacBook cho tới iPhone —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 35 · cue 35</span>
+<p class="ja jp"><ruby>全<rt>すべ</rt></ruby>てがノイマン<ruby>型<rt>がた</rt></ruby>コンピューターです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0035.mp3')">▶</button></p>
+<p class="ro romaji">Subete ga noiman gata konpyūtā desu</p>
+<p class="vi">…tất cả đều là máy tính kiểu Neumann.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 36 · cue 36</span>
+<p class="ja jp">コンピューターつまり<ruby>計算<rt>けいさん</rt></ruby><ruby>機<rt>き</rt></ruby>は<ruby>人間<rt>にんげん</rt></ruby>が<ruby>紙<rt>かみ</rt></ruby>と<ruby>鉛筆<rt>えんぴつ</rt></ruby>を<ruby>使<rt>つか</rt></ruby>って<ruby>計算<rt>けいさん</rt></ruby>するよりも<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0036.mp3')">▶</button></p>
+<p class="ro romaji">Konpyūtā tsumari keisan ki wa ningen ga kami to enpitsu o tsukatte keisan suru yori mo</p>
+<p class="vi">Máy tính — tức máy tính (bộ tính toán) — nhanh hơn con người dùng giấy và bút chì…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 37 · cue 37</span>
+<p class="ja jp"><ruby>圧倒<rt>あっとう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>速<rt>はや</rt></ruby>さで<ruby>計算<rt>けいさん</rt></ruby>をすることができるのでとても<ruby>便利<rt>べんり</rt></ruby>な<ruby>道具<rt>どうぐ</rt></ruby>として<ruby>広<rt>ひろ</rt></ruby>まっていくことになります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0037.mp3')">▶</button></p>
+<p class="ro romaji">Attō teki na haya sa de keisan o suru koto ga dekiru no de totemo benri na dōgu to shi te hiromatte iku koto ni nari masu</p>
+<p class="vi">…nên nó lan rộng như một công cụ vô cùng tiện lợi.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 38 · cue 38</span>
+<p class="ja jp"><ruby>世界<rt>せかい</rt></ruby><ruby>最初<rt>さいしょ</rt></ruby>のコンピューターとされるENIACはアメリカ<ruby>陸軍<rt>りくぐん</rt></ruby>によって<ruby>大砲<rt>たいほう</rt></ruby>の<ruby>弾道<rt>だんどう</rt></ruby><ruby>計算<rt>けいさん</rt></ruby>をするため<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0038.mp3')">▶</button></p>
+<p class="ro romaji">Sekai saisho no konpyūtā to sa reru ENIAC wa amerika rikugun ni yotte taihō no dandō keisan o suru tame</p>
+<p class="vi">ENIAC được cho là máy tính đầu tiên trên thế giới, do quân đội Mỹ sinh ra để…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 39 · cue 39</span>
+<p class="ja jp">に<ruby>生<rt>う</rt></ruby>み<ruby>出<rt>だ</rt></ruby>されています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0039.mp3')">▶</button></p>
+<p class="ro romaji">Ni umidasa re te i masu</p>
+<p class="vi">…tính đạn đạo của pháo.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 40 · cue 40</span>
+<p class="ja jp">このようにもっぱら<ruby>数学<rt>すうがく</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>計算<rt>けいさん</rt></ruby>を<ruby>解<rt>と</rt></ruby>くためだけの<ruby>機械<rt>きかい</rt></ruby>として<ruby>生<rt>う</rt></ruby>み<ruby>出<rt>だ</rt></ruby>されたコンピューターでした<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0040.mp3')">▶</button></p>
+<p class="ro romaji">Kono yō no moppara sūgaku teki ni keisan o toku tame dake na kikai to shi te umidasa re ta konpyūtā deshi ta</p>
+<p class="vi">Đó là máy tính được sinh ra chỉ để giải các bài toán toán học thuần túy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 41 · cue 41</span>
+<p class="ja jp">がコンピューターの<ruby>基礎<rt>きそ</rt></ruby>を<ruby>作<rt>つく</rt></ruby>った<ruby>当事<rt>とうじ</rt></ruby><ruby>者<rt>しゃ</rt></ruby>であるチューリングは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0041.mp3')">▶</button></p>
+<p class="ro romaji">Ga konpyūtā no kiso o tsukutta tōji sha de aru chūringu wa</p>
+<p class="vi">Nhưng Alan Turing — người đặt nền móng cho máy tính —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 42 · cue 42</span>
+<p class="ja jp">1940<ruby>年<rt>ねん</rt></ruby><ruby>代<rt>だい</rt></ruby>には<ruby>機械<rt>きかい</rt></ruby>に<ruby>知性<rt>ちせい</rt></ruby>を<ruby>持<rt>も</rt></ruby>たせられるかということについて<ruby>研究<rt>けんきゅう</rt></ruby>をしてました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0042.mp3')">▶</button></p>
+<p class="ro romaji">1940 nen dai ni wa kikai ni chisei o mota se rareru ka to iu koto ni tsui te kenkyū o shi te mashi ta</p>
+<p class="vi">…trong thập niên 1940 đã nghiên cứu về việc có thể trao cho máy móc trí tuệ hay không.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 43 · cue 43</span>
+<p class="ja jp">ただしそもそも<ruby>知性<rt>ちせい</rt></ruby>とは<ruby>何<rt>なん</rt></ruby>か<ruby>心<rt>こころ</rt></ruby>とは<ruby>何<rt>なん</rt></ruby>か<ruby>思考<rt>しこう</rt></ruby>するとはどういうことなのかという<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0043.mp3')">▶</button></p>
+<p class="ro romaji">Tadashi somosomo chisei to wa nan ka kokoro to wa nan ka shikō suru to wa dō iu koto nan na ka to iu</p>
+<p class="vi">Tuy nhiên bản chất "trí tuệ" là gì, "tâm" là gì, "suy nghĩ" nghĩa là gì —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 44 · cue 44</span>
+<p class="ja jp"><ruby>哲学<rt>てつがく</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>問<rt>と</rt></ruby>いには<ruby>答<rt>こた</rt></ruby>えが<ruby>出<rt>で</rt></ruby>ていなかったので<ruby>思考<rt>しこう</rt></ruby>とは<ruby>何<rt>なん</rt></ruby>かというのは<ruby>一旦<rt>いったん</rt></ruby><ruby>置<rt>お</rt></ruby>いておいて<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0044.mp3')">▶</button></p>
+<p class="ro romaji">Tetsugaku teki na toi ni wa kotae ga de te i nakatta no de shikō to wa nan ka to iu no wa ittan oi te oi te</p>
+<p class="vi">…các triết học đó chưa có đáp án, nên tạm gác câu hỏi "suy nghĩ là gì" sang một bên,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 45 · cue 45</span>
+<p class="ja jp"><ruby>人間<rt>にんげん</rt></ruby>と<ruby>人間<rt>にんげん</rt></ruby>もしくは<ruby>機械<rt>きかい</rt></ruby>のどちらかを<ruby>文字<rt>もじ</rt></ruby>だけで<ruby>対話<rt>たいわ</rt></ruby>させて<ruby>相手<rt>あいて</rt></ruby>が<ruby>人間<rt>にんげん</rt></ruby>なのか<ruby>機械<rt>きかい</rt></ruby>なのかが<ruby>判別<rt>はんべつ</rt></ruby>で<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0045.mp3')">▶</button></p>
+<p class="ro romaji">Ningen to ningen moshiku wa kikai no dochira ka o moji dake de taiwa sa se te aite ga ningen na no ka kikai na no ka ga hanbetsu de</p>
+<p class="vi">…cho hai người (hoặc người và máy) chỉ đối thoại bằng chữ, nếu phân biệt được…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 46 · cue 46</span>
+<p class="ja jp">きなければ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0046.mp3')">▶</button></p>
+<p class="ro romaji">Ki nakere ba</p>
+<p class="vi">…không phân biệt được…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 47 · cue 47</span>
+<p class="ja jp">それは<ruby>機械<rt>きかい</rt></ruby>が<ruby>思考<rt>しこう</rt></ruby>していると<ruby>言<rt>い</rt></ruby>っていいだろうとするチューリングテストを<ruby>考案<rt>こうあん</rt></ruby>しています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0047.mp3')">▶</button></p>
+<p class="ro romaji">Sore wa kikai ga shikō shi te iru to itte ii darō to suru chūringu tesuto o kōan shi te i masu</p>
+<p class="vi">…thì có thể coi là máy đang suy nghĩ — Turing đã đề xuất bài kiểm tra Turing.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 48 · cue 48</span>
+<p class="ja jp">その<ruby>後<rt>ご</rt></ruby>1956<ruby>年<rt>ねん</rt></ruby>にアメリカのダートマス<ruby>大学<rt>だいがく</rt></ruby>で<ruby>開催<rt>かいさい</rt></ruby>された<ruby>会議<rt>かいぎ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0048.mp3')">▶</button></p>
+<p class="ro romaji">Sono go 1956 nen ni amerika no dātomasu daigaku de kaisai sa re ta kaigi no naka de</p>
+<p class="vi">Sau đó, tại hội nghị tổ chức ở Đại học Dartmouth (Mỹ) năm 1956,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 49 · cue 49</span>
+<p class="ja jp"><ruby>機械<rt>きかい</rt></ruby>が<ruby>持<rt>も</rt></ruby>つ<ruby>知性<rt>ちせい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>言葉<rt>ことば</rt></ruby>として<ruby>人工<rt>じんこう</rt></ruby><ruby>知能<rt>ちのう</rt></ruby>”Artificial<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0049.mp3')">▶</button></p>
+<p class="ro romaji">Kikai ga motsu chisei o arawasu kotoba to shi te jinkō chinō Artificial</p>
+<p class="vi">…từ "trí tuệ nhân tạo" (Artificial…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 50 · cue 50</span>
+<p class="ja jp">intelligence”という<ruby>単語<rt>たんご</rt></ruby>が<ruby>初<rt>はじ</rt></ruby>めて<ruby>使用<rt>しよう</rt></ruby>されAIという<ruby>概念<rt>がいねん</rt></ruby>が<ruby>世界<rt>せかい</rt></ruby>に<ruby>浸透<rt>しんとう</rt></ruby>していくこ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0050.mp3')">▶</button></p>
+<p class="ro romaji">Intelligence to iu tango ga hajimete shiyō sa re AI to iu gainen ga sekai ni shintō shi te iku ko</p>
+<p class="vi">…intelligence)" lần đầu tiên được sử dụng, và khái niệm AI lan rộng ra toàn thế giới.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 51 · cue 51</span>
+<p class="ja jp">とになります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0051.mp3')">▶</button></p>
+<p class="ro romaji">To ni nari masu</p>
+<p class="vi">…lan rộng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 52 · cue 52</span>
+<p class="ja jp">ちなみにちょっと<ruby>話<rt>はなし</rt></ruby>がそれますがコンピューターそしてAIの<ruby>基礎<rt>きそ</rt></ruby><ruby>概念<rt>がいねん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>り<ruby>上<rt>あ</rt></ruby>げた<ruby>天才<rt>てんさい</rt></ruby><ruby>数学<rt>すうがく</rt></ruby><ruby>者<rt>しゃ</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0052.mp3')">▶</button></p>
+<p class="ro romaji">Chinami na chotto hanashi ga sore masu ga konpyūtā soshite AI ni kiso gainen o tsukuriage ta tensai sūgaku sha</p>
+<p class="vi">Nhân tiện, hơi lan man một chút: nhà toán học thiên tài đã xây dựng nền tảng…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 53 · cue 53</span>
+<p class="ja jp">アラン・チューリングの<ruby>伝記<rt>でんき</rt></ruby><ruby>映画<rt>えいが</rt></ruby>がベネディクト・カンバーバッチ<ruby>主演<rt>しゅえん</rt></ruby>で<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0053.mp3')">▶</button></p>
+<p class="ro romaji">Aran Chūringu no denki eiga ga benedikuto kanbābatchi shuen de</p>
+<p class="vi">…phim tiểu sử về Alan Turing do Benedict Cumberbatch đóng chính,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 54 · cue 54</span>
+<p class="ja jp">「イミテーションゲーム」というタイトルで<ruby>公開<rt>こうかい</rt></ruby>されておりますので<ruby>興味<rt>きょうみ</rt></ruby>があれば<ruby>見<rt>み</rt></ruby>てみてくださ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0054.mp3')">▶</button></p>
+<p class="ro romaji">(imiteeshon geemu) to iu taitoru de kōkai sa re te ori masu no de kyōmi ga are ba mi te mi te kudasa</p>
+<p class="vi">…ra mắt với tựa đề "Imitation Game" — nếu quan tâm thì hãy xem thử…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 55 · cue 55</span>
+<p class="ja jp">い<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0055.mp3')">▶</button></p>
+<p class="ro romaji">I</p>
+<p class="vi">…xem nhé.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 56 · cue 56</span>
+<p class="ja jp">アラン・チューリングは<ruby>第<rt>だい</rt></ruby>2<ruby>次<rt>じ</rt></ruby><ruby>世界<rt>せかい</rt></ruby><ruby>大<rt>だい</rt></ruby><ruby>戦中<rt>せんちゅう</rt></ruby>ドイツ<ruby>軍<rt>ぐん</rt></ruby>が<ruby>作<rt>つく</rt></ruby>った<ruby>暗号<rt>あんごう</rt></ruby><ruby>装置<rt>そうち</rt></ruby>エニグマを<ruby>解読<rt>かいどく</rt></ruby>したことでも<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0056.mp3')">▶</button></p>
+<p class="ro romaji">Aran Chūringu wa dai 2 ji sekai dai senchū doitsu gun ga tsukutta angō sōchi enigma o kaidoku shi ta koto de mo</p>
+<p class="vi">Alan Turing cũng nổi tiếng vì giải mã thiết bị mật mã Enigma…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 57 · cue 57</span>
+<p class="ja jp"><ruby>有名<rt>ゆうめい</rt></ruby>で<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0057.mp3')">▶</button></p>
+<p class="ro romaji">Yūmei de</p>
+<p class="vi">…nổi tiếng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 58 · cue 58</span>
+<p class="ja jp">この<ruby>映画<rt>えいが</rt></ruby>ではエニグマを<ruby>中心<rt>ちゅうしん</rt></ruby>に<ruby>変<rt>か</rt></ruby>わり<ruby>者<rt>もの</rt></ruby>と<ruby>呼<rt>よ</rt></ruby>ばれたチューリングの<ruby>人生<rt>じんせい</rt></ruby>を<ruby>描<rt>えが</rt></ruby>いた<ruby>素晴<rt>すば</rt></ruby>らしい<ruby>映画<rt>えいが</rt></ruby>で<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0058.mp3')">▶</button></p>
+<p class="ro romaji">Kono eiga de wa enigma o chūshin no kawarimono to yoba re ta chūringu ni jinsei o egai ta subarashii eiga de</p>
+<p class="vi">Phim này lấy Enigma làm trung tâm, khắc họa cuộc đời Turing — người bị gọi là "kỳ quặc" — một bộ phim tuyệt vời.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 59 · cue 59</span>
+<p class="ja jp">す<ruby>概要<rt>がいよう</rt></ruby><ruby>欄<rt>らん</rt></ruby>にリンクを<ruby>貼<rt>は</rt></ruby>っておきます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0059.mp3')">▶</button></p>
+<p class="ro romaji">Su gaiyō ran ni rinku o hatte oki masu</p>
+<p class="vi">Mình sẽ để link ở phần mô tả.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 60 · cue 60</span>
+<p class="ja jp">1956<ruby>年<rt>ねん</rt></ruby>にAIという<ruby>単語<rt>たんご</rt></ruby>が<ruby>生<rt>う</rt></ruby>まれてから<ruby>様<rt>さまざま</rt></ruby>々な<ruby>試<rt>こころ</rt></ruby>みがされてきました<ruby>実<rt>じつ</rt></ruby>はAIはこれまでに3<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0060.mp3')">▶</button></p>
+<p class="ro romaji">1956 nen ni AI to iu tango ga umare te kara samazama na kokoromi ga sa re te ki mashi ta jitsu wa AI wa kore made ni 3</p>
+<p class="vi">Từ khi từ "AI" ra đời năm 1956, rất nhiều thử nghiệm đã được tiến hành. Thực ra AI đã…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 61 · cue 61</span>
+<p class="ja jp"><ruby>回<rt>かい</rt></ruby>ブームが<ruby>訪<rt>おとず</rt></ruby>れているとされていて<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0061.mp3')">▶</button></p>
+<p class="ro romaji">Kai būmu ga otozure te iru to sa re te i te</p>
+<p class="vi">…đã trải qua 3 lần bùng nổ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 62 · cue 62</span>
+<p class="ja jp">1950<ruby>年<rt>ねん</rt></ruby><ruby>代<rt>だい</rt></ruby><ruby>後半<rt>こうはん</rt></ruby>から60<ruby>年代<rt>ねんだい</rt></ruby>が<ruby>第<rt>だい</rt></ruby>1<ruby>次<rt>じ</rt></ruby>AIブーム1980<ruby>年代<rt>ねんだい</rt></ruby>が<ruby>第<rt>だい</rt></ruby>2<ruby>次<rt>じ</rt></ruby>AIブーム<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0062.mp3')">▶</button></p>
+<p class="ro romaji">1950 nendai kōhan kara 60 nendai ga dai 1 ji AI būmu 1980 nendai ga dai 2 ji AI būmu</p>
+<p class="vi">Cuối thập niên 1950 đến thập niên 60 là lần bùng nổ AI thứ nhất; thập niên 1980 là lần thứ hai.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 63 · cue 63</span>
+<p class="ja jp">2000<ruby>年<rt>ねん</rt></ruby><ruby>代<rt>だい</rt></ruby>から<ruby>現在<rt>げんざい</rt></ruby>に<ruby>至<rt>いた</rt></ruby>るまでが<ruby>第<rt>だい</rt></ruby>3<ruby>次<rt>じ</rt></ruby>AIブームとされています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0063.mp3')">▶</button></p>
+<p class="ro romaji">2000 nendai kara genzai ni itaru made ga dai 3 ji AI būmu to sa re te i masu</p>
+<p class="vi">Từ thập niên 2000 đến nay được coi là lần bùng nổ AI thứ ba.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 64 · cue 64</span>
+<p class="ja jp"><ruby>第<rt>だい</rt></ruby>1<ruby>次<rt>じ</rt></ruby>AIブームではごくごく<ruby>簡単<rt>かんたん</rt></ruby>な<ruby>対話<rt>たいわ</rt></ruby>システムが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0064.mp3')">▶</button></p>
+<p class="ro romaji">Dai 1 ji AI būmu de wa gokugoku kantan na taiwa shisutemu ga</p>
+<p class="vi">Ở lần bùng nổ thứ nhất là các hệ thống đối thoại cực kỳ đơn giản…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 65 · cue 65</span>
+<p class="ja jp"><ruby>第<rt>だい</rt></ruby>2<ruby>次<rt>じ</rt></ruby>AIブームでは<ruby>人間<rt>にんげん</rt></ruby>が<ruby>登録<rt>とうろく</rt></ruby>したルールをもとにある<ruby>程度<rt>ていど</rt></ruby>の<ruby>推論<rt>すいろん</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>うことができる<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0065.mp3')">▶</button></p>
+<p class="ro romaji">Dai 2 ji AI būmu de wa ningen ga tōroku shi ta rūru o moto no aru teido no suiron o okonau koto ga dekiru</p>
+<p class="vi">Ở lần thứ hai là hệ thống có thể suy luận ở mức nhất định dựa trên…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 66 · cue 66</span>
+<p class="ja jp">システムなどが<ruby>登場<rt>とうじょう</rt></ruby>しましたが<ruby>本当<rt>ほんとう</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>で<ruby>役<rt>やく</rt></ruby>に<ruby>立<rt>た</rt></ruby>つAIはまだ<ruby>登場<rt>とうじょう</rt></ruby>しませんでした<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0066.mp3')">▶</button></p>
+<p class="ro romaji">Shisutemu nado ga tōjō shi mashi ta ga hontō no imi de yaku ni tatsu AI wa mada tōjō shi mase n deshi ta</p>
+<p class="vi">…hệ thống đã xuất hiện, nhưng AI thực sự hữu ích thì chưa xuất hiện.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 67 · cue 67</span>
+<p class="ja jp">またどちらのAIも<ruby>大<rt>おお</rt></ruby>きな<ruby>欠点<rt>けってん</rt></ruby>を<ruby>抱<rt>かか</rt></ruby>えていました<ruby>学習<rt>がくしゅう</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>うことができなかったんです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0067.mp3')">▶</button></p>
+<p class="ro romaji">Mata dochira no AI mo ōkina ketten o kakae te i mashi ta gakushū o okonau koto ga deki nakatta n desu</p>
+<p class="vi">Hơn nữa, cả hai loại AI đều có khuyết điểm lớn: không thể học hỏi.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 68 · cue 68</span>
+<p class="ja jp">AIに<ruby>対<rt>たい</rt></ruby>して<ruby>人間<rt>にんげん</rt></ruby>のプログラマーがルールを<ruby>一<rt>ひと</rt></ruby>つ<ruby>一<rt>ひと</rt></ruby>つ<ruby>入力<rt>にゅうりょく</rt></ruby>していくという<ruby>手<rt>て</rt></ruby><ruby>作業<rt>さぎょう</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>って<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0068.mp3')">▶</button></p>
+<p class="ro romaji">AI ni taishi te ningen no puroguramā ga rūru o hitotsu hitotsu nyūryoku shi te iku to iu te sagyō o okonatte</p>
+<p class="vi">Đó là con người (lập trình viên) phải nhập từng quy tắc vào AI — làm thủ công…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 69 · cue 69</span>
+<p class="ja jp">AIを<ruby>強化<rt>きょうか</rt></ruby>していくことしかできませんでしたそれには<ruby>限界<rt>げんかい</rt></ruby>があります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0069.mp3')">▶</button></p>
+<p class="ro romaji">AI o kyōka shi te iku koto shika deki mase n deshi ta sore ni wa genkai ga ari masu</p>
+<p class="vi">…chỉ có thể cường hóa AI như vậy. Cách đó có giới hạn.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 70 · cue 70</span>
+<p class="ja jp">またルールとして<ruby>登録<rt>とうろく</rt></ruby>されていないことには<ruby>一切<rt>いっさい</rt></ruby><ruby>対応<rt>たいおう</rt></ruby>ができないので<ruby>使<rt>つか</rt></ruby>いづらく<ruby>柔軟<rt>じゅうなん</rt></ruby><ruby>性<rt>せい</rt></ruby>にかけたも<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0070.mp3')">▶</button></p>
+<p class="ro romaji">Mata rūru to shi te tōroku sa re te i nai koto ni wa issai taiō ga deki nai no de tsukai zuraku jūnan sei ni kake ta mo</p>
+<p class="vi">Hơn nữa, những việc không đăng ký thành quy tắc thì không thể đối ứng hoàn toàn — khó dùng, thiếu linh hoạt.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 71 · cue 71</span>
+<p class="ja jp">のでしたちょっと<ruby>語弊<rt>ごへい</rt></ruby>があるかもしれないですがわかりやすく<ruby>言<rt>ゆ</rt></ruby>うとAIが<ruby>学生<rt>がくせい</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0071.mp3')">▶</button></p>
+<p class="ro romaji">No deshi ta chotto gohei ga aru ka mo shire nai desu ga wakari yasuku yū to AI ga gakusei</p>
+<p class="vi">…khó dùng, thiếu linh hoạt. Có thể hơi không chính xác nhưng nói cho dễ hiểu: AI là học sinh,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 72 · cue 72</span>
+<p class="ja jp"><ruby>人間<rt>にんげん</rt></ruby>がその<ruby>学生<rt>がくせい</rt></ruby>につきっきりで<ruby>指導<rt>しどう</rt></ruby>する<ruby>家庭<rt>かてい</rt></ruby><ruby>教師<rt>きょうし</rt></ruby>のような<ruby>関係<rt>かんけい</rt></ruby>と<ruby>言<rt>い</rt></ruby>ってもいいかもしれません<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0072.mp3')">▶</button></p>
+<p class="ro romaji">Ningen ga sono gakusei no tsukikkiri de shidō suru katei kyōshi ni yō no kankei to iu tte mo ii ka mo shire mase n</p>
+<p class="vi">…con người là gia sư kèm cặp từng li từng tí — cũng có thể coi là mối quan hệ như vậy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 73 · cue 73</span>
+<p class="ja jp">たとえAIが<ruby>疲<rt>つか</rt></ruby>れ<ruby>知<rt>し</rt></ruby>らずで<ruby>知識<rt>ちしき</rt></ruby>を<ruby>無限<rt>むげん</rt></ruby>に<ruby>吸収<rt>きゅうしゅう</rt></ruby>するとしても<ruby>教<rt>おし</rt></ruby>える<ruby>側<rt>がわ</rt></ruby>の<ruby>人間<rt>にんげん</rt></ruby>の<ruby>方<rt>ほう</rt></ruby>に<ruby>限界<rt>げんかい</rt></ruby>があります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0073.mp3')">▶</button></p>
+<p class="ro romaji">Tatoe AI ga tsukare shira zu de chishiki o mugen ni kyūshū suru to shi te mo oshieru gawa no ningen no hō ni genkai ga ari masu</p>
+<p class="vi">Dù AI không biết mệt và hấp thụ tri thức vô hạn, nhưng phía người dạy vẫn có giới hạn.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 74 · cue 74</span>
+<p class="ja jp">そして2000<ruby>年<rt>ねん</rt></ruby><ruby>代<rt>だい</rt></ruby>に<ruby>入<rt>はい</rt></ruby>り<ruby>第<rt>だい</rt></ruby>3<ruby>次<rt>じ</rt></ruby>AIブームと<ruby>呼<rt>よ</rt></ruby>ばれる<ruby>現代<rt>げんだい</rt></ruby>になって<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0074.mp3')">▶</button></p>
+<p class="ro romaji">Soshite 2000 nendai ni hairi dai 3 ji AI būmu to yoba reru gendai ni natte</p>
+<p class="vi">Và rồi bước vào thập niên 2000 — thời đại ngày nay được gọi là lần bùng nổ AI thứ ba,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 75 · cue 75</span>
+<p class="ja jp"><ruby>機械<rt>きかい</rt></ruby><ruby>学習<rt>がくしゅう</rt></ruby>と<ruby>呼<rt>よ</rt></ruby>ばれる<ruby>強力<rt>きょうりょく</rt></ruby>な<ruby>手段<rt>しゅだん</rt></ruby>が<ruby>台頭<rt>たいとう</rt></ruby>しました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0075.mp3')">▶</button></p>
+<p class="ro romaji">Kikai gakushū to yoba reru kyōryoku na shudan ga taitō shi mashi ta</p>
+<p class="vi">…một phương tiện mạnh mẽ gọi là "học máy" đã trỗi dậy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 76 · cue 76</span>
+<p class="ja jp"><ruby>今<rt>いま</rt></ruby>AIという<ruby>言葉<rt>ことば</rt></ruby>が<ruby>指<rt>さ</rt></ruby>すものはほぼ<ruby>全<rt>すべ</rt></ruby>てが<ruby>機械<rt>きかい</rt></ruby><ruby>学習<rt>がくしゅう</rt></ruby>です<ruby>機械<rt>きかい</rt></ruby><ruby>学習<rt>がくしゅう</rt></ruby>という<ruby>方法<rt>ほうほう</rt></ruby>のおかげで<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0076.mp3')">▶</button></p>
+<p class="ro romaji">Ima AI to iu kotoba ga sasu mono wa hobo subete ga kikai gakushū desu kikai gakushū to iu hōhō no okage de</p>
+<p class="vi">Ngày nay thứ từ "AI" chỉ hầu như tất cả đều là học máy. Nhờ phương pháp học máy,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 77 · cue 77</span>
+<p class="ja jp">AIは<ruby>自分<rt>じぶん</rt></ruby>で<ruby>学習<rt>がくしゅう</rt></ruby>することができるようになりました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0077.mp3')">▶</button></p>
+<p class="ro romaji">AI wa jibun de gakushū suru koto ga dekiru yō ni nari mashi ta</p>
+<p class="vi">…AI đã có thể tự mình học hỏi.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 78 · cue 78</span>
+<p class="ja jp">こちらもAIを<ruby>学生<rt>がくせい</rt></ruby>と<ruby>例<rt>たと</rt></ruby>えるなら<ruby>人間<rt>にんげん</rt></ruby>はつきっきりで<ruby>指導<rt>しどう</rt></ruby>する<ruby>必要<rt>ひつよう</rt></ruby>はなく<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0078.mp3')">▶</button></p>
+<p class="ro romaji">Kochira mo AI o gakusei to tatoeru nara ningen wa tsukikkiri de shidō suru hitsuyō wa naku</p>
+<p class="vi">Cũng vẫn lấy ví dụ AI là học sinh: con người không cần kèm cặp từng li,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 79 · cue 79</span>
+<p class="ja jp"><ruby>必要<rt>ひつよう</rt></ruby>な<ruby>教材<rt>きょうざい</rt></ruby>をAIに<ruby>渡<rt>わた</rt></ruby>してそれをもとにAI<ruby>側<rt>がわ</rt></ruby>で<ruby>読<rt>よ</rt></ruby>み<ruby>込<rt>こ</rt></ruby>んで<ruby>学習<rt>がくしゅう</rt></ruby>してもらうというイメージです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0079.mp3')">▶</button></p>
+<p class="ro romaji">Hitsuyō na kyōzai o AI ni watashi te sore o moto ni AI gawa de yomikon de gakushū shi te morau to iu imeeji desu</p>
+<p class="vi">…chỉ cần giao tài liệu cần thiết cho AI, để AI tự đọc và học — như vậy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 80 · cue 80</span>
+<p class="ja jp"><ruby>人間<rt>にんげん</rt></ruby>がつきっきりでいる<ruby>必要<rt>ひつよう</rt></ruby>がなくなったのでAIの<ruby>能力<rt>のうりょく</rt></ruby>を<ruby>最大<rt>さいだい</rt></ruby><ruby>限<rt>げん</rt></ruby><ruby>生<rt>い</rt></ruby>かして<ruby>学習<rt>がくしゅう</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>えるようにな<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0080.mp3')">▶</button></p>
+<p class="ro romaji">Ningen ga tsukikkiri de iru hitsuyō ga nakunatta no de AI no nōryoku o saidai gen ikashi te gakushū o okonaeru yō ni</p>
+<p class="vi">Vì không cần người kèm cặp nữa, AI có thể phát huy tối đa năng lực…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 81 · cue 81</span>
+<p class="ja jp">りましたでは<ruby>学習<rt>がくしゅう</rt></ruby>って<ruby>何<rt>なん</rt></ruby>でしょうか<ruby>人間<rt>にんげん</rt></ruby>であるあなたは<ruby>今<rt>いま</rt></ruby>まで<ruby>学習<rt>がくしゅう</rt></ruby>したことがありますか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0081.mp3')">▶</button></p>
+<p class="ro romaji">Ri mashi ta de wa gakushū tte nan deshō ka ningen de aru anata wa ima made gakushū shi ta koto ga ari masu ka</p>
+<p class="vi">…để học. Vậy "học" là gì? Con người như bạn đã từng học bao giờ chưa?</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 82 · cue 82</span>
+<p class="ja jp">AIでいうところの<ruby>学習<rt>がくしゅう</rt></ruby>とはどういうことなのでしょうか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0082.mp3')">▶</button></p>
+<p class="ro romaji">AI de iu tokoro no gakushū to wa dō iu koto na no deshō ka</p>
+<p class="vi">"Học" theo nghĩa của AI là gì nhỉ?</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 83 · cue 83</span>
+<p class="ja jp">AIがやっていることを<ruby>超<rt>ちょう</rt></ruby>ざっくりとした<ruby>図<rt>ず</rt></ruby>にするとこういうことになります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0083.mp3')">▶</button></p>
+<p class="ro romaji">AI ga yatte iru koto o chō zakkuri to shi ta zu ni suru to kō iu koto ni nari masu</p>
+<p class="vi">Nếu vẽ cực gọn những gì AI đang làm thì sẽ như thế này.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 84 · cue 84</span>
+<p class="ja jp"><ruby>人間<rt>にんげん</rt></ruby>がAIに<ruby>解<rt>と</rt></ruby>いてほしい<ruby>情報<rt>じょうほう</rt></ruby>を<ruby>数値<rt>すうち</rt></ruby>データとして<ruby>用意<rt>ようい</rt></ruby>し<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0084.mp3')">▶</button></p>
+<p class="ro romaji">Ningen ga AI ni toi te hoshii jōhō o sūchi deeta to shi te yōi shi</p>
+<p class="vi">Con người chuẩn bị thông tin mà AI cần giải dưới dạng dữ liệu số,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 85 · cue 85</span>
+<p class="ja jp">AIが<ruby>処理<rt>しょり</rt></ruby>そして<ruby>結果<rt>けっか</rt></ruby>の<ruby>数値<rt>すうち</rt></ruby>データが<ruby>得<rt>え</rt></ruby>られるというものですこれはどんなAIだってそうです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0085.mp3')">▶</button></p>
+<p class="ro romaji">AI ga shori soshite kekka no sūchi deeta ga e rareru to iu mono desu kore wa donna AI da tte sō desu</p>
+<p class="vi">…AI xử lý, và thu được dữ liệu số kết quả. Bất kỳ AI nào cũng vậy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 86 · cue 86</span>
+<p class="ja jp"><ruby>今<rt>いま</rt></ruby><ruby>流行<rt>はや</rt></ruby>りのチャットGPTなど<ruby>会話<rt>かいわ</rt></ruby>をするようなものであれば<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0086.mp3')">▶</button></p>
+<p class="ro romaji">Ima hayari no chatto GPT nado kaiwa o suru yō na mono de are ba</p>
+<p class="vi">Nếu là thứ trò chuyện như ChatGPT đang thịnh hành hiện nay,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 87 · cue 87</span>
+<p class="ja jp"><ruby>質問<rt>しつもん</rt></ruby><ruby>文<rt>ぶん</rt></ruby>のテキストが<ruby>入力<rt>にゅうりょく</rt></ruby>データその<ruby>回答<rt>かいとう</rt></ruby>テキストが<ruby>出力<rt>しゅつりょく</rt></ruby>データになりますし<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0087.mp3')">▶</button></p>
+<p class="ro romaji">Shitsumon bun no tekisuto ga nyūryoku deeta sono kaitō tekisuto ga shutsuryoku deeta ni nari masu shi</p>
+<p class="vi">…thì văn bản câu hỏi là dữ liệu đầu vào, văn bản trả lời là dữ liệu đầu ra.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 88 · cue 88</span>
+<p class="ja jp"><ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>元<rt>もと</rt></ruby>にお<ruby>絵<rt>え</rt></ruby>かきをするというものであれば<ruby>入力<rt>にゅうりょく</rt></ruby>データは<ruby>文章<rt>ぶんしょう</rt></ruby><ruby>出力<rt>しゅつりょく</rt></ruby>データは<ruby>画像<rt>がぞう</rt></ruby>データというこ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0088.mp3')">▶</button></p>
+<p class="ro romaji">Bunshō o moto ni o ekaki o suru to iu mono de are ba nyūryoku deeta wa bunshō shutsuryoku deeta wa gazō deeta to iu ko</p>
+<p class="vi">Nếu là thứ vẽ tranh dựa trên bài viết, thì đầu vào là văn bản, đầu ra là dữ liệu hình ảnh.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 89 · cue 89</span>
+<p class="ja jp">とですあるデータをあるデータに<ruby>変換<rt>へんかん</rt></ruby>する<ruby>変換<rt>へんかん</rt></ruby><ruby>装置<rt>そうち</rt></ruby>それがAIだと<ruby>言<rt>い</rt></ruby>っていいでしょう<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0089.mp3')">▶</button></p>
+<p class="ro romaji">To desu aru deeta o aru deeta ni henkan suru henkan sōchi sore ga AI da to itte ii deshō</p>
+<p class="vi">…là dữ liệu hình ảnh. Thiết bị chuyển đổi dữ liệu này sang dữ liệu kia — đó có thể gọi là AI.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 90 · cue 90</span>
+<p class="ja jp">では<ruby>最<rt>もっと</rt></ruby>もシンプルな<ruby>機械<rt>きかい</rt></ruby><ruby>学習<rt>がくしゅう</rt></ruby>AIを<ruby>実際<rt>じっさい</rt></ruby>に<ruby>作<rt>つく</rt></ruby>ってみることにしましょう<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0090.mp3')">▶</button></p>
+<p class="ro romaji">De wa mottomo shinpuru na kikai gakushū AI o jissai ni tsukutte miru koto ni shi mashō</p>
+<p class="vi">Vậy hãy thử tự làm một AI học máy đơn giản nhất nhé.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 91 · cue 91</span>
+<p class="ja jp"><ruby>今回<rt>こんかい</rt></ruby><ruby>作<rt>つく</rt></ruby>るAIは<ruby>身長<rt>しんちょう</rt></ruby>から<ruby>体重<rt>たいじゅう</rt></ruby>を<ruby>予測<rt>よそく</rt></ruby>するAIです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0091.mp3')">▶</button></p>
+<p class="ro romaji">Konkai tsukuru AI wa shinchō kara taijū o yosoku suru AI desu</p>
+<p class="vi">AI lần này là AI dự đoán cân nặng từ chiều cao.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 92 · cue 92</span>
+<p class="ja jp">つまりとある<ruby>人<rt>ひと</rt></ruby>の<ruby>身長<rt>しんちょう</rt></ruby>を<ruby>入力<rt>にゅうりょく</rt></ruby>したら<ruby>体重<rt>たいじゅう</rt></ruby>がどのくらいなのかを<ruby>出力<rt>しゅつりょく</rt></ruby>するというAIです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0092.mp3')">▶</button></p>
+<p class="ro romaji">Tsumari to aru hito no shinchō o nyūryoku shi tara taijū ga dono kurai na na ka o shutsuryoku suru to iu AI desu</p>
+<p class="vi">Tức là AI: nhập chiều cao của một người nào đó thì xuất ra cân nặng khoảng bao nhiêu.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 93 · cue 93</span>
+<p class="ja jp">そのようなAIを<ruby>作<rt>つく</rt></ruby>るためにはまずAIに<ruby>対<rt>たい</rt></ruby>して<ruby>身長<rt>しんちょう</rt></ruby>と<ruby>体重<rt>たいじゅう</rt></ruby>の<ruby>関係<rt>かんけい</rt></ruby>を<ruby>学習<rt>がくしゅう</rt></ruby>してもらう<ruby>必要<rt>ひつよう</rt></ruby>がありま<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0093.mp3')">▶</button></p>
+<p class="ro romaji">Sono yō no AI o tsukuru tame ni wa mazu AI ni taishi te shinchō to taijū no kankei o gakushū shi te morau hitsuyō ga ari ma</p>
+<p class="vi">Để làm AI như vậy, trước hết cần cho AI học mối quan hệ giữa chiều cao và cân nặng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 94 · cue 94</span>
+<p class="ja jp">すではまず<ruby>学習<rt>がくしゅう</rt></ruby>の<ruby>教材<rt>きょうざい</rt></ruby>になる<ruby>情報<rt>じょうほう</rt></ruby>を<ruby>用意<rt>ようい</rt></ruby>しましょう100<ruby>人<rt>にん</rt></ruby><ruby>分<rt>ぶん</rt></ruby>の<ruby>身長<rt>しんちょう</rt></ruby><ruby>体重<rt>たいじゅう</rt></ruby>のデータを<ruby>用意<rt>ようい</rt></ruby>しました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0094.mp3')">▶</button></p>
+<p class="ro romaji">Su de wa mazu gakushū no kyōzai ni naru jōhō o yōi shi mashō 100 nin bun no shinchō taijū no deeta o yōi shi mashi ta</p>
+<p class="vi">…cần cho AI học. Vậy trước hết hãy chuẩn bị thông tin làm tài liệu học: mình đã chuẩn bị dữ liệu chiều cao–cân nặng của 100 người.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 95 · cue 95</span>
+<p class="ja jp">とりあえずこのデータをAIに<ruby>学習<rt>がくしゅう</rt></ruby>してもらうための<ruby>教材<rt>きょうざい</rt></ruby>ということにしましょう<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0095.mp3')">▶</button></p>
+<p class="ro romaji">Toriaezu kono deeta o AI ni gakushū shi te morau tame ni kyōzai to iu koto ni shi mashō</p>
+<p class="vi">Tạm coi dữ liệu này là tài liệu để AI học nhé.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 96 · cue 96</span>
+<p class="ja jp">この<ruby>情報<rt>じょうほう</rt></ruby>をグラフにするとこんな<ruby>感<rt>かん</rt></ruby>じになります<ruby>横軸<rt>よこじく</rt></ruby>が<ruby>身長<rt>しんちょう</rt></ruby><ruby>縦軸<rt>たてじく</rt></ruby>が<ruby>体重<rt>たいじゅう</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0096.mp3')">▶</button></p>
+<p class="ro romaji">Kono jōhō o gurafu ni suru to konna kanji ni nari masu yokojiku ga shinchō tatejiku ga taijū desu</p>
+<p class="vi">Nếu vẽ thông tin này thành biểu đồ thì sẽ như thế này: trục ngang là chiều cao, trục dọc là cân nặng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 97 · cue 97</span>
+<p class="ja jp">このデータを<ruby>眺<rt>なが</rt></ruby>めるとわかると<ruby>思<rt>おも</rt></ruby>いますが<ruby>身長<rt>しんちょう</rt></ruby>と<ruby>体重<rt>たいじゅう</rt></ruby>には<ruby>何<rt>なん</rt></ruby>らかの<ruby>関係<rt>かんけい</rt></ruby><ruby>性<rt>せい</rt></ruby>がありそうですよね<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0097.mp3')">▶</button></p>
+<p class="ro romaji">Kono deeta o nagameru to wakaru to omoi masu ga shinchō to taijū ni wa naniraka na kankei sei ga ari sō desu yo ne</p>
+<p class="vi">Nhìn dữ liệu này chắc các bạn thấy: chiều cao và cân nặng dường như có mối quan hệ nào đó, đúng không ạ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 98 · cue 98</span>
+<p class="ja jp">この<ruby>関係<rt>かんけい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すような<ruby>直線<rt>ちょくせん</rt></ruby>が<ruby>一<rt>いち</rt></ruby><ruby>本<rt>ぽん</rt></ruby><ruby>引<rt>ひ</rt></ruby>けそうな<ruby>気<rt>き</rt></ruby>がしませんかこんな<ruby>感<rt>かん</rt></ruby>じの<ruby>直線<rt>ちょくせん</rt></ruby>が<ruby>引<rt>ひ</rt></ruby>けそうです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0098.mp3')">▶</button></p>
+<p class="ro romaji">Kono kankei o arawasu yō na chokusen ga ichi pon hike sō na ki ga shi mase n ka konna kanji na chokusen ga hike sō desu</p>
+<p class="vi">Có cảm giác vẽ được một đường thẳng biểu thị quan hệ này không? Vẽ được đường thẳng kiểu này đấy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 99 · cue 99</span>
+<p class="ja jp">この<ruby>直線<rt>ちょくせん</rt></ruby>くらいなら<ruby>人間<rt>にんげん</rt></ruby>の<ruby>目<rt>め</rt></ruby><ruby>分量<rt>ぶんりょう</rt></ruby>というかだいたいこんな<ruby>感<rt>かん</rt></ruby>じと<ruby>適当<rt>てきとう</rt></ruby>に<ruby>引<rt>ひ</rt></ruby>くこともできそうなんで<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0099.mp3')">▶</button></p>
+<p class="ro romaji">Kono chokusen kurai nara ningen no me bunryō to iu ka daitai konna kanji to tekitō ni hiku koto mo deki sō nan de</p>
+<p class="vi">Riêng đường thẳng này thì bằng mắt ước lượng — "khoảng thế này" — cũng vẽ được khá tùy tiện.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 100 · cue 100</span>
+<p class="ja jp">すが<ruby>計算<rt>けいさん</rt></ruby>によって<ruby>最<rt>もっと</rt></ruby>もこのデータとの<ruby>誤差<rt>ごさ</rt></ruby>が<ruby>少<rt>すく</rt></ruby>ない<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0100.mp3')">▶</button></p>
+<p class="ro romaji">Su ga keisan ni yotte mottomo kono deeta to no gosa ga sukunai</p>
+<p class="vi">…nhưng bằng tính toán thì tìm được đường thẳng có sai số nhỏ nhất…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 101 · cue 101</span>
+<p class="ja jp">つまり<ruby>最<rt>もっと</rt></ruby>もこのデータを<ruby>表現<rt>ひょうげん</rt></ruby>することができる<ruby>直線<rt>ちょくせん</rt></ruby>の<ruby>式<rt>しき</rt></ruby>を<ruby>求<rt>もと</rt></ruby>めることができます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0101.mp3')">▶</button></p>
+<p class="ro romaji">Tsumari mottomo kono deeta o hyōgen suru koto ga dekiru chokusen no shiki o motomeru koto ga deki masu</p>
+<p class="vi">…tức là tìm được phương trình đường thẳng biểu diễn dữ liệu tốt nhất.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 102 · cue 102</span>
+<p class="ja jp"><ruby>実<rt>じつ</rt></ruby>はこのようなデータの<ruby>集<rt>あつ</rt></ruby>まりからそれを<ruby>最<rt>もっと</rt></ruby>もよく<ruby>表現<rt>ひょうげん</rt></ruby>できるような<ruby>直線<rt>ちょくせん</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>くこと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0102.mp3')">▶</button></p>
+<p class="ro romaji">Jitsu wa kono yō no deeta no atsumari kara sore o mottomo yoku hyōgen dekiru yō na chokusen o hiku koto</p>
+<p class="vi">Thực ra, từ tập dữ liệu như vậy, việc vẽ đường thẳng biểu diễn nó tốt nhất —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 103 · cue 103</span>
+<p class="ja jp">これをAIの<ruby>世界<rt>せかい</rt></ruby>では<ruby>学習<rt>がくしゅう</rt></ruby>と<ruby>呼<rt>よ</rt></ruby>んでいますつまりこれでAIが<ruby>完成<rt>かんせい</rt></ruby>しました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0103.mp3')">▶</button></p>
+<p class="ro romaji">Kore o AI no sekai de wa gakushū to yon de i masu tsumari kore de AI ga kansei shi mashi ta</p>
+<p class="vi">…trong thế giới AI việc này gọi là "học". Vậy là AI hoàn thành rồi.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 104 · cue 104</span>
+<p class="ja jp">それだけのことなのと<ruby>思<rt>おも</rt></ruby>うかもしれませんが<ruby>基本<rt>きほん</rt></ruby>はこれです<ruby>直線<rt>ちょくせん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>方程<rt>ほうてい</rt></ruby><ruby>式<rt>しき</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0104.mp3')">▶</button></p>
+<p class="ro romaji">Sore dake no koto na no to omō ka mo shire mase n ga kihon wa kore desu chokusen o arawasu hōtei shiki wa</p>
+<p class="vi">Có lẽ bạn nghĩ "chỉ có thế thôi à?" — cơ bản là vậy. Phương trình biểu diễn đường thẳng:</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 105 · cue 105</span>
+<p class="ja jp">y=ax+bだと<ruby>学校<rt>がっこう</rt></ruby>で<ruby>習<rt>なら</rt></ruby>ったことがある<ruby>方<rt>かた</rt></ruby>は<ruby>多<rt>おお</rt></ruby>いかと<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0105.mp3')">▶</button></p>
+<p class="ro romaji">y = ax + b da to gakkō de naratta koto ga aru kata wa ōi ka to omoi masu</p>
+<p class="vi">…y = ax + b — chắc nhiều người đã học ở trường.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 106 · cue 106</span>
+<p class="ja jp">つまり<ruby>傾<rt>かたむ</rt></ruby>きと<ruby>切片<rt>せっぺん</rt></ruby>が<ruby>分<rt>わ</rt></ruby>かれば<ruby>書<rt>か</rt></ruby>くことができるので<ruby>学習<rt>がくしゅう</rt></ruby>というのは<ruby>傾<rt>かたむ</rt></ruby>きと<ruby>切片<rt>せっぺん</rt></ruby>を<ruby>求<rt>もと</rt></ruby>めることという<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0106.mp3')">▶</button></p>
+<p class="ro romaji">Tsumari katamuki to seppen ga wakare ba kaku koto ga dekiru no de gakushū to iu no wa katamuki to seppen o motomeru koto to iu</p>
+<p class="vi">…miễn biết hệ số góc và hệ số chặn là viết được, nên "học" nghĩa là tìm hệ số góc và hệ số chặn.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 107 · cue 107</span>
+<p class="ja jp">こともできますこの<ruby>図<rt>ず</rt></ruby>で<ruby>描<rt>えが</rt></ruby>いている<ruby>直線<rt>ちょくせん</rt></ruby>は<ruby>線形<rt>せんけい</rt></ruby><ruby>回帰<rt>かいき</rt></ruby>というやり<ruby>方<rt>かた</rt></ruby>で<ruby>求<rt>もと</rt></ruby>めたものです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0107.mp3')">▶</button></p>
+<p class="ro romaji">Koto mo deki masu kono zu de egai te iru chokusen wa senkei kaiki to iu yari kata de motome ta mono desu</p>
+<p class="vi">…cũng có thể nói vậy. Đường thẳng trong hình này được tìm bằng phương pháp gọi là hồi quy tuyến tính.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 108 · cue 108</span>
+<p class="ja jp"><ruby>傾<rt>かたむ</rt></ruby>きのことを<ruby>重<rt>おも</rt></ruby>み<ruby>切片<rt>せっぺん</rt></ruby>のことをバイアスとも<ruby>呼<rt>よ</rt></ruby>ぶので<ruby>方程<rt>ほうてい</rt></ruby><ruby>式<rt>しき</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0108.mp3')">▶</button></p>
+<p class="ro romaji">Katamuki no koto o omomi seppen no koto o baiasu to mo yobu no de hōtei shiki wa</p>
+<p class="vi">Gọi hệ số góc là "trọng số", hệ số chặn là "bias", nên phương trình…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 109 · cue 109</span>
+<p class="ja jp">y=wx+bと<ruby>書<rt>か</rt></ruby>くこともありますさて<ruby>今回<rt>こんかい</rt></ruby>の<ruby>例<rt>れい</rt></ruby>では<ruby>計算<rt>けいさん</rt></ruby>の<ruby>結果<rt>けっか</rt></ruby>からy=1.16<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0109.mp3')">▶</button></p>
+<p class="ro romaji">y = wx + b to kaku koto mo ari masu sate konkai no rei de wa keisan no kekka kara y = 1.16</p>
+<p class="vi">…cũng có thể viết là y = wx + b. Ở ví dụ này, từ kết quả tính, y = 1.16…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 110 · cue 110</span>
+<p class="ja jp">x-132.26という<ruby>直線<rt>ちょくせん</rt></ruby>が<ruby>求<rt>もと</rt></ruby>められましたこの<ruby>直線<rt>ちょくせん</rt></ruby>がAIです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0110.mp3')">▶</button></p>
+<p class="ro romaji">x - 132.26 to iu chokusen ga motome rare mashi ta kono chokusen ga AI desu</p>
+<p class="vi">…x − 132.26 — đã tìm được đường thẳng đó. Đường thẳng này chính là AI.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 111 · cue 111</span>
+<p class="ja jp">さて<ruby>出来上<rt>できあ</rt></ruby>がったAIに<ruby>働<rt>はたら</rt></ruby>いてもらいましょう<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0111.mp3')">▶</button></p>
+<p class="ro romaji">Sate dekiagatta AI ni hatarai te morai mashō</p>
+<p class="vi">Giờ hãy cho AI vừa hoàn thành hoạt động nhé.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 112 · cue 112</span>
+<p class="ja jp">では<ruby>身長<rt>しんちょう</rt></ruby>を170センチの<ruby>人<rt>ひと</rt></ruby>の<ruby>体重<rt>たいじゅう</rt></ruby>がどのくらいなのかAIに<ruby>予測<rt>よそく</rt></ruby>してもらいます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0112.mp3')">▶</button></p>
+<p class="ro romaji">De wa shinchō o 170 senchi no hito no taijū ga dono kurai na na ka AI ni yosoku shi te morai masu</p>
+<p class="vi">Vậy hãy để AI dự đoán cân nặng của người cao 170 cm.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 113 · cue 113</span>
+<p class="ja jp">xに170を<ruby>入<rt>い</rt></ruby>れますy=64.94となりますつまり64.94キログラムがAI<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0113.mp3')">▶</button></p>
+<p class="ro romaji">x ni 170 o ire masu y = 64.94 to nari masu tsumari 64.94 kiroguramu ga AI</p>
+<p class="vi">Cho 170 vào x, được y = 64.94. Tức là 64.94 kg là…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 114 · cue 114</span>
+<p class="ja jp">による<ruby>予測<rt>よそく</rt></ruby><ruby>結果<rt>けっか</rt></ruby>ですやっていることは<ruby>小<rt>しょう</rt></ruby><ruby>学校<rt>がっこう</rt></ruby>レベルの<ruby>計算<rt>けいさん</rt></ruby>なので<ruby>拍子<rt>ひょうし</rt></ruby><ruby>抜<rt>ぬ</rt></ruby>けするかもしれないですが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0114.mp3')">▶</button></p>
+<p class="ro romaji">Ni yoru yosoku kekka desu yatte iru koto wa shō gakkō reberu na keisan na no de hyōshi nuke suru ka mo shire nai desu ga</p>
+<p class="vi">…kết quả dự đoán của AI. Việc nó làm là tính cấp tiểu học nên có thể hơi hụt hẫng, nhưng…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 115 · cue 115</span>
+<p class="ja jp">ちゃんと<ruby>身長<rt>しんちょう</rt></ruby>から<ruby>体重<rt>たいじゅう</rt></ruby>を<ruby>予測<rt>よそく</rt></ruby>するAIができていますもちろんここで<ruby>作<rt>つく</rt></ruby>った<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0115.mp3')">▶</button></p>
+<p class="ro romaji">Chanto shinchō kara taijū o yosoku suru AI ga deki te i masu mochiron koko de tsukutta</p>
+<p class="vi">…AI dự đoán cân nặng từ chiều cao đã hoạt động đúng. Tất nhiên AI làm ở đây…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 116 · cue 116</span>
+<p class="ja jp">AIはあまりにもシンプルなので<ruby>大<rt>たい</rt></ruby>して<ruby>役<rt>やく</rt></ruby>に<ruby>立<rt>た</rt></ruby>つようなものではありません<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0116.mp3')">▶</button></p>
+<p class="ro romaji">AI wa amari ni mo shinpuru na no de taishite yaku ni tatsu yō na mono de wa ari mase n</p>
+<p class="vi">…rất đơn giản nên không hữu ích cho lắm.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 117 · cue 117</span>
+<p class="ja jp">そもそも<ruby>体重<rt>たいじゅう</rt></ruby>という<ruby>要素<rt>ようそ</rt></ruby><ruby>身長<rt>しんちょう</rt></ruby>という<ruby>一<rt>ひと</rt></ruby>つの<ruby>要素<rt>ようそ</rt></ruby>だけで<ruby>予測<rt>よそく</rt></ruby>しようとしているのは<ruby>無理<rt>むり</rt></ruby>が<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0117.mp3')">▶</button></p>
+<p class="ro romaji">Somosomo taijū to iu yōso shinchō to iu hitotsu no yōso dake de yosoku shiyō to shi te iru no wa muri ga</p>
+<p class="vi">Bản thân dự đoán cân nặng chỉ từ một biến là chiều cao thì quá sức.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 118 · cue 118</span>
+<p class="ja jp">ありますよねもっといろいろな<ruby>要素<rt>ようそ</rt></ruby>が<ruby>関係<rt>かんけい</rt></ruby>してくるはずです<ruby>先<rt>さき</rt></ruby>ほどの<ruby>話<rt>はなし</rt></ruby>でいう<ruby>予測<rt>よそく</rt></ruby>したいもの<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0118.mp3')">▶</button></p>
+<p class="ro romaji">Ari masu yo ne motto iroiro na yōso ga kankei shi te kuru hazu desu sakihodo no hanashi de iu yosoku shi tai mono</p>
+<p class="vi">…phải không? Chắc hẳn nhiều yếu tố khác liên quan. Như chuyện vừa nói, thứ muốn dự đoán —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 119 · cue 119</span>
+<p class="ja jp">つまり<ruby>体重<rt>たいじゅう</rt></ruby>は<ruby>目的<rt>もくてき</rt></ruby><ruby>変数<rt>へんすう</rt></ruby>と<ruby>呼<rt>よ</rt></ruby>び<ruby>目的<rt>もくてき</rt></ruby><ruby>変数<rt>へんすう</rt></ruby>を<ruby>説明<rt>せつめい</rt></ruby>するためのもの<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0119.mp3')">▶</button></p>
+<p class="ro romaji">Tsumari taijū wa mokuteki hensū to yobi mokuteki hensū o setsumei suru tame no mono</p>
+<p class="vi">…tức cân nặng — gọi là biến phụ thuộc; còn thứ giải thích biến phụ thuộc —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 120 · cue 120</span>
+<p class="ja jp">つまり<ruby>身長<rt>しんちょう</rt></ruby>は<ruby>説明<rt>せつめい</rt></ruby><ruby>変数<rt>へんすう</rt></ruby>と<ruby>呼<rt>よ</rt></ruby>びますさっきの<ruby>例<rt>れい</rt></ruby>だと<ruby>目的<rt>もくてき</rt></ruby><ruby>変数<rt>へんすう</rt></ruby><ruby>一<rt>ひと</rt></ruby>つに<ruby>対<rt>たい</rt></ruby>して<ruby>説明<rt>せつめい</rt></ruby><ruby>変数<rt>へんすう</rt></ruby>が<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0120.mp3')">▶</button></p>
+<p class="ro romaji">Tsumari shinchō wa setsumei hensū to yobi masu sakki no rei da to mokuteki hensū hitotsu ni taishi te setsumei hensū ga</p>
+<p class="vi">…tức chiều cao — gọi là biến giải thích. Ví dụ vừa rồi, với một biến phụ thuộc thì biến giải thích…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 121 · cue 121</span>
+<p class="ja jp"><ruby>一<rt>ひと</rt></ruby>つなので<ruby>二<rt>に</rt></ruby><ruby>次元<rt>じげん</rt></ruby><ruby>空間<rt>くうかん</rt></ruby>でデータを<ruby>示<rt>しめ</rt></ruby>すことができてそのデータの<ruby>性質<rt>せいしつ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0121.mp3')">▶</button></p>
+<p class="ro romaji">Hito tsu na no de ni jigen kūkan de deeta o shimesu koto ga deki te sono deeta no seishitsu o arawasu</p>
+<p class="vi">…là một, nên biểu diễn dữ liệu trong không gian 2 chiều, và vẽ đường thẳng…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 122 · cue 122</span>
+<p class="ja jp"><ruby>一<rt>いち</rt></ruby><ruby>次元<rt>じげん</rt></ruby>の<ruby>直線<rt>ちょくせん</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>くことができました<ruby>説明<rt>せつめい</rt></ruby><ruby>変数<rt>へんすう</rt></ruby>の<ruby>数<rt>かず</rt></ruby>を<ruby>増<rt>ふ</rt></ruby>やせば<ruby>予測<rt>よそく</rt></ruby><ruby>精度<rt>せいど</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がる<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0122.mp3')">▶</button></p>
+<p class="ro romaji">Ichi jigen no chokusen o hiku koto ga deki mashi ta setsumei hensū no kazu o fuyase ba yosoku seido ga agaru</p>
+<p class="vi">…một chiều biểu thị tính chất của dữ liệu đó. Nếu tăng số biến giải thích thì độ chính xác dự đoán tăng —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 123 · cue 123</span>
+<p class="ja jp">ということがイメージできそうです<ruby>例<rt>たと</rt></ruby>えばウエストサイズとか<ruby>性別<rt>せいべつ</rt></ruby>とか<ruby>年齢<rt>ねんれい</rt></ruby>とか<ruby>体<rt>からだ</rt></ruby><ruby>脂肪<rt>しぼう</rt></ruby><ruby>率<rt>りつ</rt></ruby>とかの<ruby>情<rt>じょう</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0123.mp3')">▶</button></p>
+<p class="ro romaji">To iu koto ga imeeji deki sō desu tatoeba uesuto saizu to ka seibetsu to ka nenrei to ka karada shibō ritsu to ka no jō</p>
+<p class="vi">…có thể tưởng tượng được. Ví dụ nếu có thông tin như vòng eo, giới tính, tuổi, tỷ lệ mỡ…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 124 · cue 124</span>
+<p class="ja jp"><ruby>報<rt>ほう</rt></ruby>があれば<ruby>予測<rt>よそく</rt></ruby>の<ruby>精度<rt>せいど</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0124.mp3')">▶</button></p>
+<p class="ro romaji">Hō ga are ba yosoku no seido wa</p>
+<p class="vi">…thì độ chính xác dự đoán…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 125 · cue 125</span>
+<p class="ja jp"><ruby>上<rt>あ</rt></ruby>がることがイメージできますよね<ruby>説明<rt>せつめい</rt></ruby><ruby>変数<rt>へんすう</rt></ruby>を<ruby>加<rt>くわ</rt></ruby>えていくとデータの<ruby>次元<rt>じげん</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がっていきます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0125.mp3')">▶</button></p>
+<p class="ro romaji">Agaru koto ga imeeji deki masu yo ne setsumei hensū o kuwae te iku to deeta no jigen ga agatte iki masu</p>
+<p class="vi">…tăng lên được. Khi thêm biến giải thích thì số chiều của dữ liệu tăng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 126 · cue 126</span>
+<p class="ja jp"><ruby>例<rt>たと</rt></ruby>えば<ruby>説明<rt>せつめい</rt></ruby><ruby>変数<rt>へんすう</rt></ruby>にウエストサイズという<ruby>要素<rt>ようそ</rt></ruby>を<ruby>加<rt>くわ</rt></ruby>えるとこのデータは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0126.mp3')">▶</button></p>
+<p class="ro romaji">Tatoeba setsumei hensū ni uesuto saizu to iu yōso o kuwaeru to kono deeta wa</p>
+<p class="vi">Ví dụ, thêm yếu tố vòng eo vào biến giải thích thì dữ liệu này…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 127 · cue 127</span>
+<p class="ja jp"><ruby>三<rt>さん</rt></ruby><ruby>次元<rt>じげん</rt></ruby><ruby>空間<rt>くうかん</rt></ruby>に<ruby>表<rt>あらわ</rt></ruby>すことができデータの<ruby>性質<rt>せいしつ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>二<rt>に</rt></ruby><ruby>次元<rt>じげん</rt></ruby>の<ruby>平面<rt>へいめん</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>くことができます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0127.mp3')">▶</button></p>
+<p class="ro romaji">San jigen kūkan ni arawasu koto ga deki deeta no seishitsu o arawasu ni jigen no heimen o hiku koto ga deki masu</p>
+<p class="vi">…biểu diễn được trong không gian 3 chiều, và vẽ được mặt phẳng 2 chiều biểu thị tính chất dữ liệu.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 128 · cue 128</span>
+<p class="ja jp"><ruby>説明<rt>せつめい</rt></ruby><ruby>変数<rt>へんすう</rt></ruby>をさらにさらに<ruby>増<rt>ふ</rt></ruby>やすとデータは<ruby>多<rt>た</rt></ruby><ruby>次元<rt>じげん</rt></ruby>の<ruby>超<rt>ちょう</rt></ruby><ruby>空間<rt>くうかん</rt></ruby>で<ruby>示<rt>しめ</rt></ruby>すことができ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0128.mp3')">▶</button></p>
+<p class="ro romaji">Setsumei hensū o sarani sarani fuyasu to deeta wa ta jigen ni chō kūkan de shimesu koto ga deki</p>
+<p class="vi">Nếu tăng thêm nữa biến giải thích, dữ liệu biểu diễn được trong siêu không gian nhiều chiều,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 129 · cue 129</span>
+<p class="ja jp">そのデータの<ruby>性質<rt>せいしつ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>超<rt>ちょう</rt></ruby><ruby>平面<rt>へいめん</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>くことができます<ruby>別<rt>べつ</rt></ruby>に<ruby>求<rt>もと</rt></ruby>めるものは<ruby>直線<rt>ちょくせん</rt></ruby>や<ruby>平面<rt>へいめん</rt></ruby>など<ruby>線形<rt>せんけい</rt></ruby>なもの<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0129.mp3')">▶</button></p>
+<p class="ro romaji">Sono deeta no seishitsu o arawasu chō heimen o hiku koto ga deki masu betsu ni motomeru mono wa chokusen ya heimen nado senkei no mono</p>
+<p class="vi">…và vẽ được siêu phẳng biểu thị tính chất của nó. Không nhất thiết thứ cần tìm phải là…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 130 · cue 130</span>
+<p class="ja jp">である<ruby>必要<rt>ひつよう</rt></ruby>はありません<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0130.mp3')">▶</button></p>
+<p class="ro romaji">De aru hitsuyō wa ari mase n</p>
+<p class="vi">…đường thẳng hay mặt phẳng — dạng tuyến tính.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 131 · cue 131</span>
+<p class="ja jp"><ruby>非<rt>ひ</rt></ruby><ruby>線形<rt>せんけい</rt></ruby>なものを<ruby>求<rt>もと</rt></ruby>めることもできますあるデータをあるデータに<ruby>変換<rt>へんかん</rt></ruby>するものを<ruby>関数<rt>かんすう</rt></ruby>と<ruby>呼<rt>よ</rt></ruby>んでいま<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0131.mp3')">▶</button></p>
+<p class="ro romaji">Hi senkei na mono o motomeru koto mo deki masu aru deeta o aru deeta ni henkan suru mono o kansū to yon de ima</p>
+<p class="vi">…cũng có thể tìm thứ phi tuyến tính. Thứ chuyển đổi dữ liệu này sang dữ liệu kia được gọi là hàm số.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 132 · cue 132</span>
+<p class="ja jp">すy=f(x)という<ruby>表記<rt>ひょうき</rt></ruby>はどこかで<ruby>見<rt>み</rt></ruby>たことがある<ruby>人<rt>ひと</rt></ruby>も<ruby>多<rt>おお</rt></ruby>いかと<ruby>思<rt>おも</rt></ruby>いますがこの<ruby>関数<rt>かんすう</rt></ruby>f<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0132.mp3')">▶</button></p>
+<p class="ro romaji">Su y = f(x) to iu hyōki wa doko ka de mi ta koto ga aru hito mo ōi ka to omoi masu ga kono kansū f</p>
+<p class="vi">…y = f(x) — chắc nhiều người đã thấy ở đâu đó; nhưng hàm số f này —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 133 · cue 133</span>
+<p class="ja jp">を<ruby>求<rt>もと</rt></ruby>める<ruby>作業<rt>さぎょう</rt></ruby>をAIの<ruby>世界<rt>せかい</rt></ruby>では<ruby>学習<rt>がくしゅう</rt></ruby>と<ruby>呼<rt>よ</rt></ruby>んでいます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0133.mp3')">▶</button></p>
+<p class="ro romaji">O motomeru sagyō o AI no sekai de wa gakushū to yon de i masu</p>
+<p class="vi">…việc tìm hàm số f trong thế giới AI được gọi là "học".</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 134 · cue 134</span>
+<p class="ja jp">で<ruby>求<rt>もと</rt></ruby>められた<ruby>関数<rt>かんすう</rt></ruby>fをAIと<ruby>呼<rt>よ</rt></ruby>んでいます<ruby>若干<rt>じゃっかん</rt></ruby><ruby>話<rt>はなし</rt></ruby>がややこしくなってきましたが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0134.mp3')">▶</button></p>
+<p class="ro romaji">De motome rare ta kansū f o AI to yon de i masu jakkan hanashi ga yayakoshiku natte ki mashi ta ga</p>
+<p class="vi">…và hàm số f đã tìm được được gọi là "AI". Chuyện hơi rối lên một chút,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 135 · cue 135</span>
+<p class="ja jp"><ruby>本質<rt>ほんしつ</rt></ruby><ruby>的<rt>てき</rt></ruby>には<ruby>先<rt>さき</rt></ruby>ほどの<ruby>二<rt>に</rt></ruby><ruby>次元<rt>じげん</rt></ruby><ruby>平面<rt>へいめん</rt></ruby>に<ruby>直線<rt>ちょくせん</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>くことと<ruby>変<rt>か</rt></ruby>わっていません<ruby>先<rt>さき</rt></ruby>ほどAI<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0135.mp3')">▶</button></p>
+<p class="ro romaji">Honshitteki ni wa sakihodo no ni jigen heimen ni chokusen o hiku koto to kawatte i mase n sakihodo AI</p>
+<p class="vi">…về bản chất không khác việc vẽ đường thẳng trên mặt phẳng 2 chiều vừa rồi. AI…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 136 · cue 136</span>
+<p class="ja jp">がやっていることはあるデータをあるデータに<ruby>変換<rt>へんかん</rt></ruby>することであり<ruby>学習<rt>がくしゅう</rt></ruby>とはその<ruby>変換<rt>へんかん</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>う<ruby>関数<rt>かんすう</rt></ruby>を<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0136.mp3')">▶</button></p>
+<p class="ro romaji">Ga yatte iru koto wa aru deeta o aru deeta ni henkan suru koto de ari gakushū to wa sono henkan o okonau kansū o</p>
+<p class="vi">…đang làm là chuyển đổi dữ liệu này sang dữ liệu kia, còn "học" là tìm hàm số…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 137 · cue 137</span>
+<p class="ja jp"><ruby>求<rt>もと</rt></ruby>めることだとお<ruby>話<rt>はな</rt></ruby>ししました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0137.mp3')">▶</button></p>
+<p class="ro romaji">Motomeru koto da to o hanashi shi mashi ta</p>
+<p class="vi">…thực hiện sự chuyển đổi đó.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 138 · cue 138</span>
+<p class="ja jp">こうまとめると<ruby>話<rt>はなし</rt></ruby>はシンプルなんですが<ruby>実際<rt>じっさい</rt></ruby><ruby>問題<rt>もんだい</rt></ruby>その<ruby>関数<rt>かんすう</rt></ruby>をどうやって<ruby>見<rt>み</rt></ruby>つけるのかと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0138.mp3')">▶</button></p>
+<p class="ro romaji">Kō matomeru to hanashi wa shinpuru na n desu ga jissai mondai sono kansū o dō yatte mitsukeru no ka to</p>
+<p class="vi">Tóm lại thì chuyện đơn giản, nhưng thực tế: làm sao tìm được hàm số đó —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 139 · cue 139</span>
+<p class="ja jp">その<ruby>関数<rt>かんすう</rt></ruby>はどういう<ruby>数式<rt>すうしき</rt></ruby>になるのかそこが<ruby>難<rt>むずか</rt></ruby>しいわけです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0139.mp3')">▶</button></p>
+<p class="ro romaji">Sono kansū wa dō iu sūshiki ni naru ka soko ga muzukashii wake desu</p>
+<p class="vi">…và hàm số đó dưới dạng công thức nào — đó mới là khó.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 140 · cue 140</span>
+<p class="ja jp"><ruby>関数<rt>かんすう</rt></ruby>の<ruby>考<rt>かんが</rt></ruby>え<ruby>方<rt>かた</rt></ruby>なんか1700<ruby>年<rt>ねん</rt></ruby><ruby>代<rt>だい</rt></ruby>ぐらいにはもう<ruby>出来上<rt>できあ</rt></ruby>がっていましたじゃあなんで1700<ruby>年<rt>ねん</rt></ruby><ruby>代<rt>だい</rt></ruby>に<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0140.mp3')">▶</button></p>
+<p class="ro romaji">Kansū no kangae kata nanka 1700 nendai gurai ni wa mō dekiagatte i mashi ta jā nande 1700 nendai ni</p>
+<p class="vi">Khái niệm hàm số hình như đã hoàn thiện từ khoảng thập niên 1700. Vậy tại sao thập niên 1700…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 141 · cue 141</span>
+<p class="ja jp">AIが<ruby>登場<rt>とうじょう</rt></ruby>しなかったのかといえばその<ruby>関数<rt>かんすう</rt></ruby>を<ruby>求<rt>もと</rt></ruby>めるのが<ruby>難<rt>むずか</rt></ruby>しすぎたからです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0141.mp3')">▶</button></p>
+<p class="ro romaji">AI ga tōjō shi nakatta no ka to ie ba sono kansū o motomeru no ga muzukashi sugi ta kara desu</p>
+<p class="vi">…chưa có AI? Bởi vì việc tìm hàm số đó khó quá.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 142 · cue 142</span>
+<p class="ja jp">ちょっとだけ<ruby>話<rt>はなし</rt></ruby>が<ruby>変<rt>か</rt></ruby>わりますが<ruby>人間<rt>にんげん</rt></ruby>が<ruby>何<rt>なん</rt></ruby>かものづくりをするときに<ruby>自然<rt>しぜん</rt></ruby><ruby>界<rt>かい</rt></ruby>にいる<ruby>生<rt>い</rt></ruby>き<ruby>物<rt>もの</rt></ruby>を<ruby>参考<rt>さんこう</rt></ruby>にす<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0142.mp3')">▶</button></p>
+<p class="ro romaji">Chotto dake hanashi ga kawari masu ga ningen ga nan ka monozukuri o suru toki ni shizen kai ni iru ikimono o sankō ni su</p>
+<p class="vi">Chuyện hơi đổi hướng một chút: khi con người làm đồ vật, thường lấy…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 143 · cue 143</span>
+<p class="ja jp">ることがよくあります<ruby>蜂<rt>はち</rt></ruby>の<ruby>巣<rt>す</rt></ruby>の<ruby>六角<rt>ろっかく</rt></ruby><ruby>形<rt>けい</rt></ruby>が<ruby>並<rt>なら</rt></ruby>んだような<ruby>構造<rt>こうぞう</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0143.mp3')">▶</button></p>
+<p class="ro romaji">Ru koto ga yoku ari masu hachinosu no rokkaku kei ga naranda yō na kōzō wa</p>
+<p class="vi">…sinh vật trong tự nhiên làm tham khảo. Cấu trúc lục giác xếp liền của tổ ong —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 144 · cue 144</span>
+<p class="ja jp"><ruby>軽<rt>かる</rt></ruby>い<ruby>上<rt>うえ</rt></ruby>に<ruby>強度<rt>きょうど</rt></ruby>が<ruby>高<rt>たか</rt></ruby>いという<ruby>優<rt>すぐ</rt></ruby>れた<ruby>性質<rt>せいしつ</rt></ruby>を<ruby>持<rt>も</rt></ruby>っていることがわかったのでそれを<ruby>真似<rt>まね</rt></ruby>した<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0144.mp3')">▶</button></p>
+<p class="ro romaji">Karui ue ni kyōdo ga takai to iu sugure ta seishitsu o motte iru koto ga wakatta no de sore o mane shi ta</p>
+<p class="vi">…vì được biết là vừa nhẹ vừa chịu lực cao, nên người ta mô phỏng lại —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 145 · cue 145</span>
+<p class="ja jp">ハニカム<ruby>構造<rt>こうぞう</rt></ruby>というのがいろんなところで<ruby>使<rt>つか</rt></ruby>われていたりしますし<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0145.mp3')">▶</button></p>
+<p class="ro romaji">Hanikamu kōzō to iu no ga ironna tokoro de tsukawa re te i tari shi masu shi</p>
+<p class="vi">…cấu trúc tổ ong (honeycomb) được dùng ở nhiều nơi.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 146 · cue 146</span>
+<p class="ja jp">マジックテープの<ruby>構造<rt>こうぞう</rt></ruby>は<ruby>服<rt>ふく</rt></ruby>にくっついているこんな<ruby>実<rt>じつ</rt></ruby>の<ruby>構造<rt>こうぞう</rt></ruby>をもとにしたと<ruby>言<rt>い</rt></ruby>われています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0146.mp3')">▶</button></p>
+<p class="ro romaji">Majikku teepu no kōzō wa fuku ni kuttsui te iru konna jitsu no kōzō o moto ni shi ta to iwa re te i masu</p>
+<p class="vi">Cấu trúc băng dính (magic tape) được cho là dựa trên cấu trúc loại quả bám vào áo này.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 147 · cue 147</span>
+<p class="ja jp"><ruby>新<rt>しん</rt></ruby><ruby>幹線<rt>かんせん</rt></ruby>の<ruby>先端<rt>せんたん</rt></ruby>の<ruby>構造<rt>こうぞう</rt></ruby>はカワセミのくちばしの<ruby>構造<rt>こうぞう</rt></ruby>をもとに<ruby>設計<rt>せっけい</rt></ruby>されていたりします<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0147.mp3')">▶</button></p>
+<p class="ro romaji">Shin kansen no sentan no kōzō wa kawasemi no kuchibashi no kōzō o moto ni sekkei sa re te i tari shi masu</p>
+<p class="vi">Cấu trúc mũi đầu tàu cao tốc cũng được thiết kế dựa trên mỏ chim cá bè (kawasemi).</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 148 · cue 148</span>
+<p class="ja jp"><ruby>生<rt>い</rt></ruby>き<ruby>物<rt>もの</rt></ruby>というのはある<ruby>意味<rt>いみ</rt></ruby><ruby>地球<rt>ちきゅう</rt></ruby>に<ruby>生命<rt>せいめい</rt></ruby>が<ruby>誕生<rt>たんじょう</rt></ruby>してから30<ruby>億<rt>おく</rt></ruby><ruby>年<rt>ねん</rt></ruby>くらい<ruby>時間<rt>じかん</rt></ruby>をかけて<ruby>設計<rt>せっけい</rt></ruby>された<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0148.mp3')">▶</button></p>
+<p class="ro romaji">Ikimono to iu no wa aru imi chikyū ni seimei ga tanjō shi te kara 30 oku nen kurai jikan o kake te sekkei sa re ta</p>
+<p class="vi">Sinh vật ở một nghĩa nào đó là sản phẩm được thiết kế qua 3 tỷ năm…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 149 · cue 149</span>
+<p class="ja jp"><ruby>成果<rt>せいか</rt></ruby><ruby>物<rt>もの</rt></ruby>ですので<ruby>人間<rt>にんげん</rt></ruby>がちょこっと<ruby>時間<rt>じかん</rt></ruby>をかけて<ruby>考<rt>かんが</rt></ruby>えたものよりもよっぽど<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0149.mp3')">▶</button></p>
+<p class="ro romaji">Seika mono desu no de ningen ga chokotto jikan o kake te kangae ta mono yori mo yoppodo</p>
+<p class="vi">…kể từ khi sự sống xuất hiện trên Trái Đất, nên tinh tế hơn nhiều…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 150 · cue 150</span>
+<p class="ja jp"><ruby>洗練<rt>せんれん</rt></ruby>されたものに<ruby>仕上<rt>しあ</rt></ruby>がっています<ruby>関数<rt>かんすう</rt></ruby>に<ruby>関<rt>かん</rt></ruby>してもそれは<ruby>同<rt>おな</rt></ruby>じでした<ruby>地球<rt>ちきゅう</rt></ruby><ruby>上<rt>じょう</rt></ruby>で<ruby>最<rt>もっと</rt></ruby>も<ruby>高度<rt>こうど</rt></ruby>な<ruby>計算<rt>けいさん</rt></ruby>がで<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0150.mp3')">▶</button></p>
+<p class="ro romaji">Senren sa re ta mono no shiagatte i masu kansū ni kanshi te mo sore wa onaji deshi ta chikyū jō de mottomo kōdo ni keisan ga de</p>
+<p class="vi">…so với thứ con người nghĩ ra trong chốc lát. Hàm số cũng vậy. Trái Đất — thứ tính toán cao cấp nhất…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 151 · cue 151</span>
+<p class="ja jp">きるものそれは<ruby>人<rt>ひと</rt></ruby>の<ruby>脳<rt>のう</rt></ruby>みそです<ruby>人<rt>ひと</rt></ruby>の<ruby>脳<rt>のう</rt></ruby>はニューロンという<ruby>細胞<rt>さいぼう</rt></ruby>が<ruby>大量<rt>たいりょう</rt></ruby>に<ruby>集<rt>あつ</rt></ruby>まって<ruby>出来上<rt>できあ</rt></ruby>がっています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0151.mp3')">▶</button></p>
+<p class="ro romaji">Kiru mono sore wa hito no nō miso desu hito no nō wa nyūron to iu saibō ga tairyō ni atsumatte dekiagatte i masu</p>
+<p class="vi">…là bộ não người. Não người được tạo bởi hàng loạt tế bào gọi là neuron.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 152 · cue 152</span>
+<p class="ja jp">ニューロンは<ruby>特殊<rt>とくしゅ</rt></ruby>な<ruby>構造<rt>こうぞう</rt></ruby>をしており<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0152.mp3')">▶</button></p>
+<p class="ro romaji">Nyūron wa tokushu ni kōzō o shi te ori</p>
+<p class="vi">Neuron có cấu trúc đặc biệt:</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 153 · cue 153</span>
+<p class="ja jp"><ruby>樹状<rt>じゅじょう</rt></ruby><ruby>突起<rt>とっき</rt></ruby>というたくさん<ruby>伸<rt>の</rt></ruby>びた<ruby>手<rt>て</rt></ruby>のようなものから<ruby>情報<rt>じょうほう</rt></ruby>を<ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>り<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0153.mp3')">▶</button></p>
+<p class="ro romaji">Jujō tokki to iu takusan nobi ta te no yō no mono kara jōhō o uketori</p>
+<p class="vi">…nhận thông tin từ những thứ giống cánh tay dài gọi là nhánh kiến (dendrite),</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 154 · cue 154</span>
+<p class="ja jp"><ruby>軸索<rt>じくさく</rt></ruby>という<ruby>長<rt>なが</rt></ruby>いところを<ruby>通<rt>とお</rt></ruby>って<ruby>軸索<rt>じくさく</rt></ruby>の<ruby>末端<rt>まったん</rt></ruby>で<ruby>別<rt>べつ</rt></ruby>のニューロンにまた<ruby>情報<rt>じょうほう</rt></ruby>を<ruby>渡<rt>わた</rt></ruby>します<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0154.mp3')">▶</button></p>
+<p class="ro romaji">Jikusaku to iu nagai tokoro o tōtte jikusaku no mattan de betsu ni nyūron ni mata jōhō o watashi masu</p>
+<p class="vi">…đi qua sợi trục (axon), ở đầu sợi trục lại truyền thông tin cho neuron khác.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 155 · cue 155</span>
+<p class="ja jp"><ruby>別<rt>べつ</rt></ruby>のニューロンとつながっている<ruby>部分<rt>ぶぶん</rt></ruby>をシナプスと<ruby>呼<rt>よ</rt></ruby>び<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0155.mp3')">▶</button></p>
+<p class="ro romaji">Betsu no nyūron to tsunagatte iru bubun o shinapusu to yobi</p>
+<p class="vi">Phần nối với neuron khác được gọi là synapse,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 156 · cue 156</span>
+<p class="ja jp">ニューロンからニューロンへの<ruby>信号<rt>しんごう</rt></ruby><ruby>伝達<rt>でんたつ</rt></ruby>の<ruby>効率<rt>こうりつ</rt></ruby>はニューロンごとにバラバラです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0156.mp3')">▶</button></p>
+<p class="ro romaji">Nyūron kara nyūron e no shingō dentatsu no kōritsu wa nyūron goto no barabara desu</p>
+<p class="vi">…hiệu suất truyền tín hiệu từ neuron này sang neuron khác mỗi neuron mỗi kiểu.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 157 · cue 157</span>
+<p class="ja jp"><ruby>人間<rt>にんげん</rt></ruby>の<ruby>脳<rt>のう</rt></ruby>は1000<ruby>億<rt>おく</rt></ruby><ruby>個<rt>こ</rt></ruby>ものニューロンでできていると<ruby>言<rt>い</rt></ruby>われており<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0157.mp3')">▶</button></p>
+<p class="ro romaji">Ningen no nō wa 1000 oku ko mo no nyūron de deki te iru to iwa re te ori</p>
+<p class="vi">Não người được cho là gồm 100 tỷ neuron,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 158 · cue 158</span>
+<p class="ja jp">ニューロン<ruby>同士<rt>どうし</rt></ruby>の<ruby>接続<rt>せつぞく</rt></ruby>パターンやシナプスの<ruby>微妙<rt>びみょう</rt></ruby>な<ruby>状態<rt>じょうたい</rt></ruby><ruby>変化<rt>へんか</rt></ruby>によって<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0158.mp3')">▶</button></p>
+<p class="ro romaji">Nyūron dōshi no setsuzoku patān ya shinapusu no bimyō na jōtai henka ni yotte</p>
+<p class="vi">…nhờ kiểu nối giữa các neuron và những thay đổi trạng thái tinh vi của synapse…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 159 · cue 159</span>
+<p class="ja jp">ものを<ruby>考<rt>かんが</rt></ruby>えたり<ruby>記憶<rt>きおく</rt></ruby>したりという<ruby>能力<rt>のうりょく</rt></ruby>が<ruby>実現<rt>じつげん</rt></ruby>されていると<ruby>言<rt>い</rt></ruby>われています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0159.mp3')">▶</button></p>
+<p class="ro romaji">Mono o kangae tari kioku shi tari to iu nōryoku ga jitsugen sa re te iru to iwa re te i masu</p>
+<p class="vi">…mà khả năng suy nghĩ, ghi nhớ… được hiện thực hóa.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 160 · cue 160</span>
+<p class="ja jp"><ruby>一<rt>ひと</rt></ruby>つ<ruby>一<rt>ひと</rt></ruby>つは<ruby>単純<rt>たんじゅん</rt></ruby>な<ruby>機能<rt>きのう</rt></ruby>しか<ruby>持<rt>も</rt></ruby>っていないニューロンですがそれらが<ruby>多数<rt>たすう</rt></ruby><ruby>集<rt>あつ</rt></ruby>まることで<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0160.mp3')">▶</button></p>
+<p class="ro romaji">Hito tsu hitotsu wa tanjun na kinō shika motte i nai nyūron desu ga sore ra ga tasū atsumaru koto de</p>
+<p class="vi">Từng neuron chỉ có chức năng đơn giản, nhưng khi tụ lại đông đảo —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 161 · cue 161</span>
+<p class="ja jp"><ruby>驚<rt>おどろ</rt></ruby>くほど<ruby>複雑<rt>ふくざつ</rt></ruby>な<ruby>情報<rt>じょうほう</rt></ruby><ruby>処理<rt>しょり</rt></ruby>ができるわけです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0161.mp3')">▶</button></p>
+<p class="ro romaji">Odoroku hodo fukuzatsu na jōhō shori ga dekiru wake desu</p>
+<p class="vi">…thì xử lý thông tin phức tạp đến kinh ngạc.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 162 · cue 162</span>
+<p class="ja jp">ということでこのニューロンを<ruby>関数<rt>かんすう</rt></ruby>にしてしまおうという<ruby>考<rt>かんが</rt></ruby>え<ruby>方<rt>かた</rt></ruby><ruby>人工<rt>じんこう</rt></ruby>ニューロンが<ruby>生<rt>う</rt></ruby>まれました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0162.mp3')">▶</button></p>
+<p class="ro romaji">To iu koto de kono nyūron o kansū ni shi te shimaō to iu kangae kata jinkō nyūron ga umare mashi ta</p>
+<p class="vi">Vậy nên ra đời ý tưởng biến neuron thành hàm số — "nhân tạo neuron" (artificial neuron).</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 163 · cue 163</span>
+<p class="ja jp"><ruby>脳<rt>のう</rt></ruby>みそは<ruby>地球<rt>ちきゅう</rt></ruby>の<ruby>長<rt>なが</rt></ruby>い<ruby>歴史<rt>れきし</rt></ruby>が<ruby>生<rt>う</rt></ruby>み<ruby>出<rt>だ</rt></ruby>した<ruby>驚<rt>おどろ</rt></ruby>くほど<ruby>複雑<rt>ふくざつ</rt></ruby>な<ruby>情報<rt>じょうほう</rt></ruby><ruby>処理<rt>しょり</rt></ruby>をする<ruby>装置<rt>そうち</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0163.mp3')">▶</button></p>
+<p class="ro romaji">Nō miso wa chikyū no nagai rekishi ga umidashi ta odoroku hodo fukuzatsu na jōhō shori o suru sōchi desu</p>
+<p class="vi">Bộ não là thiết bị xử lý thông tin phức tạp kinh ngạc do lịch sử dài của Trái Đất tạo ra.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 164 · cue 164</span>
+<p class="ja jp">AIの<ruby>研究<rt>けんきゅう</rt></ruby><ruby>者<rt>しゃ</rt></ruby>はそんな<ruby>脳<rt>のう</rt></ruby>みその<ruby>仕組<rt>しく</rt></ruby>みをAIの<ruby>関数<rt>かんすう</rt></ruby>に<ruby>応用<rt>おうよう</rt></ruby>することにしました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0164.mp3')">▶</button></p>
+<p class="ro romaji">AI no kenkyū sha wa sonna nō miso no shikumi o AI no kansū ni ōyō suru koto ni shi mashi ta</p>
+<p class="vi">Các nhà nghiên cứu AI đã ứng dụng cơ chế bộ não đó vào hàm số của AI.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 165 · cue 165</span>
+<p class="ja jp">ニューロンはたくさん<ruby>伸<rt>の</rt></ruby>びている<ruby>樹状<rt>じゅじょう</rt></ruby><ruby>突起<rt>とっき</rt></ruby>から<ruby>情報<rt>じょうほう</rt></ruby>を<ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>りそれをシナプスを<ruby>通<rt>とお</rt></ruby>して<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0165.mp3')">▶</button></p>
+<p class="ro romaji">Nyūron wa takusan nobi te iru jujō tokki kara jōhō o uketori sore o shinapusu o tōshite</p>
+<p class="vi">Neuron nhận thông tin từ nhánh kiến (dendrite) dài ngoằn, rồi qua synapse —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 166 · cue 166</span>
+<p class="ja jp"><ruby>他<rt>ほか</rt></ruby>のニューロンに<ruby>伝達<rt>でんたつ</rt></ruby>します<ruby>伝達<rt>でんたつ</rt></ruby>にはシナプスごとにバリエーションがあります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0166.mp3')">▶</button></p>
+<p class="ro romaji">Hoka no nyūron ni dentatsu shi masu dentatsu ni wa shinapusu goto ni barieeshon ga ari masu</p>
+<p class="vi">…truyền cho neuron khác. Việc truyền có biến thể theo từng synapse.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 167 · cue 167</span>
+<p class="ja jp">そんなニューロンの<ruby>性質<rt>せいしつ</rt></ruby>を<ruby>数式<rt>すうしき</rt></ruby>で<ruby>単純<rt>たんじゅん</rt></ruby><ruby>化<rt>か</rt></ruby>して<ruby>表<rt>あらわ</rt></ruby>すことにしましたこれを<ruby>人工<rt>じんこう</rt></ruby>ニューロンと<ruby>呼<rt>よ</rt></ruby>びます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0167.mp3')">▶</button></p>
+<p class="ro romaji">Sonna nyūron no seishitsu o sūshiki de tanjun ka shi te arawasu koto ni shi mashi ta kore o jinkō nyūron to yobi masu</p>
+<p class="vi">Người ta đơn giản hóa tính chất của neuron bằng công thức — gọi là "nhân tạo neuron".</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 168 · cue 168</span>
+<p class="ja jp">ネーミングはそのまんまですよね<ruby>左側<rt>ひだりがわ</rt></ruby>の<ruby>多数<rt>たすう</rt></ruby>の<ruby>丸<rt>まる</rt></ruby>はまさに<ruby>樹状<rt>じゅじょう</rt></ruby><ruby>突起<rt>とっき</rt></ruby><ruby>情報<rt>じょうほう</rt></ruby>を<ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>る<ruby>場所<rt>ばしょ</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0168.mp3')">▶</button></p>
+<p class="ro romaji">Neemingu wa sono manma desu yo ne hidarigawa no tasū no maru wa masani jujō tokki jōhō o uketoru basho desu</p>
+<p class="vi">Tên gọi thì y nguyên: các chấm tròn bên trái chính là nhánh kiến — nơi nhận thông tin.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 169 · cue 169</span>
+<p class="ja jp">そしてその<ruby>情報<rt>じょうほう</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>められて<ruby>処理<rt>しょり</rt></ruby>され<ruby>右側<rt>みぎがわ</rt></ruby>の<ruby>丸<rt>まる</rt></ruby>に<ruby>送<rt>おく</rt></ruby>られますこれはまさにシナプスです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0169.mp3')">▶</button></p>
+<p class="ro romaji">Soshite sono jōhō ga atsume rare te shori sa re migigawa no maru ni okura re masu kore wa masani shinapusu desu</p>
+<p class="vi">Thông tin được gom lại, xử lý rồi gửi sang chấm tròn bên phải — đó chính là synapse.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 170 · cue 170</span>
+<p class="ja jp">この<ruby>四角<rt>しかく</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>している<ruby>処理<rt>しょり</rt></ruby>の<ruby>部分<rt>ぶぶん</rt></ruby>をもう<ruby>少<rt>すこ</rt></ruby>し<ruby>細<rt>こま</rt></ruby>かくするとこんな<ruby>感<rt>かん</rt></ruby>じです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0170.mp3')">▶</button></p>
+<p class="ro romaji">Kono shikaku de arawashi te iru shori no bubun o mō sukoshi komakaku suru to konna kanji desu</p>
+<p class="vi">Phần xử lý biểu thị bằng hình vuông này, nếu chi tiết hơn thì sẽ như sau.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 171 · cue 171</span>
+<p class="ja jp"><ruby>樹状<rt>じゅじょう</rt></ruby><ruby>突起<rt>とっき</rt></ruby>から<ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>った<ruby>情報<rt>じょうほう</rt></ruby>はそれぞれにバリエーションを<ruby>持<rt>も</rt></ruby>たせるために<ruby>重<rt>おも</rt></ruby>みとなる<ruby>係数<rt>けいすう</rt></ruby>w<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0171.mp3')">▶</button></p>
+<p class="ro romaji">Jujō tokki kara uketotta jōhō wa sorezore ni barieeshon o mota seru tame ni omomi to naru keisū w</p>
+<p class="vi">Thông tin nhận từ nhánh kiến, để tạo biến thể riêng, được nhân với hệ số w (trọng số) rồi cộng vào.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 172 · cue 172</span>
+<p class="ja jp">をかけて<ruby>加<rt>くわ</rt></ruby>え<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0172.mp3')">▶</button></p>
+<p class="ro romaji">O kake te kuwae</p>
+<p class="vi">…rồi cộng vào.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 173 · cue 173</span>
+<p class="ja jp">バイアス<ruby>項<rt>こう</rt></ruby>bを<ruby>加<rt>くわ</rt></ruby>えたものを<ruby>活性<rt>かっせい</rt></ruby><ruby>化<rt>か</rt></ruby><ruby>関数<rt>かんすう</rt></ruby>φを<ruby>通<rt>とお</rt></ruby>すことで<ruby>信号<rt>しんごう</rt></ruby>の<ruby>流<rt>なが</rt></ruby>れ<ruby>方<rt>かた</rt></ruby>を<ruby>再現<rt>さいげん</rt></ruby>します<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0173.mp3')">▶</button></p>
+<p class="ro romaji">Baiasu kō b o kuwae ta mono o kassei ka kansū fai o tōsu koto de shingō no nogare kata o saigen shi masu</p>
+<p class="vi">Cộng thêm hệ số chặn b, rồi cho qua hàm kích hoạt φ để mô phỏng cách dòng tín hiệu chảy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 174 · cue 174</span>
+<p class="ja jp">この<ruby>図<rt>ず</rt></ruby>では<ruby>入力<rt>にゅうりょく</rt></ruby>データはx1からx3までの3つありますが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0174.mp3')">▶</button></p>
+<p class="ro romaji">Kono zu de wa nyūryoku deeta wa x1 kara x3 made no 3 tsu ari masu ga</p>
+<p class="vi">Trong hình này, dữ liệu đầu vào có 3 phần tử x1 đến x3.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 175 · cue 175</span>
+<p class="ja jp"><ruby>別<rt>べつ</rt></ruby>にいくらでもあってよくてm<ruby>項<rt>こう</rt></ruby>あったとするとこのようになります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0175.mp3')">▶</button></p>
+<p class="ro romaji">Betsu ni ikura de mo atte yoku te m kō atta to suru to kono yō ni nari masu</p>
+<p class="vi">Số lượng không giới hạn — giả dụ có m phần tử thì sẽ như thế này.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 176 · cue 176</span>
+<p class="ja jp"><ruby>非常<rt>ひじょう</rt></ruby>にややこしい<ruby>数式<rt>すうしき</rt></ruby>のように<ruby>見<rt>み</rt></ruby>えますが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0176.mp3')">▶</button></p>
+<p class="ro romaji">Hijō ni yayakoshii sūshiki no yō ni mie masu ga</p>
+<p class="vi">Trông như công thức cực rối, nhưng —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 177 · cue 177</span>
+<p class="ja jp"><ruby>樹状<rt>じゅじょう</rt></ruby><ruby>突起<rt>とっき</rt></ruby>の<ruby>本数<rt>ほんすう</rt></ruby>が1<ruby>本<rt>ぽん</rt></ruby>つまりmイコール1だと<ruby>考<rt>かんが</rt></ruby>えると<ruby>数式<rt>すうしき</rt></ruby>はこうなります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0177.mp3')">▶</button></p>
+<p class="ro romaji">Jujō tokki no honsū ga 1 pon tsumari m ikooru 1 da to kangaeru to sūshiki wa kō nari masu</p>
+<p class="vi">…nếu coi số nhánh kiến là 1 (tức m = 1) thì công thức sẽ thế này.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 178 · cue 178</span>
+<p class="ja jp">だいぶシンプルですよね<ruby>活性<rt>かっせい</rt></ruby><ruby>化<rt>か</rt></ruby><ruby>関数<rt>かんすう</rt></ruby>ファイは<ruby>信号<rt>しんごう</rt></ruby>を<ruby>出<rt>だ</rt></ruby>すか<ruby>出<rt>だ</rt></ruby>さないか<ruby>決<rt>き</rt></ruby>める<ruby>関数<rt>かんすう</rt></ruby>なので<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0178.mp3')">▶</button></p>
+<p class="ro romaji">Daibu shinpuru desu yo ne kassei ka kansū fai wa shingō o dasu ka dasa nai ka kimeru kansū na no de</p>
+<p class="vi">Đơn giản hơn nhiều phải không? Hàm kích hoạt φ là hàm quyết định có đưa tín hiệu ra hay không.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 179 · cue 179</span>
+<p class="ja jp"><ruby>次<rt>つぎ</rt></ruby>のようなイメージで<ruby>簡略<rt>かんりゃく</rt></ruby><ruby>化<rt>か</rt></ruby>できます<ruby>活性<rt>かっせい</rt></ruby><ruby>化<rt>か</rt></ruby><ruby>関数<rt>かんすう</rt></ruby>はいろんな<ruby>種類<rt>しゅるい</rt></ruby>がありますが<ruby>最<rt>もっと</rt></ruby>もメジャーな<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0179.mp3')">▶</button></p>
+<p class="ro romaji">Tsugi no yō na imeeji de kanryaku ka deki masu kassei ka kansū wa ironna shurui ga ari masu ga mottomo mejā na</p>
+<p class="vi">…có thể đơn giản hóa như sau. Hàm kích hoạt có nhiều loại, nhưng phổ biến nhất —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 180 · cue 180</span>
+<p class="ja jp">ReLUという<ruby>関数<rt>かんすう</rt></ruby>を<ruby>考<rt>かんが</rt></ruby>えたとするとこのようになります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0180.mp3')">▶</button></p>
+<p class="ro romaji">ReLU to iu kansū o kangae ta to suru to kono yō ni nari masu</p>
+<p class="vi">…nếu xét hàm ReLU thì sẽ thế này.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 181 · cue 181</span>
+<p class="ja jp">どうでしょうか<ruby>結構<rt>けっこう</rt></ruby>シンプルな<ruby>構造<rt>こうぞう</rt></ruby>ですよね<ruby>今後<rt>こんご</rt></ruby><ruby>人工<rt>じんこう</rt></ruby>ニューロンの<ruby>図<rt>ず</rt></ruby>の<ruby>四角<rt>しかく</rt></ruby>の<ruby>部分<rt>ぶぶん</rt></ruby>を<ruby>省略<rt>しょうりゃく</rt></ruby>してこの<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0181.mp3')">▶</button></p>
+<p class="ro romaji">Dō deshō ka kekkō shinpuru na kōzō desu yo ne kongo jinkō nyūron no zu no shikaku no bubun o shōryaku shi te kono</p>
+<p class="vi">Thế nào? Cấu trúc khá đơn giản phải không? Sau này mình sẽ bỏ qua phần hình vuông…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 182 · cue 182</span>
+<p class="ja jp">ように<ruby>書<rt>か</rt></ruby>き<ruby>表<rt>あらわ</rt></ruby>しますこんな<ruby>感<rt>かん</rt></ruby>じで<ruby>脳<rt>のう</rt></ruby><ruby>細胞<rt>さいぼう</rt></ruby>であるニューロンを<ruby>単純<rt>たんじゅん</rt></ruby><ruby>化<rt>か</rt></ruby>して<ruby>数式<rt>すうしき</rt></ruby>にすることができまし<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0182.mp3')">▶</button></p>
+<p class="ro romaji">Yō ni kakiarawashi masu konna kanji de nō saibō de aru nyūron o tanjun ka shi te sūshiki ni suru koto ga deki mashi</p>
+<p class="vi">…và biểu thị như vậy. Như vậy đã đơn giản hóa neuron — tế bào não — thành công thức.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 183 · cue 183</span>
+<p class="ja jp">たここからはこの<ruby>人工<rt>じんこう</rt></ruby>ニューロンをつなげていくことをイメージしましょう<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0183.mp3')">▶</button></p>
+<p class="ro romaji">Ta koko kara wa kono jinkō nyūron o tsunage te iku koto o imeeji shi mashō</p>
+<p class="vi">…được. Từ đây hãy tưởng tượng việc nối các nhân tạo neuron này với nhau.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 184 · cue 184</span>
+<p class="ja jp"><ruby>脳<rt>のう</rt></ruby>みそを<ruby>作<rt>つく</rt></ruby>り<ruby>上<rt>あ</rt></ruby>げている<ruby>細胞<rt>さいぼう</rt></ruby>ニューロンの<ruby>機能<rt>きのう</rt></ruby>を<ruby>単純<rt>たんじゅん</rt></ruby><ruby>化<rt>か</rt></ruby>して<ruby>数式<rt>すうしき</rt></ruby>にしたもの<ruby>人工<rt>じんこう</rt></ruby>ニューロンと<ruby>呼<rt>よ</rt></ruby>ぶ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0184.mp3')">▶</button></p>
+<p class="ro romaji">Nō miso o tsukuriage te iru saibō nyūron no kinō o tanjun ka shi te sūshiki ni shi ta mono jinkō nyūron to yobu</p>
+<p class="vi">Thứ đơn giản hóa chức năng của neuron — tế bào cấu thành bộ não — thành công thức gọi là "nhân tạo neuron".</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 185 · cue 185</span>
+<p class="ja jp">というところまでお<ruby>話<rt>はな</rt></ruby>ししましたではこの<ruby>人工<rt>じんこう</rt></ruby>ニューロン<ruby>同士<rt>どうし</rt></ruby>をつなげていくことをイメージします<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0185.mp3')">▶</button></p>
+<p class="ro romaji">To iu tokoro made o hanashi shi mashi ta de wa kono jinkō nyūron dōshi o tsunage te iku koto o imeeji shi masu</p>
+<p class="vi">…đã nói đến đây. Vậy hãy tưởng tượng việc nối các nhân tạo neuron với nhau.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 186 · cue 186</span>
+<p class="ja jp">ある<ruby>入力<rt>にゅうりょく</rt></ruby>データを<ruby>別<rt>べつべつ</rt></ruby>々の2つの<ruby>人工<rt>じんこう</rt></ruby>ニューロンに<ruby>入力<rt>にゅうりょく</rt></ruby>するの<ruby>図<rt>ず</rt></ruby>にするとこういう<ruby>感<rt>かん</rt></ruby>じになります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0186.mp3')">▶</button></p>
+<p class="ro romaji">Aru nyūryoku deeta o betsubetsu no 2 tsu no jinkō nyūron ni nyūryoku suru no zu ni suru to kō iu kanji ni nari masu</p>
+<p class="vi">Nếu cho một dữ liệu đầu vào vào hai nhân tạo neuron riêng biệt thì sẽ thế này.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 187 · cue 187</span>
+<p class="ja jp">この<ruby>図<rt>ず</rt></ruby>ではx1からx3という3つの<ruby>数値<rt>すうち</rt></ruby>を2つの<ruby>人工<rt>じんこう</rt></ruby>ニューロンに<ruby>入力<rt>にゅうりょく</rt></ruby>しそれぞれ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0187.mp3')">▶</button></p>
+<p class="ro romaji">Kono zu de wa x1 kara x3 to iu 3 tsu no sūchi o 2 tsu no jinkō nyūron ni nyūryoku shi sorezore</p>
+<p class="vi">Trong hình, cho 3 số x1–x3 vào hai nhân tạo neuron, và mỗi cái…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 188 · cue 188</span>
+<p class="ja jp">y1y2という<ruby>出力<rt>しゅつりょく</rt></ruby><ruby>結果<rt>けっか</rt></ruby>を<ruby>得<rt>う</rt></ruby>るという<ruby>図<rt>ず</rt></ruby>ですそしてさらにその<ruby>出力<rt>しゅつりょく</rt></ruby>データを<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0188.mp3')">▶</button></p>
+<p class="ro romaji">y1 y2 to iu shutsuryoku kekka o eru to iu zu desu soshite sarani sono shutsuryoku deeta o</p>
+<p class="vi">…thu được kết quả đầu ra y1, y2. Rồi xuất dữ liệu đầu ra đó —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 189 · cue 189</span>
+<p class="ja jp"><ruby>別<rt>べつ</rt></ruby>の<ruby>人工<rt>じんこう</rt></ruby>ニューロンの<ruby>入力<rt>にゅうりょく</rt></ruby>データにする<ruby>形<rt>かたち</rt></ruby>でつなぎ<ruby>合<rt>あ</rt></ruby>わせるとこういう<ruby>感<rt>かん</rt></ruby>じになります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0189.mp3')">▶</button></p>
+<p class="ro romaji">Betsu no jinkō nyūron ni nyūryoku deeta ni suru katachi de tsunagiawaseru to kō iu kanji ni nari masu</p>
+<p class="vi">…dạng làm dữ liệu đầu vào của nhân tạo neuron khác, nối lại thì sẽ thế này.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 190 · cue 190</span>
+<p class="ja jp">ある<ruby>人工<rt>じんこう</rt></ruby>ニューロンの<ruby>結果<rt>けっか</rt></ruby>を<ruby>別<rt>べつ</rt></ruby>の<ruby>人工<rt>じんこう</rt></ruby>ニューロンに<ruby>入<rt>い</rt></ruby>れて<ruby>出<rt>で</rt></ruby>てきた<ruby>結果<rt>けっか</rt></ruby>がy<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0190.mp3')">▶</button></p>
+<p class="ro romaji">Aru jinkō nyūron no kekka o betsu no jinkō nyūron ni ire te de te ki ta kekka ga y</p>
+<p class="vi">Cho kết quả của một nhân tạo neuron vào neuron khác, kết quả ra là y…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 191 · cue 191</span>
+<p class="ja jp">1というようなイメージですよねまあやってることとしては<ruby>関数<rt>かんすう</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>関数<rt>かんすう</rt></ruby>を<ruby>入<rt>い</rt></ruby>れているようなイ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0191.mp3')">▶</button></p>
+<p class="ro romaji">1 to iu yō na imeeji desu yo ne mā yatteru koto to shi te wa kansū no naka ni kansū o ire te iru yō na i</p>
+<p class="vi">…1 — đại khái là vậy. Về bản chất thì như đặt hàm vào trong hàm.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 192 · cue 192</span>
+<p class="ja jp">メージ<ruby>数学<rt>すうがく</rt></ruby>でいうところの<ruby>合成<rt>ごうせい</rt></ruby><ruby>関数<rt>かんすう</rt></ruby>を<ruby>図<rt>ず</rt></ruby>にしたようなものです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0192.mp3')">▶</button></p>
+<p class="ro romaji">Meeji sūgaku de iu tokoro no gōsei kansū o zu ni shi ta yō na mono desu</p>
+<p class="vi">…đó là như vẽ hàm hợp (hàm của hàm) trong toán học.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 193 · cue 193</span>
+<p class="ja jp">このようにニューロンが<ruby>網目<rt>あみめ</rt></ruby>のようにつながり<ruby>合<rt>あ</rt></ruby>うようにして<ruby>構成<rt>こうせい</rt></ruby>したもの<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0193.mp3')">▶</button></p>
+<p class="ro romaji">Kono yō ni nyūron ga amime no yō ni tsunagariau yō ni shi te kōsei shi ta mono</p>
+<p class="vi">Cấu thành theo cách các neuron nối với nhau như mắt lưới —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 194 · cue 194</span>
+<p class="ja jp">ニューラルネットワークモデルと<ruby>呼<rt>よ</rt></ruby>びます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0194.mp3')">▶</button></p>
+<p class="ro romaji">Nyūraru nettowāku moderu to yobi masu</p>
+<p class="vi">…gọi là mô hình mạng nơ-ron (neural network).</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 195 · cue 195</span>
+<p class="ja jp">ちなみに<ruby>一番<rt>いちばん</rt></ruby><ruby>左<rt>ひだり</rt></ruby>の<ruby>部分<rt>ぶぶん</rt></ruby>が<ruby>入力<rt>にゅうりょく</rt></ruby>データを<ruby>表<rt>あらわ</rt></ruby>しているので<ruby>入力<rt>にゅうりょく</rt></ruby><ruby>層<rt>そう</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0195.mp3')">▶</button></p>
+<p class="ro romaji">Chinami na ichiban hidari no bubun ga nyūryoku deeta o arawashi te iru no de nyūryoku sō</p>
+<p class="vi">Nhân tiện, phần trái nhất biểu thị dữ liệu đầu vào nên là tầng đầu vào.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 196 · cue 196</span>
+<p class="ja jp"><ruby>一番<rt>いちばん</rt></ruby><ruby>右<rt>みぎ</rt></ruby>が<ruby>最終<rt>さいしゅう</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>出力<rt>しゅつりょく</rt></ruby>データを<ruby>表<rt>あらわ</rt></ruby>しているので<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0196.mp3')">▶</button></p>
+<p class="ro romaji">Ichiban migi ga saishū teki na shutsuryoku deeta o arawashi te iru no de</p>
+<p class="vi">Phần phải nhất biểu thị dữ liệu đầu ra cuối cùng nên —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 197 · cue 197</span>
+<p class="ja jp"><ruby>出力<rt>しゅつりょく</rt></ruby><ruby>層<rt>そう</rt></ruby>と<ruby>呼<rt>よ</rt></ruby>ばれその<ruby>間<rt>あいだ</rt></ruby>にいるのは<ruby>中間<rt>ちゅうかん</rt></ruby><ruby>層<rt>そう</rt></ruby>もしくは<ruby>隠<rt>かく</rt></ruby>れ<ruby>層<rt>そう</rt></ruby>と<ruby>呼<rt>よ</rt></ruby>ばれます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0197.mp3')">▶</button></p>
+<p class="ro romaji">Shutsuryoku sō to yoba re sono aida ni iru no wa chūkan sō moshiku wa kakure sō to yoba re masu</p>
+<p class="vi">…được gọi là tầng đầu ra; ở giữa là tầng ẩn (trung gian).</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 198 · cue 198</span>
+<p class="ja jp">それぞれの<ruby>層<rt>そう</rt></ruby>に<ruby>何<rt>なん</rt></ruby><ruby>個<rt>こ</rt></ruby>ニューロンを<ruby>用意<rt>ようい</rt></ruby>するかは<ruby>好<rt>す</rt></ruby>きに<ruby>決<rt>き</rt></ruby>められ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0198.mp3')">▶</button></p>
+<p class="ro romaji">Sorezore no sō ni nan ko nyūron o yōi suru ka wa suki ni kime rare</p>
+<p class="vi">Số neuron chuẩn bị cho mỗi tầng thì tùy thích quyết định.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 199 · cue 199</span>
+<p class="ja jp">ます<ruby>一般<rt>いっぱん</rt></ruby><ruby>化<rt>か</rt></ruby>して<ruby>書<rt>か</rt></ruby>くとこんな<ruby>感<rt>かん</rt></ruby>じですねこうなると<ruby>確<rt>たし</rt></ruby>かに<ruby>網目<rt>あみめ</rt></ruby>のようなネットワークになっている<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0199.mp3')">▶</button></p>
+<p class="ro romaji">Masu ippan ka shi te kaku to konna kanji desu na kō naru to tashika ni amime yō na nettowāku ni natte iru</p>
+<p class="vi">Viết tổng quát thì như thế này. Đúng là trông như mạng lưới mắt lưới.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 200 · cue 200</span>
+<p class="ja jp">ように<ruby>見<rt>み</rt></ruby>えます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0200.mp3')">▶</button></p>
+<p class="ro romaji">Yō ni mie masu</p>
+<p class="vi">…trông như vậy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 201 · cue 201</span>
+<p class="ja jp">さらにこの<ruby>中間<rt>ちゅうかん</rt></ruby><ruby>層<rt>そう</rt></ruby>をさらに<ruby>増<rt>ふ</rt></ruby>やしニューロンのつながりをどんどん<ruby>深<rt>ふか</rt></ruby>くしていったものも<ruby>考<rt>かんが</rt></ruby>えるこ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0201.mp3')">▶</button></p>
+<p class="ro romaji">Sarani kono chūkan sō o sarani fuyashi nyūron no tsunagari o dondon fukaku shi te itta mono mo kangaeru ko</p>
+<p class="vi">Hơn nữa, còn có thể tăng thêm tầng ẩn, làm sâu thêm mối nối neuron —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 202 · cue 202</span>
+<p class="ja jp">とができこれを<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0202.mp3')">▶</button></p>
+<p class="ro romaji">To ga deki kore o</p>
+<p class="vi">…điều này làm được, và —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 203 · cue 203</span>
+<p class="ja jp">ディープニューラルネットワークと<ruby>呼<rt>よ</rt></ruby>びます<ruby>層<rt>そう</rt></ruby>の<ruby>構造<rt>こうぞう</rt></ruby>を<ruby>深<rt>ふか</rt></ruby>くしていくことによってニューラルネッ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0203.mp3')">▶</button></p>
+<p class="ro romaji">Diipu nyūraru nettowāku to yobi masu sō no kōzō o fukaku shi te iku koto ni yotte nyūraru netto</p>
+<p class="vi">…gọi là mạng nơ-ron sâu (deep neural network). Bằng cách làm sâu cấu trúc tầng, mạng nơ-ron…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 204 · cue 204</span>
+<p class="ja jp">トワークはより<ruby>複雑<rt>ふくざつ</rt></ruby><ruby>性<rt>せい</rt></ruby>を<ruby>増<rt>ま</rt></ruby>しますもう<ruby>一<rt>いち</rt></ruby><ruby>度<rt>ど</rt></ruby><ruby>同<rt>おな</rt></ruby>じことを<ruby>言<rt>い</rt></ruby>いますがこのニューラルネットワークは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0204.mp3')">▶</button></p>
+<p class="ro romaji">Towāku wa yori fukuzatsu sei o mashi masu mō ichi do onaji koto o ii masu ga kono nyūraru nettowāku wa</p>
+<p class="vi">…trở nên phức tạp hơn. Nói lại một lần nữa: mạng nơ-ron này —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 205 · cue 205</span>
+<p class="ja jp"><ruby>入力<rt>にゅうりょく</rt></ruby><ruby>層<rt>そう</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ってきたあるデータを<ruby>出力<rt>しゅつりょく</rt></ruby><ruby>層<rt>そう</rt></ruby>であるデータに<ruby>変換<rt>へんかん</rt></ruby>する<ruby>関数<rt>かんすう</rt></ruby>ですこの<ruby>関数<rt>かんすう</rt></ruby>はたくさんの<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0205.mp3')">▶</button></p>
+<p class="ro romaji">Nyūryoku sō ni haitte ki ta aru deeta o shutsuryoku sō de aru deeta ni henkan suru kansū desu kono kansū wa takusan no</p>
+<p class="vi">…là hàm số chuyển đổi dữ liệu vào tầng đầu vào thành dữ liệu ở tầng đầu ra. Hàm này gồm rất nhiều…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 206 · cue 206</span>
+<p class="ja jp"><ruby>重<rt>おも</rt></ruby>みやバイアスというパラメータでできておりそのパラメータを<ruby>見<rt>み</rt></ruby>つけることを<ruby>学習<rt>がくしゅう</rt></ruby>と<ruby>言<rt>い</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0206.mp3')">▶</button></p>
+<p class="ro romaji">Omomi ya baiasu to iu parameeta de deki te ori sono parameeta o mitsukeru koto o gakushū to iimasu</p>
+<p class="vi">…tham số là trọng số và bias; việc tìm các tham số đó gọi là "học".</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 207 · cue 207</span>
+<p class="ja jp">これまででAIのうちの<ruby>一<rt>ひと</rt></ruby>つ<ruby>機械<rt>きかい</rt></ruby><ruby>学習<rt>がくしゅう</rt></ruby>というのは<ruby>多数<rt>たすう</rt></ruby>のデータからあるパターンを<ruby>見<rt>み</rt></ruby>つける<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0207.mp3')">▶</button></p>
+<p class="ro romaji">Kore made de AI no uchi no hitotsu kikai gakushū to iu no wa tasū no deeta kara aru patān o mitsukeru</p>
+<p class="vi">Đến đây, một phần của AI — học máy — là tìm mẫu nào đó từ vô số dữ liệu,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 208 · cue 208</span>
+<p class="ja jp">すなわちそのデータを<ruby>表現<rt>ひょうげん</rt></ruby>できる<ruby>関数<rt>かんすう</rt></ruby>を<ruby>求<rt>もと</rt></ruby>めることだとお<ruby>話<rt>はな</rt></ruby>ししてきました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0208.mp3')">▶</button></p>
+<p class="ro romaji">Sunawachi sono deeta o hyōgen dekiru kansū o motomeru koto da to o hanashi shi te ki mashi ta</p>
+<p class="vi">…tức là tìm hàm số biểu diễn được dữ liệu đó — như đã nói.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 209 · cue 209</span>
+<p class="ja jp">その<ruby>関数<rt>かんすう</rt></ruby>の<ruby>表現<rt>ひょうげん</rt></ruby><ruby>方法<rt>ほうほう</rt></ruby>として<ruby>人間<rt>にんげん</rt></ruby>の<ruby>神経<rt>しんけい</rt></ruby><ruby>細胞<rt>さいぼう</rt></ruby>からヒントを<ruby>得<rt>え</rt></ruby>たニューラルネットワークというものが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0209.mp3')">▶</button></p>
+<p class="ro romaji">Sono kansū no hyōgen hōhō to shi te ningen no shinkei saibō kara hinto o e ta nyūraru nettowāku to iu mono ga</p>
+<p class="vi">…và để biểu diễn hàm số đó, có thứ gọi là mạng nơ-ron lấy gợi ý từ tế bào thần kinh người.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 210 · cue 210</span>
+<p class="ja jp">あるということでしたこのニューラルネットワークはどれほどの<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0210.mp3')">▶</button></p>
+<p class="ro romaji">Aru to iu koto deshi ta kono nyūraru nettowāku wa dore hodo no</p>
+<p class="vi">…có thứ đó. Mạng nơ-ron này ẩn chứa tiềm năng tới mức nào —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 211 · cue 211</span>
+<p class="ja jp">ポテンシャルを<ruby>秘<rt>ひ</rt></ruby>めているかを<ruby>示<rt>しめ</rt></ruby>すものの<ruby>一<rt>ひと</rt></ruby>つに<ruby>万能<rt>ばんのう</rt></ruby><ruby>近似<rt>きんじ</rt></ruby><ruby>定理<rt>ていり</rt></ruby>というものがあります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0211.mp3')">▶</button></p>
+<p class="ro romaji">Potensharu o hime te iru ka o shimesu mono no hitotsu ni bannō kinji teiri to iu mono ga ari masu</p>
+<p class="vi">…một trong những thứ cho thấy điều đó là định lý xấp xỉ toàn năng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 212 · cue 212</span>
+<p class="ja jp">この<ruby>万能<rt>ばんのう</rt></ruby><ruby>近似<rt>きんじ</rt></ruby><ruby>定理<rt>ていり</rt></ruby>では<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0212.mp3')">▶</button></p>
+<p class="ro romaji">Kono bannō kinji teiri de wa</p>
+<p class="vi">Ở định lý xấp xỉ toàn năng này,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 213 · cue 213</span>
+<p class="ja jp"><ruby>中間<rt>ちゅうかん</rt></ruby><ruby>層<rt>そう</rt></ruby><ruby>一層<rt>いっそう</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>のニューラルネットワークは<ruby>任意<rt>にんい</rt></ruby>の<ruby>連続<rt>れんぞく</rt></ruby><ruby>関数<rt>かんすう</rt></ruby>を<ruby>任意<rt>にんい</rt></ruby>の<ruby>精度<rt>せいど</rt></ruby>で<ruby>近似<rt>きんじ</rt></ruby>できる<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0213.mp3')">▶</button></p>
+<p class="ro romaji">Chūkan sō issō ijō no nyūraru nettowāku wa nin'i no renzoku kansū o nin'i no seido de kinji dekiru</p>
+<p class="vi">…mạng nơ-ron có từ một tầng ẩn trở lên xấp xỉ được mọi hàm liên tục với mọi độ chính xác.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 214 · cue 214</span>
+<p class="ja jp">ということが<ruby>証明<rt>しょうめい</rt></ruby>されています<ruby>言<rt>い</rt></ruby>い<ruby>方<rt>かた</rt></ruby>を<ruby>変<rt>か</rt></ruby>えるとどんな<ruby>関数<rt>かんすう</rt></ruby>であってもそれを<ruby>表現<rt>ひょうげん</rt></ruby>する<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0214.mp3')">▶</button></p>
+<p class="ro romaji">To iu koto ga shōmei sa re te i masu ii kata o kaeru to donna kansū de atte mo sore o hyōgen suru</p>
+<p class="vi">…điều đó đã được chứng minh. Nói cách khác, hàm số nào cũng có thể tạo mô hình mạng nơ-ron…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 215 · cue 215</span>
+<p class="ja jp">ニューラルネットワークモデルを<ruby>作<rt>つく</rt></ruby>ることが<ruby>理論<rt>りろん</rt></ruby><ruby>的<rt>てき</rt></ruby>に<ruby>可能<rt>かのう</rt></ruby>だということなんですね<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0215.mp3')">▶</button></p>
+<p class="ro romaji">Nyūraru nettowāku moderu o tsukuru koto ga riron teki ni kanō da to iu koto nan desu ne</p>
+<p class="vi">…để biểu diễn nó — về mặt lý thuyết là khả thi.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 216 · cue 216</span>
+<p class="ja jp">さらに<ruby>砕<rt>くだ</rt></ruby>けて<ruby>言<rt>ゆ</rt></ruby>うとどんな<ruby>関数<rt>かんすう</rt></ruby>でもニューラルネットワークで<ruby>再現<rt>さいげん</rt></ruby>できるということになります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0216.mp3')">▶</button></p>
+<p class="ro romaji">Sarani kudake te yū to donna kansū de mo nyūraru nettowāku de saigen dekiru to iu koto ni nari masu</p>
+<p class="vi">…nói gọn hơn: hàm số nào cũng tái hiện được bằng mạng nơ-ron.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 217 · cue 217</span>
+<p class="ja jp">つまり<ruby>例<rt>たと</rt></ruby>えて<ruby>言<rt>い</rt></ruby>うのであれば<ruby>命令<rt>めいれい</rt></ruby><ruby>文<rt>ぶん</rt></ruby>を<ruby>打<rt>う</rt></ruby>ち<ruby>込<rt>こ</rt></ruby>むだけでプロのような<ruby>小説<rt>しょうせつ</rt></ruby>を<ruby>書<rt>か</rt></ruby>いたり<ruby>絵<rt>え</rt></ruby>を<ruby>書<rt>か</rt></ruby>いたり<ruby>音<rt>おと</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0217.mp3')">▶</button></p>
+<p class="ro romaji">Tsumari tatoe te iu no de are ba meirei bun o uchikomu dake de puro no yō na shōsetsu o kai tari e o kai tari oto</p>
+<p class="vi">Tức là, ví dụ, chỉ cần gõ câu lệnh là viết được tiểu thuyết như dân chuyên, vẽ tranh, làm nhạc —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 218 · cue 218</span>
+<p class="ja jp"><ruby>楽<rt>らく</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ったり<ruby>映画<rt>えいが</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ったりまたは<ruby>画像<rt>がぞう</rt></ruby>を<ruby>入力<rt>にゅうりょく</rt></ruby>するだけでその<ruby>内容<rt>ないよう</rt></ruby>を<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0218.mp3')">▶</button></p>
+<p class="ro romaji">Raku o tsukuttari eiga o tsukuttari mata wa gazō o nyūryoku suru dake de sono noiyō o</p>
+<p class="vi">…làm phim; hoặc chỉ cần cho ảnh vào là đoán được nội dung —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 219 · cue 219</span>
+<p class="ja jp"><ruby>言<rt>い</rt></ruby>い<ruby>当<rt>あ</rt></ruby>てたりより<ruby>良<rt>よ</rt></ruby>いものを<ruby>作<rt>つく</rt></ruby>ったりそれを<ruby>動画<rt>どうが</rt></ruby>にしたり<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0219.mp3')">▶</button></p>
+<p class="ro romaji">Iiate tari yori yoi mono o tsukuttari sore o dōga ni shi tari</p>
+<p class="vi">…làm thứ tốt hơn, biến thành video;</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 220 · cue 220</span>
+<p class="ja jp">プロフィールを<ruby>入<rt>い</rt></ruby>れるだけで<ruby>性格<rt>せいかく</rt></ruby>や<ruby>寿命<rt>じゅみょう</rt></ruby><ruby>年収<rt>ねんしゅう</rt></ruby>を<ruby>予測<rt>よそく</rt></ruby>したり<ruby>脳波<rt>のうは</rt></ruby>を<ruby>入力<rt>にゅうりょく</rt></ruby>するだけで<ruby>何<rt>なん</rt></ruby>を<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0220.mp3')">▶</button></p>
+<p class="ro romaji">Purofiiru o ireru dake de seikaku ya jumyō nenshū o yosoku shi tari nōha o nyūryoku suru dake de nan o</p>
+<p class="vi">…chỉ cần cho hồ sơ là dự đoán tính cách, tuổi thọ, thu nhập; cho sóng não là —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 221 · cue 221</span>
+<p class="ja jp"><ruby>想像<rt>そうぞう</rt></ruby>しているかを<ruby>具体<rt>ぐたい</rt></ruby><ruby>化<rt>か</rt></ruby>したりという<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0221.mp3')">▶</button></p>
+<p class="ro romaji">Sōzō shi te iru ka o gutai ka shi tari to iu</p>
+<p class="vi">…hiện hình hóa thứ đang tưởng tượng —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 222 · cue 222</span>
+<p class="ja jp">あるデータを<ruby>入力<rt>にゅうりょく</rt></ruby>すればあるデータを<ruby>出力<rt>しゅつりょく</rt></ruby>するという<ruby>関数<rt>かんすう</rt></ruby>はどんなものでも<ruby>実現<rt>じつげん</rt></ruby><ruby>可能<rt>かのう</rt></ruby>であるという<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0222.mp3')">▶</button></p>
+<p class="ro romaji">Aru deeta o nyūryoku sure ba aru deeta o shutsuryoku suru to iu kansū wa donna mono de mo jitsugen kanō de aru to iu</p>
+<p class="vi">…tức hàm "cho dữ liệu A vào thì xuất dữ liệu B" có thể hiện thực hóa bất cứ thứ gì.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 223 · cue 223</span>
+<p class="ja jp">ことを<ruby>意味<rt>いみ</rt></ruby>しています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0223.mp3')">▶</button></p>
+<p class="ro romaji">Koto o imi shi te i masu</p>
+<p class="vi">…có nghĩa là vậy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 224 · cue 224</span>
+<p class="ja jp">ただし<ruby>有限<rt>ゆうげん</rt></ruby>で<ruby>現実<rt>げんじつ</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>次元<rt>じげん</rt></ruby><ruby>数<rt>すう</rt></ruby>で<ruby>実現<rt>じつげん</rt></ruby>できるのかとかそれらのパラメーターを<ruby>求<rt>もと</rt></ruby>める<ruby>現実<rt>げんじつ</rt></ruby><ruby>的<rt>てき</rt></ruby>な<ruby>手段<rt>しゅだん</rt></ruby>が<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0224.mp3')">▶</button></p>
+<p class="ro romaji">Tadashi yūgen de genjitsu teki na jigen sū de jitsugen dekiru no ka to ka sore ra no parameetā o motomeru genjitsu teki na shudan ga</p>
+<p class="vi">Tuy nhiên, liệu có hiện thực được với số chiều hữu hạn, thực tế hay không, và có…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 225 · cue 225</span>
+<p class="ja jp">あるのかというのは<ruby>別<rt>べつ</rt></ruby><ruby>問題<rt>もんだい</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0225.mp3')">▶</button></p>
+<p class="ro romaji">Aru no ka to iu no wa betsu mondai desu</p>
+<p class="vi">…phương tiện thực tế nào để tìm các tham số đó hay không — đó là vấn đề riêng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 226 · cue 226</span>
+<p class="ja jp">あくまでこれはニューラルネットワークが<ruby>極<rt>きわ</rt></ruby>めて<ruby>強力<rt>きょうりょく</rt></ruby>で<ruby>汎用<rt>はんよう</rt></ruby><ruby>性<rt>せい</rt></ruby>の<ruby>高<rt>たか</rt></ruby>い<ruby>表現<rt>ひょうげん</rt></ruby><ruby>力<rt>りょく</rt></ruby>を<ruby>持<rt>も</rt></ruby>っているというこ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0226.mp3')">▶</button></p>
+<p class="ro romaji">Akumade kore wa nyūraru nettowāku ga kiwamete kyōryoku de hanyō sei no takai hyōgen ryoku o motte iru to iu ko</p>
+<p class="vi">Dù sao, điều này cho thấy mạng nơ-ron có sức mạnh cực lớn, sức biểu đạt…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 227 · cue 227</span>
+<p class="ja jp">とを<ruby>裏付<rt>うらづ</rt></ruby>ける<ruby>定理<rt>ていり</rt></ruby>というようなイメージですでも<ruby>逆<rt>ぎゃく</rt></ruby>に<ruby>言<rt>ゆ</rt></ruby>うとこの<ruby>定理<rt>ていり</rt></ruby>が<ruby>裏付<rt>うらづ</rt></ruby>けになっているからこそ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0227.mp3')">▶</button></p>
+<p class="ro romaji">To o urazukeru teiri to iu yō na imeeji desu de mo gyaku ni yū to kono teiri ga urazuke ni natte iru kara koso</p>
+<p class="vi">…mang tính tổng quát cao — như một định lý chứng minh điều đó. Nhưng ngược lại, chính vì có định lý này làm hậu thuẫn —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 228 · cue 228</span>
+<p class="ja jp"><ruby>皆<rt>みな</rt></ruby>がニューラルネットワークの<ruby>可能<rt>かのう</rt></ruby><ruby>性<rt>せい</rt></ruby>を<ruby>信<rt>しん</rt></ruby>じしのぎを<ruby>削<rt>けず</rt></ruby>ってAI<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0228.mp3')">▶</button></p>
+<p class="ro romaji">Mina ga nyūraru nettowāku no kanō sei o shinji shinogi o kezutte AI</p>
+<p class="vi">…nên mọi người tin vào khả năng của mạng nơ-ron, giành giật nhau —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 229 · cue 229</span>
+<p class="ja jp">の<ruby>開発<rt>かいはつ</rt></ruby><ruby>競争<rt>きょうそう</rt></ruby>をしているとも<ruby>言<rt>い</rt></ruby>えます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0229.mp3')">▶</button></p>
+<p class="ro romaji">No kaihatsu kyōsō o shi te iru to mo ie masu</p>
+<p class="vi">…cũng có thể nói là đang chạy đua phát triển AI.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 230 · cue 230</span>
+<p class="ja jp">ということでAIが<ruby>何<rt>なん</rt></ruby>をやっているのかということをざっくりと<ruby>解説<rt>かいせつ</rt></ruby>してみました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0230.mp3')">▶</button></p>
+<p class="ro romaji">To iu koto de AI ga nan o yatte iru no ka to iu koto o zakkuri to kaisetsu shi te mi mashi ta</p>
+<p class="vi">Vậy là mình đã giải thích khá gọn về việc AI đang làm gì.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 231 · cue 231</span>
+<p class="ja jp">この<ruby>動画<rt>どうが</rt></ruby>を<ruby>見<rt>み</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>と<ruby>見<rt>み</rt></ruby>た<ruby>後<rt>あと</rt></ruby>でAIに<ruby>対<rt>たい</rt></ruby>する<ruby>見<rt>み</rt></ruby><ruby>方<rt>かた</rt></ruby>の<ruby>解像<rt>かいぞう</rt></ruby><ruby>度<rt>ど</rt></ruby>がだいぶ<ruby>変<rt>か</rt></ruby>わった<ruby>方<rt>かた</rt></ruby>もいるん<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0231.mp3')">▶</button></p>
+<p class="ro romaji">Kono dōga o miru mae to mi ta ato de AI ni taisuru mi kata no kaizō do ga daibu kawatta kata mo iru n</p>
+<p class="vi">Trước và sau khi xem video này, độ phân giải trong cách nhìn AI đã thay đổi khá nhiều —</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 232 · cue 232</span>
+<p class="ja jp">じゃないかなと<ruby>思<rt>おも</rt></ruby>っています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0232.mp3')">▶</button></p>
+<p class="ro romaji">Ja nai ka na to omotte i masu</p>
+<p class="vi">…có lẽ là vậy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 233 · cue 233</span>
+<p class="ja jp">AIに<ruby>可能<rt>かのう</rt></ruby><ruby>性<rt>せい</rt></ruby>を<ruby>感<rt>かん</rt></ruby>じている<ruby>人<rt>ひと</rt></ruby>も<ruby>逆<rt>ぎゃく</rt></ruby>によく<ruby>思<rt>おも</rt></ruby>ってないという<ruby>人<rt>ひと</rt></ruby>もまずはAI<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0233.mp3')">▶</button></p>
+<p class="ro romaji">AI ni kanō sei o kanji te iru hito mo gyaku ni yoku omotte nai to iu hito mo mazu wa AI</p>
+<p class="vi">Người cảm thấy AI có tiềm năng cũng như người không đánh giá cao nó — trước hết…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 234 · cue 234</span>
+<p class="ja jp">の<ruby>仕組<rt>しく</rt></ruby>みを<ruby>理解<rt>りかい</rt></ruby>することが<ruby>大事<rt>だいじ</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>うのでこの<ruby>動画<rt>どうが</rt></ruby>を<ruby>作成<rt>さくせい</rt></ruby>しました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0234.mp3')">▶</button></p>
+<p class="ro romaji">No shikumi o rikai suru koto ga daiji da to omō no de kono dōga o sakusei shi mashi ta</p>
+<p class="vi">…hiểu cơ chế của AI là quan trọng, nên mình đã làm video này.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 235 · cue 235</span>
+<p class="ja jp">どうでしょうかコメントなどで<ruby>意見<rt>いけん</rt></ruby>とか<ruby>感想<rt>かんそう</rt></ruby>とかいろいろいただけると<ruby>嬉<rt>うれ</rt></ruby>しいです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0235.mp3')">▶</button></p>
+<p class="ro romaji">Dō deshō ka komento nado de iken to ka kansō to ka iroiro itadakeru to ureshii desu</p>
+<p class="vi">Thế nào? Rất vui nếu nhận được ý kiến, cảm tưởng qua comment.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 236 · cue 236</span>
+<p class="ja jp">AIって<ruby>何<rt>なん</rt></ruby>かねインパクトがある<ruby>単語<rt>たんご</rt></ruby>なのでちょっとね<ruby>単語<rt>たんご</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0236.mp3')">▶</button></p>
+<p class="ro romaji">AI tte nan ka na inpakuto ga aru tango na no de chotto ne tango</p>
+<p class="vi">"AI" là từ gây ấn tượng mạnh, nên từ đó…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 237 · cue 237</span>
+<p class="ja jp">だけ<ruby>一人歩<rt>ひとりある</rt></ruby>きしているような<ruby>雰囲気<rt>ふんいき</rt></ruby>なんですよねというふうに<ruby>思<rt>おも</rt></ruby>うのであえてね<ruby>今回<rt>こんかい</rt></ruby>はインパクト<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0237.mp3')">▶</button></p>
+<p class="ro romaji">Dake hitoriaruki shi te iru yō na fun'iki nan desu yo ne to iu fū ni omō no de aete ne konkai wa inpakuto</p>
+<p class="vi">…dường như cứ đi một mình — mình nghĩ vậy nên lần này cố ý…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 238 · cue 238</span>
+<p class="ja jp">を<ruby>重視<rt>じゅうし</rt></ruby>しないような<ruby>感<rt>かん</rt></ruby>じで<ruby>作<rt>つく</rt></ruby>ってみました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0238.mp3')">▶</button></p>
+<p class="ro romaji">O jūshi shi nai yō na kanji de tsukutte mi mashi ta</p>
+<p class="vi">…làm theo hướng không nhấn mạnh ấn tượng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 239 · cue 239</span>
+<p class="ja jp"><ruby>次回<rt>じかい</rt></ruby>はニューラルネットワークとディープラーニングについてさらにお<ruby>話<rt>はな</rt></ruby>ししていきたいと<ruby>思<rt>おも</rt></ruby>いま<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0239.mp3')">▶</button></p>
+<p class="ro romaji">Jikai wa nyūraru nettowāku to diipu rāningu ni tsui te sarani o hanashi shi te iki tai to omoi ma</p>
+<p class="vi">Lần sau mình muốn nói thêm về mạng nơ-ron và deep learning.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 240 · cue 240</span>
+<p class="ja jp">すこのチャンネルでは<ruby>映画<rt>えいが</rt></ruby>の<ruby>解説<rt>かいせつ</rt></ruby><ruby>考察<rt>こうさつ</rt></ruby>レビューや<ruby>映像<rt>えいぞう</rt></ruby><ruby>技術<rt>ぎじゅつ</rt></ruby>の<ruby>解説<rt>かいせつ</rt></ruby>ガジェットレビューと<ruby>自作<rt>じさく</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0240.mp3')">▶</button></p>
+<p class="ro romaji">Su kono channeru de wa eiga no kaisetsu kōsatsu rebyū ya eizō gijutsu no kaisetsu gajietto rebyū to jisaku</p>
+<p class="vi">…trên kênh này mình làm giải thích phim, review, giải thích kỹ thuật hình ảnh, review gadget và tự build…</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 241 · cue 241</span>
+<p class="ja jp">pcの<ruby>話<rt>はなし</rt></ruby>などをしていきますので<ruby>登録<rt>とうろく</rt></ruby>お<ruby>願<rt>ねが</rt></ruby>いしますそれでは<ruby>次回<rt>じかい</rt></ruby>でお<ruby>会<rt>あ</rt></ruby>いしましょう<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0241.mp3')">▶</button></p>
+<p class="ro romaji">Pc no hanashi nado o shi te iki masu no de tōroku o negai shi masu sore de wa jikai de o ai shi mashō</p>
+<p class="vi">…PC… nên mong đăng ký. Vậy hẹn gặp lần sau.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 242 · cue 242</span>
+<p class="ja jp">ご<ruby>視聴<rt>しちょう</rt></ruby>ありがとうございました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0242.mp3')">▶</button></p>
+<p class="ro romaji">Go shichō arigatō gozai mashi ta</p>
+<p class="vi">Cảm ơn mọi người đã xem.</p>
+</div>
+
+</section>
+
+<section class="card" id="s3">
+<h2><span class="num">03</span> 3. Từ vựng — Vocabulary (12 từ)</h2>
+<p class="small">12 từ rút ra từ 242 câu của video. Cột cuối ghi câu/cue xuất hiện.</p>
+
+<table class="data">
+<thead>
+<tr><th style="width:16%">漢字 / Từ</th><th style="width:14%">Kana</th><th style="width:14%">Romaji</th><th style="width:18%">Hán Việt</th><th style="width:38%">Nghĩa VI &amp; trong bài</th></tr>
+</thead>
+<tbody>
+<tr><td class="jp">人工知能</td><td class="kana">じんこうちのう</td><td class="romaji">jinkō chinō</td><td class="hv">Nhân Trí Năng</td><td>Trí tuệ nhân tạo (AI) — <span class="jp">人工知能”Artificial intelligence”という単語が初めて使用され</span> (cue 49–50)</td></tr>
+<tr><td class="jp">機械学習</td><td class="kana">きかいがくしゅう</td><td class="romaji">kikai gakushū</td><td class="hv">Cơ Giới Học Tập</td><td>Học máy — <span class="jp">機械学習と呼ばれる強力な手段が台頭しました</span> (cue 75)</td></tr>
+<tr><td class="jp">数学</td><td class="kana">すうがく</td><td class="romaji">sūgaku</td><td class="hv">Số Học</td><td>Toán học — <span class="jp">人類の歴史というのは数学の歴史ということもできます</span> (cue 15)</td></tr>
+<tr><td class="jp">計算</td><td class="kana">けいさん</td><td class="romaji">keisan</td><td class="hv">Tính Toán</td><td>Phép tính, tính toán — <span class="jp">計算ができるということは未来予知ができる</span> (cue 17)</td></tr>
+<tr><td class="jp">計算機</td><td class="kana">けいさんき</td><td class="romaji">keisanki</td><td class="hv">Tính Toán Cơ</td><td>Máy tính (bộ tính toán) — <span class="jp">計算機という道具が生み出されていく</span> (cue 22)</td></tr>
+<tr><td class="jp">関数</td><td class="kana">かんすう</td><td class="romaji">kansū</td><td class="hv">Quan Số</td><td>Hàm số — <span class="jp">あるデータをあるデータに変換するものを関数と呼んでいます</span> (cue 131)</td></tr>
+<tr><td class="jp">直線</td><td class="kana">ちょくせん</td><td class="romaji">chokusen</td><td class="hv">Trực Tuyến</td><td>Đường thẳng — <span class="jp">この関係を表すような直線が一本引けそうな気がしませんか</span> (cue 98)</td></tr>
+<tr><td class="jp">説明変数</td><td class="kana">せつめいへんすう</td><td class="romaji">setsumei hensū</td><td class="hv">Thuyết Minh Biến Số</td><td>Biến giải thích (predictor) — <span class="jp">身長は説明変数と呼びます</span> (cue 120)</td></tr>
+<tr><td class="jp">目的変数</td><td class="kana">もくてきへんすう</td><td class="romaji">mokuteki hensū</td><td class="hv">Mục Đích Biến Số</td><td>Biến phụ thuộc (target) — <span class="jp">体重は目的変数と呼び</span> (cue 119)</td></tr>
+<tr><td class="jp">重み</td><td class="kana">おもみ</td><td class="romaji">omomi</td><td class="hv">Trọng Số</td><td>Trọng số (weight) — <span class="jp">傾きのことを重み 切片のことをバイアスとも呼ぶ</span> (cue 108)</td></tr>
+<tr><td class="jp">神経細胞</td><td class="kana">しんけいさいぼう</td><td class="romaji">shinkei saibō</td><td class="hv">Thần Kinh Tế Bào</td><td>Tế bào thần kinh (neuron) — <span class="jp">人間の神経細胞からヒントを得た</span> (cue 209)</td></tr>
+<tr><td class="jp">証拠</td><td class="kana">しょうこ</td><td class="romaji">shōko</td><td class="hv">Chứng Cứ</td><td>Bằng chứng — <span class="jp">人類が数の概念を持っていたという証拠が見つかっている</span> (cue 14)</td></tr>
+</tbody>
+</table>
+
+<div class="grammar-note" style="margin-top:12px">
+<strong>Hán Việt (漢越) — đọc theo Hán ngữ, tra từng chữ để nhớ gốc Hán:</strong><br>
+<span class="jp">人工知能</span> = Nhân Trí Năng — <em>trí tuệ nhân tạo (AI)</em> · <span class="jp">機械</span> = Cơ Giới — <em>máy móc</em> · <span class="jp">学習</span> = Học Tập — <em>học hỏi</em> · <span class="jp">数学</span> = Số Học — <em>toán học</em><br>
+<span class="jp">計算</span> = Tính Toán — <em>phép tính</em> · <span class="jp">関数</span> = Quan Số — <em>hàm số</em> · <span class="jp">直線</span> = Trực Tuyến — <em>đường thẳng</em> · <span class="jp">変数</span> = Biến Số — <em>biến (đại số)</em><br>
+<span class="jp">説明</span> = Thuyết Minh — <em>giải thích</em> · <span class="jp">目的</span> = Mục Đích — <em>mục tiêu</em> · <span class="jp">重み</span> = Trọng Số — <em>trọng số (weight)</em> · <span class="jp">神経</span> = Thần Kinh — <em>thần kinh</em><br>
+<span class="jp">細胞</span> = Tế Bào — <em>tế bào</em> · <span class="jp">証拠</span> = Chứng Cứ — <em>bằng chứng</em> · <span class="jp">遺跡</span> = Di Tích — <em>di tích khảo cổ</em> · <span class="jp">概念</span> = Khái Niệm — <em>khái niệm</em><br>
+<span class="jp">歴史</span> = Lịch Sử — <em>lịch sử</em> · <span class="jp">研究</span> = Nghiên Cứu — <em>nghiên cứu</em> · <span class="jp">知性</span> = Trí Tính — <em>trí tuệ, thông minh</em> · <span class="jp">脳</span> = Não — <em> não </em><br>
+<span class="jp">信号</span> = Tín Hiệu — <em>tín hiệu</em> · <span class="jp">入力</span> = Nhập Lực — <em>dữ liệu đầu vào</em> · <span class="jp">出力</span> = Xuất Lực — <em>dữ liệu đầu ra</em> · <span class="jp">層</span> = Tầng — <em>tầng (lớp)</em><br>
+<span class="jp">回帰</span> = Hồi Quy — <em>hồi quy (regression)</em> · <span class="jp">近似</span> = Cận Tự — <em>xấp xỉ (approximation)</em> · <span class="jp">万能</span> = Vạn Năng — <em>toàn năng, mọi việc</em> · <span class="jp">定理</span> = Định Lý — <em>định lý</em>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">人工知能 — Hán Việt: Nhân</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">機械 — Hán Việt: Cơ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">学習 — Hán Việt: Học</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">数学 — Hán Việt: Số</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">計算 — Hán Việt: Tính</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">関数 — Hán Việt: Quan</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">直線 — Hán Việt: Trực</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">変数 — Hán Việt: Biến</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">説明 — Hán Việt: Thuyết</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">目的 — Hán Việt: Mục</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">重み — Hán Việt: Trọng</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">神経 — Hán Việt: Thần</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">細胞 — Hán Việt: Tế</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">証拠 — Hán Việt: Chứng</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">遺跡 — Hán Việt: Di</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">概念 — Hán Việt: Khái</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">歴史 — Hán Việt: Lịch</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">研究 — Hán Việt: Nghiên</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">知性 — Hán Việt: Trí</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">脳 — Hán Việt: Não</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">信号 — Hán Việt: Tín</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">入力 — Hán Việt: Nhập</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">出力 — Hán Việt: Xuất</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">層 — Hán Việt: Tầng</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">回帰 — Hán Việt: Hồi</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">近似 — Hán Việt: Cận</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">万能 — Hán Việt: Vạn</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">定理 — Hán Việt: Định</span>
+</div>
+
+<div class="grammar-note">
+<strong>Ngữ pháp 1 — 〜といっても過言ではない</strong> (dù nói vậy cũng không ngoa):<br>
+<span class="pattern">計算ができるということは 未来予知ができるといっても過言ではありません。</span>
+Cấu trúc <span class="jp">〜といっても</span> (dù có nói…) + <span class="jp">過言ではない</span> (không phải nói quá) dùng để <em>khẳng định mạnh</em> một nhận định tưởng chừng phóng đại. Xuất hiện cue 17 và cue 21 (<span class="jp">数学のおかげといっても過言ではない</span>). Lưu ý <span class="jp">言</span> = Ngôn — <em>lời nói (過言 = nói quá)</em>.<br>
+計 — Hán Việt: Kế   算 — Hán Việt: Toán   未 — Hán Việt: Vị   来 — Hán Việt: Lai   予 — Hán Việt: Dự   知 — Hán Việt: Tri   過 — Hán Việt: Quá   数 — Hán Việt: Số   学 — Hán Việt: Học
+<span style="color:var(--purple,#5b4bbd);font-weight:600">言 — Hán Việt: Ngôn</span>
+</div>
+
+<div class="grammar-note">
+<strong>Ngữ pháp 2 — 〜という (nêu tên / định nghĩa)</strong>:<br>
+<span class="pattern">AIという言葉自体が若干抽象的ですが…</span>
+<span class="pattern">あるデータをあるデータに変換するものを関数と呼んでいます</span>
+<span class="jp">〜という</span> giới thiệu tên gọi hoặc định nghĩa của khái niệm vừa nêu (<span class="jp">AIという言葉</span> = từ "AI"; <span class="jp">変換するものを関数と呼ぶ</span> = thứ chuyển đổi được gọi là hàm). Pattern này xuất hiện dày đặc trong văn bản kỹ thuật để <em>định danh thuật ngữ</em> trước khi phân tích. Chữ <span class="jp">変</span> = Biến — <em>đổi khác (変換 = chuyển đổi)</em>.<br>
+言 — Hán Việt: Ngôn   葉 — Hán Việt: Diệp   自 — Hán Việt: Tự   体 — Hán Việt: Thể   若 — Hán Việt: Nhược   干 — Hán Việt: Can   抽 — Hán Việt: Trừ   象 — Hán Việt: Tượng   換 — Hán Việt: Hoán   関 — Hán Việt: Quan   数 — Hán Việt: Số   呼 — Hán Việt: Hô
+<span style="color:var(--purple,#5b4bbd);font-weight:600">言葉 — Hán Việt: Ngôn Diệp (từ)</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">関数 — Hán Việt: Quan Số (hàm số)</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">変換 — Hán Việt: Biến Hoán (chuyển đổi)</span>
+</div>
+
+<div class="grammar-note">
+<strong>Ngữ pháp 3 — 〜ということは〜わけです (suy luận → kết luận)</strong>:<br>
+<span class="pattern">結果を目の当たりにする前に結果がわかるわけです つまり未来予知です</span>
+<span class="jp">〜ということは</span> (vậy thì…) nối tiền đề với kết luận; <span class="jp">〜わけです</span> bày tỏ <em>suy luận tất yếu</em> ("tức là…"). Cue 20 và cue 161 (<span class="jp">複雑な情報処理ができるわけです</span>). Khác <span class="jp">〜わけだ</span> ở chỗ <span class="jp">〜わけです</span> trang trọng hơn, hợp văn giải thích. Chữ <span class="jp">証</span> = Chứng — <em>chứng minh (証明)</em>, <span class="jp">拠</span> = Cứ — <em>nơi dựa (証拠 = bằng chứng)</em>.<br>
+結 — Hán Việt: Kết   果 — Hán Việt: Quả   目 — Hán Việt: Mục   当 — Hán Việt: Đương (目当たり = ngay trước mắt)   前 — Hán Việt: Tiền   未 — Hán Việt: Vị   来 — Hán Việt: Lai   知 — Hán Việt: Tri   複 — Hán Việt: Phức   雑 — Hán Việt: Tạp   情 — Hán Việt: Tình   報 — Hán Việt: Báo   処 — Hán Việt: Xử   理 — Hán Việt: Lý
+<span style="color:var(--purple,#5b4bbd);font-weight:600">証 — Hán Việt: Chứng</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">拠 — Hán Việt: Cứ</span>
+</div>
+</section>
+
+<section class="card" id="s4">
+<h2><span class="num">04</span> 4. Bài tập — Exercises (5 câu)</h2>
+<p class="small">Làm hết rồi mới bấm <em>Xem đáp án</em>. Các dạng: điền kana (2 câu), chọn nghĩa (2 câu), romaji → JA (1 câu).</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B1</span> <strong>Điền kana:</strong> 機〈 <span class="blank">&nbsp;</span> 〉学習と呼ばれる強力な手段が台頭しました。（学 — học）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">かい</span></li>
+<li><span class="opt">B.</span> <span class="jp">がく</span></li>
+<li><span class="opt">C.</span> <span class="jp">きかい</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — かい (kai)</p>
+<p><span class="jp">機械</span> đọc <span class="kana">きかい</span> (kikai), nên 機〈かい〉学習 = <span class="jp">機械学習</span> (kikai gakushū — học máy). Chữ B <span class="kana">がく</span> chỉ khớp với 学, tạo 「機がく学習」 sai chính tả; chữ C tạo trùng 「機きかい学習」.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B2</span> <strong>Điền kana:</strong> 傾〈 <span class="blank">&nbsp;</span> 〉のことを重みと呼ぶ。（かたむき — nghiêng, độ dốc）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">き</span></li>
+<li><span class="opt">B.</span> <span class="jp">けい</span></li>
+<li><span class="opt">C.</span> <span class="jp">きみ</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — き (ki)</p>
+<p><span class="jp">傾き</span> = <span class="kana">かたむき</span> (katamuki — độ dốc, hệ số góc). Đúng chỗ điền: 傾〈き〉のことを重み — "hệ số góc được gọi là trọng số". Chữ B <span class="kana">けい</span> ghép thành 傾けい… không tồn tại; chữ C <span class="kana">きみ</span> cũng sai.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B3</span> <strong>Chọn nghĩa đúng:</strong> 計算ができるということは 未来予知ができるといっても過言ではありません。</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Có thể tính toán nghĩa là có thể tiên tri tương lai — nói vậy cũng không ngoa.</li>
+<li><span class="opt">B.</span> Không thể tính toán nên không thể nào tiên tri tương lai.</li>
+<li><span class="opt">C.</span> Tính toán và tiên tri tương lai là hai việc hoàn toàn khác nhau.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="jp">〜といっても過言ではない</span> = "dù nói vậy cũng không quá đáng/không ngoa" — xác nhận mạnh điều trước đó. Cấu trúc: <span class="jp">〜といっても</span> (dù có nói…) + <span class="jp">過言ではない</span> (không phải nói quá). B đảo ngược nghĩa; C phủ nhận quan hệ mà câu gốc đang khẳng định.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B4</span> <strong>Chọn nghĩa đúng:</strong> 学習とはその変換を行う関数を求めることだとお話ししました。</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Mình đã nói rằng "học" là việc tìm hàm số thực hiện sự chuyển đổi đó.</li>
+<li><span class="opt">B.</span> Mình đã nói rằng hàm số tự mình chuyển đổi dữ liệu mà không cần học.</li>
+<li><span class="opt">C.</span> Mình đã nói rằng việc học là ghi nhớ hàm số có sẵn từ trước.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="jp">〜ことだとお話ししました</span> = "đã nói rằng đó là việc làm V" (kết luận tường thuật). <span class="jp">変換を行う関数を求める</span> = "tìm hàm số thực hiện sự chuyển đổi". B đảo chủ ngữ (hàm tự chuyển đổi); C sai vì trong video "học" là <em>tìm</em> hàm, không phải ghi nhớ hàm có sẵn.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B5</span> <strong>Chọn JA đúng từ romaji:</strong> <em>"Kikai gakushū to yoba reru."</em></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">機械学習と呼ばれる。</span></li>
+<li><span class="opt">B.</span> <span class="jp">人工知能と呼ばれる。</span></li>
+<li><span class="opt">C.</span> <span class="jp">機械学習と呼ぶ。</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — 機械学習と呼ばれる。</p>
+<p><span class="jp">kikai gakushū</span> = 機械学習 (học máy); <span class="jp">yoba reru</span> = 被られる/呼ばれる (bị gọi là, dạng bị động). Chữ B là 人工知能 (jinkō chinō); chữ C thiếu dạng bị động <span class="jp">〜れる</span>.</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>5/5 bài tập → chuyển sang bài tiếp theo của series · làm sai 1–2 câu → đọc lại câu tương ứng ở mục 02 rồi làm lại · sai ≥3 → ôn lại 12 từ vựng (mục 03).</p>
+</div></div>
+</section>
+
+<section class="card" id="s5">
+<h2><span class="num">05</span> 5. Đoán hiểu — Comprehension (2 câu)</h2>
+<p class="small">Trả lời theo nội dung 242 câu ở mục 02. Bấm mở đáp án để đối chiếu.</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H1</span> ENIAC — máy tính đầu tiên theo lịch sử video — được sinh ra để làm gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Viết tiểu thuyết và vẽ tranh</li>
+<li><span class="opt">B.</span> Tính đạn đạo của pháo cho quân đội Mỹ</li>
+<li><span class="opt">C.</span> Học máy từ dữ liệu người dùng</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p>Cue 38–39 nguyên văn: <span class="jp">世界最初のコンピューターとされるENIACは アメリカ陸軍によって大砲の弾道計算をするために生み出されています</span> — "ENIAC do quân đội Mỹ sinh ra để tính đạn đạo pháo." A là ứng dụng AI hiện đại (cue 217–219); C là học máy (cue 75+).</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H2</span> Theo video, điểm mấu chốt phân biệt AI lần 3 (hiện tại) với AI lần 1–2 là gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> AI lần 3 chạy nhanh hơn máy tính cũ</li>
+<li><span class="opt">B.</span> AI lần 3 có thể tự học (học máy) thay vì con người nhập quy tắc từng cái</li>
+<li><span class="opt">C.</span> AI lần 3 là loại duy nhất dùng mạng nơ-ron</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p>Cue 67–77: AI lần 1–2 "không thể học", con người phải <span class="jp">ルールを一つ一つ入力</span>; đến lần 3, <span class="jp">機械学習</span> xuất hiện và <span class="jp">AIは自分で学習することができるようになりました</span>. A không phải điểm nhấn; C sai vì mạng nơ-ron là một <em>cách biểu diễn</em> hàm (cue 193+), không phải đặc trưng duy nhất của làn sóng thứ ba.</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>2/2 hiểu → đã xong bài 72 · sai 1 câu → nghe lại cue tương ứng rồi trả lời lại · sai cả 2 → đọc lại toàn bộ 242 khối (mục 02) trước khi qua bài mới.</p>
+</div></div>
+</section>
+
+<nav class="pager">
+<a class="home" href="https://nguyenluunhatminh02.github.io/japanese-vlog-lessons/"><span class="dir">📚 Trang tổng quan</span><span class="ttl">Danh sách bài — Japanese Vlog Lessons</span></a>
+</nav>
+
+<footer class="end">Japanese YouTube · Bài 72 / cues 1–242 — AIってなに? ① · Notion-ready HTML</footer>
+
+</div>
+<script>
+var _au=null;
+function playSeg(btn,id){
+  if(_au){_au.pause();document.querySelectorAll(".play-btn.playing").forEach(function(b){b.classList.remove("playing");b.textContent="▶";});}
+  if(btn.classList.contains("playing")){_au=null;return;}
+  _au=new Audio("audio/"+id);
+  _au.onended=function(){btn.classList.remove("playing");btn.textContent="▶";};
+  btn.classList.add("playing");btn.textContent="⏸";
+  _au.play();
+}
+</script>
+</body>
+</html>

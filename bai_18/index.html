@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 18 — 小さなコンビニ便利</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --hl: #fff4c8;
+  --hl-line: #e8c65a;
+  --code-bg: #111a26;
+  --code-fg: #e6edf5;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --jp-serif: "Noto Serif JP", "Hiragino Mincho", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --hl: #4a4216;
+    --hl-line: #a58b2e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 22px 80px;
+}
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.hero .badge-level {
+  display: inline-block;
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+h3 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+h4 { font-family: "Space Grotesk", sans-serif; font-size: 15px; margin: 18px 0 6px; }
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+.callout.tip { border-left-color: var(--purple); background: var(--purple-soft); }
+table.data { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.2px; background: var(--paper); }
+table.data th { text-align: left; background: var(--paper-2); border-bottom: 2px solid var(--line); padding: 8px 10px; font-size: 13px; letter-spacing: .01em; }
+table.data td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data td.hv { color: var(--purple, #5b4bbd); font-weight: 600; white-space: nowrap; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.badge.good { background: var(--green-soft); color: var(--green); }
+.badge.warn { background: var(--amber-soft); color: var(--amber); }
+.badge.soft { background: var(--accent-soft); color: var(--accent); }
+.badge.muted { background: var(--paper-2); color: var(--muted); }
+.badge.level { background: var(--purple-soft); color: var(--purple); }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+/* ===== Japanese-specific ===== */
+.jp { font-family: var(--jp); }
+.jp-serif { font-family: var(--jp-serif); }
+ruby { ruby-align: center; }
+rt {
+  font-family: var(--jp);
+  font-size: .55em;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+.kana { font-family: var(--jp); }
+/* Romaji: italic + muted + letter-spacing */
+.romaji {
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: .9em;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+.jp-sent {
+  font-family: var(--jp);
+  font-size: 1.12em;
+  line-height: 2.0;
+  margin: 4px 0;
+}
+/* New vocab highlight */
+.vocab-hl {
+  background: var(--hl);
+  border-bottom: 2px solid var(--hl-line);
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+/* ===== Lesson sentence block ===== */
+.line-block {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+.line-block .line-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.line-block .ja {
+  font-family: var(--jp);
+  font-size: 1.18em;
+  line-height: 2.05;
+  margin: 6px 0 2px;
+}
+.line-block .ro { margin: 2px 0; }
+.line-block .vi {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.seg-title {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin: 20px 0 6px;
+  color: var(--accent);
+}
+
+/* Grammar cards */
+.grammar-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  padding: 18px 20px;
+  margin: 14px 0;
+}
+.grammar-card .pattern {
+  font-family: var(--jp);
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+}
+.grammar-card .example {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0;
+}
+.grammar-card .example .ja {
+  font-family: var(--jp);
+  font-size: 1.08em;
+  line-height: 1.9;
+}
+.grammar-card .example .vi { font-size: 13.5px; color: var(--muted); }
+
+/* Question blocks */
+.question {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+.question .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.question .q-text { font-weight: 600; margin-bottom: 8px; }
+.question .q-text .jp-sent { font-weight: 500; }
+.choices { list-style: none; margin: 8px 0 0; padding: 0; }
+.choices li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.choices li .opt {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.choices li .jp { font-size: 1.02em; }
+.blank {
+  display: inline-block;
+  min-width: 90px;
+  border-bottom: 2px dashed var(--accent);
+  text-align: center;
+  font-family: var(--jp);
+  padding: 0 6px;
+}
+/* Answer reveal (details) */
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+details.answer .body ul { margin: 6px 0; }
+details.answer .body ul li { margin: 3px 0; }
+
+/* Prev / next navigation */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.pager a {
+  flex: 1 1 220px;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pager a .dir { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a .ttl { font-weight: 600; color: var(--accent); display: block; margin-top: 2px; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; flex: 1 1 100%; }
+
+/* ===== Audio play button ===== */
+.play-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:8px; border:none; border-radius:50%; background:var(--accent,#c94b3f); color:#fff; font-size:13px; cursor:pointer; vertical-align:middle; transition:transform .1s; }
+.play-btn:hover{transform:scale(1.15)}
+.play-btn.playing{background:#1f6a43}
+
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 26px; }
+  .card { padding: 20px 16px; }
+  .choices li { flex-wrap: wrap; }
+}
+
+
+/* Grammar notes */
+.grammar-note {
+  margin: 8px 0 0 0;
+  padding: 10px 14px;
+  background: #fff8e1;
+  border-left: 3px solid #ffa726;
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.grammar-note strong {
+  color: #e65100;
+  font-weight: 600;
+}
+.grammar-note .pattern {
+  font-family: var(--jp);
+  font-size: 14px;
+  color: #bf360c;
+  margin: 2px 0;
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  .grammar-note {
+    background: #2a2520;
+    border-left-color: #ff9800;
+  }
+  .grammar-note strong { color: #ffb74d; }
+  .grammar-note .pattern { color: #ffcc80; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<header class="hero">
+<div class="eyebrow">Japanese Vlog · Bài 18 · Cues 1–169 · Easy Japanese Listening #67</div>
+<span class="badge-level">🎓 N3 — 4 tiện ích cửa hàng tiện lợi</span>
+<h1>Bài 18 — <span class="jp">小</span><span class="jp">さなコンビニ便利</span></h1>
+<p class="lead">Vlog của <span class="jp">しおねる</span> giới thiệu <strong>4 tiện ích nhỏ từ cửa hàng tiện lợi</strong> (<span class="jp">コンビニ</span>) ở Nhật: thẻ IC giao thông, tủ lạnh/tủ đông, dịch vụ nhận bưu kiện <span class="jp">宅配便</span>, và tủ gửi đồ ở ga — kèm mẫu câu <span class="jp">〜ている</span> / <span class="jp">〜ておく</span> / <span class="jp">〜に従って</span>.</p>
+<div class="chips">
+<span class="chip">Cue range: <strong>1–169</strong> (169 câu)</span>
+<span class="chip">Thời lượng: <strong>15:02</strong> (0:00 → 15:02)</span>
+<span class="chip">🔊 Audio thật từ video — mỗi câu có nút ▶ (s341–s509)</span>
+<span class="chip">📖 Thứ tự đọc: JA (có furigana) → romaji → nghĩa VI; bấm ▶ nghe rồi đọc lại theo</span>
+</div>
+</header>
+
+<!-- ============================================================
+     01 — MỤC TIÊU
+     ============================================================ -->
+<section class="card" id="s1">
+<h2><span class="num">01</span> 1. Mục tiêu bài học</h2>
+<ul class="checklist">
+<li>Nghe–đọc được <strong>169 câu</strong> của vlog (4 lần đọc lặp): lời giới thiệu và 4 tiện ích cửa hàng tiện lợi ở Nhật — nghe audio thật rồi tự đọc lại theo romaji.</li>
+<li>Ghi nhớ <strong>10 từ vựng</strong> quanh đời sống hàng ngày ở Nhật: <span class="jp">暮らす・便利・冷蔵庫・買い物・交通系・コンビニ・宅配便・荷物・路線・身軽…</span></li>
+<li>Nắm <strong>3 mẫu câu</strong> xuất hiện trong đoạn này: <span class="jp">〜ている</span> (đang/trạng thái), <span class="jp">〜ておく</span> (làm trước) và <span class="jp">〜に従って</span> (tuân theo).</li>
+</ul>
+</section>
+
+<!-- ============================================================
+     02 — BÀI HỌC (cues 1–169)
+     ============================================================ -->
+<section class="card" id="s2">
+<div class="line-block">
+<span class="line-tag">Câu 1 · cue 1</span>
+<p class="ja jp"><ruby>皆<rt>みな</rt></ruby>さん、こんにちは。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s341.mp3')">▶</button></p>
+<p class="ro romaji">Minasan, konnichiwa.</p>
+<p class="vi">Xin chào mọi người.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 2 · cue 2</span>
+<p class="ja jp">うまっちょです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s342.mp3')">▶</button></p>
+<p class="ro romaji">Umatcho desu.</p>
+<p class="vi">Mình là Umaccho.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 3 · cue 3</span>
+<p class="ja jp"><ruby>今日<rt>きょう</rt></ruby>は<ruby>日本<rt>にっぽん</rt></ruby>で<ruby>暮<rt>く</rt></ruby>らして<ruby>気<rt>き</rt></ruby>づく<ruby>小<rt>ちい</rt></ruby>さな<ruby>便利<rt>べんり</rt></ruby>について<ruby>話<rt>はな</rt></ruby>します。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s343.mp3')">▶</button></p>
+<p class="ro romaji">Kyō wa nippon de kurashite kizuku chiisana benri ni tsuite hanashimasu.</p>
+<p class="vi">Hôm nay mình sẽ nói về những tiện ích nhỏ mà mình nhận ra khi sống ở Nhật.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 4 · cue 4</span>
+<p class="ja jp"><ruby>日本<rt>にっぽん</rt></ruby>に<ruby>来<rt>き</rt></ruby>たばかりの<ruby>頃<rt>ごろ</rt></ruby>は<ruby>大<rt>おお</rt></ruby>きな<ruby>建物<rt>たてもの</rt></ruby>や<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>多<rt>おお</rt></ruby>さに<ruby>目<rt>め</rt></ruby>が<ruby>向<rt>む</rt></ruby>くかもしれません。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s344.mp3')">▶</button></p>
+<p class="ro romaji">Nippon ni kita bakari no goro wa ōki na tatemono ya densha no ōsa ni me ga muku kamoshiremasen.</p>
+<p class="vi">Mới sang Nhật, có lẽ bạn sẽ chú ý trước vào những tòa nhà lớn hay sự đông đúc của tàu điện.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 5 · cue 5</span>
+<p class="ja jp">でもしばらく<ruby>暮<rt>く</rt></ruby>らすと<ruby>毎日<rt>まいにち</rt></ruby>の<ruby>小<rt>ちい</rt></ruby>さな<ruby>手間<rt>てま</rt></ruby>を<ruby>減<rt>へ</rt></ruby>らしてくれるものにも<ruby>気<rt>き</rt></ruby>づきます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s345.mp3')">▶</button></p>
+<p class="ro romaji">Demo shibaraku kurasu to mainichi no chiisana tema o hera shitekureru mono ni mo kizukimasu.</p>
+<p class="vi">Nhưng sống một thời gian, bạn sẽ nhận ra những thứ giúp giảm bớt việc vặt hàng ngày.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 6 · cue 6</span>
+<p class="ja jp"><ruby>急<rt>いそ</rt></ruby>いでいる<ruby>朝<rt>あさ</rt></ruby>や<ruby>仕事<rt>しごと</rt></ruby>で<ruby>帰<rt>かえ</rt></ruby>りが<ruby>遅<rt>おそ</rt></ruby>い<ruby>日<rt>にち</rt></ruby>にこれがあって<ruby>助<rt>たす</rt></ruby>かったと<ruby>思<rt>おも</rt></ruby>う<ruby>場面<rt>ばめん</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s346.mp3')">▶</button></p>
+<p class="ro romaji">Isoide iru asa ya shigoto de kaeri ga osoi nichi ni kore ga atte tasukatta to omou bamen desu.</p>
+<p class="vi">Có những sáng vội vã, hay hôm đi làm về muộn, mà có cái này mới thấy thật may.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 7 · cue 7</span>
+<p class="ja jp"><ruby>今日<rt>きょう</rt></ruby>はそんな<ruby>便利<rt>べんり</rt></ruby>を4つ<ruby>見<rt>み</rt></ruby>てみましょう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s347.mp3')">▶</button></p>
+<p class="ro romaji">Kyō wa sonna benri o 4 tsu mite mimashō.</p>
+<p class="vi">Hôm nay hãy cùng xem 4 tiện ích như vậy nhé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 8 · cue 8</span>
+<p class="ja jp">まず1つ<ruby>目<rt>め</rt></ruby>は<ruby>交通<rt>こうつう</rt></ruby><ruby>系<rt>けい</rt></ruby>のICカードです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s348.mp3')">▶</button></p>
+<p class="ro romaji">Mazu 1 tsu me wa kōtsūkei no IC kaado desu.</p>
+<p class="vi">Đầu tiên là thẻ IC giao thông.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 9 · cue 9</span>
+<p class="ja jp"><ruby>駅<rt>えき</rt></ruby>の<ruby>改札<rt>かいさつ</rt></ruby>でカードやスマートフォンをタッチすると<ruby>切符<rt>きっぷ</rt></ruby>を<ruby>買<rt>か</rt></ruby>う<ruby>時間<rt>じかん</rt></ruby>を<ruby>省<rt>はぶ</rt></ruby>けます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s349.mp3')">▶</button></p>
+<p class="ro romaji">Eki no kaisatsu de kaado ya sumaatofon o tacchi suru to kippu o kau jikan o habukemasu.</p>
+<p class="vi">Chạm thẻ hoặc điện thoại ở cửa soát vé ga là tiết kiệm được thời gian mua vé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 10 · cue 10</span>
+<p class="ja jp"><ruby>対応<rt>たいおう</rt></ruby>する<ruby>店<rt>みせ</rt></ruby>なら<ruby>同<rt>おな</rt></ruby>じカードで<ruby>飲<rt>のみもの</rt></ruby>み物などを<ruby>買<rt>か</rt></ruby>うこともできます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s350.mp3')">▶</button></p>
+<p class="ro romaji">Taiou suru mise nara onaji kaado de nomimono nado o kau koto mo dekimasu.</p>
+<p class="vi">Ở cửa hàng hỗ trợ, còn dùng chính thẻ đó mua nước uống được nữa.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 11 · cue 11</span>
+<p class="ja jp"><ruby>例<rt>たと</rt></ruby>えば<ruby>電車<rt>でんしゃ</rt></ruby>を<ruby>降<rt>お</rt></ruby>りて<ruby>駅<rt>えき</rt></ruby>の<ruby>売店<rt>ばいてん</rt></ruby>で<ruby>水<rt>みず</rt></ruby>を<ruby>買<rt>か</rt></ruby>う<ruby>時<rt>とき</rt></ruby>、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s351.mp3')">▶</button></p>
+<p class="ro romaji">Tatoeba densha o orite eki no baiten de mizu o kau toki,</p>
+<p class="vi">Ví dụ mình xuống tàu, mua nước ở quầy bán hàng trong ga,</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 12 · cue 12</span>
+<p class="ja jp"><ruby>財布<rt>さいふ</rt></ruby>から<ruby>小銭<rt>こぜに</rt></ruby>を<ruby>探<rt>さが</rt></ruby>さずに<ruby>住<rt>す</rt></ruby>むのはほんの<ruby>数秒<rt>すうびょう</rt></ruby>のことです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s352.mp3')">▶</button></p>
+<p class="ro romaji">Saifu kara kozeni o sagasazu ni sumu no wa honno sūbyō no koto desu.</p>
+<p class="vi">thì không cần lục ví lấy tiền lẻ, chỉ mất vài giây thôi.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 13 · cue 13</span>
+<p class="ja jp">でも<ruby>毎日<rt>まいにち</rt></ruby><ruby>繰<rt>くりかえす</rt></ruby>り返すと<ruby>思<rt>おも</rt></ruby>ったより<ruby>助<rt>たす</rt></ruby>かります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s353.mp3')">▶</button></p>
+<p class="ro romaji">Demo mainichi kurikaesu to omotta yori tasukarimasu.</p>
+<p class="vi">Nhưng lặp lại mỗi ngày thì giúp ích hơn mình tưởng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 14 · cue 14</span>
+<p class="ja jp"><ruby>使<rt>つか</rt></ruby>える<ruby>路線<rt>ろせん</rt></ruby>や<ruby>店<rt>みせ</rt></ruby>はマークを<ruby>見<rt>み</rt></ruby>て<ruby>確<rt>たし</rt></ruby>かめましょう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s354.mp3')">▶</button></p>
+<p class="ro romaji">Tsukaeru rosen ya mise wa maaku o mite tashikame mashō.</p>
+<p class="vi">Tuyến tàu hay cửa hàng nào dùng được thì nhìn dấu hiệu mà xác nhận nhé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 15 · cue 15</span>
+<p class="ja jp">2つ<ruby>目<rt>め</rt></ruby>はコンビニのコピー<ruby>機<rt>き</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s355.mp3')">▶</button></p>
+<p class="ro romaji">2 tsu me wa konbini no kopii ki desu.</p>
+<p class="vi">Tiện ích thứ hai là máy photocopy ở cửa hàng tiện lợi.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 16 · cue 16</span>
+<p class="ja jp"><ruby>書類<rt>しょるい</rt></ruby>を1<ruby>枚<rt>まい</rt></ruby>だけ<ruby>印刷<rt>いんさつ</rt></ruby>したい<ruby>時<rt>とき</rt></ruby>、<ruby>家<rt>いえ</rt></ruby>にプリンターがなくても<ruby>対応<rt>たいおう</rt></ruby>する<ruby>店<rt>みせ</rt></ruby>で<ruby>印刷<rt>いんさつ</rt></ruby>できます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s356.mp3')">▶</button></p>
+<p class="ro romaji">Shorui o 1 mai dake insatsu shitai toki, ie ni purintaa ga nakutemo taiou suru mise de insatsu dekimasu.</p>
+<p class="vi">Khi chỉ cần in một tờ giấy tờ, dù nhà không có máy in vẫn in được ở cửa hàng hỗ trợ.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 17 · cue 17</span>
+<p class="ja jp">コピーや<ruby>写真<rt>しゃしん</rt></ruby>の<ruby>印刷<rt>いんさつ</rt></ruby>、<ruby>紙<rt>かみ</rt></ruby>の<ruby>書類<rt>しょるい</rt></ruby>を<ruby>読<rt>よみとる</rt></ruby>み取る<ruby>機能<rt>きのう</rt></ruby>もあります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s357.mp3')">▶</button></p>
+<p class="ro romaji">Kopii ya shashin no insatsu, kami no shorui o yomitoru kinou mo arimasu.</p>
+<p class="vi">Ngoài in copy, in ảnh, còn có tính năng quét đọc tài liệu giấy nữa.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 18 · cue 18</span>
+<p class="ja jp"><ruby>引<rt>ひっこし</rt></ruby>っ越しの<ruby>手続<rt>てつづ</rt></ruby>きで<ruby>書類<rt>しょるい</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>になった<ruby>日<rt>にち</rt></ruby>や<ruby>学校<rt>がっこう</rt></ruby>へ<ruby>出<rt>だ</rt></ruby>す<ruby>紙<rt>かみ</rt></ruby>を<ruby>用意<rt>ようい</rt></ruby>したい<ruby>日<rt>にち</rt></ruby>には<ruby>近<rt>ちか</rt></ruby>くの<ruby>店<rt>みせ</rt></ruby>で<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s358.mp3')">▶</button></p>
+<p class="ro romaji">Hikkoshi no tetsuzuki de shorui ga hitsuyou ni natta nichi ya gakkou e dasu kami o yōishitai nichi ni wa chikaku no mise de</p>
+<p class="vi">Ngày làm thủ tục chuyển nhà cần giấy tờ, hay ngày cần in tài liệu nộp trường, đến cửa hàng gần nhà là được —</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 19 · cue 19</span>
+<p class="ja jp"><ruby>済<rt>す</rt></ruby>ませられると<ruby>安心<rt>あんしん</rt></ruby>ですね。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s359.mp3')">▶</button></p>
+<p class="ro romaji">Sumaserareru to anshin desu ne.</p>
+<p class="vi">xong xuôi thì yên tâm hẳn.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 20 · cue 20</span>
+<p class="ja jp">ただし<ruby>機械<rt>きかい</rt></ruby>の<ruby>種類<rt>しゅるい</rt></ruby>や<ruby>使<rt>つか</rt></ruby>えるサービスは<ruby>店<rt>みせ</rt></ruby>によって<ruby>違<rt>ちが</rt></ruby>うので<ruby>行<rt>い</rt></ruby>く<ruby>前<rt>まえ</rt></ruby>に<ruby>確認<rt>かくにん</rt></ruby>すると<ruby>確実<rt>かくじつ</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s360.mp3')">▶</button></p>
+<p class="ro romaji">Tadashi kikai no shurui ya tsukaeru saabisu wa mise ni yotte chigau node iku mae ni kakunin sureba kakujitsu desu.</p>
+<p class="vi">Tuy nhiên loại máy và dịch vụ hỗ trợ mỗi cửa hàng một kiểu, trước khi đi nên kiểm tra cho chắc.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 21 · cue 21</span>
+<p class="ja jp">3つ<ruby>目<rt>め</rt></ruby>は<ruby>宅配便<rt>たくはいびん</rt></ruby>を<ruby>受<rt>うけとる</rt></ruby>け取る<ruby>時間<rt>じかん</rt></ruby>を<ruby>変<rt>か</rt></ruby>えられるサービスです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s361.mp3')">▶</button></p>
+<p class="ro romaji">3 tsu me wa takuhaibin o uketoru jikan o kaerareru saabisu desu.</p>
+<p class="vi">Tiện ích thứ ba là dịch vụ cho phép đổi giờ nhận bưu kiện.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 22 · cue 22</span>
+<p class="ja jp"><ruby>荷物<rt>にもつ</rt></ruby>が<ruby>届<rt>とど</rt></ruby>く<ruby>日<rt>にち</rt></ruby>に<ruby>外出<rt>がいしゅつ</rt></ruby>することになったら<ruby>対象<rt>たいしょう</rt></ruby>の<ruby>荷物<rt>にもつ</rt></ruby>は<ruby>配送<rt>はいそう</rt></ruby><ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>案内<rt>あんない</rt></ruby>に<ruby>従<rt>したが</rt></ruby>って<ruby>受<rt>うけとり</rt></ruby>け取り<ruby>日<rt>にち</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s362.mp3')">▶</button></p>
+<p class="ro romaji">Nimotsu ga todoku nichi ni gaishutsu suru koto ni nattara taishou no nimotsu wa haisou kaisha no annai ni shitagatte uketori jikan</p>
+<p class="vi">Nếu ngày hàng đến mà bạn phải đi đâu, hãy làm theo hướng dẫn của công ty vận chuyển để đổi</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 23 · cue 23</span>
+<p class="ja jp"><ruby>時<rt>とき</rt></ruby>を<ruby>変更<rt>へんこう</rt></ruby>できます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s363.mp3')">▶</button></p>
+<p class="ro romaji">Toki o henkō dekimasu.</p>
+<p class="vi">ngày giờ nhận hàng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 24 · cue 24</span>
+<p class="ja jp">ずっと<ruby>家<rt>いえ</rt></ruby>で<ruby>待<rt>ま</rt></ruby>たずに<ruby>都合<rt>つごう</rt></ruby>の<ruby>良<rt>よ</rt></ruby>い<ruby>時間<rt>じかん</rt></ruby>を<ruby>選<rt>えら</rt></ruby>べるのは<ruby>嬉<rt>うれ</rt></ruby>しいですね。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s364.mp3')">▶</button></p>
+<p class="ro romaji">Zutto ie de matazu ni tsugō no yoi jikan o eraberu no wa ureshii desu ne.</p>
+<p class="vi">Không phải ngồi đợi ở nhà mãi, mà chọn được giờ tiện cho mình thì thật vui.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 25 · cue 25</span>
+<p class="ja jp"><ruby>仕事<rt>しごと</rt></ruby>や<ruby>予定<rt>よてい</rt></ruby>が<ruby>急<rt>きゅう</rt></ruby>に<ruby>変<rt>か</rt></ruby>わる<ruby>人<rt>にん</rt></ruby>には<ruby>特<rt>とく</rt></ruby>に<ruby>助<rt>たす</rt></ruby>かります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s365.mp3')">▶</button></p>
+<p class="ro romaji">Shigoto ya yotei ga kyuuni kawaru nin ni wa tokuni tasukarimasu.</p>
+<p class="vi">Người mà công việc hay lịch hay đổi đột ngột thì càng thấy hữu ích.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 26 · cue 26</span>
+<p class="ja jp">ただ<ruby>荷物<rt>にもつ</rt></ruby>によって<ruby>変更<rt>へんこう</rt></ruby>できる<ruby>条件<rt>じょうけん</rt></ruby>が<ruby>違<rt>ちが</rt></ruby>います。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s366.mp3')">▶</button></p>
+<p class="ro romaji">Tada nimotsu ni yotte henkō dekiru jōken ga chigaimasu.</p>
+<p class="vi">Nhưng tùy kiện hàng mà điều kiện đổi cũng khác nhau.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 27 · cue 27</span>
+<p class="ja jp"><ruby>届<rt>とど</rt></ruby>いたお<ruby>知<rt>し</rt></ruby>らせを<ruby>読<rt>よ</rt></ruby>んで<ruby>選<rt>えら</rt></ruby>べる<ruby>方法<rt>ほうほう</rt></ruby>を<ruby>確<rt>たし</rt></ruby>かめることが<ruby>大切<rt>たいせつ</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s367.mp3')">▶</button></p>
+<p class="ro romaji">Todoita oshirase o yonde eraberu hōhō o tashikameru koto ga taisetsu desu.</p>
+<p class="vi">Quan trọng là đọc thông báo gửi tới và kiểm tra xem mình đổi bằng cách nào.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 28 · cue 28</span>
+<p class="ja jp">4つ<ruby>目<rt>め</rt></ruby>は<ruby>駅<rt>えき</rt></ruby>のコインロッカーです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s368.mp3')">▶</button></p>
+<p class="ro romaji">4 tsu me wa eki no koinrokkaa desu.</p>
+<p class="vi">Tiện ích thứ tư là tủ locker ở ga.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 29 · cue 29</span>
+<p class="ja jp"><ruby>買<rt>かいもの</rt></ruby>い物の<ruby>後<rt>のち</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きな<ruby>袋<rt>ふくろ</rt></ruby>を<ruby>持<rt>も</rt></ruby>ったまま<ruby>歩<rt>ある</rt></ruby>くのは<ruby>大変<rt>たいへん</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s369.mp3')">▶</button></p>
+<p class="ro romaji">Kaimono no nochi ni ooki na fukuro o motta mama aruku no wa taihen desu.</p>
+<p class="vi">Mua sắm xong mà xách túi to đi bộ thì mệt lắm.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 30 · cue 30</span>
+<p class="ja jp">ロッカーがある<ruby>駅<rt>えき</rt></ruby>なら<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>一時的<rt>いちじてき</rt></ruby>に<ruby>預<rt>あず</rt></ruby>けて<ruby>身軽<rt>みがる</rt></ruby>に<ruby>用事<rt>ようじ</rt></ruby>を<ruby>済<rt>す</rt></ruby>ませられます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s370.mp3')">▶</button></p>
+<p class="ro romaji">Rokkaa ga aru eki nara nimotsu o ichijiteki ni azukete migaru ni youji o sumaseraremasu.</p>
+<p class="vi">Nếu ga có tủ locker, gửi đồ tạm vào đó là nhẹ người đi làm việc.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 31 · cue 31</span>
+<p class="ja jp"><ruby>旅行<rt>りょこう</rt></ruby>の<ruby>日<rt>にち</rt></ruby>だけでなく<ruby>仕事<rt>しごと</rt></ruby>の<ruby>後<rt>のち</rt></ruby>に<ruby>友達<rt>ともだち</rt></ruby>と<ruby>会<rt>あ</rt></ruby>う<ruby>日<rt>にち</rt></ruby>にも<ruby>役立<rt>やくた</rt></ruby>ちそうです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s371.mp3')">▶</button></p>
+<p class="ro romaji">Ryokō no nichi dakenaku shigoto no nochi ni tomodachi to au nichi ni mo yakutachisō desu.</p>
+<p class="vi">Không chỉ ngày đi du lịch, mà hôm tan làm gặp bạn bè cũng hữu ích nữa.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 32 · cue 32</span>
+<p class="ja jp">ただしどの<ruby>駅<rt>えき</rt></ruby>にもあるわけではありません。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s372.mp3')">▶</button></p>
+<p class="ro romaji">Tadashi dono eki ni mo aru wake de wa arimasen.</p>
+<p class="vi">Nhưng không phải ga nào cũng có.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 33 · cue 33</span>
+<p class="ja jp">があるか、<ruby>何時<rt>なんじ</rt></ruby>まで<ruby>使<rt>つか</rt></ruby>えるか、<ruby>料金<rt>りょうきん</rt></ruby>はいくらかを<ruby>使<rt>つか</rt></ruby>う<ruby>駅<rt>えき</rt></ruby>で<ruby>確認<rt>かくにん</rt></ruby>しましょう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s373.mp3')">▶</button></p>
+<p class="ro romaji">Ga aruka, nanji made tsukaeruka, ryōkin wa ikuraka o tsukau eki de kakunin shimashō.</p>
+<p class="vi">Ga mình định dùng có tủ không, dùng được tới mấy giờ, giá bao nhiêu — nhớ kiểm tra trước nhé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 34 · cue 34</span>
+<p class="ja jp">こうしてみると<ruby>便利<rt>べんり</rt></ruby>さは<ruby>特別<rt>とくべつ</rt></ruby>な<ruby>機械<rt>きかい</rt></ruby>だけで<ruby>生<rt>う</rt></ruby>まれるわけではありません。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s374.mp3')">▶</button></p>
+<p class="ro romaji">Kō shite miru to benri sa wa tokubetsu na kikai de dake umareru wake de wa arimasen.</p>
+<p class="vi">Nhìn vậy mới thấy, sự tiện lợi không chỉ đến từ những cỗ máy đặc biệt.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 35 · cue 35</span>
+<p class="ja jp"><ruby>切符<rt>きっぷ</rt></ruby>を<ruby>買<rt>か</rt></ruby>う、<ruby>書類<rt>しょるい</rt></ruby>を<ruby>印刷<rt>いんさつ</rt></ruby>する、<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>待<rt>ま</rt></ruby>つ、<ruby>重<rt>おも</rt></ruby>い<ruby>袋<rt>ふくろ</rt></ruby>を<ruby>持<rt>も</rt></ruby>つ。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s375.mp3')">▶</button></p>
+<p class="ro romaji">Kippu o kau, shorui o insatsu suru, nimotsu o matsu, omoi fukuro o motsu.</p>
+<p class="vi">Mua vé, in tài liệu, chờ hàng, xách túi nặng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 36 · cue 36</span>
+<p class="ja jp">そんな<ruby>日常<rt>にちじょう</rt></ruby>の<ruby>小<rt>ちい</rt></ruby>さな<ruby>負担<rt>ふたん</rt></ruby>を1つずつ<ruby>軽<rt>かる</rt></ruby>くしてくれる<ruby>仕組<rt>しく</rt></ruby>みが<ruby>暮<rt>く</rt></ruby>らしを<ruby>少<rt>すこ</rt></ruby>し<ruby>楽<rt>らく</rt></ruby>にします。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s376.mp3')">▶</button></p>
+<p class="ro romaji">Sonna nichijou no chiisana futan o 1 tsuzutsu karuku shitekureru shikumi ga kurashi o sukoshi raku ni shimasu.</p>
+<p class="vi">Những cơ chế gánh bớt việc vặt đời thường từng cái một sẽ khiến cuộc sống dễ thở hơn.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 37 · cue 37</span>
+<p class="ja jp">もちろん<ruby>地域<rt>ちいき</rt></ruby>や<ruby>店<rt>みせ</rt></ruby>によって<ruby>使<rt>つか</rt></ruby>えるものは<ruby>違<rt>ちが</rt></ruby>います。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s377.mp3')">▶</button></p>
+<p class="ro romaji">Mochiron chiiki ya mise ni yotte tsukaeru mono wa chigaimasu.</p>
+<p class="vi">Dĩ nhiên tùy khu vực hay cửa hàng mà cái dùng được sẽ khác nhau.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 38 · cue 38</span>
+<p class="ja jp"><ruby>皆<rt>みな</rt></ruby>さんが<ruby>日本<rt>にっぽん</rt></ruby>でこれは<ruby>助<rt>たす</rt></ruby>かると<ruby>感<rt>かん</rt></ruby>じた<ruby>小<rt>ちい</rt></ruby>さな<ruby>便利<rt>べんり</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか?<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s378.mp3')">▶</button></p>
+<p class="ro romaji">Minasan ga nippon de kore wa tasukaru to kanjita chiisana benri wa nan desu ka?</p>
+<p class="vi">Còn bạn, tiện ích nhỏ nào ở Nhật khiến bạn thấy mình thật may?</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 39 · cue 39</span>
+<p class="ja jp">コメントで<ruby>教<rt>おし</rt></ruby>えてください。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s379.mp3')">▶</button></p>
+<p class="ro romaji">Komento de oshiete kudasai.</p>
+<p class="vi">Hãy comment cho mình biết nhé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 40 · cue 40</span>
+<p class="ja jp">では<ruby>今日<rt>きょう</rt></ruby>はここまで。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s380.mp3')">▶</button></p>
+<p class="ro romaji">Dewa kyō wa koko made.</p>
+<p class="vi">Vậy hôm nay đến đây thôi.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 41 · cue 41</span>
+<p class="ja jp">また<ruby>次回<rt>じかい</rt></ruby><ruby>優<rt>やさ</rt></ruby>しい<ruby>日本語<rt>にほんご</rt></ruby>でニュースとビジネスを<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>読<rt>よ</rt></ruby>み<ruby>解<rt>と</rt></ruby>きましょう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s381.mp3')">▶</button></p>
+<p class="ro romaji">Mata jikai yasashii nihongo de nyūsu to bijinesu o issho ni yomitokimashō.</p>
+<p class="vi">Hẹn lần sau, cùng đọc hiểu tin tức và kinh doanh bằng tiếng Nhật dễ hiểu nhé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 42 · cue 42</span>
+<p class="ja jp">グッドボタンとチャンネル<ruby>登録<rt>とうろく</rt></ruby>をよろしくお<ruby>願<rt>ねが</rt></ruby>いします。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s382.mp3')">▶</button></p>
+<p class="ro romaji">Guddo botan to channeru tōroku o yoroshiku onegaishimasu.</p>
+<p class="vi">Nhớ bấm like và đăng ký kênh nhé!</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 43 · cue 43</span>
+<p class="ja jp"><ruby>皆<rt>みな</rt></ruby>さん、こんにちは。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s383.mp3')">▶</button></p>
+<p class="ro romaji">Minasan, konnichiwa.</p>
+<p class="vi">Xin chào mọi người.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 44 · cue 44</span>
+<p class="ja jp">うまっちょです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s384.mp3')">▶</button></p>
+<p class="ro romaji">Umatcho desu.</p>
+<p class="vi">Mình là Umaccho.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 45 · cue 45</span>
+<p class="ja jp"><ruby>今日<rt>きょう</rt></ruby>は<ruby>日本<rt>にっぽん</rt></ruby>で<ruby>暮<rt>く</rt></ruby>らして<ruby>気<rt>き</rt></ruby>づく<ruby>小<rt>ちい</rt></ruby>さな<ruby>便利<rt>べんり</rt></ruby>について<ruby>話<rt>はな</rt></ruby>します。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s385.mp3')">▶</button></p>
+<p class="ro romaji">Kyō wa nippon de kurashite kizuku chiisana benri ni tsuite hanashimasu.</p>
+<p class="vi">Hôm nay mình sẽ nói về những tiện ích nhỏ mà mình nhận ra khi sống ở Nhật.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 46 · cue 46</span>
+<p class="ja jp"><ruby>日本<rt>にっぽん</rt></ruby>に<ruby>来<rt>き</rt></ruby>たばかりの<ruby>頃<rt>ごろ</rt></ruby>は<ruby>大<rt>おお</rt></ruby>きな<ruby>建物<rt>たてもの</rt></ruby>や<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>多<rt>おお</rt></ruby>さに<ruby>目<rt>め</rt></ruby>が<ruby>向<rt>む</rt></ruby>くかもしれません。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s386.mp3')">▶</button></p>
+<p class="ro romaji">Nippon ni kita bakari no goro wa ōki na tatemono ya densha no ōsa ni me ga muku kamoshiremasen.</p>
+<p class="vi">Mới sang Nhật, có lẽ bạn sẽ chú ý trước vào những tòa nhà lớn hay sự đông đúc của tàu điện.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 47 · cue 47</span>
+<p class="ja jp">でもしばらく<ruby>暮<rt>く</rt></ruby>らすと<ruby>毎日<rt>まいにち</rt></ruby>の<ruby>小<rt>ちい</rt></ruby>さな<ruby>手間<rt>てま</rt></ruby>を<ruby>減<rt>へ</rt></ruby>らしてくれるものにも<ruby>気<rt>き</rt></ruby>づきます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s387.mp3')">▶</button></p>
+<p class="ro romaji">Demo shibaraku kurasu to mainichi no chiisana tema o hera shitekureru mono ni mo kizukimasu.</p>
+<p class="vi">Nhưng sống một thời gian, bạn sẽ nhận ra những thứ giúp giảm bớt việc vặt hàng ngày.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 48 · cue 48</span>
+<p class="ja jp"><ruby>急<rt>いそ</rt></ruby>いでいる<ruby>朝<rt>あさ</rt></ruby>や<ruby>仕事<rt>しごと</rt></ruby>で<ruby>帰<rt>かえ</rt></ruby>りが<ruby>遅<rt>おそ</rt></ruby>い<ruby>日<rt>にち</rt></ruby>にこれがあって<ruby>助<rt>たす</rt></ruby>かったと<ruby>思<rt>おも</rt></ruby>う<ruby>場面<rt>ばめん</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s388.mp3')">▶</button></p>
+<p class="ro romaji">Isoide iru asa ya shigoto de kaeri ga osoi nichi ni kore ga atte tasukatta to omou bamen desu.</p>
+<p class="vi">Có những sáng vội vã, hay hôm đi làm về muộn, mà có cái này mới thấy thật may.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 49 · cue 49</span>
+<p class="ja jp"><ruby>今日<rt>きょう</rt></ruby>はそんな<ruby>便利<rt>べんり</rt></ruby>を4つ<ruby>見<rt>み</rt></ruby>てみましょう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s389.mp3')">▶</button></p>
+<p class="ro romaji">Kyō wa sonna benri o 4 tsu mite mimashō.</p>
+<p class="vi">Hôm nay hãy cùng xem 4 tiện ích như vậy nhé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 50 · cue 50</span>
+<p class="ja jp">まず1つ<ruby>目<rt>め</rt></ruby>は<ruby>交通<rt>こうつう</rt></ruby><ruby>系<rt>けい</rt></ruby>のICカードです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s390.mp3')">▶</button></p>
+<p class="ro romaji">Mazu 1 tsu me wa kōtsūkei no IC kaado desu.</p>
+<p class="vi">Đầu tiên là thẻ IC giao thông.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 51 · cue 51</span>
+<p class="ja jp"><ruby>駅<rt>えき</rt></ruby>の<ruby>改札<rt>かいさつ</rt></ruby>でカードやスマートフォンをタッチすると<ruby>切符<rt>きっぷ</rt></ruby>を<ruby>買<rt>か</rt></ruby>う<ruby>時間<rt>じかん</rt></ruby>を<ruby>省<rt>はぶ</rt></ruby>けます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s391.mp3')">▶</button></p>
+<p class="ro romaji">Eki no kaisatsu de kaado ya sumaatofon o tacchi suru to kippu o kau jikan o habukemasu.</p>
+<p class="vi">Chạm thẻ hoặc điện thoại ở cửa soát vé ga là tiết kiệm được thời gian mua vé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 52 · cue 52</span>
+<p class="ja jp"><ruby>対応<rt>たいおう</rt></ruby>する<ruby>店<rt>みせ</rt></ruby>なら<ruby>同<rt>おな</rt></ruby>じカードで<ruby>飲<rt>のみもの</rt></ruby>み物などを<ruby>買<rt>か</rt></ruby>うこともできます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s392.mp3')">▶</button></p>
+<p class="ro romaji">Taiou suru mise nara onaji kaado de nomimono nado o kau koto mo dekimasu.</p>
+<p class="vi">Ở cửa hàng hỗ trợ, còn dùng chính thẻ đó mua nước uống được nữa.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 53 · cue 53</span>
+<p class="ja jp"><ruby>例<rt>たと</rt></ruby>えば<ruby>電車<rt>でんしゃ</rt></ruby>を<ruby>降<rt>お</rt></ruby>りて<ruby>駅<rt>えき</rt></ruby>の<ruby>売店<rt>ばいてん</rt></ruby>で<ruby>水<rt>みず</rt></ruby>を<ruby>買<rt>か</rt></ruby>う<ruby>時<rt>とき</rt></ruby>、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s393.mp3')">▶</button></p>
+<p class="ro romaji">Tatoeba densha o orite eki no baiten de mizu o kau toki,</p>
+<p class="vi">Ví dụ mình xuống tàu, mua nước ở quầy bán hàng trong ga,</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 54 · cue 54</span>
+<p class="ja jp"><ruby>財布<rt>さいふ</rt></ruby>から<ruby>小銭<rt>こぜに</rt></ruby>を<ruby>探<rt>さが</rt></ruby>さずに<ruby>住<rt>す</rt></ruby>むのはほんの<ruby>数秒<rt>すうびょう</rt></ruby>のことです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s394.mp3')">▶</button></p>
+<p class="ro romaji">Saifu kara kozeni o sagasazu ni sumu no wa honno sūbyō no koto desu.</p>
+<p class="vi">thì không cần lục ví lấy tiền lẻ, chỉ mất vài giây thôi.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 55 · cue 55</span>
+<p class="ja jp">でも<ruby>毎日<rt>まいにち</rt></ruby><ruby>繰<rt>くりかえす</rt></ruby>り返すと<ruby>思<rt>おも</rt></ruby>ったより<ruby>助<rt>たす</rt></ruby>かります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s395.mp3')">▶</button></p>
+<p class="ro romaji">Demo mainichi kurikaesu to omotta yori tasukarimasu.</p>
+<p class="vi">Nhưng lặp lại mỗi ngày thì giúp ích hơn mình tưởng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 56 · cue 56</span>
+<p class="ja jp"><ruby>使<rt>つか</rt></ruby>える<ruby>路線<rt>ろせん</rt></ruby>や<ruby>店<rt>みせ</rt></ruby>はマークを<ruby>見<rt>み</rt></ruby>て<ruby>確<rt>たし</rt></ruby>かめましょう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s396.mp3')">▶</button></p>
+<p class="ro romaji">Tsukaeru rosen ya mise wa maaku o mite tashikame mashō.</p>
+<p class="vi">Tuyến tàu hay cửa hàng nào dùng được thì nhìn dấu hiệu mà xác nhận nhé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 57 · cue 57</span>
+<p class="ja jp">2つ<ruby>目<rt>め</rt></ruby>はコンビニのコピー<ruby>機<rt>き</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s397.mp3')">▶</button></p>
+<p class="ro romaji">2 tsu me wa konbini no kopii ki desu.</p>
+<p class="vi">Tiện ích thứ hai là máy photocopy ở cửa hàng tiện lợi.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 58 · cue 58</span>
+<p class="ja jp"><ruby>書類<rt>しょるい</rt></ruby>を1<ruby>枚<rt>まい</rt></ruby>だけ<ruby>印刷<rt>いんさつ</rt></ruby>したい<ruby>時<rt>とき</rt></ruby>、<ruby>家<rt>いえ</rt></ruby>にプリンターがなくても<ruby>対応<rt>たいおう</rt></ruby>する<ruby>店<rt>みせ</rt></ruby>で<ruby>印刷<rt>いんさつ</rt></ruby>できます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s398.mp3')">▶</button></p>
+<p class="ro romaji">Shorui o 1 mai dake insatsu shitai toki, ie ni purintaa ga nakutemo taiou suru mise de insatsu dekimasu.</p>
+<p class="vi">Khi chỉ cần in một tờ giấy tờ, dù nhà không có máy in vẫn in được ở cửa hàng hỗ trợ.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 59 · cue 59</span>
+<p class="ja jp">コピーや<ruby>写真<rt>しゃしん</rt></ruby>の<ruby>印刷<rt>いんさつ</rt></ruby>、<ruby>紙<rt>かみ</rt></ruby>の<ruby>書類<rt>しょるい</rt></ruby>を<ruby>読<rt>よみとる</rt></ruby>み取る<ruby>機能<rt>きのう</rt></ruby>もあります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s399.mp3')">▶</button></p>
+<p class="ro romaji">Kopii ya shashin no insatsu, kami no shorui o yomitoru kinou mo arimasu.</p>
+<p class="vi">Ngoài in copy, in ảnh, còn có tính năng quét đọc tài liệu giấy nữa.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 60 · cue 60</span>
+<p class="ja jp"><ruby>引<rt>ひっこし</rt></ruby>っ越しの<ruby>手続<rt>てつづ</rt></ruby>きで<ruby>書類<rt>しょるい</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>になった<ruby>日<rt>にち</rt></ruby>や<ruby>学校<rt>がっこう</rt></ruby>へ<ruby>出<rt>だ</rt></ruby>す<ruby>紙<rt>かみ</rt></ruby>を<ruby>用意<rt>ようい</rt></ruby>したい<ruby>日<rt>にち</rt></ruby>には<ruby>近<rt>ちか</rt></ruby>くの<ruby>店<rt>みせ</rt></ruby>で<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s400.mp3')">▶</button></p>
+<p class="ro romaji">Hikkoshi no tetsuzuki de shorui ga hitsuyou ni natta nichi ya gakkou e dasu kami o yōishitai nichi ni wa chikaku no mise de</p>
+<p class="vi">Ngày làm thủ tục chuyển nhà cần giấy tờ, hay ngày cần in tài liệu nộp trường, đến cửa hàng gần nhà là được —</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 61 · cue 61</span>
+<p class="ja jp"><ruby>済<rt>す</rt></ruby>ませられると<ruby>安心<rt>あんしん</rt></ruby>ですね。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s401.mp3')">▶</button></p>
+<p class="ro romaji">Sumaserareru to anshin desu ne.</p>
+<p class="vi">xong xuôi thì yên tâm hẳn.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 62 · cue 62</span>
+<p class="ja jp">ただし<ruby>機械<rt>きかい</rt></ruby>の<ruby>種類<rt>しゅるい</rt></ruby>や<ruby>使<rt>つか</rt></ruby>えるサービスは<ruby>店<rt>みせ</rt></ruby>によって<ruby>違<rt>ちが</rt></ruby>うので<ruby>行<rt>い</rt></ruby>く<ruby>前<rt>まえ</rt></ruby>に<ruby>確認<rt>かくにん</rt></ruby>すると<ruby>確実<rt>かくじつ</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s402.mp3')">▶</button></p>
+<p class="ro romaji">Tadashi kikai no shurui ya tsukaeru saabisu wa mise ni yotte chigau node iku mae ni kakunin sureba kakujitsu desu.</p>
+<p class="vi">Tuy nhiên loại máy và dịch vụ hỗ trợ mỗi cửa hàng một kiểu, trước khi đi nên kiểm tra cho chắc.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 63 · cue 63</span>
+<p class="ja jp">3つ<ruby>目<rt>め</rt></ruby>は<ruby>宅配便<rt>たくはいびん</rt></ruby>を<ruby>受<rt>うけとる</rt></ruby>け取る<ruby>時間<rt>じかん</rt></ruby>を<ruby>変<rt>か</rt></ruby>えられるサービスです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s403.mp3')">▶</button></p>
+<p class="ro romaji">3 tsu me wa takuhaibin o uketoru jikan o kaerareru saabisu desu.</p>
+<p class="vi">Tiện ích thứ ba là dịch vụ cho phép đổi giờ nhận bưu kiện.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 64 · cue 64</span>
+<p class="ja jp"><ruby>荷物<rt>にもつ</rt></ruby>が<ruby>届<rt>とど</rt></ruby>く<ruby>日<rt>にち</rt></ruby>に<ruby>外出<rt>がいしゅつ</rt></ruby>することになったら<ruby>対象<rt>たいしょう</rt></ruby>の<ruby>荷物<rt>にもつ</rt></ruby>は<ruby>配送<rt>はいそう</rt></ruby><ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>案内<rt>あんない</rt></ruby>に<ruby>従<rt>したが</rt></ruby>って<ruby>受<rt>うけとり</rt></ruby>け取り<ruby>日<rt>にち</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s404.mp3')">▶</button></p>
+<p class="ro romaji">Nimotsu ga todoku nichi ni gaishutsu suru koto ni nattara taishou no nimotsu wa haisou kaisha no annai ni shitagatte uketori jikan</p>
+<p class="vi">Nếu ngày hàng đến mà bạn phải đi đâu, hãy làm theo hướng dẫn của công ty vận chuyển để đổi</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 65 · cue 65</span>
+<p class="ja jp"><ruby>時<rt>とき</rt></ruby>を<ruby>変更<rt>へんこう</rt></ruby>できます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s405.mp3')">▶</button></p>
+<p class="ro romaji">Toki o henkō dekimasu.</p>
+<p class="vi">ngày giờ nhận hàng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 66 · cue 66</span>
+<p class="ja jp">ずっと<ruby>家<rt>いえ</rt></ruby>で<ruby>待<rt>ま</rt></ruby>たずに<ruby>都合<rt>つごう</rt></ruby>の<ruby>良<rt>よ</rt></ruby>い<ruby>時間<rt>じかん</rt></ruby>を<ruby>選<rt>えら</rt></ruby>べるのは<ruby>嬉<rt>うれ</rt></ruby>しいですね。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s406.mp3')">▶</button></p>
+<p class="ro romaji">Zutto ie de matazu ni tsugō no yoi jikan o eraberu no wa ureshii desu ne.</p>
+<p class="vi">Không phải ngồi đợi ở nhà mãi, mà chọn được giờ tiện cho mình thì thật vui.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 67 · cue 67</span>
+<p class="ja jp"><ruby>仕事<rt>しごと</rt></ruby>や<ruby>予定<rt>よてい</rt></ruby>が<ruby>急<rt>きゅう</rt></ruby>に<ruby>変<rt>か</rt></ruby>わる<ruby>人<rt>にん</rt></ruby>には<ruby>特<rt>とく</rt></ruby>に<ruby>助<rt>たす</rt></ruby>かります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s407.mp3')">▶</button></p>
+<p class="ro romaji">Shigoto ya yotei ga kyuuni kawaru nin ni wa tokuni tasukarimasu.</p>
+<p class="vi">Người mà công việc hay lịch hay đổi đột ngột thì càng thấy hữu ích.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 68 · cue 68</span>
+<p class="ja jp">ただ<ruby>荷物<rt>にもつ</rt></ruby>によって<ruby>変更<rt>へんこう</rt></ruby>できる<ruby>条件<rt>じょうけん</rt></ruby>が<ruby>違<rt>ちが</rt></ruby>います。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s408.mp3')">▶</button></p>
+<p class="ro romaji">Tada nimotsu ni yotte henkō dekiru jōken ga chigaimasu.</p>
+<p class="vi">Nhưng tùy kiện hàng mà điều kiện đổi cũng khác nhau.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 69 · cue 69</span>
+<p class="ja jp"><ruby>届<rt>とど</rt></ruby>いたお<ruby>知<rt>し</rt></ruby>らせを<ruby>読<rt>よ</rt></ruby>んで<ruby>選<rt>えら</rt></ruby>べる<ruby>方法<rt>ほうほう</rt></ruby>を<ruby>確<rt>たし</rt></ruby>かめることが<ruby>大切<rt>たいせつ</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s409.mp3')">▶</button></p>
+<p class="ro romaji">Todoita oshirase o yonde eraberu hōhō o tashikameru koto ga taisetsu desu.</p>
+<p class="vi">Quan trọng là đọc thông báo gửi tới và kiểm tra xem mình đổi bằng cách nào.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 70 · cue 70</span>
+<p class="ja jp">4つ<ruby>目<rt>め</rt></ruby>は<ruby>駅<rt>えき</rt></ruby>のコインロッカーです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s410.mp3')">▶</button></p>
+<p class="ro romaji">4 tsu me wa eki no koinrokkaa desu.</p>
+<p class="vi">Tiện ích thứ tư là tủ locker ở ga.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 71 · cue 71</span>
+<p class="ja jp"><ruby>買<rt>かいもの</rt></ruby>い物の<ruby>後<rt>のち</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きな<ruby>袋<rt>ふくろ</rt></ruby>を<ruby>持<rt>も</rt></ruby>ったまま<ruby>歩<rt>ある</rt></ruby>くのは<ruby>大変<rt>たいへん</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s411.mp3')">▶</button></p>
+<p class="ro romaji">Kaimono no nochi ni ooki na fukuro o motta mama aruku no wa taihen desu.</p>
+<p class="vi">Mua sắm xong mà xách túi to đi bộ thì mệt lắm.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 72 · cue 72</span>
+<p class="ja jp">ロッカーがある<ruby>駅<rt>えき</rt></ruby>なら<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>一時的<rt>いちじてき</rt></ruby>に<ruby>預<rt>あず</rt></ruby>けて<ruby>身軽<rt>みがる</rt></ruby>に<ruby>用事<rt>ようじ</rt></ruby>を<ruby>済<rt>す</rt></ruby>ませられます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s412.mp3')">▶</button></p>
+<p class="ro romaji">Rokkaa ga aru eki nara nimotsu o ichijiteki ni azukete migaru ni youji o sumaseraremasu.</p>
+<p class="vi">Nếu ga có tủ locker, gửi đồ tạm vào đó là nhẹ người đi làm việc.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 73 · cue 73</span>
+<p class="ja jp"><ruby>旅行<rt>りょこう</rt></ruby>の<ruby>日<rt>にち</rt></ruby>だけでなく<ruby>仕事<rt>しごと</rt></ruby>の<ruby>後<rt>のち</rt></ruby>に<ruby>友達<rt>ともだち</rt></ruby>と<ruby>会<rt>あ</rt></ruby>う<ruby>日<rt>にち</rt></ruby>にも<ruby>役立<rt>やくた</rt></ruby>ちそうです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s413.mp3')">▶</button></p>
+<p class="ro romaji">Ryokō no nichi dakenaku shigoto no nochi ni tomodachi to au nichi ni mo yakutachisō desu.</p>
+<p class="vi">Không chỉ ngày đi du lịch, mà hôm tan làm gặp bạn bè cũng hữu ích nữa.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 74 · cue 74</span>
+<p class="ja jp">ただしどの<ruby>駅<rt>えき</rt></ruby>にもあるわけではありません。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s414.mp3')">▶</button></p>
+<p class="ro romaji">Tadashi dono eki ni mo aru wake de wa arimasen.</p>
+<p class="vi">Nhưng không phải ga nào cũng có.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 75 · cue 75</span>
+<p class="ja jp">があるか、<ruby>何時<rt>なんじ</rt></ruby>まで<ruby>使<rt>つか</rt></ruby>えるか、<ruby>料金<rt>りょうきん</rt></ruby>はいくらかを<ruby>使<rt>つか</rt></ruby>う<ruby>駅<rt>えき</rt></ruby>で<ruby>確認<rt>かくにん</rt></ruby>しましょう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s415.mp3')">▶</button></p>
+<p class="ro romaji">Ga aruka, nanji made tsukaeruka, ryōkin wa ikuraka o tsukau eki de kakunin shimashō.</p>
+<p class="vi">Ga mình định dùng có tủ không, dùng được tới mấy giờ, giá bao nhiêu — nhớ kiểm tra trước nhé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 76 · cue 76</span>
+<p class="ja jp">こうしてみると<ruby>便利<rt>べんり</rt></ruby>さは<ruby>特別<rt>とくべつ</rt></ruby>な<ruby>機械<rt>きかい</rt></ruby>だけで<ruby>生<rt>う</rt></ruby>まれるわけではありません。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s416.mp3')">▶</button></p>
+<p class="ro romaji">Kō shite miru to benri sa wa tokubetsu na kikai de dake umareru wake de wa arimasen.</p>
+<p class="vi">Nhìn vậy mới thấy, sự tiện lợi không chỉ đến từ những cỗ máy đặc biệt.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 77 · cue 77</span>
+<p class="ja jp"><ruby>切符<rt>きっぷ</rt></ruby>を<ruby>買<rt>か</rt></ruby>う、<ruby>書類<rt>しょるい</rt></ruby>を<ruby>印刷<rt>いんさつ</rt></ruby>する、<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>待<rt>ま</rt></ruby>つ、<ruby>重<rt>おも</rt></ruby>い<ruby>袋<rt>ふくろ</rt></ruby>を<ruby>持<rt>も</rt></ruby>つ。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s417.mp3')">▶</button></p>
+<p class="ro romaji">Kippu o kau, shorui o insatsu suru, nimotsu o matsu, omoi fukuro o motsu.</p>
+<p class="vi">Mua vé, in tài liệu, chờ hàng, xách túi nặng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 78 · cue 78</span>
+<p class="ja jp">そんな<ruby>日常<rt>にちじょう</rt></ruby>の<ruby>小<rt>ちい</rt></ruby>さな<ruby>負担<rt>ふたん</rt></ruby>を1つずつ<ruby>軽<rt>かる</rt></ruby>くしてくれる<ruby>仕組<rt>しく</rt></ruby>みが<ruby>暮<rt>く</rt></ruby>らしを<ruby>少<rt>すこ</rt></ruby>し<ruby>楽<rt>らく</rt></ruby>にします。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s418.mp3')">▶</button></p>
+<p class="ro romaji">Sonna nichijou no chiisana futan o 1 tsuzutsu karuku shitekureru shikumi ga kurashi o sukoshi raku ni shimasu.</p>
+<p class="vi">Những cơ chế gánh bớt việc vặt đời thường từng cái một sẽ khiến cuộc sống dễ thở hơn.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 79 · cue 79</span>
+<p class="ja jp">もちろん<ruby>地域<rt>ちいき</rt></ruby>や<ruby>店<rt>みせ</rt></ruby>によって<ruby>使<rt>つか</rt></ruby>えるものは<ruby>違<rt>ちが</rt></ruby>います。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s419.mp3')">▶</button></p>
+<p class="ro romaji">Mochiron chiiki ya mise ni yotte tsukaeru mono wa chigaimasu.</p>
+<p class="vi">Dĩ nhiên tùy khu vực hay cửa hàng mà cái dùng được sẽ khác nhau.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 80 · cue 80</span>
+<p class="ja jp"><ruby>皆<rt>みな</rt></ruby>さんが<ruby>日本<rt>にっぽん</rt></ruby>でこれは<ruby>助<rt>たす</rt></ruby>かると<ruby>感<rt>かん</rt></ruby>じた<ruby>小<rt>ちい</rt></ruby>さな<ruby>便利<rt>べんり</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか?<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s420.mp3')">▶</button></p>
+<p class="ro romaji">Minasan ga nippon de kore wa tasukaru to kanjita chiisana benri wa nan desu ka?</p>
+<p class="vi">Còn bạn, tiện ích nhỏ nào ở Nhật khiến bạn thấy mình thật may?</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 81 · cue 81</span>
+<p class="ja jp">コメントで<ruby>教<rt>おし</rt></ruby>えてください。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s421.mp3')">▶</button></p>
+<p class="ro romaji">Komento de oshiete kudasai.</p>
+<p class="vi">Hãy comment cho mình biết nhé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 82 · cue 82</span>
+<p class="ja jp">では<ruby>今日<rt>きょう</rt></ruby>はここまで。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s422.mp3')">▶</button></p>
+<p class="ro romaji">Dewa kyō wa koko made.</p>
+<p class="vi">Vậy hôm nay đến đây thôi.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 83 · cue 83</span>
+<p class="ja jp">また<ruby>次回<rt>じかい</rt></ruby><ruby>優<rt>やさ</rt></ruby>しい<ruby>日本語<rt>にほんご</rt></ruby>でニュースとビジネスを<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>読<rt>よ</rt></ruby>み<ruby>解<rt>と</rt></ruby>きましょう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s423.mp3')">▶</button></p>
+<p class="ro romaji">Mata jikai yasashii nihongo de nyūsu to bijinesu o issho ni yomitokimashō.</p>
+<p class="vi">Hẹn lần sau, cùng đọc hiểu tin tức và kinh doanh bằng tiếng Nhật dễ hiểu nhé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 84 · cue 84</span>
+<p class="ja jp">グッドボタンとチャンネル<ruby>登録<rt>とうろく</rt></ruby>をよろしくお<ruby>願<rt>ねが</rt></ruby>いします。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s424.mp3')">▶</button></p>
+<p class="ro romaji">Guddo botan to channeru tōroku o yoroshiku onegaishimasu.</p>
+<p class="vi">Nhớ bấm like và đăng ký kênh nhé!</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 85 · cue 85</span>
+<p class="ja jp"><ruby>皆<rt>みな</rt></ruby>さん、こんにちは。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s425.mp3')">▶</button></p>
+<p class="ro romaji">Minasan, konnichiwa.</p>
+<p class="vi">Xin chào mọi người.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 86 · cue 86</span>
+<p class="ja jp">うまっちょです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s426.mp3')">▶</button></p>
+<p class="ro romaji">Uma desu.</p>
+<p class="vi">Mình là Umaccho.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 87 · cue 87</span>
+<p class="ja jp"><ruby>今日<rt>きょう</rt></ruby>は<ruby>日本<rt>にっぽん</rt></ruby>で<ruby>暮<rt>く</rt></ruby>らして<ruby>気<rt>き</rt></ruby>づく<ruby>小<rt>ちい</rt></ruby>さな<ruby>便利<rt>べんり</rt></ruby>について<ruby>話<rt>はな</rt></ruby>します。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s427.mp3')">▶</button></p>
+<p class="ro romaji">Kyō wa nippon de kurashite kizuku chiisana benri ni tsuite hanashimasu.</p>
+<p class="vi">Hôm nay mình sẽ nói về những tiện ích nhỏ mà mình nhận ra khi sống ở Nhật.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 88 · cue 88</span>
+<p class="ja jp"><ruby>日本<rt>にっぽん</rt></ruby>に<ruby>来<rt>き</rt></ruby>たばかりの<ruby>頃<rt>ごろ</rt></ruby>は<ruby>大<rt>おお</rt></ruby>きな<ruby>建物<rt>たてもの</rt></ruby>や<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>多<rt>おお</rt></ruby>さに<ruby>目<rt>め</rt></ruby>が<ruby>向<rt>む</rt></ruby>くかもしれません。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s428.mp3')">▶</button></p>
+<p class="ro romaji">Nippon ni kita bakari no goro wa ōki na tatemono ya densha no ōsa ni me ga muku kamoshiremasen.</p>
+<p class="vi">Mới sang Nhật, có lẽ bạn sẽ chú ý trước vào những tòa nhà lớn hay sự đông đúc của tàu điện.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 89 · cue 89</span>
+<p class="ja jp">でもしばらく<ruby>暮<rt>く</rt></ruby>らすと<ruby>毎日<rt>まいにち</rt></ruby>の<ruby>小<rt>ちい</rt></ruby>さな<ruby>手間<rt>てま</rt></ruby>を<ruby>減<rt>へ</rt></ruby>らしてくれるものにも<ruby>気<rt>き</rt></ruby>づきます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s429.mp3')">▶</button></p>
+<p class="ro romaji">Demo shibaraku kurasu to mainichi no chiisana tema o hera shitekureru mono ni mo kizukimasu.</p>
+<p class="vi">Nhưng sống một thời gian, bạn sẽ nhận ra những thứ giúp giảm bớt việc vặt hàng ngày.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 90 · cue 90</span>
+<p class="ja jp"><ruby>急<rt>いそ</rt></ruby>いでいる<ruby>朝<rt>あさ</rt></ruby>や<ruby>仕事<rt>しごと</rt></ruby>で<ruby>帰<rt>かえ</rt></ruby>りが<ruby>遅<rt>おそ</rt></ruby>い<ruby>日<rt>にち</rt></ruby>にこれがあって<ruby>助<rt>たす</rt></ruby>かったと<ruby>思<rt>おも</rt></ruby>う<ruby>場面<rt>ばめん</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s430.mp3')">▶</button></p>
+<p class="ro romaji">Isoide iru asa ya shigoto de kaeri ga osoi nichi ni kore ga atte tasukatta to omou bamen desu.</p>
+<p class="vi">Có những sáng vội vã, hay hôm đi làm về muộn, mà có cái này mới thấy thật may.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 91 · cue 91</span>
+<p class="ja jp"><ruby>今日<rt>きょう</rt></ruby>はそんな<ruby>便利<rt>べんり</rt></ruby>を4つ<ruby>見<rt>み</rt></ruby>てみましょう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s431.mp3')">▶</button></p>
+<p class="ro romaji">Kyō wa sonna benri o 4 tsu mite mimashō.</p>
+<p class="vi">Hôm nay hãy cùng xem 4 tiện ích như vậy nhé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 92 · cue 92</span>
+<p class="ja jp">まず1つ<ruby>目<rt>め</rt></ruby>は<ruby>交通<rt>こうつう</rt></ruby><ruby>系<rt>けい</rt></ruby>のICカードです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s432.mp3')">▶</button></p>
+<p class="ro romaji">Mazu 1 tsu me wa kōtsūkei no IC kaado desu.</p>
+<p class="vi">Đầu tiên là thẻ IC giao thông.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 93 · cue 93</span>
+<p class="ja jp"><ruby>駅<rt>えき</rt></ruby>の<ruby>改札<rt>かいさつ</rt></ruby>でカードやスマートフォンをタッチすると<ruby>切符<rt>きっぷ</rt></ruby>を<ruby>買<rt>か</rt></ruby>う<ruby>時間<rt>じかん</rt></ruby>を<ruby>省<rt>はぶ</rt></ruby>けます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s433.mp3')">▶</button></p>
+<p class="ro romaji">Eki no kaisatsu de kaado ya sumaatofon o tacchi suru to kippu o kau jikan o habukemasu.</p>
+<p class="vi">Chạm thẻ hoặc điện thoại ở cửa soát vé ga là tiết kiệm được thời gian mua vé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 94 · cue 94</span>
+<p class="ja jp"><ruby>対応<rt>たいおう</rt></ruby>する<ruby>店<rt>みせ</rt></ruby>なら<ruby>同<rt>おな</rt></ruby>じカードで<ruby>飲<rt>のみもの</rt></ruby>み物などを<ruby>買<rt>か</rt></ruby>うこともできます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s434.mp3')">▶</button></p>
+<p class="ro romaji">Taiou suru mise nara onaji kaado de nomimono nado o kau koto mo dekimasu.</p>
+<p class="vi">Ở cửa hàng hỗ trợ, còn dùng chính thẻ đó mua nước uống được nữa.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 95 · cue 95</span>
+<p class="ja jp"><ruby>例<rt>たと</rt></ruby>えば<ruby>電車<rt>でんしゃ</rt></ruby>を<ruby>降<rt>お</rt></ruby>りて<ruby>駅<rt>えき</rt></ruby>の<ruby>売店<rt>ばいてん</rt></ruby>で<ruby>水<rt>みず</rt></ruby>を<ruby>買<rt>か</rt></ruby>う<ruby>時<rt>とき</rt></ruby><ruby>財布<rt>さいふ</rt></ruby>から<ruby>小銭<rt>こぜに</rt></ruby>を<ruby>探<rt>さが</rt></ruby>さずに<ruby>済<rt>す</rt></ruby>むのはほんの<ruby>数秒<rt>すうびょう</rt></ruby>の<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s435.mp3')">▶</button></p>
+<p class="ro romaji">Tatoeba densha o orite eki no baiten de mizu o kau toki saifu kara kozeni o sagasazu ni sumu no wa honno sūbyō no</p>
+<p class="vi">Ví dụ xuống tàu, mua nước ở quầy trong ga mà không cần lục ví lấy tiền lẻ thì chỉ mất</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 96 · cue 96</span>
+<p class="ja jp">ことです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s436.mp3')">▶</button></p>
+<p class="ro romaji">Koto desu.</p>
+<p class="vi">vài giây là xong.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 97 · cue 97</span>
+<p class="ja jp">でも<ruby>毎日<rt>まいにち</rt></ruby><ruby>繰<rt>くりかえす</rt></ruby>り返すと<ruby>思<rt>おも</rt></ruby>ったより<ruby>助<rt>たす</rt></ruby>かります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s437.mp3')">▶</button></p>
+<p class="ro romaji">Demo mainichi kurikaesu to omotta yori tasukarimasu.</p>
+<p class="vi">Nhưng lặp lại mỗi ngày thì giúp ích hơn mình tưởng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 98 · cue 98</span>
+<p class="ja jp"><ruby>使<rt>つか</rt></ruby>える<ruby>路線<rt>ろせん</rt></ruby>や<ruby>店<rt>みせ</rt></ruby>はマークを<ruby>見<rt>み</rt></ruby>て<ruby>確<rt>たし</rt></ruby>かめましょう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s438.mp3')">▶</button></p>
+<p class="ro romaji">Tsukaeru rosen ya mise wa maaku o mite tashikame mashō.</p>
+<p class="vi">Tuyến tàu hay cửa hàng nào dùng được thì nhìn dấu hiệu mà xác nhận nhé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 99 · cue 99</span>
+<p class="ja jp">2つ<ruby>目<rt>め</rt></ruby>はコンビニのコピー<ruby>機<rt>き</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s439.mp3')">▶</button></p>
+<p class="ro romaji">2 tsu me wa konbini no kopii ki desu.</p>
+<p class="vi">Tiện ích thứ hai là máy photocopy ở cửa hàng tiện lợi.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 100 · cue 100</span>
+<p class="ja jp"><ruby>書類<rt>しょるい</rt></ruby>を1<ruby>枚<rt>まい</rt></ruby>だけ<ruby>印刷<rt>いんさつ</rt></ruby>したい<ruby>時<rt>とき</rt></ruby>、<ruby>家<rt>いえ</rt></ruby>にプリンターがなくても<ruby>対応<rt>たいおう</rt></ruby>する<ruby>店<rt>みせ</rt></ruby>で<ruby>印刷<rt>いんさつ</rt></ruby>できます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s440.mp3')">▶</button></p>
+<p class="ro romaji">Shorui o 1 mai dake insatsu shitai toki, ie ni purintaa ga nakutemo taiou suru mise de insatsu dekimasu.</p>
+<p class="vi">Khi chỉ cần in một tờ giấy tờ, dù nhà không có máy in vẫn in được ở cửa hàng hỗ trợ.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 101 · cue 101</span>
+<p class="ja jp">コピーや<ruby>写真<rt>しゃしん</rt></ruby>の<ruby>印刷<rt>いんさつ</rt></ruby>、<ruby>紙<rt>かみ</rt></ruby>の<ruby>書類<rt>しょるい</rt></ruby>を<ruby>読<rt>よみとる</rt></ruby>み取る<ruby>機能<rt>きのう</rt></ruby>もあります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s441.mp3')">▶</button></p>
+<p class="ro romaji">Kopii ya shashin no insatsu, kami no shorui o yomitoru kinou mo arimasu.</p>
+<p class="vi">Ngoài in copy, in ảnh, còn có tính năng quét đọc tài liệu giấy nữa.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 102 · cue 102</span>
+<p class="ja jp"><ruby>引<rt>ひっこし</rt></ruby>っ越しの<ruby>手続<rt>てつづ</rt></ruby>きで<ruby>書類<rt>しょるい</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>になった<ruby>日<rt>にち</rt></ruby>や<ruby>学校<rt>がっこう</rt></ruby>へ<ruby>出<rt>だ</rt></ruby>す<ruby>紙<rt>かみ</rt></ruby>を<ruby>用意<rt>ようい</rt></ruby>したい<ruby>日<rt>にち</rt></ruby>には<ruby>近<rt>ちか</rt></ruby>くの<ruby>店<rt>みせ</rt></ruby>で<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s442.mp3')">▶</button></p>
+<p class="ro romaji">Hikkoshi no tetsuzuki de shorui ga hitsuyou ni natta nichi ya gakkou e dasu kami o yōishitai nichi ni wa chikaku no mise de</p>
+<p class="vi">Ngày làm thủ tục chuyển nhà cần giấy tờ, hay ngày cần in tài liệu nộp trường, đến cửa hàng gần nhà là được —</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 103 · cue 103</span>
+<p class="ja jp"><ruby>済<rt>す</rt></ruby>ませられると<ruby>安心<rt>あんしん</rt></ruby>ですね。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s443.mp3')">▶</button></p>
+<p class="ro romaji">Sumaserareru to anshin desu ne.</p>
+<p class="vi">xong xuôi thì yên tâm hẳn.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 104 · cue 104</span>
+<p class="ja jp">ただし<ruby>機械<rt>きかい</rt></ruby>の<ruby>種類<rt>しゅるい</rt></ruby>や<ruby>使<rt>つか</rt></ruby>えるサービスは<ruby>店<rt>みせ</rt></ruby>によって<ruby>違<rt>ちが</rt></ruby>うので<ruby>行<rt>い</rt></ruby>く<ruby>前<rt>まえ</rt></ruby>に<ruby>確認<rt>かくにん</rt></ruby>すると<ruby>確実<rt>かくじつ</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s444.mp3')">▶</button></p>
+<p class="ro romaji">Tadashi kikai no shurui ya tsukaeru saabisu wa mise ni yotte chigau node iku mae ni kakunin sureba kakujitsu desu.</p>
+<p class="vi">Tuy nhiên loại máy và dịch vụ hỗ trợ mỗi cửa hàng một kiểu, trước khi đi nên kiểm tra cho chắc.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 105 · cue 105</span>
+<p class="ja jp">3つ<ruby>目<rt>め</rt></ruby>は<ruby>宅配便<rt>たくはいびん</rt></ruby>を<ruby>受<rt>うけとる</rt></ruby>け取る<ruby>時間<rt>じかん</rt></ruby>を<ruby>変<rt>か</rt></ruby>えられるサービスです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s445.mp3')">▶</button></p>
+<p class="ro romaji">3 tsu me wa takuhaibin o uketoru jikan o kaerareru saabisu desu.</p>
+<p class="vi">Tiện ích thứ ba là dịch vụ cho phép đổi giờ nhận bưu kiện.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 106 · cue 106</span>
+<p class="ja jp"><ruby>荷物<rt>にもつ</rt></ruby>が<ruby>届<rt>とど</rt></ruby>く<ruby>日<rt>にち</rt></ruby>に<ruby>外出<rt>がいしゅつ</rt></ruby>することになったら<ruby>対象<rt>たいしょう</rt></ruby>の<ruby>荷物<rt>にもつ</rt></ruby>は<ruby>配送<rt>はいそう</rt></ruby><ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>案内<rt>あんない</rt></ruby>に<ruby>従<rt>したが</rt></ruby>って<ruby>受<rt>うけとり</rt></ruby>け取り<ruby>日<rt>にち</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s446.mp3')">▶</button></p>
+<p class="ro romaji">Nimotsu ga todoku nichi ni gaishutsu suru koto ni nattara taishou no nimotsu wa haisou kaisha no annai ni shitagatte uketori jikan</p>
+<p class="vi">Nếu ngày hàng đến mà bạn phải đi đâu, hãy làm theo hướng dẫn của công ty vận chuyển để đổi</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 107 · cue 107</span>
+<p class="ja jp"><ruby>時<rt>とき</rt></ruby>を<ruby>変更<rt>へんこう</rt></ruby>できます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s447.mp3')">▶</button></p>
+<p class="ro romaji">Toki o henkō dekimasu.</p>
+<p class="vi">ngày giờ nhận hàng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 108 · cue 108</span>
+<p class="ja jp">ずっと<ruby>家<rt>いえ</rt></ruby>で<ruby>待<rt>ま</rt></ruby>たずに<ruby>都合<rt>つごう</rt></ruby>の<ruby>良<rt>よ</rt></ruby>い<ruby>時間<rt>じかん</rt></ruby>を<ruby>選<rt>えら</rt></ruby>べるのは<ruby>嬉<rt>うれ</rt></ruby>しいですね。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s448.mp3')">▶</button></p>
+<p class="ro romaji">Zutto ie de matazu ni tsugō no yoi jikan o eraberu no wa ureshii desu ne.</p>
+<p class="vi">Không phải ngồi đợi ở nhà mãi, mà chọn được giờ tiện cho mình thì thật vui.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 109 · cue 109</span>
+<p class="ja jp"><ruby>仕事<rt>しごと</rt></ruby>や<ruby>予定<rt>よてい</rt></ruby>が<ruby>急<rt>きゅう</rt></ruby>に<ruby>変<rt>か</rt></ruby>わる<ruby>人<rt>にん</rt></ruby>には<ruby>特<rt>とく</rt></ruby>に<ruby>助<rt>たす</rt></ruby>かります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s449.mp3')">▶</button></p>
+<p class="ro romaji">Shigoto ya yotei ga kyuuni kawaru nin ni wa tokuni tasukarimasu.</p>
+<p class="vi">Người mà công việc hay lịch hay đổi đột ngột thì càng thấy hữu ích.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 110 · cue 110</span>
+<p class="ja jp">ただ<ruby>荷物<rt>にもつ</rt></ruby>によって<ruby>変更<rt>へんこう</rt></ruby>できる<ruby>条件<rt>じょうけん</rt></ruby>が<ruby>違<rt>ちが</rt></ruby>います。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s450.mp3')">▶</button></p>
+<p class="ro romaji">Tada nimotsu ni yotte henkō dekiru jōken ga chigaimasu.</p>
+<p class="vi">Nhưng tùy kiện hàng mà điều kiện đổi cũng khác nhau.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 111 · cue 111</span>
+<p class="ja jp"><ruby>届<rt>とど</rt></ruby>いたお<ruby>知<rt>し</rt></ruby>らせを<ruby>読<rt>よ</rt></ruby>んで<ruby>選<rt>えら</rt></ruby>べる<ruby>方法<rt>ほうほう</rt></ruby>を<ruby>確<rt>たし</rt></ruby>かめることが<ruby>大切<rt>たいせつ</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s451.mp3')">▶</button></p>
+<p class="ro romaji">Todoita oshirase o yonde eraberu hōhō o tashikameru koto ga taisetsu desu.</p>
+<p class="vi">Quan trọng là đọc thông báo gửi tới và kiểm tra xem mình đổi bằng cách nào.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 112 · cue 112</span>
+<p class="ja jp">4つ<ruby>目<rt>め</rt></ruby>は<ruby>駅<rt>えき</rt></ruby>のコインロッカーです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s452.mp3')">▶</button></p>
+<p class="ro romaji">4 tsu me wa eki no koinrokkaa desu.</p>
+<p class="vi">Tiện ích thứ tư là tủ locker ở ga.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 113 · cue 113</span>
+<p class="ja jp"><ruby>買<rt>かいもの</rt></ruby>い物の<ruby>後<rt>のち</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きな<ruby>袋<rt>ふくろ</rt></ruby>を<ruby>持<rt>も</rt></ruby>ったまま<ruby>歩<rt>ある</rt></ruby>くのは<ruby>大変<rt>たいへん</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s453.mp3')">▶</button></p>
+<p class="ro romaji">Kaimono no nochi ni ooki na fukuro o motta mama aruku no wa taihen desu.</p>
+<p class="vi">Mua sắm xong mà xách túi to đi bộ thì mệt lắm.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 114 · cue 114</span>
+<p class="ja jp">ロッカーがある<ruby>駅<rt>えき</rt></ruby>なら<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>一時的<rt>いちじてき</rt></ruby>に<ruby>預<rt>あず</rt></ruby>けて<ruby>身軽<rt>みがる</rt></ruby>に<ruby>用事<rt>ようじ</rt></ruby>を<ruby>済<rt>す</rt></ruby>ませられます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s454.mp3')">▶</button></p>
+<p class="ro romaji">Rokkaa ga aru eki nara nimotsu o ichijiteki ni azukete migaru ni youji o sumaseraremasu.</p>
+<p class="vi">Nếu ga có tủ locker, gửi đồ tạm vào đó là nhẹ người đi làm việc.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 115 · cue 115</span>
+<p class="ja jp"><ruby>旅行<rt>りょこう</rt></ruby>の<ruby>日<rt>にち</rt></ruby>だけでなく<ruby>仕事<rt>しごと</rt></ruby>の<ruby>後<rt>のち</rt></ruby>に<ruby>友達<rt>ともだち</rt></ruby>と<ruby>会<rt>あ</rt></ruby>う<ruby>日<rt>にち</rt></ruby>にも<ruby>役立<rt>やくた</rt></ruby>ちそうです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s455.mp3')">▶</button></p>
+<p class="ro romaji">Ryokō no nichi dakenaku shigoto no nochi ni tomodachi to au nichi ni mo yakutachisō desu.</p>
+<p class="vi">Không chỉ ngày đi du lịch, mà hôm tan làm gặp bạn bè cũng hữu ích nữa.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 116 · cue 116</span>
+<p class="ja jp">ただしどの<ruby>駅<rt>えき</rt></ruby>にもあるわけではありません。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s456.mp3')">▶</button></p>
+<p class="ro romaji">Tadashi dono eki ni mo aru wake de wa arimasen.</p>
+<p class="vi">Nhưng không phải ga nào cũng có.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 117 · cue 117</span>
+<p class="ja jp"><ruby>空<rt>あ</rt></ruby>きがあるか<ruby>何時<rt>なんじ</rt></ruby>まで<ruby>使<rt>つか</rt></ruby>えるか<ruby>料金<rt>りょうきん</rt></ruby>はいくらかを<ruby>使<rt>つか</rt></ruby>う<ruby>駅<rt>えき</rt></ruby>で<ruby>確認<rt>かくにん</rt></ruby>しましょう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s457.mp3')">▶</button></p>
+<p class="ro romaji">Aki ga aruka nanji made tsukaeruka ryōkin wa ikuraka o tsukau eki de kakunin shimashō.</p>
+<p class="vi">Ga mình định dùng có tủ không, dùng được tới mấy giờ, giá bao nhiêu — nhớ kiểm tra trước nhé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 118 · cue 118</span>
+<p class="ja jp">こうしてみると<ruby>便利<rt>べんり</rt></ruby>さは<ruby>特別<rt>とくべつ</rt></ruby>な<ruby>機械<rt>きかい</rt></ruby>だけで<ruby>生<rt>う</rt></ruby>まれるわけではありません。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s458.mp3')">▶</button></p>
+<p class="ro romaji">Kō shite miru to benri sa wa tokubetsu na kikai de dake umareru wake de wa arimasen.</p>
+<p class="vi">Nhìn vậy mới thấy, sự tiện lợi không chỉ đến từ những cỗ máy đặc biệt.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 119 · cue 119</span>
+<p class="ja jp"><ruby>切符<rt>きっぷ</rt></ruby>を<ruby>買<rt>か</rt></ruby>う、<ruby>書類<rt>しょるい</rt></ruby>を<ruby>印刷<rt>いんさつ</rt></ruby>する。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s459.mp3')">▶</button></p>
+<p class="ro romaji">Kippu o kau, shorui o insatsu suru.</p>
+<p class="vi">Mua vé, in tài liệu.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 120 · cue 120</span>
+<p class="ja jp"><ruby>荷物<rt>にもつ</rt></ruby>を<ruby>待<rt>ま</rt></ruby>つ、<ruby>重<rt>おも</rt></ruby>い<ruby>袋<rt>ふくろ</rt></ruby>を<ruby>持<rt>も</rt></ruby>つ。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s460.mp3')">▶</button></p>
+<p class="ro romaji">Nimotsu o matsu, omoi fukuro o motsu.</p>
+<p class="vi">Chờ hàng, xách túi nặng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 121 · cue 121</span>
+<p class="ja jp">そんな<ruby>日常<rt>にちじょう</rt></ruby>の<ruby>小<rt>ちい</rt></ruby>さな<ruby>負担<rt>ふたん</rt></ruby>を1つずつ<ruby>軽<rt>かる</rt></ruby>くしてくれる<ruby>仕組<rt>しく</rt></ruby>みが<ruby>暮<rt>く</rt></ruby>らしを<ruby>少<rt>すこ</rt></ruby>し<ruby>楽<rt>らく</rt></ruby>にします。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s461.mp3')">▶</button></p>
+<p class="ro romaji">Sonna nichijou no chiisana futan o 1 tsuzutsu karuku shitekureru shikumi ga kurashi o sukoshi raku ni shimasu.</p>
+<p class="vi">Những cơ chế gánh bớt việc vặt đời thường từng cái một sẽ khiến cuộc sống dễ thở hơn.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 122 · cue 122</span>
+<p class="ja jp">もちろん<ruby>地域<rt>ちいき</rt></ruby>や<ruby>店<rt>みせ</rt></ruby>によって<ruby>使<rt>つか</rt></ruby>えるものは<ruby>違<rt>ちが</rt></ruby>います。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s462.mp3')">▶</button></p>
+<p class="ro romaji">Mochiron chiiki ya mise ni yotte tsukaeru mono wa chigaimasu.</p>
+<p class="vi">Dĩ nhiên tùy khu vực hay cửa hàng mà cái dùng được sẽ khác nhau.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 123 · cue 123</span>
+<p class="ja jp"><ruby>皆<rt>みな</rt></ruby>さんが<ruby>日本<rt>にっぽん</rt></ruby>でこれは<ruby>助<rt>たす</rt></ruby>かると<ruby>感<rt>かん</rt></ruby>じた<ruby>小<rt>ちい</rt></ruby>さな<ruby>便利<rt>べんり</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか?<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s463.mp3')">▶</button></p>
+<p class="ro romaji">Minasan ga nippon de kore wa tasukaru to kanjita chiisana benri wa nan desu ka?</p>
+<p class="vi">Còn bạn, tiện ích nhỏ nào ở Nhật khiến bạn thấy mình thật may?</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 124 · cue 124</span>
+<p class="ja jp">コメントで<ruby>教<rt>おし</rt></ruby>えてください。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s464.mp3')">▶</button></p>
+<p class="ro romaji">Komento de oshiete kudasai.</p>
+<p class="vi">Hãy comment cho mình biết nhé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 125 · cue 125</span>
+<p class="ja jp">では<ruby>今日<rt>きょう</rt></ruby>はここまで。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s465.mp3')">▶</button></p>
+<p class="ro romaji">Dewa kyō wa koko made.</p>
+<p class="vi">Vậy hôm nay đến đây thôi.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 126 · cue 126</span>
+<p class="ja jp">また<ruby>次回<rt>じかい</rt></ruby><ruby>優<rt>やさ</rt></ruby>しい<ruby>日本語<rt>にほんご</rt></ruby>でニュースとビジネスを<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>読<rt>よ</rt></ruby>み<ruby>解<rt>と</rt></ruby>きましょう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s466.mp3')">▶</button></p>
+<p class="ro romaji">Mata jikai yasashii nihongo de nyūsu to bijinesu o issho ni yomitokimashō.</p>
+<p class="vi">Hẹn lần sau, cùng đọc hiểu tin tức và kinh doanh bằng tiếng Nhật dễ hiểu nhé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 127 · cue 127</span>
+<p class="ja jp">グッドボタンとチャンネル<ruby>登録<rt>とうろく</rt></ruby>をよろしくお<ruby>願<rt>ねが</rt></ruby>いします。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s467.mp3')">▶</button></p>
+<p class="ro romaji">Guddo botan to channeru tōroku o yoroshiku onegaishimasu.</p>
+<p class="vi">Nhớ bấm like và đăng ký kênh nhé!</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 128 · cue 128</span>
+<p class="ja jp"><ruby>皆<rt>みな</rt></ruby>さん、こんにちは。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s468.mp3')">▶</button></p>
+<p class="ro romaji">Minasan, konnichiwa.</p>
+<p class="vi">Xin chào mọi người.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 129 · cue 129</span>
+<p class="ja jp">うまっちょです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s469.mp3')">▶</button></p>
+<p class="ro romaji">Uma desu.</p>
+<p class="vi">Mình là Umaccho.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 130 · cue 130</span>
+<p class="ja jp"><ruby>今日<rt>きょう</rt></ruby>は<ruby>日本<rt>にっぽん</rt></ruby>で<ruby>暮<rt>く</rt></ruby>らして<ruby>気<rt>き</rt></ruby>づく<ruby>小<rt>ちい</rt></ruby>さな<ruby>便利<rt>べんり</rt></ruby>について<ruby>話<rt>はな</rt></ruby>します。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s470.mp3')">▶</button></p>
+<p class="ro romaji">Kyō wa nippon de kurashite kizuku chiisana benri ni tsuite hanashimasu.</p>
+<p class="vi">Hôm nay mình sẽ nói về những tiện ích nhỏ mà mình nhận ra khi sống ở Nhật.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 131 · cue 131</span>
+<p class="ja jp"><ruby>日本<rt>にっぽん</rt></ruby>に<ruby>来<rt>き</rt></ruby>たばかりの<ruby>頃<rt>ごろ</rt></ruby>は<ruby>大<rt>おお</rt></ruby>きな<ruby>建物<rt>たてもの</rt></ruby>や<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>多<rt>おお</rt></ruby>さに<ruby>目<rt>め</rt></ruby>が<ruby>向<rt>む</rt></ruby>くかもしれません。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s471.mp3')">▶</button></p>
+<p class="ro romaji">Nippon ni kita bakari no goro wa ōki na tatemono ya densha no ōsa ni me ga muku kamoshiremasen.</p>
+<p class="vi">Mới sang Nhật, có lẽ bạn sẽ chú ý trước vào những tòa nhà lớn hay sự đông đúc của tàu điện.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 132 · cue 132</span>
+<p class="ja jp">でもしばらく<ruby>暮<rt>く</rt></ruby>らすと<ruby>毎日<rt>まいにち</rt></ruby>の<ruby>小<rt>ちい</rt></ruby>さな<ruby>手間<rt>てま</rt></ruby>を<ruby>減<rt>へ</rt></ruby>らしてくれるものにも<ruby>気<rt>き</rt></ruby>づきます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s472.mp3')">▶</button></p>
+<p class="ro romaji">Demo shibaraku kurasu to mainichi no chiisana tema o hera shitekureru mono ni mo kizukimasu.</p>
+<p class="vi">Nhưng sống một thời gian, bạn sẽ nhận ra những thứ giúp giảm bớt việc vặt hàng ngày.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 133 · cue 133</span>
+<p class="ja jp"><ruby>急<rt>いそ</rt></ruby>いでいる<ruby>朝<rt>あさ</rt></ruby>や<ruby>仕事<rt>しごと</rt></ruby>で<ruby>帰<rt>かえ</rt></ruby>りが<ruby>遅<rt>おそ</rt></ruby>い<ruby>日<rt>にち</rt></ruby>にこれがあって<ruby>助<rt>たす</rt></ruby>かったと<ruby>思<rt>おも</rt></ruby>う<ruby>場面<rt>ばめん</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s473.mp3')">▶</button></p>
+<p class="ro romaji">Isoide iru asa ya shigoto de kaeri ga osoi nichi ni kore ga atte tasukatta to omou bamen desu.</p>
+<p class="vi">Có những sáng vội vã, hay hôm đi làm về muộn, mà có cái này mới thấy thật may.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 134 · cue 134</span>
+<p class="ja jp"><ruby>今日<rt>きょう</rt></ruby>はそんな<ruby>便利<rt>べんり</rt></ruby>を4つ<ruby>見<rt>み</rt></ruby>てみましょう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s474.mp3')">▶</button></p>
+<p class="ro romaji">Kyō wa sonna benri o 4 tsu mite mimashō.</p>
+<p class="vi">Hôm nay hãy cùng xem 4 tiện ích như vậy nhé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 135 · cue 135</span>
+<p class="ja jp">まず1つ<ruby>目<rt>め</rt></ruby>は<ruby>交通<rt>こうつう</rt></ruby><ruby>系<rt>けい</rt></ruby>のICカードです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s475.mp3')">▶</button></p>
+<p class="ro romaji">Mazu 1 tsu me wa kōtsūkei no IC kaado desu.</p>
+<p class="vi">Đầu tiên là thẻ IC giao thông.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 136 · cue 136</span>
+<p class="ja jp"><ruby>駅<rt>えき</rt></ruby>の<ruby>改札<rt>かいさつ</rt></ruby>でカードやスマートフォンをタッチすると<ruby>切符<rt>きっぷ</rt></ruby>を<ruby>買<rt>か</rt></ruby>う<ruby>時間<rt>じかん</rt></ruby>を<ruby>省<rt>はぶ</rt></ruby>けます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s476.mp3')">▶</button></p>
+<p class="ro romaji">Eki no kaisatsu de kaado ya sumaatofon o tacchi suru to kippu o kau jikan o habukemasu.</p>
+<p class="vi">Chạm thẻ hoặc điện thoại ở cửa soát vé ga là tiết kiệm được thời gian mua vé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 137 · cue 137</span>
+<p class="ja jp"><ruby>対応<rt>たいおう</rt></ruby>する<ruby>店<rt>みせ</rt></ruby>なら<ruby>同<rt>おな</rt></ruby>じカードで<ruby>飲<rt>のみもの</rt></ruby>み物などを<ruby>買<rt>か</rt></ruby>うこともできます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s477.mp3')">▶</button></p>
+<p class="ro romaji">Taiou suru mise nara onaji kaado de nomimono nado o kau koto mo dekimasu.</p>
+<p class="vi">Ở cửa hàng hỗ trợ, còn dùng chính thẻ đó mua nước uống được nữa.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 138 · cue 138</span>
+<p class="ja jp"><ruby>例<rt>たと</rt></ruby>えば<ruby>電車<rt>でんしゃ</rt></ruby>を<ruby>降<rt>お</rt></ruby>りて<ruby>駅<rt>えき</rt></ruby>の<ruby>売店<rt>ばいてん</rt></ruby>で<ruby>水<rt>みず</rt></ruby>を<ruby>買<rt>か</rt></ruby>う<ruby>時<rt>とき</rt></ruby><ruby>財布<rt>さいふ</rt></ruby>から<ruby>小銭<rt>こぜに</rt></ruby>を<ruby>探<rt>さが</rt></ruby>さずに<ruby>住<rt>す</rt></ruby>むのはほんの<ruby>数秒<rt>すうびょう</rt></ruby>の<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s478.mp3')">▶</button></p>
+<p class="ro romaji">Tatoeba densha o orite eki no baiten de mizu o kau toki saifu kara kozeni o sagasazu ni sumu no wa honno sūbyō no</p>
+<p class="vi">Ví dụ xuống tàu, mua nước ở quầy trong ga mà không cần lục ví lấy tiền lẻ thì chỉ mất</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 139 · cue 139</span>
+<p class="ja jp">ことです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s479.mp3')">▶</button></p>
+<p class="ro romaji">Koto desu.</p>
+<p class="vi">vài giây là xong.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 140 · cue 140</span>
+<p class="ja jp">でも<ruby>毎日<rt>まいにち</rt></ruby><ruby>繰<rt>くりかえす</rt></ruby>り返すと<ruby>思<rt>おも</rt></ruby>ったより<ruby>助<rt>たす</rt></ruby>かります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s480.mp3')">▶</button></p>
+<p class="ro romaji">Demo mainichi kurikaesu to omotta yori tasukarimasu.</p>
+<p class="vi">Nhưng lặp lại mỗi ngày thì giúp ích hơn mình tưởng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 141 · cue 141</span>
+<p class="ja jp"><ruby>使<rt>つか</rt></ruby>える<ruby>路線<rt>ろせん</rt></ruby>や<ruby>店<rt>みせ</rt></ruby>はマークを<ruby>見<rt>み</rt></ruby>て<ruby>確<rt>たし</rt></ruby>かめましょう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s481.mp3')">▶</button></p>
+<p class="ro romaji">Tsukaeru rosen ya mise wa maaku o mite tashikame mashō.</p>
+<p class="vi">Tuyến tàu hay cửa hàng nào dùng được thì nhìn dấu hiệu mà xác nhận nhé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 142 · cue 142</span>
+<p class="ja jp">2つ<ruby>目<rt>め</rt></ruby>はコンビニのコピー<ruby>機<rt>き</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s482.mp3')">▶</button></p>
+<p class="ro romaji">2 tsu me wa konbini no kopii ki desu.</p>
+<p class="vi">Tiện ích thứ hai là máy photocopy ở cửa hàng tiện lợi.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 143 · cue 143</span>
+<p class="ja jp"><ruby>書類<rt>しょるい</rt></ruby>を1<ruby>枚<rt>まい</rt></ruby>だけ<ruby>印刷<rt>いんさつ</rt></ruby>したい<ruby>時<rt>とき</rt></ruby>、<ruby>家<rt>いえ</rt></ruby>にプリンターがなくても<ruby>対応<rt>たいおう</rt></ruby>する<ruby>店<rt>みせ</rt></ruby>で<ruby>印刷<rt>いんさつ</rt></ruby>できます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s483.mp3')">▶</button></p>
+<p class="ro romaji">Shorui o 1 mai dake insatsu shitai toki, ie ni purintaa ga nakutemo taiou suru mise de insatsu dekimasu.</p>
+<p class="vi">Khi chỉ cần in một tờ giấy tờ, dù nhà không có máy in vẫn in được ở cửa hàng hỗ trợ.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 144 · cue 144</span>
+<p class="ja jp">コピーや<ruby>写真<rt>しゃしん</rt></ruby>の<ruby>印刷<rt>いんさつ</rt></ruby>、<ruby>紙<rt>かみ</rt></ruby>の<ruby>書類<rt>しょるい</rt></ruby>を<ruby>読<rt>よみとる</rt></ruby>み取る<ruby>機能<rt>きのう</rt></ruby>もあります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s484.mp3')">▶</button></p>
+<p class="ro romaji">Kopii ya shashin no insatsu, kami no shorui o yomitoru kinou mo arimasu.</p>
+<p class="vi">Ngoài in copy, in ảnh, còn có tính năng quét đọc tài liệu giấy nữa.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 145 · cue 145</span>
+<p class="ja jp"><ruby>引<rt>ひっこし</rt></ruby>っ越しの<ruby>手続<rt>てつづ</rt></ruby>きで<ruby>書類<rt>しょるい</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>になった<ruby>日<rt>にち</rt></ruby>や<ruby>学校<rt>がっこう</rt></ruby>へ<ruby>出<rt>だ</rt></ruby>す<ruby>紙<rt>かみ</rt></ruby>を<ruby>用意<rt>ようい</rt></ruby>したい<ruby>日<rt>にち</rt></ruby>には<ruby>近<rt>ちか</rt></ruby>くの<ruby>店<rt>みせ</rt></ruby>で<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s485.mp3')">▶</button></p>
+<p class="ro romaji">Hikkoshi no tetsuzuki de shorui ga hitsuyou ni natta nichi ya gakkou e dasu kami o yōishitai nichi ni wa chikaku no mise de</p>
+<p class="vi">Ngày làm thủ tục chuyển nhà cần giấy tờ, hay ngày cần in tài liệu nộp trường, đến cửa hàng gần nhà là được —</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 146 · cue 146</span>
+<p class="ja jp"><ruby>済<rt>す</rt></ruby>ませられると<ruby>安心<rt>あんしん</rt></ruby>ですね。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s486.mp3')">▶</button></p>
+<p class="ro romaji">Sumaserareru to anshin desu ne.</p>
+<p class="vi">xong xuôi thì yên tâm hẳn.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 147 · cue 147</span>
+<p class="ja jp">ただし<ruby>機械<rt>きかい</rt></ruby>の<ruby>種類<rt>しゅるい</rt></ruby>や<ruby>使<rt>つか</rt></ruby>えるサービスは<ruby>店<rt>みせ</rt></ruby>によって<ruby>違<rt>ちが</rt></ruby>うので<ruby>行<rt>い</rt></ruby>く<ruby>前<rt>まえ</rt></ruby>に<ruby>確認<rt>かくにん</rt></ruby>すると<ruby>確実<rt>かくじつ</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s487.mp3')">▶</button></p>
+<p class="ro romaji">Tadashi kikai no shurui ya tsukaeru saabisu wa mise ni yotte chigau node iku mae ni kakunin sureba kakujitsu desu.</p>
+<p class="vi">Tuy nhiên loại máy và dịch vụ hỗ trợ mỗi cửa hàng một kiểu, trước khi đi nên kiểm tra cho chắc.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 148 · cue 148</span>
+<p class="ja jp">3つ<ruby>目<rt>め</rt></ruby>は<ruby>宅配便<rt>たくはいびん</rt></ruby>を<ruby>受<rt>うけとる</rt></ruby>け取る<ruby>時間<rt>じかん</rt></ruby>を<ruby>変<rt>か</rt></ruby>えられるサービスです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s488.mp3')">▶</button></p>
+<p class="ro romaji">3 tsu me wa takuhaibin o uketoru jikan o kaerareru saabisu desu.</p>
+<p class="vi">Tiện ích thứ ba là dịch vụ cho phép đổi giờ nhận bưu kiện.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 149 · cue 149</span>
+<p class="ja jp"><ruby>荷物<rt>にもつ</rt></ruby>が<ruby>届<rt>とど</rt></ruby>く<ruby>日<rt>にち</rt></ruby>に<ruby>外出<rt>がいしゅつ</rt></ruby>することになったら<ruby>対象<rt>たいしょう</rt></ruby>の<ruby>荷物<rt>にもつ</rt></ruby>は<ruby>配送<rt>はいそう</rt></ruby><ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>案内<rt>あんない</rt></ruby>に<ruby>従<rt>したが</rt></ruby>って<ruby>受<rt>うけとり</rt></ruby>け取り<ruby>日<rt>にち</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s489.mp3')">▶</button></p>
+<p class="ro romaji">Nimotsu ga todoku nichi ni gaishutsu suru koto ni nattara taishou no nimotsu wa haisou kaisha no annai ni shitagatte uketori jikan</p>
+<p class="vi">Nếu ngày hàng đến mà bạn phải đi đâu, hãy làm theo hướng dẫn của công ty vận chuyển để đổi</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 150 · cue 150</span>
+<p class="ja jp"><ruby>時<rt>とき</rt></ruby>を<ruby>変更<rt>へんこう</rt></ruby>できます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s490.mp3')">▶</button></p>
+<p class="ro romaji">Toki o henkō dekimasu.</p>
+<p class="vi">ngày giờ nhận hàng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 151 · cue 151</span>
+<p class="ja jp">ずっと<ruby>家<rt>いえ</rt></ruby>で<ruby>待<rt>ま</rt></ruby>たずに<ruby>都合<rt>つごう</rt></ruby>の<ruby>良<rt>よ</rt></ruby>い<ruby>時間<rt>じかん</rt></ruby>を<ruby>選<rt>えら</rt></ruby>べるのは<ruby>嬉<rt>うれ</rt></ruby>しいですね。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s491.mp3')">▶</button></p>
+<p class="ro romaji">Zutto ie de matazu ni tsugō no yoi jikan o eraberu no wa ureshii desu ne.</p>
+<p class="vi">Không phải ngồi đợi ở nhà mãi, mà chọn được giờ tiện cho mình thì thật vui.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 152 · cue 152</span>
+<p class="ja jp"><ruby>仕事<rt>しごと</rt></ruby>や<ruby>予定<rt>よてい</rt></ruby>が<ruby>急<rt>きゅう</rt></ruby>に<ruby>変<rt>か</rt></ruby>わる<ruby>人<rt>にん</rt></ruby>には<ruby>特<rt>とく</rt></ruby>に<ruby>助<rt>たす</rt></ruby>かります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s492.mp3')">▶</button></p>
+<p class="ro romaji">Shigoto ya yotei ga kyuuni kawaru nin ni wa tokuni tasukarimasu.</p>
+<p class="vi">Người mà công việc hay lịch hay đổi đột ngột thì càng thấy hữu ích.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 153 · cue 153</span>
+<p class="ja jp">ただ<ruby>荷物<rt>にもつ</rt></ruby>によって<ruby>変更<rt>へんこう</rt></ruby>できる<ruby>条件<rt>じょうけん</rt></ruby>が<ruby>違<rt>ちが</rt></ruby>います。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s493.mp3')">▶</button></p>
+<p class="ro romaji">Tada nimotsu ni yotte henkō dekiru jōken ga chigaimasu.</p>
+<p class="vi">Nhưng tùy kiện hàng mà điều kiện đổi cũng khác nhau.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 154 · cue 154</span>
+<p class="ja jp"><ruby>届<rt>とど</rt></ruby>いたお<ruby>知<rt>し</rt></ruby>らせを<ruby>読<rt>よ</rt></ruby>んで<ruby>選<rt>えら</rt></ruby>べる<ruby>方法<rt>ほうほう</rt></ruby>を<ruby>確<rt>たし</rt></ruby>かめることが<ruby>大切<rt>たいせつ</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s494.mp3')">▶</button></p>
+<p class="ro romaji">Todoita oshirase o yonde eraberu hōhō o tashikameru koto ga taisetsu desu.</p>
+<p class="vi">Quan trọng là đọc thông báo gửi tới và kiểm tra xem mình đổi bằng cách nào.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 155 · cue 155</span>
+<p class="ja jp">4つ<ruby>目<rt>め</rt></ruby>は<ruby>駅<rt>えき</rt></ruby>のコインロッカーです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s495.mp3')">▶</button></p>
+<p class="ro romaji">4 tsu me wa eki no koinrokkaa desu.</p>
+<p class="vi">Tiện ích thứ tư là tủ locker ở ga.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 156 · cue 156</span>
+<p class="ja jp"><ruby>買<rt>かいもの</rt></ruby>い物の<ruby>後<rt>のち</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きな<ruby>袋<rt>ふくろ</rt></ruby>を<ruby>持<rt>も</rt></ruby>ったまま<ruby>歩<rt>ある</rt></ruby>くのは<ruby>大変<rt>たいへん</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s496.mp3')">▶</button></p>
+<p class="ro romaji">Kaimono no nochi ni ooki na fukuro o motta mama aruku no wa taihen desu.</p>
+<p class="vi">Mua sắm xong mà xách túi to đi bộ thì mệt lắm.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 157 · cue 157</span>
+<p class="ja jp">ロッカーがある<ruby>駅<rt>えき</rt></ruby>なら<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>一時的<rt>いちじてき</rt></ruby>に<ruby>預<rt>あず</rt></ruby>けて<ruby>身軽<rt>みがる</rt></ruby>に<ruby>用事<rt>ようじ</rt></ruby>を<ruby>済<rt>す</rt></ruby>ませられます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s497.mp3')">▶</button></p>
+<p class="ro romaji">Rokkaa ga aru eki nara nimotsu o ichijiteki ni azukete migaru ni youji o sumaseraremasu.</p>
+<p class="vi">Nếu ga có tủ locker, gửi đồ tạm vào đó là nhẹ người đi làm việc.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 158 · cue 158</span>
+<p class="ja jp"><ruby>旅行<rt>りょこう</rt></ruby>の<ruby>日<rt>にち</rt></ruby>だけでなく<ruby>仕事<rt>しごと</rt></ruby>の<ruby>後<rt>のち</rt></ruby>に<ruby>友達<rt>ともだち</rt></ruby>と<ruby>会<rt>あ</rt></ruby>う<ruby>日<rt>にち</rt></ruby>にも<ruby>役立<rt>やくた</rt></ruby>ちそうです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s498.mp3')">▶</button></p>
+<p class="ro romaji">Ryokō no nichi dakenaku shigoto no nochi ni tomodachi to au nichi ni mo yakutachisō desu.</p>
+<p class="vi">Không chỉ ngày đi du lịch, mà hôm tan làm gặp bạn bè cũng hữu ích nữa.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 159 · cue 159</span>
+<p class="ja jp">ただしどの<ruby>駅<rt>えき</rt></ruby>にもあるわけではありません。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s499.mp3')">▶</button></p>
+<p class="ro romaji">Tadashi dono eki ni mo aru wake de wa arimasen.</p>
+<p class="vi">Nhưng không phải ga nào cũng có.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 160 · cue 160</span>
+<p class="ja jp"><ruby>空<rt>あ</rt></ruby>きがあるか<ruby>何時<rt>なんじ</rt></ruby>まで<ruby>使<rt>つか</rt></ruby>えるか<ruby>料金<rt>りょうきん</rt></ruby>はいくらかを<ruby>使<rt>つか</rt></ruby>う<ruby>駅<rt>えき</rt></ruby>で<ruby>確認<rt>かくにん</rt></ruby>しましょう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s500.mp3')">▶</button></p>
+<p class="ro romaji">Sora ga aruka nanji made tsukaeruka ryōkin wa ikuraka o tsukau eki de kakunin shimashō.</p>
+<p class="vi">Ga mình định dùng có tủ không, dùng được tới mấy giờ, giá bao nhiêu — nhớ kiểm tra trước nhé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 161 · cue 161</span>
+<p class="ja jp">こうしてみると<ruby>便利<rt>べんり</rt></ruby>さは<ruby>特別<rt>とくべつ</rt></ruby>な<ruby>機械<rt>きかい</rt></ruby>だけで<ruby>生<rt>う</rt></ruby>まれるわけではありません。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s501.mp3')">▶</button></p>
+<p class="ro romaji">Kō shite miru to benri sa wa tokubetsu na kikai de dake umareru wake de wa arimasen.</p>
+<p class="vi">Nhìn vậy mới thấy, sự tiện lợi không chỉ đến từ những cỗ máy đặc biệt.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 162 · cue 162</span>
+<p class="ja jp"><ruby>切符<rt>きっぷ</rt></ruby>を<ruby>買<rt>か</rt></ruby>う、<ruby>書類<rt>しょるい</rt></ruby>を<ruby>印刷<rt>いんさつ</rt></ruby>する、<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>待<rt>ま</rt></ruby>つ、<ruby>重<rt>おも</rt></ruby>い<ruby>袋<rt>ふくろ</rt></ruby>を<ruby>持<rt>も</rt></ruby>つ。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s502.mp3')">▶</button></p>
+<p class="ro romaji">Kippu o kau, shorui o insatsu suru, nimotsu o matsu, omoi fukuro o motsu.</p>
+<p class="vi">Mua vé, in tài liệu, chờ hàng, xách túi nặng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 163 · cue 163</span>
+<p class="ja jp">そんな<ruby>日常<rt>にちじょう</rt></ruby>の<ruby>小<rt>ちい</rt></ruby>さな<ruby>負担<rt>ふたん</rt></ruby>を1つずつ<ruby>軽<rt>かる</rt></ruby>くしてくれる<ruby>仕組<rt>しく</rt></ruby>みが<ruby>暮<rt>く</rt></ruby>らしを<ruby>少<rt>すこ</rt></ruby>し<ruby>楽<rt>らく</rt></ruby>にします。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s503.mp3')">▶</button></p>
+<p class="ro romaji">Sonna nichijou no chiisana futan o 1 tsuzutsu karuku shitekureru shikumi ga kurashi o sukoshi raku ni shimasu.</p>
+<p class="vi">Những cơ chế gánh bớt việc vặt đời thường từng cái một sẽ khiến cuộc sống dễ thở hơn.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 164 · cue 164</span>
+<p class="ja jp">もちろん<ruby>地域<rt>ちいき</rt></ruby>や<ruby>店<rt>みせ</rt></ruby>によって<ruby>使<rt>つか</rt></ruby>えるものは<ruby>違<rt>ちが</rt></ruby>います。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s504.mp3')">▶</button></p>
+<p class="ro romaji">Mochiron chiiki ya mise ni yotte tsukaeru mono wa chigaimasu.</p>
+<p class="vi">Dĩ nhiên tùy khu vực hay cửa hàng mà cái dùng được sẽ khác nhau.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 165 · cue 165</span>
+<p class="ja jp"><ruby>皆<rt>みな</rt></ruby>さんが<ruby>日本<rt>にっぽん</rt></ruby>でこれは<ruby>助<rt>たす</rt></ruby>かると<ruby>感<rt>かん</rt></ruby>じた<ruby>小<rt>ちい</rt></ruby>さな<ruby>便利<rt>べんり</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか?<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s505.mp3')">▶</button></p>
+<p class="ro romaji">Minasan ga nippon de kore wa tasukaru to kanjita chiisana benri wa nan desu ka?</p>
+<p class="vi">Còn bạn, tiện ích nhỏ nào ở Nhật khiến bạn thấy mình thật may?</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 166 · cue 166</span>
+<p class="ja jp">コメントで<ruby>教<rt>おし</rt></ruby>えてください。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s506.mp3')">▶</button></p>
+<p class="ro romaji">Komento de oshiete kudasai.</p>
+<p class="vi">Hãy comment cho mình biết nhé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 167 · cue 167</span>
+<p class="ja jp">では<ruby>今日<rt>きょう</rt></ruby>はここまで。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s507.mp3')">▶</button></p>
+<p class="ro romaji">Dewa kyō wa koko made.</p>
+<p class="vi">Vậy hôm nay đến đây thôi.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 168 · cue 168</span>
+<p class="ja jp">また<ruby>次回<rt>じかい</rt></ruby><ruby>優<rt>やさ</rt></ruby>しい<ruby>日本語<rt>にほんご</rt></ruby>でニュースとビジネスを<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>読<rt>よ</rt></ruby>み<ruby>解<rt>と</rt></ruby>いていきましょう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s508.mp3')">▶</button></p>
+<p class="ro romaji">Mata jikai yasashii nihongo de nyūsu to bijinesu o issho ni yomitokimashō.</p>
+<p class="vi">Hẹn lần sau, cùng đọc hiểu tin tức và kinh doanh bằng tiếng Nhật dễ hiểu nhé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 169 · cue 169</span>
+<p class="ja jp">グッドボタンとチャンネル<ruby>登録<rt>とうろく</rt></ruby>をよろしくお<ruby>願<rt>ねが</rt></ruby>いします。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s509.mp3')">▶</button></p>
+<p class="ro romaji">Guddo botan to channeru tōroku o yoroshiku onegaishimasu.</p>
+<p class="vi">Nhớ bấm like và đăng ký kênh nhé!</p>
+</div>
+</section>
+
+<!-- ============================================================
+     03 — TỪ VỰNG
+     ============================================================ -->
+<section class="card" id="s3">
+<h2><span class="num">03</span> 3. Từ vựng — Vocabulary (10 từ)</h2>
+<p class="small">10 từ rút ra từ 169 câu của đoạn này. Cột cuối ghi câu/cue xuất hiện.</p>
+
+<table class="data">
+<thead>
+<tr><th style="width:16%">漢字 / Từ</th><th style="width:14%">Kana</th><th style="width:14%">Romaji</th><th style="width:18%">Hán Việt</th><th style="width:38%">Nghĩa VI &amp; trong bài</th></tr>
+</thead>
+<tbody>
+<tr><td class="jp">暮らす</td><td class="kana">くらす</td><td class="romaji">kurasu</td><td class="hv">Mộ</td><td>Sống, sinh sống — <span class="jp">日本で暮らしている方</span> (cue 2)</td></tr>
+<tr><td class="jp">必見</td><td class="kana">ひっけん</td><td class="romaji">hikken</td><td class="hv">Tất - Kiến</td><td>Nhất định phải xem — <span class="jp">暮らしている方必見！</span> (cue 2)</td></tr>
+<tr><td class="jp">便利</td><td class="kana">べんり</td><td class="romaji">benri</td><td class="hv">Tiện Lợi</td><td>Tiện lợi — <span class="jp">小さなコンビニ便利！</span> (cue 2)</td></tr>
+<tr><td class="jp">冷蔵庫</td><td class="kana">れいぞうこ</td><td class="romaji">reizōko</td><td class="hv">Lãnh - Tàng - Khố</td><td>Tủ lạnh — <span class="jp">冷蔵庫や冷凍庫があります</span> (cue 11)</td></tr>
+<tr><td class="jp">買い物</td><td class="kana">かいもの</td><td class="romaji">kaimono</td><td class="hv">Mãi - Vật</td><td>Mua sắm — <span class="jp">小さな買い物や…</span> (cue 4)</td></tr>
+<tr><td class="jp">交通系</td><td class="kana">こうつうけい</td><td class="romaji">kōtsūkei</td><td class="hv">Giao Thông - Hệ</td><td>Hệ thống giao thông — <span class="jp">交通系のICカード</span> (cue 6)</td></tr>
+<tr><td class="jp">コンビニ</td><td class="kana">コンビニ</td><td class="romaji">konbini</td><td class="hv">—</td><td>Cửa hàng tiện lợi (convenience store) — <span class="jp">小さなコンビニがそこら中に</span> (cue 3)</td></tr>
+<tr><td class="jp">宅配便</td><td class="kana">たくはいびん</td><td class="romaji">takuhaibin</td><td class="hv">Trạch - Phối - Tiện</td><td>Dịch vụ chuyển phát tận nhà — <span class="jp">宅配便などの荷物</span> (cue 16)</td></tr>
+<tr><td class="jp">荷物</td><td class="kana">にもつ</td><td class="romaji">nimotsu</td><td class="hv">Hà - Vật</td><td>Hành lý, bưu kiện — <span class="jp">荷物などの受け取り</span> (cue 16)</td></tr>
+<tr><td class="jp">路線</td><td class="kana">ろせん</td><td class="romaji">rosen</td><td class="hv">Lộ - Tuyến</td><td>Tuyến đường (tàu điện) — <span class="jp">使う路線や駅は確認</span> (cue 10)</td></tr>
+</tbody>
+</table>
+
+<div class="grammar-note" style="margin-top:12px">
+<strong>Hán Việt (漢越) — đọc theo Hán ngữ, tra từng chữ để nhớ gốc Hán:</strong><br>
+<span class="jp">暮</span> = Mộ — <em>sống, sinh sống (暮らす)</em> · <span class="jp">必見</span> = Tất Kiến — <em>nhất định phải xem</em> · <span class="jp">便利</span> = Tiện Lợi — <em>tiện lợi</em> · <span class="jp">冷蔵庫</span> = Lãnh Tàng Khố — <em>tủ lạnh</em> · <span class="jp">冷凍庫</span> = Lãnh Đông Khố — <em>tủ đông</em> · <span class="jp">冷凍食品</span> = Lãnh Đông Thực Phẩm — <em>thực phẩm đông lạnh</em><br>
+<span class="jp">買い物</span> = Mãi Vật — <em>mua sắm</em> · <span class="jp">交通系</span> = Giao Thông Hệ — <em>hệ thống giao thông</em> · <span class="jp">宅配便</span> = Trạch Phối Tiện — <em>dịch vụ chuyển phát tận nhà</em> · <span class="jp">荷物</span> = Hà Vật — <em>hành lý, bưu kiện</em> · <span class="jp">路線</span> = Lộ Tuyến — <em>tuyến đường</em><br>
+<span class="jp">日本</span> = Nhật Bản — <em>Nhật Bản</em> · <span class="jp">建物</span> = Kiến Vật — <em>tòa nhà</em> · <span class="jp">駅</span> = Dịch — <em>ga tàu</em> · <span class="jp">働く</span> = Động Tác — <em>làm việc (働く)</em> · <span class="jp">用事</span> = Dụng Sự — <em>việc cần làm</em> · <span class="jp">電車</span> = Điện Xa — <em>tàu điện</em> · <span class="jp">売店</span> = Mãi Điếm — <em>quầy bán hàng</em><br>
+<span class="jp">小銭</span> = Tiểu Tiền — <em>tiền lẻ</em> · <span class="jp">両替</span> = Lưỡng Thế — <em>đổi tiền</em> · <span class="jp">最新</span> = Tối Tân — <em>mới nhất</em> · <span class="jp">確認</span> = Xác Nhận — <em>xác nhận</em> · <span class="jp">確実</span> = Xác Thật — <em>chắc chắn</em> · <span class="jp">安心</span> = An Tâm — <em>yên tâm</em><br>
+<span class="jp">運送</span> = Vận Tống — <em>vận chuyển</em> · <span class="jp">会社</span> = Hội Xã — <em>công ty</em> · <span class="jp">規約</span> = Quy Ước — <em>điều khoản</em> · <span class="jp">変更</span> = Biến Canh — <em>thay đổi</em> · <span class="jp">条件</span> = Điều Kiện — <em>điều kiện</em> · <span class="jp">身軽</span> = Thân Khinh — <em>nhẹ nhàng</em> · <span class="jp">不要品</span> = Bất Yêu Phẩm — <em>đồ không cần thiết</em><br>
+<span class="jp">日常</span> = Nhật Thường — <em>hàng ngày</em> · <span class="jp">楽</span> = Lạc — <em>dễ dàng, thoải mái (楽になる)</em> · <span class="jp">利用</span> = Lợi Dụng — <em>sử dụng</em> · <span class="jp">解説</span> = Giải Thích — <em>giải thích</em> · <span class="jp">字幕</span> = Tự Mạc — <em>phụ đề</em> · <span class="jp">役立</span> = Dịch Lập — <em>hữu ích (役立つ)</em>
+</div>
+</section>
+
+<!-- ============================================================
+     04 — BÀI TẬP
+     ============================================================ -->
+<section class="card" id="s4">
+<h2><span class="num">04</span> 4. Bài tập — Exercises (5 câu)</h2>
+<p class="small">Làm hết rồi mới bấm <em>Xem đáp án</em>. Các dạng: điền kana, nối romaji ↔ JA, chọn nghĩa tiếng Việt.</p>
+
+<!-- EX 1 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B1</span> <strong>Điền kana:</strong> <ruby>冷<rt>れい</rt></ruby>〈 <span class="blank">&nbsp;</span> 〉<ruby>庫<rt>こ</rt></ruby>（れいぞうこ — tủ lạnh）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">ぞう</span></li>
+<li><span class="opt">B.</span> <span class="jp">そう</span></li>
+<li><span class="opt">C.</span> <span class="jp">とう</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — ぞう (zō)</p>
+<p><span class="jp">蔵</span> đọc <span class="kana">ぞう</span>: ぞ(zo) + う(u kéo dài). <span class="jp">冷蔵庫</span> = れい(れい) + ぞう(ぞう) + こ(こ). Chữ B <span class="kana">そう</span> là đọc của 倉 (sō, như trong 倉庫 そうこ), không phải đọc của 蔵 — trong 冷蔵庫 thì 蔵 đọc ぞう. Chữ C <span class="kana">とう</span> là 凍 (đông) — dễ nhầm vì cùng họ "lạnh"!</p>
+</div></details>
+</div>
+
+<!-- EX 2 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B2</span> <strong>Điền kana:</strong> 〈 <span class="blank">&nbsp;</span> 〉〈 <span class="blank">&nbsp;</span>〉りなコンビニ（便利 — tiện lợi）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">べ</span> / <span class="jp"></span></li>
+<li><span class="opt">B.</span> <span class="jp">へ</span> / <span class="jp">り</span></li>
+<li><span class="opt">C.</span> <span class="jp">べ</span> / <span class="jp">ん</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: C — べ + ん (be + n) → べんり (benri)</p>
+<p><span class="jp">便利</span> = <span class="kana">べんり</span>: べ(be) + ん(n) + り(ri). Chữ A thiếu ん, chữ B sai hàng (へ = he, không phải べ = be). <span style="color:var(--purple,#5b4bbd);font-weight:600">便 — Hán Việt: tiện</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">利 — Hán Việt: lợi</span></p>
+</div></details>
+</div>
+
+<!-- EX 3 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B3</span> <strong>Chọn nghĩa đúng:</strong> 日本で暮らしている方必見！<span class="small">(Bạn đang dịch câu này cho một người bạn.)</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> Nhất định phải xem nếu bạn đang sống ở Nhật!</li>
+<li><span class="opt">B.</span> Những người sống ở Nhật nhất định phải gặp!</li>
+<li><span class="opt">C.</span> Hãy xem nếu bạn muốn đi du lịch Nhật!</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="jp">暮らしている方</span> = "người đang sống" (〜ている = trạng thái tiếp diễn), <span class="jp">必見</span> = "nhất định phải xem". B sai vì 見 = xem, không phải gặp; C sai vì không nói về du lịch.</p>
+</div></details>
+</div>
+
+<!-- EX 4 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B4</span> <strong>Chọn nghĩa đúng:</strong> 規約に従って、荷物の変更などがあります。</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Theo điều khoản, có những thay đổi về bưu kiện.</li>
+<li><span class="opt">B.</span> Bất chấp điều khoản, bưu kiện vẫn giữ nguyên.</li>
+<li><span class="opt">C.</span> Theo điều khoản, bưu kiện sẽ bị hủy.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="jp">規約に従って</span> = "tuân theo điều khoản" (〜に従って = theo/tuân theo), <span class="jp">変更</span> = "thay đổi". B sai vì 従って = tuân theo, không phải "bất chấp"; C sai vì không nói đến hủy.</p>
+</div></details>
+</div>
+
+<!-- EX 5 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B5</span> <strong>Nối romaji → JA:</strong> "takuhaibin" = ?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">宅配便</span></li>
+<li><span class="opt">B.</span> <span class="jp">交通便</span></li>
+<li><span class="opt">C.</span> <span class="jp">買い物便</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — 宅配便 (takuhaibin)</p>
+<p><span class="jp">宅配便</span> = たく(taku) + はい(hai) + びん(bin) = takuhaibin. <span style="color:var(--purple,#5b4bbd);font-weight:600">宅 = trạch (nhà)</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">配 = phối (phân phát)</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">便 = tiện (tiện lợi/chuyến)</span>. B và C là từ không có thật.</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>5/5 bài tập → chuyển sang <a href="../bai_19/">Bài 19</a> · làm sai 1–2 câu → đọc lại câu tương ứng ở mục 02 rồi làm lại · sai ≥3 → ôn lại 10 từ vựng (mục 03).</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     05 — ĐOÁN HIỂU
+     ============================================================ -->
+<section class="card" id="s5">
+<h2><span class="num">05</span> 5. Đoán hiểu — Comprehension (2 câu)</h2>
+<p class="small">Trả lời theo nội dung 169 câu ở mục 02. Bấm mở đáp án để đối chiếu.</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H1</span> Video giới thiệu bao nhiêu tiện ích cửa hàng tiện lợi?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> 2 tiện ích</li>
+<li><span class="opt">B.</span> 3 tiện ích</li>
+<li><span class="opt">C.</span> 4 tiện ích</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: C</p>
+<p>Câu 6 nguyên văn: <span class="jp">今日はそんなコンビニを4つ見ていきます。</span> — 4 tiện ích gồm: (1) thẻ IC giao thông, (2) tủ lạnh/tủ đông, (3) dịch vụ nhận bưu kiện, (4) tủ gửi đồ ở ga.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H2</span> Tiện ích thứ 3 được giới thiệu là gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Tủ lạnh và tủ đông ở cửa hàng tiện lợi</li>
+<li><span class="opt">B.</span> Dịch vụ nhận bưu kiện chuyển phát (宅配便)</li>
+<li><span class="opt">C.</span> Tủ gửi đồ ở ga</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p>Câu 16 nguyên văn: <span class="jp">3つ目は、宅配便などの荷物などの受け取りなどの大きな、サービスで…</span> — Tiện ích thứ 3 là dịch vụ nhận bưu kiện chuyển phát. A là tiện ích thứ 2 (câu 11), C là tiện ích thứ 4 (câu 20).</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>2/2 hiểu → sang <a href="../bai_19/">Bài 19</a> · sai 1 câu → nghe lại cue tương ứng rồi trả lời lại · sai cả 2 → đọc lại toàn bộ 169 câu (mục 02) trước khi qua bài mới.</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     FOOTER — prev / next
+     ============================================================ -->
+<nav class="pager">
+<a class="prev" href="../bai_17/"><span class="dir">← Bài trước</span><span class="ttl">Bài 17 — 朝の過ごし方</span></a>
+<a class="next" href="../bai_19/"><span class="dir">Bài tiếp theo →</span><span class="ttl">Bài 19 — Lemon 米津玄師</span></a>
+<a class="home" href="../index.html"><span class="dir">📚 Về trang tổng quan</span><span class="ttl">Danh sách bài — Guam Travel Vlog</span></a>
+</nav>
+
+<footer class="end">Japanese Vlog · Bài 18 / cues 1–169 — 小さなコンビニ便利 · Notion-ready HTML</footer>
+
+</div>
+<script>
+var _au=null;
+function playSeg(btn,id){
+  if(_au){_au.pause();document.querySelectorAll(".play-btn.playing").forEach(function(b){b.classList.remove("playing");b.textContent="▶";});}
+  if(btn.classList.contains("playing")){_au=null;return;}
+  _au=new Audio("audio/"+id);
+  _au.onended=function(){btn.classList.remove("playing");btn.textContent="▶";};
+  btn.classList.add("playing");btn.textContent="⏸";
+  _au.play();
+}
+</script>
+</body>
+</html>

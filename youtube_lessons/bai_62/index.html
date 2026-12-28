@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 62 — 漆と日本文化: 室瀬 和美 at TEDxTokyo (日本語）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --hl: #fff4c8;
+  --hl-line: #e8c65a;
+  --code-bg: #111a26;
+  --code-fg: #e6edf5;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --jp-serif: "Noto Serif JP", "Hiragino Mincho", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --hl: #4a4216;
+    --hl-line: #a58b2e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 22px 80px;
+}
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.hero .badge-level {
+  display: inline-block;
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+h3 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+h4 { font-family: "Space Grotesk", sans-serif; font-size: 15px; margin: 18px 0 6px; }
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+.callout.tip { border-left-color: var(--purple); background: var(--purple-soft); }
+table.data { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.2px; background: var(--paper); }
+table.data th { text-align: left; background: var(--paper-2); border-bottom: 2px solid var(--line); padding: 8px 10px; font-size: 13px; letter-spacing: .01em; }
+table.data td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data td.hv { color: var(--purple, #5b4bbd); font-weight: 600; white-space: nowrap; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.badge.good { background: var(--green-soft); color: var(--green); }
+.badge.warn { background: var(--amber-soft); color: var(--amber); }
+.badge.soft { background: var(--accent-soft); color: var(--accent); }
+.badge.muted { background: var(--paper-2); color: var(--muted); }
+.badge.level { background: var(--purple-soft); color: var(--purple); }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+/* ===== Japanese-specific ===== */
+.jp { font-family: var(--jp); }
+.jp-serif { font-family: var(--jp-serif); }
+ruby { ruby-align: center; }
+rt {
+  font-family: var(--jp);
+  font-size: .55em;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+.kana { font-family: var(--jp); }
+/* Romaji: italic + muted + letter-spacing */
+.romaji {
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: .9em;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+.jp-sent {
+  font-family: var(--jp);
+  font-size: 1.12em;
+  line-height: 2.0;
+  margin: 4px 0;
+}
+/* New vocab highlight */
+.vocab-hl {
+  background: var(--hl);
+  border-bottom: 2px solid var(--hl-line);
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+/* ===== Lesson sentence block ===== */
+.line-block {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+.line-block .line-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.line-block .ja {
+  font-family: var(--jp);
+  font-size: 1.18em;
+  line-height: 2.05;
+  margin: 6px 0 2px;
+}
+.line-block .ro { margin: 2px 0; }
+.line-block .vi {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.seg-title {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin: 20px 0 6px;
+  color: var(--accent);
+}
+
+/* Grammar cards */
+.grammar-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  padding: 18px 20px;
+  margin: 14px 0;
+}
+.grammar-card .pattern {
+  font-family: var(--jp);
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+}
+.grammar-card .example {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0;
+}
+.grammar-card .example .ja {
+  font-family: var(--jp);
+  font-size: 1.08em;
+  line-height: 1.9;
+}
+.grammar-card .example .vi { font-size: 13.5px; color: var(--muted); }
+
+/* Question blocks */
+.question {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+.question .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.question .q-text { font-weight: 600; margin-bottom: 8px; }
+.question .q-text .jp-sent { font-weight: 500; }
+.choices { list-style: none; margin: 8px 0 0; padding: 0; }
+.choices li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.choices li .opt {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.choices li .jp { font-size: 1.02em; }
+.blank {
+  display: inline-block;
+  min-width: 90px;
+  border-bottom: 2px dashed var(--accent);
+  text-align: center;
+  font-family: var(--jp);
+  padding: 0 6px;
+}
+/* Answer reveal (details) */
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+details.answer .body ul { margin: 6px 0; }
+details.answer .body ul li { margin: 3px 0; }
+
+/* Prev / next navigation */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.pager a {
+  flex: 1 1 220px;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pager a .dir { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a .ttl { font-weight: 600; color: var(--accent); display: block; margin-top: 2px; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; flex: 1 1 100%; }
+
+/* ===== Audio play button ===== */
+.play-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:8px; border:none; border-radius:50%; background:var(--accent,#c94b3f); color:#fff; font-size:13px; cursor:pointer; vertical-align:middle; transition:transform .1s; }
+.play-btn:hover{transform:scale(1.15)}
+.play-btn.playing{background:#1f6a43}
+
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 26px; }
+  .card { padding: 20px 16px; }
+  .choices li { flex-wrap: wrap; }
+}
+
+
+/* Grammar notes */
+.grammar-note {
+  margin: 8px 0 0 0;
+  padding: 10px 14px;
+  background: #fff8e1;
+  border-left: 3px solid #ffa726;
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.grammar-note strong {
+  color: #e65100;
+  font-weight: 600;
+}
+.grammar-note .pattern {
+  font-family: var(--jp);
+  font-size: 14px;
+  color: #bf360c;
+  margin: 2px 0;
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  .grammar-note {
+    background: #2a2520;
+    border-left-color: #ff9800;
+  }
+  .grammar-note strong { color: #ffb74d; }
+  .grammar-note .pattern { color: #ffcc80; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero">
+<div class="eyebrow">Japanese YouTube · Bài 62 · Cues 1–112 · TEDxTalk — 漆と日本文化</div>
+<span class="badge-level">🎓 N2 — 112 khối · 112 câu</span>
+<h1>Bài 62 — 漆と日本文化: 室瀬 和美 at TEDxTokyo (日本語）</h1>
+<p class="lead">Bài nói TEDxTokyo của nghệ nhân <span class="jp">室瀬 和美</span> (室瀬 和美) về <span class="jp">漆</span> (sơn mài) và văn hóa Nhật: từ <span class="jp">蒔絵</span> (rắc bột vàng), cách viết chữ <span class="jp">漆</span>, sức mạnh của nhựa cây, đến <span class="jp">工芸</span> và giá trị truyền sang thế hệ sau — nghe–đọc 112 câu thật, mỗi câu 1 nút ▶.</p>
+<div class="chips">
+<span class="chip">Cue range: <strong>1–112</strong> (112 câu)</span>
+<span class="chip">Thời lượng: <strong>14:32</strong> (0:00 → 14:32)</span>
+<span class="chip">🔊 Audio: <strong>audio/s0001–s0112</strong> — mỗi khối 1 nút ▶</span>
+<span class="chip">📖 Thứ tự đọc: JA (có furigana) → romaji → nghĩa VI</span>
+<span class="chip">🎯 Lesson angle: N1-level craft discourse — 蒔絵・漆・工芸 register</span>
+</div>
+</header>
+
+<section class="card" id="s1">
+<h2><span class="num">01</span> 1. Mục tiêu bài học</h2>
+<ul class="checklist">
+<li>Nghe–đọc được <strong>112 câu (112 khối)</strong> bài TEDxTokyo về <span class="jp">漆</span> (sơn mài) và văn hóa thủ công Nhật: kỹ thuật <span class="jp">蒔絵</span>, chữ <span class="jp">漆</span>, nhựa cây, <span class="jp">工芸</span> và giá trị nối thế hệ — nghe audio thật rồi đọc lại theo romaji.</li>
+<li>Ghi nhớ <strong>12 từ vựng</strong> quanh chủ đề sơn mài &amp; mỹ nghệ: <span class="jp">漆・蒔絵・伝統・技術・樹液・素材・接着力・塗料・工芸・器・循環・価値観…</span></li>
+<li>Nắm <strong>3 mẫu ngữ pháp</strong> xuất hiện thật trong bài: <span class="jp">〜というふうに思う</span> (tường thuật mềm), <span class="jp">〜てしまう／〜てしまうぐらい</span> (hoàn thành + mức độ) và <span class="jp">〜というのは／〜という分野</span> (định nghĩa, mở rộng chủ đề).</li>
+</ul>
+</section>
+
+<section class="card" id="s2">
+<h2><span class="num">02</span> 2. Bài học — 112 câu (cue 1–112)</h2>
+<p class="small">Mỗi khối = 1 câu phụ đề thật. Bấm ▶ để nghe audio đoạn tương ứng, đọc JA → romaji → nghĩa VI.</p>
+<div class="line-block">
+<span class="line-tag">Câu 1 · cue 1</span>
+<p class="ja jp"><ruby>翻訳<rt>ほんやく</rt></ruby>: Leta Emter <ruby>校正<rt>こうせい</rt></ruby>: Riaki Poništ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0001.mp3')">▶</button></p>
+<p class="ro romaji">Honyaku: Leta Emter. Kōsei: Riaki Poništ.</p>
+<p class="vi">Bản dịch: Leta Emter — Hiệu đính: Riaki Poništ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 2 · cue 2</span>
+<p class="ja jp"><ruby>今日<rt>きょう</rt></ruby>はジャパニーズスタイルでやって<ruby>参<rt>まいり</rt></ruby>ました でも こういう<ruby>着物<rt>きもの</rt></ruby>を<ruby>着<rt>き</rt></ruby>て<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0002.mp3')">▶</button></p>
+<p class="ro romaji">Kyō wa japanīzu sutairu de yatte mairimashita. Demo kōiu kimono o kite.</p>
+<p class="vi">Hôm nay mình tới trong phong cách Nhật, lại còn mặc bộ kimono thế này.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 3 · cue 3</span>
+<p class="ja jp">こういうマイクをつけるっていうのは ちょっと<ruby>違和感<rt>いかん</rt></ruby>があって<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0003.mp3')">▶</button></p>
+<p class="ro romaji">Kōiu maiku o tsukeru tte iu no wa chotto ikan ga atte.</p>
+<p class="vi">Gắn cái micro như thế này thấy hơi gượng gạo.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 4 · cue 4</span>
+<p class="ja jp"><ruby>似合<rt>にあ</rt></ruby>うのかなというふうに<ruby>心配<rt>しんぱい</rt></ruby>してます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0004.mp3')">▶</button></p>
+<p class="ro romaji">Niau no ka na to iu fū ni shinpai shitemasu.</p>
+<p class="vi">Không biết có hợp không nên mình hơi lo.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 5 · cue 5</span>
+<p class="ja jp">今 <ruby>後<rt>うし</rt></ruby>ろに<ruby>映<rt>うつ</rt></ruby>ってるのは<ruby>私<rt>わたし</rt></ruby>の<ruby>作品<rt>さくひん</rt></ruby>です いくつか<ruby>作<rt>つく</rt></ruby>っているその一つです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0005.mp3')">▶</button></p>
+<p class="ro romaji">Ima ushiro ni utsutteru no wa watashi no sakuhin desu. Ikutsu ka tsukutte iru sono hitotsu desu.</p>
+<p class="vi">Phía sau mình đang chiếu là tác phẩm của mình, một trong số vài cái mình đã làm.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 6 · cue 6</span>
+<p class="ja jp"><ruby>私<rt>わたし</rt></ruby>は<ruby>蒔絵<rt>まきえ</rt></ruby>という <ruby>日本<rt>にほん</rt></ruby>の<ruby>古来<rt>こらい</rt></ruby>の<ruby>伝統<rt>でんとう</rt></ruby>的な<ruby>技術<rt>ぎじゅつ</rt></ruby>を使って<ruby>作品<rt>さくひん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ってますがこの<ruby>蒔絵<rt>まきえ</rt></ruby>という<ruby>技術<rt>ぎじゅつ</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0006.mp3')">▶</button></p>
+<p class="ro romaji">Watashi wa makie to iu nihon no korai no dentōteki na gijutsu o tsukatte sakuhin o tsukuttemasu ga, kono makie to iu gijutsu wa.</p>
+<p class="vi">Mình làm tác phẩm bằng kỹ thuật makie — kỹ thuật truyền thống cổ xưa của Nhật — và kỹ thuật makie này...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 7 · cue 7</span>
+<p class="ja jp">もう<ruby>千年<rt>せんねん</rt></ruby><ruby>以上<rt>いじょう</rt></ruby><ruby>前<rt>まえ</rt></ruby>から<ruby>完成<rt>かんせい</rt></ruby>して <ruby>日本<rt>にっぽん</rt></ruby><ruby>独自<rt>どくじ</rt></ruby>に<ruby>発達<rt>はったつ</rt></ruby>して<ruby>各<rt>かく</rt></ruby><ruby>時代<rt>じだい</rt></ruby><ruby>各<rt>かく</rt></ruby><ruby>時代<rt>じだい</rt></ruby>の デザインを<ruby>生<rt>うみ</rt></ruby>だしながら<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0007.mp3')">▶</button></p>
+<p class="ro romaji">Mō sennen ijō mae kara kansei shite, nippon dokuji ni hatten shite, kakujidai kakujidai no dezain o umidashi nagara.</p>
+<p class="vi">Đã hoàn thiện từ hơn 1000 năm trước, phát triển riêng của Nhật, không ngừng tạo ra thiết kế cho từng thời đại.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 8 · cue 8</span>
+<p class="ja jp">もう本当に<ruby>途絶<rt>とだ</rt></ruby>えることなく<ruby>日本<rt>にっぽん</rt></ruby>では<ruby>現代<rt>げんだい</rt></ruby>まで<ruby>伝<rt>つたわ</rt></ruby>っているという <ruby>特殊<rt>とくしゅ</rt></ruby>な<ruby>技術<rt>ぎじゅつ</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0008.mp3')">▶</button></p>
+<p class="ro romaji">Mō hontō ni todaeru koto naku nippon de wa gendai made tsutawarete iru to iu tokushu na gijutsu desu.</p>
+<p class="vi">Là kỹ thuật đặc biệt, thực sự không đứt đoạn, được truyền tới tận ngày nay ở Nhật.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 9 · cue 9</span>
+<p class="ja jp">で <ruby>単純<rt>たんじゅん</rt></ruby>に<ruby>蒔絵<rt>まきえ</rt></ruby>という一つの <ruby>技術<rt>ぎじゅつ</rt></ruby>を<ruby>紹介<rt>しょうかい</rt></ruby>したいと思ってますが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0009.mp3')">▶</button></p>
+<p class="ro romaji">De, tanjun ni makie to iu hitotsu no gijutsu o shōkai shitai to omotte masu ga.</p>
+<p class="vi">Nên mình muốn giới thiệu riêng một kỹ thuật là makie.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 10 · cue 10</span>
+<p class="ja jp">この<ruby>蒔絵<rt>まきえ</rt></ruby>というのは <ruby>漆<rt>うるし</rt></ruby>で<ruby>模様<rt>もよう</rt></ruby>を<ruby>書<rt>か</rt></ruby>いてその<ruby>漆<rt>うるし</rt></ruby>が<ruby>固<rt>かたま</rt></ruby>らないうちに、 <ruby>金粉<rt>きんぷん</rt></ruby> いわゆる<ruby>金<rt>きん</rt></ruby>や<ruby>銀<rt>ぎん</rt></ruby>の<ruby>粉<rt>こ</rt></ruby>を<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0010.mp3')">▶</button></p>
+<p class="ro romaji">Kono makie to iu no wa urushi de moyō o kaite, sono urushi ga katamaranai uchi ni, kinpun, iwayuru kin ya gin no ko o.</p>
+<p class="vi">Cái makie này là vẽ hoa văn bằng sơn, trong khi sơn chưa khô thì rắc bột vàng — tức bột vàng hay bột bạc.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 11 · cue 11</span>
+<p class="ja jp"><ruby>蒔<rt>ま</rt></ruby>き<ruby>付<rt>つ</rt></ruby>けて<ruby>模様<rt>もよう</rt></ruby>にしていくと こういう<ruby>技法<rt>ぎほう</rt></ruby>です かなり<ruby>特殊<rt>とくしゅ</rt></ruby>な<ruby>絵画<rt>かいが</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0011.mp3')">▶</button></p>
+<p class="ro romaji">Makitsukete moyō ni shite iku to, kōiu gihō desu. Kanari tokushu na kaiga hyōgen desu.</p>
+<p class="vi">Rắc bột vào tạo thành hoa văn — đó là kỹ pháp này. Một cách biểu đạt hội họa khá đặc biệt.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 12 · cue 12</span>
+<p class="ja jp"><ruby>画像<rt>がぞう</rt></ruby>でちょっと <ruby>分<rt>わ</rt></ruby>かりにくいかと思って<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0012.mp3')">▶</button></p>
+<p class="ro romaji">Gazō de chotto wakarinikui ka to omotte.</p>
+<p class="vi">Mình nghĩ qua ảnh có thể khó thấy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 13 · cue 13</span>
+<p class="ja jp">今日は <ruby>現物<rt>げんぶつ</rt></ruby>のその<ruby>粉<rt>こ</rt></ruby>を<ruby>蒔<rt>ま</rt></ruby>くという <ruby>道具<rt>どうぐ</rt></ruby>をちょっと<ruby>持参<rt>じさん</rt></ruby>しまして<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0013.mp3')">▶</button></p>
+<p class="ro romaji">Kyō wa genbutsu no sono ko o maku to iu dōgu o chotto jisan shimashite.</p>
+<p class="vi">Hôm nay mình mang theo chút dụng cụ rắc bột thật này.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 14 · cue 14</span>
+<p class="ja jp">これをこう<ruby>指<rt>ゆび</rt></ruby>で<ruby>持<rt>も</rt></ruby>ちまして こうはじきながら<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0014.mp3')">▶</button></p>
+<p class="ro romaji">Kore o kō yubi de mochimashite, kō hajikinagara.</p>
+<p class="vi">Cầm như thế này bằng ngón tay, rồi gõ/vẩy như thế...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 15 · cue 15</span>
+<p class="ja jp">必要な<ruby>分量<rt>ぶんりょう</rt></ruby>を<ruby>落<rt>おと</rt></ruby>して で<ruby>濃淡<rt>のうたん</rt></ruby>をつけて <ruby>模様<rt>もよう</rt></ruby>していくという技法なんですね<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0015.mp3')">▶</button></p>
+<p class="ro romaji">Hitsuyō na bunryō o otoshite, de nōtan o tsukete, moyō shite iku to iu gihō nan desu ne.</p>
+<p class="vi">Rơi lượng vừa đủ rồi tạo độ đậm nhạt để làm thành hoa văn — đó là kỹ pháp này.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 16 · cue 16</span>
+<p class="ja jp">これをこうはじくと <ruby>聞<rt>き</rt></ruby>こえますかね （コンコン）<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0016.mp3')">▶</button></p>
+<p class="ro romaji">Kore o kō hajiku to kikoemasu ka ne. (Kon kon.)</p>
+<p class="vi">Gõ thế này thì nghe thấy không nhỉ? (Cộc cộc.)</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 17 · cue 17</span>
+<p class="ja jp">こういう <ruby>千年前<rt>せんねんまえ</rt></ruby>もこういう<ruby>音<rt>おと</rt></ruby>が してたと思います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0017.mp3')">▶</button></p>
+<p class="ro romaji">Kōiu, sennen mae mo kōiu oto ga shiteta to omoimasu.</p>
+<p class="vi">Mình nghĩ ngay cả ngàn năm trước cũng có tiếng động như thế này.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 18 · cue 18</span>
+<p class="ja jp">実はこういう <ruby>蒔絵<rt>まきえ</rt></ruby>を使って <ruby>私<rt>わたし</rt></ruby>が<ruby>仕事<rt>しごと</rt></ruby>していますが今日は この<ruby>蒔絵<rt>まきえ</rt></ruby>を使うための<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0018.mp3')">▶</button></p>
+<p class="ro romaji">Jitsu wa kōiu makie o tsukatte watashi ga shigoto shite imasu ga, kyō wa kono makie o tsukau tame no.</p>
+<p class="vi">Thật ra mình làm việc bằng makie như thế này, nhưng hôm nay... để dùng makie đó...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 19 · cue 19</span>
+<p class="ja jp">「<ruby>漆<rt>うるし</rt></ruby>」という<ruby>天然<rt>てんねん</rt></ruby><ruby>素材<rt>そざい</rt></ruby>のお話をさせていただきたいなというふうに思ってます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0019.mp3')">▶</button></p>
+<p class="ro romaji">"Urushi" to iu tennen sozai no ohanashi o sasete itadakitai na to iu fū ni omotte masu.</p>
+<p class="vi">Mình muốn được nói về "urushi" — vật liệu thiên nhiên này.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 20 · cue 20</span>
+<p class="ja jp">その前に <ruby>日本<rt>にほん</rt></ruby>の 「<ruby>漢字<rt>かんじ</rt></ruby>」というのをイメージしてみてくださいこういうものです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0020.mp3')">▶</button></p>
+<p class="ro romaji">Sono mae ni, nippon no "kanji" to iu no o imēji shite mite kudasai. Kōiu mono desu.</p>
+<p class="vi">Trước hết, hãy thử hình dung "kanji" của Nhật — nó như thế này.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 21 · cue 21</span>
+<p class="ja jp">日本の<ruby>漢字<rt>かんじ</rt></ruby>というのは 特に<ruby>木材<rt>もくざい</rt></ruby>を<ruby>表現<rt>ひょうげん</rt></ruby>するときには必ず <ruby>木<rt>き</rt></ruby>へんが<ruby>付<rt>つ</rt></ruby>きます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0021.mp3')">▶</button></p>
+<p class="ro romaji">Nihon no kanji to iu no wa, toku ni mokuzai o hyōgen suru toki wa kanarazu kihen ga tsukimasu.</p>
+<p class="vi">Kanji của Nhật, nhất là khi biểu đạt vật liệu gỗ, chắc chắn đều có bộ mộc (kihen).</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 22 · cue 22</span>
+<p class="ja jp">もう「<ruby>梅<rt>うめ</rt></ruby>」だろうと 「<ruby>桜<rt>さくら</rt></ruby>」だろうと 「<ruby>松<rt>まつ</rt></ruby>」だろうとすべて<ruby>木<rt>き</rt></ruby>へんが<ruby>付<rt>つ</rt></ruby>くのが 日本の<ruby>漢字<rt>かんじ</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0022.mp3')">▶</button></p>
+<p class="ro romaji">Mō "ume" darō to, "sakura" darō to, "matsu" darō to, subete kihen ga tsuku no ga nippon no kanji desu.</p>
+<p class="vi">Từ mận, hoa anh đào hay thông — cái gì cũng có bộ mộc (kihen), đó mới là kanji Nhật.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 23 · cue 23</span>
+<p class="ja jp">ところが この 「<ruby>漆<rt>うるし</rt></ruby>」だけは <ruby>木<rt>き</rt></ruby>へんが<ruby>付<rt>つ</rt></ruby>かないんです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0023.mp3')">▶</button></p>
+<p class="ro romaji">Tokoro ga, kono "urushi" dake wa kihen ga tsukanai n desu.</p>
+<p class="vi">Nhưng riêng chữ "urushi" lại không có bộ mộc.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 24 · cue 24</span>
+<p class="ja jp">これは もう多分 <ruby>数多<rt>すうた</rt></ruby>の<ruby>漢字<rt>かんじ</rt></ruby>がある中で<ruby>木<rt>き</rt></ruby><ruby>偏<rt>へん</rt></ruby>の<ruby>付<rt>つ</rt></ruby>かない<ruby>木<rt>き</rt></ruby>は 漆だけだと思います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0024.mp3')">▶</button></p>
+<p class="ro romaji">Kore wa mō tabun sūta no kanji ga aru naka de, kihen no tsukanai ki wa urushi dake da to omoimasu.</p>
+<p class="vi">Trong vô số kanji, có lẽ chỉ có chữ "ki" (urushi) là không mang bộ mộc.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 25 · cue 25</span>
+<p class="ja jp">まず なんと さんずいが<ruby>付<rt>つ</rt></ruby>くわけですね<ruby>更<rt>さら</rt></ruby>にこの<ruby>右側<rt>みぎがわ</rt></ruby>の つくりの<ruby>部分<rt>ぶぶん</rt></ruby>というのが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0025.mp3')">▶</button></p>
+<p class="ro romaji">Mazu, nanto sanzui ga tsuku wake desu ne. Sarani kono migigawa no tsukuri no bubun to iu no ga.</p>
+<p class="vi">Đầu tiên, lạ thay lại có bộ thủy (sanzui). Rồi phần bên phải này...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 26 · cue 26</span>
+<p class="ja jp">ちょっと<ruby>漫画<rt>まんが</rt></ruby>にしましたけど<ruby>木<rt>き</rt></ruby>に<ruby>傷<rt>きず</rt></ruby>をつけて <ruby>水<rt>みず</rt></ruby>が<ruby>出<rt>で</rt></ruby>るという意味です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0026.mp3')">▶</button></p>
+<p class="ro romaji">Chotto manga ni shimashita kedo, ki ni kizu o tsukete, mizu ga deru to iu imi desu.</p>
+<p class="vi">Mình vẽ theo kiểu truyện tranh, ý là "cây bị thương thì nước (mủ) chảy ra".</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 27 · cue 27</span>
+<p class="ja jp">なかなか<ruby>漆<rt>うるし</rt></ruby>という<ruby>漢字<rt>かんじ</rt></ruby> <ruby>難<rt>むずか</rt></ruby>しいと思うんですけども<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0027.mp3')">▶</button></p>
+<p class="ro romaji">Nakanaka urushi to iu kanji muzukashii to omou n desu kedo mo.</p>
+<p class="vi">Chữ "urushi" này cũng khó nhỉ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 28 · cue 28</span>
+<p class="ja jp">これは要するに<ruby>漢字<rt>かんじ</rt></ruby>ができた<ruby>時代<rt>じだい</rt></ruby>から <ruby>樹木<rt>じゅもく</rt></ruby>として<ruby>役<rt>やく</rt></ruby>に<ruby>立<rt>た</rt></ruby>てるんじゃなくて<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0028.mp3')">▶</button></p>
+<p class="ro romaji">Kore wa yōsuru ni kanji ga dekita jidai kara, jumoku toshite yaku ni tateru n ja nakute.</p>
+<p class="vi">Nói cách khác, từ khi có kanji, không phải để dùng cây làm thân gỗ...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 29 · cue 29</span>
+<p class="ja jp">実は これを<ruby>樹液<rt>じゅえき</rt></ruby>を<ruby>役<rt>やく</rt></ruby>に<ruby>立<rt>た</rt></ruby>てるというこういう<ruby>歴史<rt>れきし</rt></ruby>がある これが 漆です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0029.mp3')">▶</button></p>
+<p class="ro romaji">Jitsu wa, kore o jueki o yaku ni tateru to iu kōiu rekishi ga aru, kore ga urushi desu.</p>
+<p class="vi">Thật ra là có lịch sử "dùng mủ cây" như vậy — đó chính là sơn mài.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 30 · cue 30</span>
+<p class="ja jp">多分 漆の<ruby>漢字<rt>かんじ</rt></ruby>は<ruby>書<rt>か</rt></ruby>けないという<ruby>方<rt>かた</rt></ruby>もこれで<ruby>書<rt>か</rt></ruby>けるようになったと思います （<ruby>笑<rt>わら</rt></ruby>）<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0030.mp3')">▶</button></p>
+<p class="ro romaji">Tabun urushi no kanji wa kakanai to iu kata mo kore de kakeru yō ni natta to omowimasu. (Warai.)</p>
+<p class="vi">Có lẽ những ai không biết viết chữ "urushi" cũng viết được nhờ cách này. (Cười.)</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 31 · cue 31</span>
+<p class="ja jp">さんずいに 木に<ruby>傷<rt>きず</rt></ruby>をつけたら<ruby>水<rt>みず</rt></ruby>が<ruby>出<rt>で</rt></ruby>る もう<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>ですよね<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0031.mp3')">▶</button></p>
+<p class="ro romaji">Sanzui ni, ki ni kizu o tsuketara mizu ga deru. Mō daijōbu desu yo ne.</p>
+<p class="vi">Bộ thủy (sanzui) cộng cây bị thương là nước chảy ra — vậy là xong, đúng không?</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 32 · cue 32</span>
+<p class="ja jp">家に<ruby>帰<rt>かえ</rt></ruby>ってもう一回<ruby>書<rt>か</rt></ruby>ってください （<ruby>笑<rt>わら</rt></ruby>）この<ruby>漢字<rt>かんじ</rt></ruby> 漆の<ruby>液<rt>えき</rt></ruby> 要するに<ruby>液<rt>えき</rt></ruby>がどう<ruby>役<rt>やく</rt></ruby>に<ruby>立<rt>た</rt></ruby>つか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0032.mp3')">▶</button></p>
+<p class="ro romaji">Ie ni kaette mō ikkai kaite kudasai. (Warai.) Kono kanji, urushi no eki. Yōsuru ni eki ga dō yaku ni tatsu ka.</p>
+<p class="vi">Về nhà rồi viết lại lần nữa nhé. (Cười.) Chữ kanji này — nhựa cây của "urushi"; nói cách khác, nhựa đó hữu ích thế nào.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 33 · cue 33</span>
+<p class="ja jp">こういうものが 一番<ruby>重要<rt>じゅうよう</rt></ruby>になってきますけども<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0033.mp3')">▶</button></p>
+<p class="ro romaji">Kōiu mono ga ichiban jūyō ni natte kimasu kedo mo.</p>
+<p class="vi">Cái này mới là điều quan trọng nhất, nhưng mà...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 34 · cue 34</span>
+<p class="ja jp">やはり うるしの<ruby>幹<rt>みき</rt></ruby>に<ruby>傷<rt>きず</rt></ruby>をつけて <ruby>出<rt>だ</rt></ruby>すわけですけどもこれは<ruby>人間<rt>にんげん</rt></ruby>でいうと <ruby>血液<rt>けつえき</rt></ruby>と一緒です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0034.mp3')">▶</button></p>
+<p class="ro romaji">Yappari urushi no miki ni kizu o tsukete dasu wake desu kedo, kore wa ningen de iu to ketsueki to issho desu.</p>
+<p class="vi">Cũng vậy, mình gây vết thương lên thân cây để lấy mủ — nếu ví với con người thì giống như máu.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 35 · cue 35</span>
+<p class="ja jp">私たちのこの <ruby>皮膚<rt>ひふ</rt></ruby>に<ruby>傷<rt>きず</rt></ruby>をつけると <ruby>血<rt>ち</rt></ruby>が<ruby>出<rt>で</rt></ruby>て かさぶたを<ruby>作<rt>つく</rt></ruby>ってそして <ruby>身<rt>み</rt></ruby>を守る<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0035.mp3')">▶</button></p>
+<p class="ro romaji">Watashitachi no kono hifu ni kizu o tsukeru to, chiga dete, kasabuta o tsukutte, soshite mi o mamoru.</p>
+<p class="vi">Khi da mình bị thương, máu chảy ra rồi tạo vảy, và bảo vệ cơ thể.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 36 · cue 36</span>
+<p class="ja jp">うるしも やはり<ruby>傷<rt>きず</rt></ruby>がつくと そこに<ruby>樹液<rt>じゅえき</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>まって<ruby>空気中<rt>くうちゅう</rt></ruby>の<ruby>水分<rt>すいぶん</rt></ruby>や あるいは <ruby>温度<rt>おんど</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0036.mp3')">▶</button></p>
+<p class="ro romaji">Urushi mo yappari kizu ga tsuku to, soko ni jueki ga atsumatte, kūkichū no suibun ya, mata wa ondo.</p>
+<p class="vi">Sơn mài cũng vậy, khi bị thương, mủ cây dồn vào đó, rồi phản ứng với độ ẩm trong không khí hay nhiệt độ...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 37 · cue 37</span>
+<p class="ja jp">こういった<ruby>反応<rt>はんのう</rt></ruby>をして <ruby>固<rt>かたま</rt></ruby>って自分の<ruby>身<rt>み</rt></ruby>を守るんです<ruby>私<rt>わたしたち</rt></ruby>はそれが<ruby>固<rt>かたま</rt></ruby>る前に<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0037.mp3')">▶</button></p>
+<p class="ro romaji">Kōitta hannō o shite, katamatte, jibun no mi o mamoru n desu. Watashitachi wa sore ga katamaru mae ni.</p>
+<p class="vi">Nó phản ứng rồi cứng lại để bảo vệ thân cây. Còn chúng ta thì trước khi nó kịp cứng...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 38 · cue 38</span>
+<p class="ja jp">一つずつあのように へらで<ruby>掻<rt>か</rt></ruby>き<ruby>取<rt>と</rt></ruby>って一へら一へら<ruby>集<rt>あつ</rt></ruby>めて それを今<ruby>使<rt>つか</rt></ruby>わしてもらってます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0038.mp3')">▶</button></p>
+<p class="ro romaji">Hitotsu zutsu anō yō ni hera de kakitori, hito-hera hito-hera atsumete, sore o ima tsukawashite moratte masu.</p>
+<p class="vi">Từng chút một, dùng thìa gỗ cạo lấy, từng thìa từng thìa gom lại, và giờ mình đang được dùng nó.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 39 · cue 39</span>
+<p class="ja jp">この<ruby>漆<rt>うるし</rt></ruby>は実はもう<ruby>固<rt>かたま</rt></ruby>ると ものすごく<ruby>接着力<rt>せっちゃくりょく</rt></ruby>があって<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0039.mp3')">▶</button></p>
+<p class="ro romaji">Kono urushi wa jitsu wa mō katamaru to, monosugoku secchakuryoku ga atte.</p>
+<p class="vi">Sơn mài này thật ra khi đã khô thì sức dính kinh khủng lắm.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 40 · cue 40</span>
+<p class="ja jp">金属や<ruby>陶器<rt>とうき</rt></ruby>もみんな くっつけてしまうぐらい強いです<ruby>更<rt>さら</rt></ruby>に これが一旦<ruby>固<rt>かたま</rt></ruby>ると<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0040.mp3')">▶</button></p>
+<p class="ro romaji">Kinzoku ya tōki mo minna, kutsukete shimau gurai tsuyoi desu. Sarani kore ga ittan katamaru to.</p>
+<p class="vi">Nó dính được cả kim loại, gốm sứ — mạnh đến mức đó. Lại nữa, một khi đã khô...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 41 · cue 41</span>
+<p class="ja jp">なかなか<ruby>強<rt>つよ</rt></ruby>い<ruby>被膜<rt>ひまく</rt></ruby>を持ってますまあ <ruby>水<rt>みず</rt></ruby>や<ruby>熱<rt>ねつ</rt></ruby>はもちろんのことこの 漆が<ruby>塗<rt>ぬ</rt></ruby>られたうえに<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0041.mp3')">▶</button></p>
+<p class="ro romaji">Nakanaka tsuyoi himaku o motte masu. Mā, mizu ya netsu wa mochiron no koto, kono urushi ga nurareta ue ni.</p>
+<p class="vi">Nó tạo một màng bền vững. Vâng, đương nhiên cả nước và nhiệt, rồi trên lớp sơn đã phủ...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 42 · cue 42</span>
+<p class="ja jp">器の中に例えば<ruby>濃塩酸<rt>のうえんさん</rt></ruby>や<ruby>濃硫酸<rt>のうりゅうさん</rt></ruby>を入れてもびくともしないぐらい強いんです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0042.mp3')">▶</button></p>
+<p class="ro romaji">Utsuwa no naka ni tatoeba nōensan ya nōryūsan o iretemo bikuto mo shinai gurai tsuyoi n desu.</p>
+<p class="vi">Cho axit đặc vào bát cũng chẳng hở một tí nào — mạnh đến thế.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 43 · cue 43</span>
+<p class="ja jp">みなさん 「<ruby>漆<rt>うるし</rt></ruby>は<ruby>弱<rt>よわ</rt></ruby>い」っていう イメージがあるんですけど<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0043.mp3')">▶</button></p>
+<p class="ro romaji">Minasan, "urushi wa yowai" tte iu imēji ga aru n desu kedo.</p>
+<p class="vi">Mọi người có ấn tượng (imēji) "sơn mài yếu" nhỉ...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 44 · cue 44</span>
+<p class="ja jp">美しくてこんな<ruby>強<rt>つよ</rt></ruby>いものというのは たぶん<ruby>地球<rt>ちきゅう</rt></ruby>上になかなか<ruby>自然<rt>しぜん</rt></ruby>の<ruby>塗料<rt>とりょう</rt></ruby>でもまずないし<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0044.mp3')">▶</button></p>
+<p class="ro romaji">Utsukushiku konna tsuyoi mono to iu no wa, tabun chikyūjō ni nakanaka shizen no toryō demo mazunai shi.</p>
+<p class="vi">Vừa đẹp vừa mạnh thế này, trên Trái Đất gần như không có vật liệu tự nhiên nào sánh được.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 45 · cue 45</span>
+<p class="ja jp">人工の<ruby>塗料<rt>とりょう</rt></ruby>を加えても なかなかない<ruby>素材<rt>そざい</rt></ruby>だと思ってます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0045.mp3')">▶</button></p>
+<p class="ro romaji">Jinkō no toryō o kuwaetemo, nakanaka nai sozai da to omotte masu.</p>
+<p class="vi">Dù cộng cả sơn nhân tạo cũng hiếm khi có — mình nghĩ vậy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 46 · cue 46</span>
+<p class="ja jp">で こういう<ruby>漆<rt>うるし</rt></ruby>という<ruby>塗料<rt>とりょう</rt></ruby>と 私たちの<ruby>先人<rt>せんじん</rt></ruby>の<ruby>付<rt>つき</rt></ruby>合いっていうのは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0046.mp3')">▶</button></p>
+<p class="ro romaji">De, kōiu urushi to iu toryō to, watashitachi no senjin no tsukiai tte iu no wa.</p>
+<p class="vi">Và mối quan hệ giữa sơn mài và tiền nhân của chúng ta...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 47 · cue 47</span>
+<p class="ja jp">驚くことなかれ もう一万年ぐらいは<ruby>付<rt>つき</rt></ruby>合ってます<ruby>残念<rt>ざんねん</rt></ruby>ながら この50年ぐらいの間に<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0047.mp3')">▶</button></p>
+<p class="ro romaji">Odoroku koto nakare, mō ichimannen gurai wa tsukiatte masu. Zannen nagara, kono gojūnen gurai no aida ni.</p>
+<p class="vi">Đừng ngạc nhiên — đã gắn bó khoảng 10.000 năm rồi. Tiếc thay, trong khoảng 50 năm gần đây...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 48 · cue 48</span>
+<p class="ja jp">石油製品いわゆるプラスティックの器が 私たちの<ruby>生活<rt>せいかつ</rt></ruby>の中に<ruby>氾濫<rt>はんらん</rt></ruby>して<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0048.mp3')">▶</button></p>
+<p class="ro romaji">Sekiyū seihin, iwayuru purasuchikku no utsuwa ga, watashitachi no seikatsu no naka ni hanran shite.</p>
+<p class="vi">Sản phẩm dầu mỏ — tức bát đĩa nhựa — tràn ngập trong đời sống của chúng ta.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 49 · cue 49</span>
+<p class="ja jp">漆というものから 大分<ruby>遠<rt>とお</rt></ruby>ざかってしまいました漆は高いというイメージ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0049.mp3')">▶</button></p>
+<p class="ro romaji">Urushi to iu mono kara ōibu tōzakatte shimashita. Urushi wa takai to iu imēji.</p>
+<p class="vi">Chúng ta đã xa rời sơn mài khá nhiều. Cái ấn tượng "sơn mài đắt"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 50 · cue 50</span>
+<p class="ja jp">プラスティックは安い 当然安いですけれども本当に先ほど言ったように 漆というのは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0050.mp3')">▶</button></p>
+<p class="ro romaji">Purasuchikku wa yasui, tōzen yasui desu keredo mo, hontō ni sakihodo itta yō ni, urushi to iu no wa.</p>
+<p class="vi">Nhựa thì rẻ, đương nhiên rẻ rồi, nhưng thực sự như vừa nói, sơn mài thì...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 51 · cue 51</span>
+<p class="ja jp"><ruby>美<rt>うつく</rt></ruby>しくて 本当に<ruby>肌触<rt>はだざわ</rt></ruby>りのいい <ruby>感触<rt>かんしょく</rt></ruby>の<ruby>素晴<rt>すば</rt></ruby>らしいしかも <ruby>強<rt>つよ</rt></ruby>い<ruby>物<rt>もの</rt></ruby>だ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0051.mp3')">▶</button></p>
+<p class="ro romaji">Utsukushikute hontō ni hadazawari no ii kanshoku no subarashii shikamo tsuyoi mono da.</p>
+<p class="vi">Vừa đẹp, vừa có cảm giác chạm vào da thật tuyệt, lại còn bền nữa.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 52 · cue 52</span>
+<p class="ja jp">こういうところをもう<ruby>一度<rt>いちど</rt></ruby> <ruby>思<rt>おも</rt></ruby>い<ruby>起<rt>お</rt></ruby>こして いただければなというふうに<ruby>思<rt>おも</rt></ruby>ってます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0052.mp3')">▶</button></p>
+<p class="ro romaji">Kōiu tokoro o mō ichido omoiokoshite itadakereba na to iu fū ni omotte masu.</p>
+<p class="vi">Mình mong mọi người có thể nhớ lại những điều đó.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 53 · cue 53</span>
+<p class="ja jp"><ruby>今年<rt>ことし</rt></ruby>の<ruby>始<rt>はじ</rt></ruby>ぐらいですかね<ruby>実<rt>じつ</rt></ruby>は <ruby>冒険家<rt>ぼうけんか</rt></ruby>の<ruby>三浦雄一郎<rt>みうらゆういちろう</rt></ruby>さんと お<ruby>会<rt>あ</rt></ruby>いする<ruby>機会<rt>きかい</rt></ruby>がありまして<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0053.mp3')">▶</button></p>
+<p class="ro romaji">Kotoshi no hajime gurai desu ka ne. Jitsu wa bōkenka no Miura Yūichirō san to o-ai suru kikai ga ari mashite.</p>
+<p class="vi">Khoảng đầu năm nay, mình có dịp gặp nhà thám hiểm Miura Yuichiro.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 54 · cue 54</span>
+<p class="ja jp"><ruby>彼<rt>かれ</rt></ruby>は<ruby>今<rt>いま</rt></ruby>80<ruby>歳<rt>さい</rt></ruby>という<ruby>年代<rt>ねんだい</rt></ruby>で <ruby>三度目<rt>さんどめ</rt></ruby>の エベレスト<ruby>登頂<rt>とうちょう</rt></ruby>にアタックしている<ruby>最中<rt>さいちゅう</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0054.mp3')">▶</button></p>
+<p class="ro romaji">Kare wa ima hachijūsai to iu nendai de, sandome no Ebesuto tōchō ni atakku shite iru saichū desu.</p>
+<p class="vi">Ông ấy nay đã 80 tuổi, đang trong lần thứ ba thử thách chinh phục đỉnh Everest.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 55 · cue 55</span>
+<p class="ja jp">で この <ruby>三浦<rt>みうら</rt></ruby>さんと お<ruby>話<rt>はな</rt></ruby>しているときに<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0055.mp3')">▶</button></p>
+<p class="ro romaji">De, kono Miura san to o-hanashi shite iru toki ni.</p>
+<p class="vi">Và khi đang nói chuyện với ông Miura...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 56 · cue 56</span>
+<p class="ja jp">6000メートル ベースキャンプを<ruby>超<rt>こ</rt></ruby>えた 6000メートルの<ruby>極寒<rt>きょっかん</rt></ruby>の<ruby>地<rt>ち</rt></ruby>では<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0056.mp3')">▶</button></p>
+<p class="ro romaji">Rokusen mētoru, bēsu kyanpu o koeta rokusen mētoru no kyokkan no chi de wa.</p>
+<p class="vi">Ở vùng cực lạnh 6000 mét, vượt qua trại căn cứ...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 57 · cue 57</span>
+<p class="ja jp"><ruby>漆<rt>うるし</rt></ruby>なんていうの あ ごめんなさい プラスティックとか<ruby>金属<rt>きんぞく</rt></ruby>の<ruby>器<rt>うつわ</rt></ruby>だと すぐ<ruby>冷<rt>さ</rt></ruby>めてしまって<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0057.mp3')">▶</button></p>
+<p class="ro romaji">Urushi nante iu no a, gomennasai, purasuchikku toka kinzoku no utsuwa da to, sugu samete shimatte.</p>
+<p class="vi">Sơn mài à, xin lỗi, nếu dùng đồ nhựa hay kim loại thì nguội rất nhanh...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 58 · cue 58</span>
+<p class="ja jp">とても<ruby>使<rt>つか</rt></ruby>えないんだ」 っていうお<ruby>話<rt>はなし</rt></ruby>をされて「それだったら<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0058.mp3')">▶</button></p>
+<p class="ro romaji">Totemo tsukaenai n da tte iu o-hanashi o sarete, "sore dattara".</p>
+<p class="vi">Ông ấy nói là không dùng được. Thế nên...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 59 · cue 59</span>
+<p class="ja jp"><ruby>木<rt>き</rt></ruby>の <ruby>漆<rt>うるし</rt></ruby>ぬりのお<ruby>椀<rt>わん</rt></ruby>を<ruby>使<rt>つか</rt></ruby>ったら いつまでも<ruby>冷<rt>さ</rt></ruby>めずに<ruby>暖<rt>あたた</rt></ruby>かく<ruby>使<rt>つか</rt></ruby>えるんですよ」というお<ruby>話<rt>はなし</rt></ruby>をしたら<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0059.mp3')">▶</button></p>
+<p class="ro romaji">Ki no urushi nuri no o-wan o tsukattara, itsumademo samezu ni atatakaku tsukaeru n desu yo to iu o-hanashi o shitara.</p>
+<p class="vi">Khi mình nói nếu dùng bát gỗ sơn mài thì sẽ giữ ấm được lâu, không nguội...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 60 · cue 60</span>
+<p class="ja jp">「<ruby>是非<rt>ぜひ</rt></ruby>それをもって<ruby>行<rt>い</rt></ruby>きたい」 っていうお<ruby>話<rt>はなし</rt></ruby>をされましてもう <ruby>早速<rt>さっそく</rt></ruby><ruby>作<rt>つく</rt></ruby>ることになりまして<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0060.mp3')">▶</button></p>
+<p class="ro romaji">"Zehi sore o motte ikitai" tte iu o-hanashi o sare mashite, mō sassoku tsukuru koto ni nari mashite.</p>
+<p class="vi">Ông ấy nói "Nhất định tôi muốn mang theo", thế là mình bắt tay vào làm ngay.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 61 · cue 61</span>
+<p class="ja jp">それを<ruby>今回<rt>こんかい</rt></ruby> <ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>っていただきました<ruby>今日<rt>きょう</rt></ruby> ここでお<ruby>話<rt>はなし</rt></ruby>するということを<ruby>言<rt>い</rt></ruby>ったら<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0061.mp3')">▶</button></p>
+<p class="ro romaji">Sore o konkai motte itte itadakimashita. Kyō koko de o-hanashi suru to iu koto o ittara.</p>
+<p class="vi">Lần này ông ấy đã mang theo. Khi mình nói hôm nay sẽ nói về chuyện này...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 62 · cue 62</span>
+<p class="ja jp">あの<ruby>写真<rt>しゃしん</rt></ruby>をつい<ruby>三日<rt>みっか</rt></ruby><ruby>程<rt>ほど</rt></ruby><ruby>前<rt>まえ</rt></ruby>に <ruby>送<rt>おく</rt></ruby>ってきてくださって<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0062.mp3')">▶</button></p>
+<p class="ro romaji">Ano shashin o tsui mikkahodo mae ni okutte kite kudasatte.</p>
+<p class="vi">Ông ấy đã gửi cho mình bức ảnh đó cách đây khoảng 3 ngày.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 63 · cue 63</span>
+<p class="ja jp">「ベースキャンプでこうやって<ruby>使<rt>つか</rt></ruby>ってるよ」 って<ruby>言<rt>い</rt></ruby>ってくれました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0063.mp3')">▶</button></p>
+<p class="ro romaji">"Bēsu kyanpu de kō yatte tsukatteru yo" tte itte kuremashita.</p>
+<p class="vi">Ông ấy nói "Ở trại căn cứ tôi đang dùng thế này".</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 64 · cue 64</span>
+<p class="ja jp"><ruby>来週<rt>らいしゅう</rt></ruby>から いよいよ<ruby>本格的<rt>ほんかくてき</rt></ruby>に <ruby>登頂<rt>とうちょう</rt></ruby>に<ruby>入<rt>はい</rt></ruby>るそうです<ruby>是非<rt>ぜひ</rt></ruby> <ruby>登頂<rt>とうちょう</rt></ruby>に<ruby>成功<rt>せいこう</rt></ruby>したときは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0064.mp3')">▶</button></p>
+<p class="ro romaji">Raishū kara iyoiyo honkakuteki ni tōchō ni hairu sō desu. Zehi tōchō ni seikō shita toki wa.</p>
+<p class="vi">Nghe nói tuần sau sẽ chính thức bắt đầu leo. Hy vọng khi leo thành công...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 65 · cue 65</span>
+<p class="ja jp"><ruby>私<rt>わたし</rt></ruby>たちにもどうなったかっていう お<ruby>話<rt>はなし</rt></ruby>を<ruby>期待<rt>きたい</rt></ruby>したいと<ruby>思<rt>おも</rt></ruby>ってます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0065.mp3')">▶</button></p>
+<p class="ro romaji">Watashitachi ni mo dō natta ka tte iu o-hanashi o kitai shitai to omotte masu.</p>
+<p class="vi">Mình cũng mong được nghe tin tức từ ông ấy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 66 · cue 66</span>
+<p class="ja jp"><ruby>漆<rt>うるし</rt></ruby>は <ruby>実<rt>じつ</rt></ruby>は ヨーロッパ アメリカにも すごく<ruby>人気<rt>にんき</rt></ruby>がありまして<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0066.mp3')">▶</button></p>
+<p class="ro romaji">Urushi wa jitsu wa Yōroppa, Amerika ni mo sugoku ninki ga ari mashite.</p>
+<p class="vi">Thật ra sơn mài cũng rất được yêu thích ở châu Âu và Mỹ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 67 · cue 67</span>
+<p class="ja jp">これは<ruby>実際<rt>じっさい</rt></ruby><ruby>遡<rt>さかのぼ</rt></ruby>ると 16<ruby>世紀<rt>せいき</rt></ruby>ぐらいまで<ruby>遡<rt>さかのぼ</rt></ruby>って<ruby>皆<rt>みな</rt></ruby>さんも 16<ruby>世紀後半<rt>せいきこうはん</rt></ruby>に<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0067.mp3')">▶</button></p>
+<p class="ro romaji">Kore wa jissai sakanoboru to jūrokuseiki gurai made sakanobotte, minasan mo jūrokuseiki kōhan ni.</p>
+<p class="vi">Thực tế nếu ngược dòng thời gian, khoảng thế kỷ 16, mọi người cũng biết vào nửa sau thế kỷ 16...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 68 · cue 68</span>
+<p class="ja jp">キリスト教<ruby>文化<rt>ぶんか</rt></ruby>が<ruby>日本<rt>にほん</rt></ruby>に<ruby>来<rt>き</rt></ruby>たことは よくご<ruby>存<rt>ぞん</rt></ruby>じだと<ruby>思<rt>おも</rt></ruby>いますそのときに <ruby>鉄砲<rt>てっぽう</rt></ruby>が<ruby>来<rt>き</rt></ruby>たり<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0068.mp3')">▶</button></p>
+<p class="ro romaji">Kirisuto-kyō bunka ga nihon ni kita koto wa yoku go-zonji da to omoimasu. Sono toki ni teppō ga kitari.</p>
+<p class="vi">Văn hóa Cơ Đốc giáo đến Nhật, mọi người đều biết. Khi đó súng ống đến...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 69 · cue 69</span>
+<p class="ja jp">ワインやカステラが<ruby>来<rt>き</rt></ruby>たのも <ruby>皆<rt>みな</rt></ruby>さんよく<ruby>知<rt>し</rt></ruby>ってると思うんですけどそれと<ruby>同時<rt>どうじ</rt></ruby>に<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0069.mp3')">▶</button></p>
+<p class="ro romaji">Wain ya kasutera ga kita no mo minasan yoku shitteru to omou n desu kedo, sore to dōji ni.</p>
+<p class="vi">Mọi người cũng biết rượu vang và bánh castella đã đến, đồng thời với đó...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 70 · cue 70</span>
+<p class="ja jp"><ruby>逆<rt>ぎゃく</rt></ruby>に<ruby>日本<rt>にほん</rt></ruby>から この<ruby>蒔絵<rt>まきえ</rt></ruby>をした<ruby>漆<rt>うるし</rt></ruby>が <ruby>大量<rt>たいりょう</rt></ruby>に<ruby>注文<rt>ちゅうもん</rt></ruby>して<ruby>作<rt>つく</rt></ruby>られて<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0070.mp3')">▶</button></p>
+<p class="ro romaji">Gyaku ni nihon kara kono makie o shita urushi ga tairyō ni chūmon shite tsukurarete.</p>
+<p class="vi">Ngược lại, từ Nhật Bản, sơn mài trang trí makie được đặt hàng sản xuất số lượng lớn...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 71 · cue 71</span>
+<p class="ja jp"><ruby>出<rt>で</rt></ruby>ていったということは ほとんどご<ruby>存<rt>ぞん</rt></ruby>じないと<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0071.mp3')">▶</button></p>
+<p class="ro romaji">Dette itta to iu koto wa hotondo go-zonji nai to omoimasu.</p>
+<p class="vi">Nhưng ít người biết chuyện đó đã xuất khẩu đi.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 72 · cue 72</span>
+<p class="ja jp"><ruby>今<rt>いま</rt></ruby>でもヨーロッパの<ruby>教会<rt>きょうかい</rt></ruby>に<ruby>行<rt>い</rt></ruby>くと こういう<ruby>器物<rt>きぶつ</rt></ruby>が<ruby>大事<rt>だいじ</rt></ruby>に<ruby>保管<rt>ほかん</rt></ruby>されてます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0072.mp3')">▶</button></p>
+<p class="ro romaji">Ima demo Yōroppa no kyōkai ni iku to, kōiu kibutsu ga daiji ni hokan saretemasu.</p>
+<p class="vi">Ngày nay, nếu đến các nhà thờ châu Âu, vẫn thấy những đồ vật này được bảo quản cẩn thận.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 73 · cue 73</span>
+<p class="ja jp"><ruby>実際<rt>じっさい</rt></ruby> <ruby>江戸時代<rt>えどじだい</rt></ruby>に<ruby>日本<rt>にほん</rt></ruby>は <ruby>鎖国<rt>さこく</rt></ruby>というのをしますけど<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0073.mp3')">▶</button></p>
+<p class="ro romaji">Jissai Edojidai ni nihon wa sakoku to iu no o shimasu kedo.</p>
+<p class="vi">Thực tế, thời Edo Nhật Bản thực hiện chính sách tỏa quốc...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 74 · cue 74</span>
+<p class="ja jp">その<ruby>間<rt>あいだ</rt></ruby>も<ruby>漆<rt>うるし</rt></ruby>はどんどんどんどん<ruby>作<rt>つく</rt></ruby>られて ヨーロッパに<ruby>出<rt>で</rt></ruby>ましてそのとき 18<ruby>世紀<rt>せいき</rt></ruby> 19<ruby>世紀<rt>せいき</rt></ruby>が<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0074.mp3')">▶</button></p>
+<p class="ro romaji">Sono aida mo urushi wa dondon dondon tsukurarete Yōroppa ni demashite. Sono toki jūhasseiki, jūkyūseiki ga.</p>
+<p class="vi">Trong thời gian đó, sơn mài vẫn liên tục được sản xuất và xuất sang châu Âu. Khi đó thế kỷ 18, 19...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 75 · cue 75</span>
+<p class="ja jp"><ruby>漆<rt>うるし</rt></ruby>は「ジャパン」と<ruby>呼<rt>よ</rt></ruby>ばれるようになったんですでも <ruby>残念<rt>ざんねん</rt></ruby>ながら <ruby>今<rt>いま</rt></ruby> <ruby>皆<rt>みな</rt></ruby>さんご<ruby>存知<rt>ぞんじ</rt></ruby>のように<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0075.mp3')">▶</button></p>
+<p class="ro romaji">Urushi wa "Japan" to yobareru yō ni natta n desu kedo, zannen nagara ima minasan go-zonji no yō ni.</p>
+<p class="vi">Sơn mài được gọi là "Japan". Nhưng tiếc là, như mọi người đều biết hiện nay...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 76 · cue 76</span>
+<p class="ja jp"><ruby>漆<rt>うるし</rt></ruby>は<ruby>英語<rt>えいご</rt></ruby>では「ラッカー」と<ruby>呼<rt>よ</rt></ruby>ばれてものすごく<ruby>残念<rt>ざんねん</rt></ruby>ですけどでも <ruby>先<rt>さき</rt></ruby>ほど<ruby>言<rt>い</rt></ruby>ったようにこれだけの<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0076.mp3')">▶</button></p>
+<p class="ro romaji">Urushi wa eigo de wa "rakkā" to yobarete monosugoku zannen desu kedo, demo sakihodo itta yō ni kore dake no.</p>
+<p class="vi">Trong tiếng Anh, sơn mài bị gọi là "lacker", thật đáng tiếc. Nhưng như vừa nói, chỉ với bấy nhiêu...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 77 · cue 77</span>
+<p class="ja jp"><ruby>素晴<rt>すば</rt></ruby>らしい<ruby>素材<rt>そざい</rt></ruby>と<ruby>能力<rt>のうりょく</rt></ruby>を<ruby>持<rt>も</rt></ruby>った <ruby>漆<rt>うるし</rt></ruby>がラッカーという言葉では<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0077.mp3')">▶</button></p>
+<p class="ro romaji">Subarashii sozai to nōryoku o motta urushi ga rakkā to iu kotoba de wa.</p>
+<p class="vi">Sơn mài, với vật liệu tuyệt vời và khả năng như vậy, mà chỉ bằng từ "lacker"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 78 · cue 78</span>
+<p class="ja jp"><ruby>絶対<rt>ぜったい</rt></ruby><ruby>通<rt>つう</rt></ruby>じないというふうに <ruby>私<rt>わたし</rt></ruby>は<ruby>思<rt>おも</rt></ruby>ってますこれは いわゆる<ruby>工芸<rt>こうげい</rt></ruby>という<ruby>分野<rt>ぶんや</rt></ruby>も<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0078.mp3')">▶</button></p>
+<p class="ro romaji">Zettai tsūjinai to iu fū ni watashi wa omotte masu. Kore wa iwayuru kōgei to iu bunya mo.</p>
+<p class="vi">Tôi nghĩ chắc chắn không truyền tải được ý nghĩa. Điều này cũng tương tự với lĩnh vực gọi là mỹ nghệ...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 79 · cue 79</span>
+<p class="ja jp">ちょっと<ruby>枠<rt>わく</rt></ruby>が<ruby>広<rt>ひろ</rt></ruby>がりますけど<ruby>同<rt>おな</rt></ruby>じで<ruby>日本<rt>にほん</rt></ruby>の<ruby>工芸<rt>こうげい</rt></ruby>の<ruby>文化<rt>ぶんか</rt></ruby>っていうのは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0079.mp3')">▶</button></p>
+<p class="ro romaji">Chotto waku ga hirogarimasu kedo onaji de, nihon no kōgei no bunka tte iu no wa.</p>
+<p class="vi">Phạm vi hơi mở rộng một chút, nhưng tương tự, văn hóa mỹ nghệ của Nhật...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 80 · cue 80</span>
+<p class="ja jp"><ruby>毎日<rt>まいにち</rt></ruby><ruby>作<rt>つく</rt></ruby>るような いわゆるその クラフトという<ruby>分野<rt>ぶんや</rt></ruby>だけではなくてもっともっと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0080.mp3')">▶</button></p>
+<p class="ro romaji">Mainichi tsukuru yō na iwayuru sono kurafuto to iu bunya dake de nakute motto motto.</p>
+<p class="vi">Không chỉ là lĩnh vực thủ công sản xuất hàng ngày, mà còn hơn thế...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 81 · cue 81</span>
+<p class="ja jp"><ruby>本当<rt>ほんと</rt></ruby>に<ruby>年<rt>とし</rt></ruby>に<ruby>一回<rt>いっかい</rt></ruby> <ruby>一生<rt>いっしょう</rt></ruby>に<ruby>一回<rt>いっかい</rt></ruby>しか<ruby>作<rt>つく</rt></ruby>らないような<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0081.mp3')">▶</button></p>
+<p class="ro romaji">Hontō ni toshi ni ikkai, isshō ni ikkai shika tsukuranai yō na.</p>
+<p class="vi">Những thứ cả năm, cả đời chỉ làm một lần...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 82 · cue 82</span>
+<p class="ja jp">そういったものもすべて <ruby>工芸<rt>こうげい</rt></ruby>のジャンルに<ruby>入<rt>はい</rt></ruby>ります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0082.mp3')">▶</button></p>
+<p class="ro romaji">Sōitta mono mo subete kōgei no janru ni hairimasu.</p>
+<p class="vi">Những thứ như vậy cũng đều thuộc thể loại mỹ nghệ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 83 · cue 83</span>
+<p class="ja jp">まして <ruby>使<rt>つか</rt></ruby>うスタイルは<ruby>持<rt>も</rt></ruby>ってても <ruby>一度<rt>いちど</rt></ruby>も<ruby>使<rt>つか</rt></ruby>わないあるいは<ruby>美術<rt>びじゅつ</rt></ruby>として<ruby>鑑賞<rt>かんしょう</rt></ruby>するもの<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0083.mp3')">▶</button></p>
+<p class="ro romaji">Mashite tsukau sutairu wa mottetemo ichido mo tsukawanai aruiwa bijutsu toshite kanshō suru mono.</p>
+<p class="vi">Huống chi, có những thứ có phong cách sử dụng nhưng không bao giờ dùng, hoặc chỉ để thưởng thức như mỹ thuật.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 84 · cue 84</span>
+<p class="ja jp">こういったものも全部 <ruby>日本<rt>にほん</rt></ruby>では<ruby>工芸<rt>こうげい</rt></ruby>ですそれぐらい いわゆる <ruby>範囲<rt>はんい</rt></ruby>が<ruby>広<rt>ひろ</rt></ruby>んです<ruby>極端<rt>きょくたん</rt></ruby>に<ruby>言<rt>い</rt></ruby>うと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0084.mp3')">▶</button></p>
+<p class="ro romaji">Kōitta mono mo zenbu nihon de wa kōgei desu. Sore gurai iwayuru han'i ga hiroi n desu. Kyokutan ni iu to.</p>
+<p class="vi">Những thứ như vậy ở Nhật đều là mỹ nghệ. Phạm vi rộng rãi đến thế. Nói cực đoan thì...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 85 · cue 85</span>
+<p class="ja jp"><ruby>日本<rt>にほん</rt></ruby>の<ruby>絵画<rt>かいが</rt></ruby>は <ruby>屏風<rt>びょうぶ</rt></ruby>ですとか <ruby>襖<rt>ふすま</rt></ruby>ですとか<ruby>日常<rt>にちじょう</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>の中に<ruby>絵<rt>え</rt></ruby>を<ruby>描<rt>か</rt></ruby>くんですね<ruby>要<rt>よう</rt></ruby>するに <ruby>生活<rt>せいかつ</rt></ruby>の中<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0085.mp3')">▶</button></p>
+<p class="ro romaji">Nihon no kaiga wa byōbu desu toka fusuma desu toka nichijō no seikatsu no naka ni e o kaku n desu ne. Yōsuru ni seikatsu no naka.</p>
+<p class="vi">Hội họa Nhật vẽ lên bình phong, cửa trượt — nói cách khác là đưa nghệ thuật vào cuộc sống hàng ngày.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 86 · cue 86</span>
+<p class="ja jp"><ruby>日本<rt>にっぽん</rt></ruby>が <ruby>日本人<rt>にほんじん</rt></ruby>が<ruby>使<rt>つか</rt></ruby>う そういうものに <ruby>美術<rt>びじゅつ</rt></ruby>を<ruby>投入<rt>とうにゅう</rt></ruby>するっていうのが<ruby>日本<rt>にほん</rt></ruby>の<ruby>文化<rt>ぶんか</rt></ruby>だったんです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0086.mp3')">▶</button></p>
+<p class="ro romaji">Nippon ga nihonjin ga tsukau sōiu mono ni bijutsu o tōnyū suru tte iu no ga nihon no bunka datta n desu.</p>
+<p class="vi">Đưa mỹ thuật vào đồ dùng hàng ngày của người Nhật — đó mới là văn hóa Nhật.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 87 · cue 87</span>
+<p class="ja jp">これを やはりもう<ruby>一度<rt>いちど</rt></ruby><ruby>見直<rt>みなお</rt></ruby>して<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0087.mp3')">▶</button></p>
+<p class="ro romaji">Kore o yappari mō ichido minaoshite.</p>
+<p class="vi">Mình nghĩ cần nhìn lại điều đó một lần nữa.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 88 · cue 88</span>
+<p class="ja jp">やはり<ruby>工芸<rt>こうげい</rt></ruby>を<ruby>単純<rt>たんじゅん</rt></ruby>に<ruby>使<rt>つか</rt></ruby>うだけの <ruby>分野<rt>ぶんや</rt></ruby>のクラフトというのを<ruby>訳<rt>やく</rt></ruby>すのは<ruby>難<rt>むずか</rt></ruby>しい<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0088.mp3')">▶</button></p>
+<p class="ro romaji">Yappari kōgei o tanjun ni tsukau dake no bunya no kurafuto to iu no o yakusu no wa muzukashii.</p>
+<p class="vi">Dịch "kōgei" (mỹ nghệ) thành "craft" chỉ với nghĩa đồ dùng đơn thuần thì thật khó.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 89 · cue 89</span>
+<p class="ja jp"><ruby>私<rt>わたし</rt></ruby>はそれに関しては <ruby>疑問<rt>ぎもん</rt></ruby>をもっています<ruby>要<rt>よう</rt></ruby>するに この<ruby>話<rt>はなし</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いていただいた<ruby>皆<rt>みな</rt></ruby>さんには<ruby>是非<rt>ぜひ</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0089.mp3')">▶</button></p>
+<p class="ro romaji">Watashi wa sore ni kanshite wa gimon o motte imasu. Yōsuru ni kono hanashi o kiite itadaita minasan ni wa zehi.</p>
+<p class="vi">Mình thấy nghi vấn về chuyện đó. Nói cách khác, mong những ai nghe câu chuyện này hãy...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 90 · cue 90</span>
+<p class="ja jp"><ruby>漆<rt>うるし</rt></ruby>はラッカーじゃなくて やっぱりそのまま<ruby>漆<rt>うるし</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0090.mp3')">▶</button></p>
+<p class="ro romaji">Urushi wa rakkā ja nakute, yappari sono mama urushi.</p>
+<p class="vi">Sơn mài không phải là "lacker", mà cứ gọi thẳng là "urushi".</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 91 · cue 91</span>
+<p class="ja jp"><ruby>工芸<rt>こうげい</rt></ruby>はクラフトではなくて そのまま<ruby>工芸<rt>こうげい</rt></ruby>というふうに<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0091.mp3')">▶</button></p>
+<p class="ro romaji">Kōgei wa kurafuto de wa nakute, sono mama kōgei to iu fū ni.</p>
+<p class="vi">Mỹ nghệ không phải craft, mà cứ gọi thẳng là "kōgei".</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 92 · cue 92</span>
+<p class="ja jp"><ruby>是非<rt>ぜひ</rt></ruby> <ruby>海外<rt>かいがい</rt></ruby>の<ruby>方<rt>かた</rt></ruby>も<ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>ってもらえたらな というふうに<ruby>願<rt>ねが</rt></ruby>ってます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0092.mp3')">▶</button></p>
+<p class="ro romaji">Zehi kaigai no kata mo uketotte moraetara na to iu fū ni negatte masu.</p>
+<p class="vi">Mình mong bạn bè quốc tế cũng chấp nhận cách gọi đó.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 93 · cue 93</span>
+<p class="ja jp"><ruby>漆<rt>うるし</rt></ruby>は 一つ<ruby>自然<rt>しぜん</rt></ruby>のものを <ruby>大切<rt>たいせつ</rt></ruby>にしながら<ruby>自然<rt>しぜん</rt></ruby>の<ruby>素材<rt>そざい</rt></ruby>を<ruby>活<rt>い</rt></ruby>かして<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0093.mp3')">▶</button></p>
+<p class="ro romaji">Urushi wa hitotsu shizen no mono o taisetsu ni shinagara shizen no sozai o ikashite.</p>
+<p class="vi">Sơn mài trân trọng tự nhiên, đồng thời phát huy nguyên liệu thiên nhiên.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 94 · cue 94</span>
+<p class="ja jp">そして <ruby>自然<rt>しぜん</rt></ruby>を<ruby>壊<rt>こわ</rt></ruby>さずに もう<ruby>一回<rt>いっかい</rt></ruby><ruby>再生<rt>さいせい</rt></ruby>してまで<ruby>何回<rt>なんかい</rt></ruby>でも<ruby>作<rt>つく</rt></ruby>れる<ruby>素材<rt>そざい</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0094.mp3')">▶</button></p>
+<p class="ro romaji">Soshite shizen o kowasazu ni mō ikkai saisei shite made nankai demo tsukureru sozai desu.</p>
+<p class="vi">Và không phá hoại tự nhiên, có thể tái sinh để sản xuất nhiều lần — đó là vật liệu như vậy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 95 · cue 95</span>
+<p class="ja jp">でも それは 50<ruby>年<rt>ねん</rt></ruby>とか 100<ruby>年<rt>ねん</rt></ruby>とか<ruby>短<rt>みじか</rt></ruby>いサイクルじゃなくて<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0095.mp3')">▶</button></p>
+<p class="ro romaji">Demo sore wa gojūnen toka hyakunen toka mijikai saikuru ja nakute.</p>
+<p class="vi">Nhưng đó không phải là chu kỳ ngắn 50 hay 100 năm...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 96 · cue 96</span>
+<p class="ja jp">400<ruby>年<rt>ねん</rt></ruby> 500<ruby>年<rt>ねん</rt></ruby> あるいは1000<ruby>年<rt>ねん</rt></ruby>という <ruby>長<rt>なが</rt></ruby>〜いサイクルの<ruby>循環型<rt>じゅんかんがた</rt></ruby>なんです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0096.mp3')">▶</button></p>
+<p class="ro romaji">Yonhyakunen gohyakunen aruiwa sennen to iu nagai saikuru no junkangata nan desu.</p>
+<p class="vi">Mà là chu kỳ tuần hoàn dài 400, 500 hoặc thậm chí 1000 năm.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 97 · cue 97</span>
+<p class="ja jp"><ruby>今日<rt>きょう</rt></ruby> ここに こういう<ruby>小<rt>ちい</rt></ruby>さい<ruby>器<rt>うつわ</rt></ruby>を<ruby>持<rt>も</rt></ruby>ってきましたこの<ruby>器<rt>うつわ</rt></ruby> <ruby>実<rt>じつ</rt></ruby>は400<ruby>年前<rt>ねんまえ</rt></ruby>に <ruby>塗<rt>ぬ</rt></ruby>られたものです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0097.mp3')">▶</button></p>
+<p class="ro romaji">Kyō koko ni kōiu chiisai utsuwa o motte kimashita. Kono utsuwa jitsu wa yonhyakunen mae ni nurareta mono desu.</p>
+<p class="vi">Hôm nay tôi mang đến đây một chiếc bát nhỏ. Chiếc bát này thực ra được sơn từ 400 năm trước.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 98 · cue 98</span>
+<p class="ja jp">もう <ruby>本当<rt>ほんとう</rt></ruby>についこの<ruby>間<rt>あいだ</rt></ruby> <ruby>塗<rt>ぬ</rt></ruby>ったような<ruby>綺麗<rt>きれい</rt></ruby>な<ruby>肌<rt>はだ</rt></ruby>をしてます<ruby>漆<rt>うるし</rt></ruby>はこのぐらい<ruby>長<rt>なが</rt></ruby>く<ruby>使<rt>つか</rt></ruby>えるんです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0098.mp3')">▶</button></p>
+<p class="ro romaji">Mō hontō ni tsui kono aida nutta yō na kirei na hada o shitemasu. Urushi wa kono gurai nagaku tsukaeru n desu.</p>
+<p class="vi">Nó vẫn còn bề mặt đẹp như vừa mới sơn gần đây. Sơn mài có thể sử dụng bền lâu đến thế.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 99 · cue 99</span>
+<p class="ja jp"><ruby>一生<rt>いっしょう</rt></ruby>のうち <ruby>本当<rt>ほんとう</rt></ruby>に<ruby>何<rt>なに</rt></ruby>か<ruby>結果<rt>けっか</rt></ruby>を <ruby>残<rt>のこ</rt></ruby>さなければ<ruby>意味<rt>いみ</rt></ruby>がないとかそういうことではなくて<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0099.mp3')">▶</button></p>
+<p class="ro romaji">Isshō no uchi hontō ni nanika kekka o nokosa-nakereba imi ga nai toka sōiu koto de wa nakute.</p>
+<p class="vi">Không phải là nếu không để lại kết quả gì trong đời thì vô nghĩa...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 100 · cue 100</span>
+<p class="ja jp"><ruby>自分<rt>じぶん</rt></ruby>たちが<ruby>考<rt>かんが</rt></ruby>えた<ruby>価値観<rt>かちかん</rt></ruby>を <ruby>一生<rt>いっしょう</rt></ruby>のうちにもし<ruby>全<rt>まっ</rt></ruby>うできなくても<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0100.mp3')">▶</button></p>
+<p class="ro romaji">Jibuntachi ga kangaeta kachikan o isshō no uchi ni moshi mattō dekinakutemo.</p>
+<p class="vi">Nếu không thể hoàn thiện hết những giá trị quan mình suy nghĩ trong cuộc đời...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 101 · cue 101</span>
+<p class="ja jp">その<ruby>価値観<rt>かちかん</rt></ruby>は<ruby>必<rt>かなら</rt></ruby>ず <ruby>次世代<rt>じせだい</rt></ruby>がつなぐんだということが<ruby>漆<rt>うるし</rt></ruby>がそれを<ruby>教<rt>おし</rt></ruby>えてくれてます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0101.mp3')">▶</button></p>
+<p class="ro romaji">Sono kachikan wa kanarazu jisedai ga tsunagu n da to iu koto ga urushi ga sore o oshiete kuretemasu.</p>
+<p class="vi">Sơn mài dạy chúng ta rằng những giá trị đó chắc chắn sẽ được thế hệ sau nối tiếp.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 102 · cue 102</span>
+<p class="ja jp"><ruby>事実<rt>じじつ</rt></ruby> <ruby>私<rt>わたし</rt></ruby>も<ruby>自分<rt>じぶん</rt></ruby>の<ruby>父親<rt>ちちおや</rt></ruby>が<ruby>漆<rt>うるし</rt></ruby>に<ruby>対<rt>たい</rt></ruby>する そういった<ruby>価値観<rt>かちかん</rt></ruby>をもって<ruby>活動<rt>かつどう</rt></ruby>してたのに<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0102.mp3')">▶</button></p>
+<p class="ro romaji">Jijitsu watashi mo jibun no chichioya ga urushi ni taisuru sōitta kachikan o motte katsudō shiteta no ni.</p>
+<p class="vi">Thực tế, cha tôi cũng đã hoạt động với những giá trị quan như vậy về sơn mài...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 103 · cue 103</span>
+<p class="ja jp"><ruby>共感<rt>きょうかん</rt></ruby>をもって <ruby>私<rt>わたし</rt></ruby>もこういう<ruby>仕事<rt>しごと</rt></ruby>を<ruby>選<rt>えら</rt></ruby>びました<ruby>私<rt>わたし</rt></ruby>の<ruby>息子<rt>むすこ</rt></ruby>たちも<ruby>今<rt>いま</rt></ruby> その<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0103.mp3')">▶</button></p>
+<p class="ro romaji">Kyōkan o motte watashi mo kōiu shigoto o erabimashita. Watashi no musukotachi mo ima sono.</p>
+<p class="vi">Đồng cảm với điều đó, tôi cũng chọn công việc này. Các con trai tôi bây giờ cũng...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 104 · cue 104</span>
+<p class="ja jp"><ruby>私<rt>わたし</rt></ruby>の<ruby>漆<rt>うるし</rt></ruby>に<ruby>対<rt>たい</rt></ruby>する<ruby>価値観<rt>かちかん</rt></ruby>に<ruby>共鳴<rt>きょうめい</rt></ruby>して <ruby>漆<rt>うるし</rt></ruby>の<ruby>分野<rt>ぶんや</rt></ruby>で<ruby>活動<rt>かつどう</rt></ruby>してくれてますゆっくり<ruby>作<rt>つく</rt></ruby>ってゆっくり<ruby>使<rt>つか</rt></ruby>って<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0104.mp3')">▶</button></p>
+<p class="ro romaji">Watashi no urushi ni taisuru kachikan ni kyōmei shite urushi no bunya de katsudō shite kuretemasu. Yukkuri tsukutte yukkuri tsukatte.</p>
+<p class="vi">Cùng chung giá trị quan về sơn mài với tôi, chúng đang hoạt động trong lĩnh vực này. Chậm rãi làm, chậm rãi dùng...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 105 · cue 105</span>
+<p class="ja jp">ゆっくりと<ruby>次世代<rt>じせだい</rt></ruby>につなげるとこういうことが <ruby>漆<rt>うるし</rt></ruby>の<ruby>持<rt>も</rt></ruby>つ<ruby>文化<rt>ぶんか</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>ってます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0105.mp3')">▶</button></p>
+<p class="ro romaji">Yukkuri to jisedai ni tsunageru to kōiu koto ga urushi no motsu bunka da to omotte masu.</p>
+<p class="vi">Kết nối chậm rãi với thế hệ sau, tôi nghĩ đó chính là văn hóa của sơn mài.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 106 · cue 106</span>
+<p class="ja jp"><ruby>是非<rt>ぜひ</rt></ruby> この<ruby>天然<rt>てんねん</rt></ruby>の<ruby>素晴<rt>すば</rt></ruby>らしい<ruby>塗料<rt>とりょう</rt></ruby>をもう<ruby>一度<rt>いちど</rt></ruby><ruby>見直<rt>みなお</rt></ruby>ていただけたら というふうに<ruby>思<rt>おも</rt></ruby>ってます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0106.mp3')">▶</button></p>
+<p class="ro romaji">Zehi kono tennen no subarashii toryō o mō ichido minaoshite itadaketara to iu fū ni omotte masu.</p>
+<p class="vi">Tôi mong mọi người sẽ nhìn nhận lại lần nữa loại sơn thiên nhiên tuyệt vời này.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 107 · cue 107</span>
+<p class="ja jp"><ruby>最後<rt>さいご</rt></ruby>に<ruby>我<rt>わが</rt></ruby>が<ruby>家<rt>いえ</rt></ruby>に こういう<ruby>食卓<rt>しょくたく</rt></ruby>の<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>って<ruby>用意<rt>ようい</rt></ruby>しました<ruby>白<rt>しろ</rt></ruby>いご<ruby>飯<rt>はん</rt></ruby>に<ruby>味噌汁<rt>みそしる</rt></ruby>に <ruby>鮭<rt>さけ</rt></ruby>の<ruby>切<rt>き</rt></ruby>り<ruby>身<rt>み</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0107.mp3')">▶</button></p>
+<p class="ro romaji">Saigo ni waga ie ni kōiu shokutaku no shashin o totte yōi shimashita. Shiroi gohan ni misoshiru ni sake no kirimi desu.</p>
+<p class="vi">Cuối cùng, tôi chuẩn bị bức ảnh bàn ăn nhà mình: cơm trắng, canh miso và cá hồi cắt lát.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 108 · cue 108</span>
+<p class="ja jp">こんな<ruby>質素<rt>しっそ</rt></ruby>な<ruby>食事<rt>しょくじ</rt></ruby>でもこの<ruby>漆塗<rt>うるしぬり</rt></ruby>の<ruby>器<rt>うつわ</rt></ruby>で<ruby>食<rt>た</rt></ruby>べれば <ruby>本当<rt>ほんとう</rt></ruby>に<ruby>心<rt>こころ</rt></ruby>が<ruby>豊<rt>ゆた</rt></ruby>かになります<ruby>実<rt>じつ</rt></ruby>は<ruby>白<rt>しろ</rt></ruby>い<ruby>温<rt>あたた</rt></ruby>かいご<ruby>飯<rt>はん</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0108.mp3')">▶</button></p>
+<p class="ro romaji">Konna shisso na shokuji demo kono urushinuri no utsuwa de tabereba hontō ni kokoro ga yutaka ni narimasu. Jitsu wa shiroi atatakai gohan wa.</p>
+<p class="vi">Bữa ăn giản dị thế này nhưng nếu dùng bát sơn mài thì tâm hồn thực sự trở nên phong phú. Thực ra cơm trắng nóng hổi...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 109 · cue 109</span>
+<p class="ja jp">お<ruby>茶碗<rt>ちゃわん</rt></ruby>で<ruby>食<rt>た</rt></ruby>べるとすぐ<ruby>冷<rt>さ</rt></ruby>めてしまいますけど<ruby>漆<rt>うるし</rt></ruby>のお<ruby>椀<rt>わん</rt></ruby>で<ruby>食<rt>た</rt></ruby>べると <ruby>最後<rt>さいご</rt></ruby>の<ruby>一粒<rt>ひとつぶ</rt></ruby>まで<ruby>温<rt>あたた</rt></ruby>かく<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0109.mp3')">▶</button></p>
+<p class="ro romaji">O-chawan de taberu to sugu samete shimaimasu kedo urushi no o-wan de taberu to saigo no hitotsubu made atatakaku.</p>
+<p class="vi">Ăn bằng bát thường thì nguội nhanh, nhưng ăn bằng bát sơn mài thì đến hạt cuối cùng vẫn ấm nóng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 110 · cue 110</span>
+<p class="ja jp"><ruby>本当<rt>ほんとう</rt></ruby>に<ruby>美味<rt>おい</rt></ruby>しく<ruby>食<rt>た</rt></ruby>べられるんです<ruby>是非<rt>ぜひ</rt></ruby><ruby>試<rt>ため</rt></ruby>してみてください<ruby>漆<rt>うるし</rt></ruby>は<ruby>使<rt>つか</rt></ruby>えば<ruby>使<rt>つか</rt></ruby>うほど <ruby>綺麗<rt>きれい</rt></ruby>になります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0110.mp3')">▶</button></p>
+<p class="ro romaji">Hontō ni oishiku taberareru n desu. Zehi tameshite mite kudasai. Urushi wa tsukaeba tsukau hodo kirei ni narimasu.</p>
+<p class="vi">Thực sự rất ngon. Hãy thử xem nhé. Sơn mài càng dùng càng đẹp.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 111 · cue 111</span>
+<p class="ja jp"><ruby>肌<rt>はだ</rt></ruby>が<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>美<rt>うつく</rt></ruby>しくなります<ruby>作<rt>つく</rt></ruby>り<ruby>手<rt>て</rt></ruby>と<ruby>使<rt>つか</rt></ruby>い<ruby>手<rt>て</rt></ruby>が <ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>育<rt>はぐく</rt></ruby>んでいくのが<ruby>漆<rt>うるし</rt></ruby>なんです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0111.mp3')">▶</button></p>
+<p class="ro romaji">Hada ga hontō ni utsukushiku narimasu. Tsukurite to tsukaite ga issho ni hagunde iku no ga urushi nan desu.</p>
+<p class="vi">Bề mặt thực sự trở nên đẹp hơn. Người làm và người dùng cùng nhau nuôi dưỡng nó, đó chính là sơn mài.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 112 · cue 112</span>
+<p class="ja jp"><ruby>是非<rt>ぜひ</rt></ruby><ruby>漆<rt>うるし</rt></ruby>をもう<ruby>一度<rt>いちど</rt></ruby><ruby>愛<rt>あい</rt></ruby>して <ruby>使<rt>つか</rt></ruby>ってみてくださいどうもありがとうございました（<ruby>拍手<rt>はくしゅ</rt></ruby>）<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0112.mp3')">▶</button></p>
+<p class="ro romaji">Zehi urushi o mō ichido aishite tsukatte mite kudasai. Dōmo arigatō gozaimashita (hakushu).</p>
+<p class="vi">Xin hãy yêu thương và sử dụng sơn mài thêm một lần nữa. Xin cảm ơn rất nhiều (vỗ tay).</p>
+</div>
+</section>
+<section class="card" id="s3">
+<h2><span class="num">03</span> 3. Từ vựng — Vocabulary (12 từ)</h2>
+<p class="small">12 từ rút ra từ 112 câu của bài nói. Cột cuối ghi câu/cue xuất hiện.</p>
+
+<table class="data">
+<thead>
+<tr><th style="width:16%">漢字 / Từ</th><th style="width:14%">Kana</th><th style="width:14%">Romaji</th><th style="width:18%">Hán Việt</th><th style="width:38%">Nghĩa VI &amp; trong bài</th></tr>
+</thead>
+<tbody>
+<tr><td class="jp">漆</td><td class="kana">うるし</td><td class="romaji">urushi</td><td class="hv">Thất</td><td>Sơn mài (nhựa cây) — <span class="jp">漆で模様を書いて</span> (cue 10)</td></tr>
+<tr><td class="jp">蒔絵</td><td class="kana">まきえ</td><td class="romaji">makie</td><td class="hv">Thiên - Hội</td><td>Kỹ thuật rắc bột vàng/bạc lên sơn — <span class="jp">蒔絵という日本の古来の技術</span> (cue 6)</td></tr>
+<tr><td class="jp">伝統</td><td class="kana">でんとう</td><td class="romaji">dentō</td><td class="hv">Truyền - Thống</td><td>Truyền thống — <span class="jp">古来の伝統的な技術</span> (cue 6)</td></tr>
+<tr><td class="jp">技術</td><td class="kana">ぎじゅつ</td><td class="romaji">gijutsu</td><td class="hv">Kỹ - Thuật</td><td>Kỹ thuật, nghề — <span class="jp">特殊な技術です</span> (cue 8)</td></tr>
+<tr><td class="jp">樹液</td><td class="kana">じゅえき</td><td class="romaji">jueki</td><td class="hv">Thụ - Dịch</td><td>Mủ cây — <span class="jp">樹液を役に立てる</span> (cue 29)</td></tr>
+<tr><td class="jp">素材</td><td class="kana">そざい</td><td class="romaji">sozai</td><td class="hv">Tố - Tài</td><td>Nguyên liệu, vật liệu — <span class="jp">天然素材のお話を</span> (cue 19)</td></tr>
+<tr><td class="jp">接着力</td><td class="kana">せっちゃくりょく</td><td class="romaji">secchakuryoku</td><td class="hv">Tiếp - Trước - Lực</td><td>Sức dính, độ bám — <span class="jp">ものすごく接着力があって</span> (cue 39)</td></tr>
+<tr><td class="jp">塗料</td><td class="kana">とりょう</td><td class="romaji">toryō</td><td class="hv">Đồ - Liêu</td><td>Sơn, chất phủ — <span class="jp">自然の塗料でもまずないし</span> (cue 44)</td></tr>
+<tr><td class="jp">工芸</td><td class="kana">こうげい</td><td class="romaji">kōgei</td><td class="hv">Công - Nghệ</td><td>Mỹ nghệ, thủ công nghệ — <span class="jp">工芸という分野も</span> (cue 78)</td></tr>
+<tr><td class="jp">器</td><td class="kana">うつわ</td><td class="romaji">utsuwa</td><td class="hv">Khí</td><td>Đồ dùng, bát đĩa — <span class="jp">小さい器を持ってきました</span> (cue 97)</td></tr>
+<tr><td class="jp">循環</td><td class="kana">じゅんかん</td><td class="romaji">junkan</td><td class="hv">Tuần - Hoàn</td><td>Vòng tuần hoàn — <span class="jp">長〜いサイクルの循環型</span> (cue 96)</td></tr>
+<tr><td class="jp">価値観</td><td class="kana">かちかん</td><td class="romaji">kachikan</td><td class="hv">Giá - Trị - Quan</td><td>Quan điểm giá trị — <span class="jp">自分たちが考えた価値観を</span> (cue 100)</td></tr>
+</tbody>
+</table>
+
+<div class="grammar-note" style="margin-top:12px">
+<strong>Hán Việt (漢越) — đọc theo Hán ngữ, tra từng chữ để nhớ gốc Hán:</strong><br>
+<span class="jp">漆</span> = Thất — <em>sơn mài, nhựa cây (urushi)</em> · <span class="jp">蒔</span> = Thiên — <em>rắc (bột vàng) — 蒔絵 = Makie</em> · <span class="jp">絵</span> = Hội — <em>tranh, vẽ</em> · <span class="jp">伝</span> = Truyền — <em>truyền (伝統 = truyền thống)</em> · <span class="jp">統</span> = Thống — <em>hệ thống, tổng hợp</em>
+<span class="jp">技</span> = Kỹ — <em>kỹ (技術 = kỹ thuật)</em> · <span class="jp">術</span> = Thuật — <em>thuật, nghề</em> · <span class="jp">樹</span> = Thụ — <em>cây (樹液 = mủ cây)</em> · <span class="jp">液</span> = Dịch — <em>dịch, lỏng (樹液 = nhựa cây)</em> · <span class="jp">素</span> = Tố — <em>tố, bản chất (素材 = vật liệu)</em>
+<span class="jp">材</span> = Tài — <em>tài, vật liệu</em> · <span class="jp">接</span> = Tiếp — <em>tiếp (接着力 = sức dính)</em> · <span class="jp">着</span> = Trước — <em>dính, gắn (tiếp trước = bám dính)</em> · <span class="jp">力</span> = Lực — <em>lực</em> · <span class="jp">塗</span> = Đồ — <em>thoa, sơn (塗料 = sơn phủ)</em>
+<span class="jp">料</span> = Liêu — <em>liêu, vật liệu</em> · <span class="jp">工</span> = Công — <em>công, khéo (工芸 = mỹ nghệ)</em> · <span class="jp">芸</span> = Nghệ — <em>nghệ</em> · <span class="jp">器</span> = Khí — <em>khí, đồ dùng (器 = bát đĩa)</em> · <span class="jp">循</span> = Tuần — <em>tuần (循環 = tuần hoàn)</em>
+<span class="jp">環</span> = Hoàn — <em>hoàn, vòng</em> · <span class="jp">価</span> = Giá — <em>giá (価値 = giá trị)</em> · <span class="jp">値</span> = Trị — <em>trị, giá trị</em> · <span class="jp">観</span> = Quan — <em>quan, quan niệm (価値観 = thế giới quan)</em> · <span class="jp">古</span> = Cổ — <em>cổ, xưa (古来 = từ xưa)</em>
+<span class="jp">来</span> = Lai — <em>lai, đến (古来 = từ cổ)</em> · <span class="jp">独</span> = Độc — <em>độc, riêng (日本独自 = riêng của Nhật)</em> · <span class="jp">特</span> = Đặc — <em>đặc (特殊 = đặc biệt)</em> · <span class="jp">然</span> = Nhiên — <em>nhiên (自然 = tự nhiên)</em> · <span class="jp">然</span> = Nhiên — <em>tự nhiên (天然 = thiên nhiên)</em>
+</div>
+</section>
+<section class="card" id="s3b">
+<h2><span class="num">03+</span> Ghi chú ngữ pháp — Grammar notes</h2>
+<p class="small">3 mẫu bám đúng cấu trúc thật trong 112 câu của bài.</p>
+<div class="grammar-card">
+<span class="pattern">〜というふうに思う</span>
+<p>Mẫu <span class="jp">というふうに〜</span> = "theo cách… / rằng…": diễn đạt nội dung suy nghĩ hay một lời nói ở dạng tường thuật mềm. Xuất hiện nhiều lần trong lời thuyết trình trang trọng của diễn giả.</p>
+<div class="example"><p class="ja jp">似合うのかなというふうに心配してます。</p><p class="vi">Mình lo không biết có hợp không.</p><p class="small">cue 4</p></div><div class="example"><p class="ja jp">いただきたいなというふうに思ってます。</p><p class="vi">Mình mong được nói về điều đó.</p><p class="small">cue 19</p></div>
+</div>
+<div class="grammar-card">
+<span class="pattern">〜てしまう／〜てしまうぐらい</span>
+<p>Mẫu <span class="jp">〜てしまう</span> = hoàn thành (thường kèm cảm xúc); ghép <span class="jp">〜ぐらい</span> để nhấn mức độ "đến mức…". Câu này nói sơn mài cứng dính đến mức dính cả kim loại, gốm.</p>
+<div class="example"><p class="ja jp">金属や陶器もみんなくっつけてしまうぐらい強いです。</p><p class="vi">Dính cả kim loại, gốm sứ — mạnh đến mức đó.</p><p class="small">cue 40</p></div>
+</div>
+<div class="grammar-card">
+<span class="pattern">〜というのは／〜という分野</span>
+<p><span class="jp">〜という</span> + <span class="jp">は</span> dùng để định nghĩa, nêu chủ đề "cái gọi là…"; <span class="jp">分野</span> <span class="kana">(ぶんや)</span> = lĩnh vực. Diễn giả dùng mẫu này nhiều khi mở rộng vấn đề từ <span class="jp">蒔絵</span> sang toàn bộ <span class="jp">美術</span>/<span class="jp">工芸</span>.</p>
+<div class="example"><p class="ja jp">この蒔絵というのは漆で模様を書いて…</p><p class="vi">Cái gọi là makie này là vẽ hoa văn bằng sơn…</p><p class="small">cue 10</p></div><div class="example"><p class="ja jp">これはいわゆる工芸という分野も…</p><p class="vi">Đây cũng là lĩnh vực gọi là mỹ nghệ…</p><p class="small">cue 78</p></div>
+</div>
+
+</section>
+<section class="card" id="s4">
+<h2><span class="num">04</span> 4. Bài tập — Exercises (5 câu)</h2>
+<p class="small">Làm hết rồi mới bấm <em>Xem đáp án</em>. Các dạng: điền kana (2 câu), chọn nghĩa (2 câu), romaji → JA (1 câu).</p>
+<div class="question">
+<div class="q-text"><span class="q-no">B1</span> <strong>Điền kana:</strong> この<ruby>蒔絵<rt>まきえ</rt></ruby>という<ruby>技<rt>ぎ</rt></ruby>術は<ruby>千年<rt>せんねん</rt></ruby>以上<ruby>前<rt>まえ</rt></ruby>から〈 <span class="blank">&nbsp;</span> 〉てきました。（完成 — hoàn thành）</div>
+<ul class="choices"><li><span class="opt">A.</span> <span class="jp">せい</span></li><li><span class="opt">B.</span> <span class="jp">かんせい</span></li><li><span class="opt">C.</span> <span class="jp">せいがん</span></li></ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B — かんせい</p>
+<p><span class="jp">完成</span> đọc <span class="kana">かんせい</span> (kansei): <span class="jp">完</span> = hoàn, <span class="jp">成</span> = thành. A <span class="kana">せい</span> chỉ là nửa đầu; C <span class="kana">せいがん</span> là thanh (<span class="jp">青岩</span>) — không khớp. Mẫu: <span class="jp">〜て完成する／〜てくる</span>.</p>
+</div></details>
+</div>
+<div class="question">
+<div class="q-text"><span class="q-no">B2</span> <strong>Điền kana:</strong> <ruby>木<rt>き</rt></ruby>に<ruby>傷<rt>きず</rt></ruby>をつけて<ruby>水<rt>みず</rt></ruby>が〈 <span class="blank">&nbsp;</span> 〉るという意味です。（出る — chảy ra）</div>
+<ul class="choices"><li><span class="opt">A.</span> <span class="jp">だす</span></li><li><span class="opt">B.</span> <span class="jp">で</span></li><li><span class="opt">C.</span> <span class="jp">だれる</span></li></ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B — で</p>
+<p><span class="jp">出る</span> (でる) = chảy ra, xuất hiện. Cấu trúc: <span class="jp">水が出る</span> = nước (mủ) chảy ra. A <span class="kana">だす</span> là dạng transitive (<span class="jp">出す</span>), cần tới ngữ khác; C <span class="kana">だれる</span> = <span class="jp">垂れる</span> (rủ xuống) — sai nghĩa.</p>
+</div></details>
+</div>
+<div class="question">
+<div class="q-text"><span class="q-no">B3</span> <strong>Chọn nghĩa đúng:</strong> <ruby>漆<rt>うるし</rt></ruby>は<ruby>金属<rt>きんぞく</rt></ruby>や<ruby>陶器<rt>とうき</rt></ruby>もみんなくっつけてしまうぐらい強いです。</div>
+<ul class="choices"><li><span class="opt">A.</span> Sơn mài yếu đến mức không dính được gì.</li><li><span class="opt">B.</span> Sơn mài mạnh đến mức dính được cả kim loại, gốm sứ.</li><li><span class="opt">C.</span> Sơn mài chỉ dùng để trang trí, không có tác dụng gì.</li></ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p><span class="jp">〜てしまうぐらい強い</span> = "mạnh đến mức có thể dính hết được". <span class="jp">くっつける</span> = dính, gắn. A trái ngược (<span class="jp">漆は弱い</span> = sơn mài yếu — chính là "imagine" mà diễn giả đính chính ở cue 43); C hạ thấp giá trị chất liệu.</p>
+</div></details>
+</div>
+<div class="question">
+<div class="q-text"><span class="q-no">B4</span> <strong>Chọn nghĩa đúng:</strong> <ruby>漆<rt>うるし</rt></ruby>は<ruby>美<rt>うつく</rt></ruby>しくてこんな<ruby>強<rt>つよ</rt></ruby>いものというのは、たぶん<ruby>地球<rt>ちきゅう</rt></ruby>上になかなか<ruby>自然<rt>しぜん</rt></ruby>の<ruby>塗料<rt>とりょう</rt></ruby>でもまずないし。</div>
+<ul class="choices"><li><span class="opt">A.</span> Trên Trái Đất gần như không có vật liệu tự nhiên nào vừa đẹp vừa mạnh như sơn mài.</li><li><span class="opt">B.</span> Sơn mài là vật liệu tự nhiên đắt nhất thế giới.</li><li><span class="opt">C.</span> Trên Trái Đất chỉ có sơn mài là vật liệu tự nhiên.</li></ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p>Câu nói: vừa <span class="jp">美しくて</span> (đẹp) vừa <span class="jp">強い</span> (mạnh) — sơn mài tự nhiên gần như không có đối thủ (<span class="jp">まずない</span> = hầu như không). B bịa "đắt nhất"; C tuyệt đối hóa (với <span class="jp">だけ</span> — không có trong nguyên văn).</p>
+</div></details>
+</div>
+<div class="question">
+<div class="q-text"><span class="q-no">B5</span> <strong>Chọn JA đúng từ romaji:</strong> <em>"Kore wa yoku tsukau to kirei ni narimasu."</em></div>
+<ul class="choices"><li><span class="opt">A.</span> <span class="jp">これはよく使うと古くなります。</span></li><li><span class="opt">B.</span> <span class="jp">これはよく使うときれいになります。</span></li><li><span class="opt">C.</span> <span class="jp">これはよく作ると弱くなります。</span></li></ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p><span class="jp">きれいになる</span> = trở nên đẹp (kirei = sạch đẹp, xinh); <span class="jp">古い</span> = già/cũ (furui); <span class="jp">弱くなる</span> = yếu đi (yowaku naru). Nguyên văn cue 110: <span class="jp">漆は使えば使うほどきれいになります</span> — càng dùng càng đẹp.</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>5/5 bài tập → ôn tiếp mục 05 · làm sai 1–2 câu → đọc lại câu tương ứng ở mục 02 rồi làm lại · sai ≥3 → ôn lại 12 từ vựng (mục 03) và 3 ghi chú ngữ pháp.</p>
+</div></div>
+</section>
+<section class="card" id="s5">
+<h2><span class="num">05</span> 5. Đoán hiểu — Comprehension (2 câu)</h2>
+<p class="small">Trả lời theo nội dung 112 câu ở mục 02. Bấm mở đáp án để đối chiếu.</p>
+<div class="question">
+<div class="q-text"><span class="q-no">H1</span> Diễn giả nói "漆" (うるし) được so sánh với chất gì trong cơ thể con người?</div>
+<ul class="choices"><li><span class="opt">A.</span> Máu (血液)</li><li><span class="opt">B.</span> Nước bọt (唾液)</li><li><span class="opt">C.</span> Nước mắt (涙)</li></ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p>Cue 34: <span class="jp">これは人間でいうと血液と一緒です</span> — "Nếu ví với con người thì giống như máu". Khi cây bị thương, nhựa cây dồn tới chỗ vết thương và đóng lại — giống <span class="jp">かさぶた</span> (vảy) bảo vệ cơ thể (cue 35–37).</p>
+</div></details>
+</div>
+<div class="question">
+<div class="q-text"><span class="q-no">H2</span> Theo bài nói, điều gì khiến diễn giả "残念" (tiếc nuối) nhất về cách gọi sơn mài ở nước ngoài?</div>
+<ul class="choices"><li><span class="opt">A.</span> Sơn mài bị coi là đồ chơi trẻ em.</li><li><span class="opt">B.</span> Sơn mài bị gọi là "lacker" (ラッカー) trong tiếng Anh.</li><li><span class="opt">C.</span> Sơn mài chỉ bán ở Nhật Bản.</li></ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p>Cue 76–77: <span class="jp">漆は英語では「ラッカー」と呼ばれてものすごく残念ですけど…絶対通じない</span> — "Tiếng Anh gọi là 'lacker' thật đáng tiếc… chắc chắn không truyền tải được". Diễn giả muốn giữ nguyên "urushi" và "kōgei" thay vì dịch là craft/lacker.</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>2/2 hiểu → đọc lại toàn bộ 112 khối trước khi sang bài mới · sai 1 câu → nghe lại cue tương ứng · sai cả 2 → đọc lại mục 02 từ đầu.</p>
+</div></div>
+</section>
+
+<nav class="pager">
+<a class="home" href="https://nguyenluunhatminh02.github.io/japanese-vlog-lessons/"><span class="dir">📚 Trang tổng quan</span><span class="ttl">Danh sách bài — Japanese Vlog Lessons</span></a>
+</nav>
+
+<footer class="end">Japanese YouTube · Bài 62 / cues 1–112 — 漆と日本文化: 室瀬 和美 at TEDxTokyo · Notion-ready HTML</footer>
+
+</div>
+<script>
+var _au=null;
+function playSeg(btn,id){
+  if(_au){_au.pause();document.querySelectorAll(".play-btn.playing").forEach(function(b){b.classList.remove("playing");b.textContent="▶";});}
+  if(btn.classList.contains("playing")){_au=null;return;}
+  _au=new Audio("audio/"+id);
+  _au.onended=function(){btn.classList.remove("playing");btn.textContent="▶";};
+  btn.classList.add("playing");btn.textContent="⏸";
+  _au.play();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 11 — Canes &amp; chuyến xe buýt về</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --hl: #fff4c8;
+  --hl-line: #e8c65a;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --hl: #4a4216;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 960px; margin: 0 auto; padding: 28px 22px 80px; }
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 32px;
+  line-height: 1.22;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+h3 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+.callout.tip { border-left-color: var(--purple); background: var(--purple-soft); }
+table.data { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.2px; background: var(--paper); }
+table.data th { text-align: left; background: var(--paper-2); border-bottom: 2px solid var(--line); padding: 8px 10px; font-size: 13px; }
+table.data td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data td.hv { color: var(--purple, #5b4bbd); font-weight: 600; white-space: nowrap; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.badge.good { background: var(--green-soft); color: var(--green); }
+.badge.soft { background: var(--accent-soft); color: var(--accent); }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+/* Japanese-specific */
+.jp { font-family: var(--jp); }
+ruby { ruby-align: center; }
+rt {
+  font-family: var(--jp);
+  font-size: .55em;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+.kana { font-family: var(--jp); }
+.romaji {
+  font-family: var(--mono);
+  font-size: .85em;
+  color: var(--muted);
+  font-style: italic;
+  letter-spacing: .04em;
+}
+.jp-sent {
+  font-family: var(--jp);
+  font-size: 1.1em;
+  line-height: 2.05;
+  margin: 4px 0;
+}
+.vocab-hl {
+  background: var(--hl);
+  border-radius: 4px;
+  padding: 0 3px;
+  font-weight: 600;
+}
+.vocab-hl rt { color: inherit; opacity: .75; }
+
+/* Sentence block */
+.sent {
+  border-left: 3px solid var(--accent);
+  background: var(--paper-2);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin: 12px 0;
+}
+.sent .jp-sent { margin: 0 0 2px; }
+.sent .romaji-line { margin: 0 0 2px; }
+.sent .vi-line { margin: 0; font-size: 14px; color: var(--muted); }
+.scene-h {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0 6px;
+}
+.scene-h .tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+}
+.scene-h .ttl { font-weight: 700; font-size: 15.5px; }
+
+/* Exercises */
+.exercise {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper-2);
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+.exercise .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.exercise .q-text { font-weight: 600; margin-bottom: 6px; }
+.exercise .q-hint { font-size: 13.5px; color: var(--muted); margin-bottom: 4px; }
+.blank {
+  display: inline-block;
+  min-width: 1.6em;
+  border-bottom: 2px solid var(--accent);
+  margin: 0 2px;
+  text-align: center;
+  font-family: var(--jp);
+  color: var(--accent);
+  font-weight: 700;
+}
+.choices { list-style: none; margin: 8px 0 0; padding: 0; }
+.choices li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.choices li .opt {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+
+/* Answer reveal */
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+
+/* Comprehension question */
+.question {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+.question .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.question .q-text { font-weight: 600; margin-bottom: 8px; }
+
+/* Pager */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.pager a {
+  flex: 1 1 220px;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pager a .dir { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a .ttl { font-weight: 600; color: var(--accent); display: block; margin-top: 2px; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; flex: 1 1 100%; }
+
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 24px; }
+  .card { padding: 20px 16px; }
+  .choices li { flex-wrap: wrap; }
+}
+
+.play-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-left: 8px;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent, #0e6f66);
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: transform .1s;
+}
+.play-btn:hover { transform: scale(1.15); }
+.play-btn.playing { background: #1f6a43; }
+
+/* Grammar notes */
+.grammar-note {
+  margin: 8px 0 0 0;
+  padding: 10px 14px;
+  background: #fff8e1;
+  border-left: 3px solid #ffa726;
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.grammar-note strong {
+  color: #e65100;
+  font-weight: 600;
+}
+.grammar-note .pattern {
+  font-family: var(--jp);
+  font-size: 14px;
+  color: #bf360c;
+  margin: 2px 0;
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  .grammar-note {
+    background: #2a2520;
+    border-left-color: #ff9800;
+  }
+  .grammar-note strong { color: #ffb74d; }
+  .grammar-note .pattern { color: #ffcc80; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+<div class="eyebrow">Japanese Vlog Guam · Bài 11</div>
+<h1>Bài 11 — Canes &amp; chuyến xe buýt về<br><span style="font-size:.72em;opacity:.92">ケインズとバスで帰る</span></h1>
+<p class="lead">Học từ vlog thật: ghé quán Cane’s đặc sản, gọi món bằng tiếng Anh bập bẹ, bị gọi nhầm tên, rồi đi ngắm đồ và về khách sạn bằng <span class="jp">トロリーバス</span>. Dành cho người <strong>vừa bắt đầu học hiragana</strong> — mọi câu JA đều có romaji + dịch Việt.</p>
+<p style="margin:12px 0 0;font-size:14px;opacity:.95">🔊 Mỗi câu có nút ▶ — nghe audio thật từ video</p>
+<div class="chips">
+<span class="chip">Cue <strong>178–199</strong></span>
+<span class="chip">Thời lượng: <strong>00:54</strong></span>
+<span class="chip">🔊 Audio thật từ video</span>
+<span class="chip">Câu trong bài: <strong>22</strong></span>
+<span class="chip">Từ vựng: 10 · Bài tập: 5 · Câu hỏi: 2</span>
+</div>
+</header>
+
+<!-- ================= 1. MỤC TIÊU ================= -->
+<section class="card" id="s1">
+<h2><span class="num">01</span> 1. Mục tiêu bài học</h2>
+<ul class="checklist">
+<li><strong>Đọc hiểu 22 câu JA ngắn</strong> từ đoạn vlog: từ việc ghé quán Cane’s, gọi món, bị gọi nhầm tên, đến khi lên <span class="jp">トロリーバス</span> về khách sạn — mỗi câu có romaji Hepburn + bản dịch Việt.</li>
+<li><strong>Thuộc 10 từ vựng mới</strong> về đồ ăn, gọi món, tên riêng, mua sắm và xe buýt: <span class="jp"><span class="vocab-hl">ご当地</span></span> (đặc sản), <span class="jp"><span class="vocab-hl">注文</span></span> (đặt món), <span class="jp"><span class="vocab-hl">名前</span></span> (tên)…</li>
+<li><strong>Nhận ra cách người Nhật gọi tên bằng chữ Latin</strong> — tại sao <span class="jp">しおねる</span> lại bị đọc thành <span class="jp">しおにる</span>, và điều này cho thấy gì về cách phiên âm tiếng Anh.</li>
+</ul>
+<div class="callout note"><div class="ct">Cách dùng file này</div><div class="cb">
+<p>Học theo thứ tự: <strong>Bài đọc → Từ vựng → Bài tập → Câu hỏi hiểu</strong>. Mỗi câu tiếng Nhật đều có 3 dòng: <em>JA (có ruby)</em> → <em>romaji (nghiêng)</em> → <em>dịch Việt</em>. Từ mới được tô vàng bằng <span class="vocab-hl">nền vàng nhạt</span>.</p>
+</div></div>
+</section>
+
+<!-- ================= 2. BÀI HỌC ================= -->
+<section class="card" id="s2">
+<h2><span class="num">02</span> 2. Bài học — Đọc vlog (cue 178–199)</h2>
+<p class="small">22 câu ngắn từ đoạn vlog. Đọc JA → đọc romaji → kiểm tra dịch Việt. Từ mới tô <span class="vocab-hl">vàng</span>.</p>
+
+<!-- SCENE A -->
+<div class="scene-h"><span class="tag">A</span><span class="ttl">Quán Cane’s — 特別なご当地フード</span></div>
+
+<div class="sent">
+<p class="jp-sent">プラスチック</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s178.mp3')">▶</button>
+<p class="romaji romaji-line">purasuchikku</p>
+<p class="vi-line">Nhựa.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> Danh từ mượn tiếng Anh "plastic" viết bằng katakana. Không có ngữ pháp đặc biệt — chỉ là từ đơn.</div>
+</div>
+
+<div class="sent">
+<p class="jp-sent"><span class="vocab-hl"><ruby>容器<rt>ようき</rt></ruby></span></p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s179.mp3')">▶</button>
+<p class="romaji romaji-line">yōki</p>
+<p class="vi-line">Hộp / khối đựng.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> Danh từ <span class="jp">容器</span> (yōki) = hộp, vật chứa. Không có trợ từ hay ngữ pháp đặc biệt. <span style="color:var(--purple,#5b4bbd);font-weight:600">容器 — Hán Việt: Dung Khí</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent"><span class="vocab-hl">しっかりしてる</span></p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s180.mp3')">▶</button>
+<p class="romaji romaji-line">shikkari shiteru</p>
+<p class="vi-line">Rất chắc chắn, ổn định.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">しっかり</span> (trạng từ: chắc chắn) + <span class="jp">してる</span> = <span class="jp">している</span> (đang/trạng thái). Mẫu <span class="jp">〜ている</span> chỉ trạng thái kéo dài.</div>
+</div>
+
+<div class="sent">
+<p class="jp-sent">このCane'sは</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s181.mp3')">▶</button>
+<p class="romaji romaji-line">kono cane's wa</p>
+<p class="vi-line">Quán Cane's này…</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">この</span> (này) + danh từ + <span class="jp">は</span> (trợ từ chủ đề). Mẫu <span class="jp">この + N + は</span> = "cái N này thì…"</div>
+</div>
+
+<div class="sent">
+<p class="jp-sent"><span class="vocab-hl"><ruby>ご当地<rt>ごとうち</rt></ruby></span>フードだそうで</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s182.mp3')">▶</button>
+<p class="romaji romaji-line">gotōchi fūdo da sō de</p>
+<p class="vi-line">Nghe nói là đặc sản địa phương…</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">〜だそうで</span> = nghe nói là… (truyền đạt thông tin từ nguồn khác). <span class="jp">だ</span> (khẳng định) + <span class="jp">そう</span> (nghe nói) + <span class="jp">で</span> (liên kết "và").<br><span style="color:var(--purple,#5b4bbd);font-weight:600"><span style="color:var(--purple,#5b4bbd);font-weight:600">当 — Hán Việt: Đương</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">地 — Hán Việt: Địa</span></span>
+</div>
+</div>
+
+<div class="sent">
+<p class="jp-sent"><span class="vocab-hl">ささみフライ</span>でした</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s183.mp3')">▶</button>
+<p class="romaji romaji-line">sasami furai deshita</p>
+<p class="vi-line">Là món gà nạc chiên (sasami fry).</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> Danh từ + <span class="jp">でした</span> = là (quá khứ lịch sự). <span class="jp">ささみフライ</span> = sasami fry (gà nạc chiên).</div>
+</div>
+
+<div class="sent">
+<p class="jp-sent"><ruby>日本<rt>にほん</rt></ruby>にはない...ですよね？</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s184.mp3')">▶</button>
+<p class="romaji romaji-line">nihon ni wa nai... desu yo ne?</p>
+<p class="vi-line">Ở Nhật không có... đúng không?</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">に</span> (ở) + <span class="jp">は</span> (nhấn mạnh) + <span class="jp">ない</span> (không có). <span class="jp">ですよね</span> = đúng không? (hỏi xác nhận). Trợ từ <span class="jp">に</span> chỉ địa điểm tồn tại.<br><span style="color:var(--purple,#5b4bbd);font-weight:600"><span style="color:var(--purple,#5b4bbd);font-weight:600">日 — Hán Việt: Nhật</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">本 — Hán Việt: Bổn</span></span>
+</div>
+</div>
+
+<!-- SCENE B -->
+<div class="scene-h"><span class="tag">B</span><span class="ttl">Đặt món &amp; nhận đồ — 注文と受け取り</span></div>
+
+<div class="sent">
+<p class="jp-sent"><span class="vocab-hl"><ruby>飲み物<rt>のみもの</rt></ruby></span>は<span class="vocab-hl"><ruby>安定<rt>あんてい</rt></ruby></span>のレモネードです</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s185.mp3')">▶</button>
+<p class="romaji romaji-line">nomimono wa antei no remonēdo desu</p>
+<p class="vi-line">Đồ uống thì quen thuộc rồi — lemonade.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">は</span> (chủ đề) + <span class="jp">の</span> (sở hữu/đặc trưng). <span class="jp">安定の</span> = "ổn định" theo nghĩa "luôn chọn cái này, quen thuộc". <span class="jp">です</span> = là (khẳng định lịch sự). <span style="color:var(--purple,#5b4bbd);font-weight:600">安定 — Hán Việt: An Định</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">飲 — Hán Việt: Ẩm</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">物 — Hán Việt: Vật</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent"><span class="vocab-hl"><ruby>注文<rt>ちゅうもん</rt></ruby></span>がめちゃくちゃ<span class="vocab-hl"><ruby>緊張<rt>きんちょう</rt></ruby></span>したんですけど</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s186.mp3')">▶</button>
+<p class="romaji romaji-line">chūmon ga mechakucha kinchō shita n desu kedo</p>
+<p class="vi-line">Đặt món hồi hộp lắm nhưng mà…</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">が</span> (chủ ngữ) + <span class="jp">した</span> (quá khứ của する) + <span class="jp">んですけど</span> = giải thích nhưng mà (mềm mại). <span class="jp">めちゃくちゃ</span> = cực kỳ, kinh khủng.<br><span style="color:var(--purple,#5b4bbd);font-weight:600"><span style="color:var(--purple,#5b4bbd);font-weight:600">注 — Hán Việt: Chú</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">文 — Hán Việt: Văn</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">緊 — Hán Việt: Khẩn</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">張 — Hán Việt: Trương</span></span>
+</div>
+</div>
+
+<div class="sent">
+<p class="jp-sent"><span class="vocab-hl">カタコト</span>の<span class="vocab-hl"><ruby>英語<rt>えいご</rt></ruby></span>でも<span class="vocab-hl"><ruby>理解<rt>りかい</rt></ruby></span>してくれました</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s187.mp3')">▶</button>
+<p class="romaji romaji-line">katakoto no eigo demo rikai shite kuremashita</p>
+<p class="vi-line">Nói bập bẹ tiếng Anh họ cũng hiểu.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">でも</span> = ngay cả khi. <span class="jp">てくれました</span> = nhận được hành động từ người khác (lịch sự). Mẫu <span class="jp">〜てくれる</span> = ai đó làm cho mình.<br><span style="color:var(--purple,#5b4bbd);font-weight:600"><span style="color:var(--purple,#5b4bbd);font-weight:600">英 — Hán Việt: Anh</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">語 — Hán Việt: Ngữ</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">理 — Hán Việt: Lý</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">解 — Hán Việt: Giải</span></span>
+</div>
+</div>
+
+<div class="sent">
+<p class="jp-sent">ソースありましたわ</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s188.mp3')">▶</button>
+<p class="romaji romaji-line">sōsu arimashita wa</p>
+<p class="vi-line">Có nước sốt đó.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">ありました</span> = có (quá khứ lịch sự của あります). <span class="jp">わ</span> = trợ từ cuối câu (thường nữ dùng, nhấn mạnh cảm xúc).</div>
+</div>
+
+<div class="sent">
+<p class="jp-sent"><span class="vocab-hl"><ruby>受け取り<rt>うけとり</rt></ruby><ruby>時<rt>とき</rt></ruby></span>に<span class="vocab-hl"><ruby>名前<rt>なまえ</rt></ruby></span>を<span class="vocab-hl"><ruby>呼<rt>よ</rt></ruby>んでくださる</span>のですが</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s189.mp3')">▶</button>
+<p class="romaji romaji-line">uketori-toki ni namae o yonde kudasaru no desu ga</p>
+<p class="vi-line">Lúc nhận đồ họ gọi tên mình, nhưng mà…</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">に</span> (thời điểm) + <span class="jp">を</span> (tân ngữ) + <span class="jp">てくださる</span> (tôn kính: ai đó làm cho mình) + <span class="jp">のですが</span> = giải thích nhưng mà (mềm mại). Mẫu <span class="jp">〜てくださる</span> thể hiện sự biết ơn.<br><span style="color:var(--purple,#5b4bbd);font-weight:600"><span style="color:var(--purple,#5b4bbd);font-weight:600">受 — Hán Việt: Thụ</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">取 — Hán Việt: Thủ</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">時 — Hán Việt: Thời</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">名 — Hán Việt: Danh</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">前 — Hán Việt: Tiền</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">呼 — Hán Việt: Hô</span></span>
+</div>
+</div>
+
+<div class="sent">
+<p class="jp-sent">しおねると<span class="vocab-hl">ローマ字</span>で<span class="vocab-hl"><ruby>伝<rt>つた</rt></ruby>えたら</span></p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s190.mp3')">▶</button>
+<p class="romaji romaji-line">shioneru to rōmaji de tsutaetara</p>
+<p class="vi-line">Mình ghi "shioneru" bằng chữ Latin…</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">と</span> = và/với. <span class="jp">で</span> = bằng (phương tiện/cách thức). <span class="jp">〜たら</span> = khi/nếu (điều kiện). <span class="jp">ローマ字</span> = chữ Latin. <span style="color:var(--purple,#5b4bbd);font-weight:600">字 — Hán Việt: Tự</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">伝 — Hán Việt: Truyền</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent">しおにる...？</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s191.mp3')">▶</button>
+<p class="romaji romaji-line">shioniru...?</p>
+<p class="vi-line">"Shioniru...?" (họ đọc nhầm).</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> Câu hỏi với dấu <span class="jp">...</span> thể hiện sự ngập ngừng, không chắc chắn. Đây là cách đọc nhầm tên từ "shioneru" thành "shioniru".</div>
+</div>
+
+<div class="sent">
+<p class="jp-sent">しお...に...る...？</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s192.mp3')">▶</button>
+<p class="romaji romaji-line">shio...ni...ru...?</p>
+<p class="vi-line">"Shi...o...ni...ru...?" (đọc ngập ngừng).</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> Câu hỏi ngắt quãng với nhiều dấu <span class="jp">...</span> thể hiện sự ngập ngừng, đọc chậm từng âm tiết.</div>
+</div>
+
+<div class="sent">
+<p class="jp-sent">みたいな感じで</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s193.mp3')">▶</button>
+<p class="romaji romaji-line">mitai na kanji de</p>
+<p class="vi-line">Kiểu như vậy đó…</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">みたいな</span> = giống như, kiểu như. <span class="jp">感じで</span> = bằng cách/bằng cảm giác. <span class="jp">で</span> = bằng/với (phương tiện). <span style="color:var(--purple,#5b4bbd);font-weight:600">感 — Hán Việt: Cảm</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent"><span class="vocab-hl"><ruby>呼<rt>よ</rt></ruby>ばれました</span></p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s194.mp3')">▶</button>
+<p class="romaji romaji-line">yobaremashita</p>
+<p class="vi-line">Bị gọi (tên) thế đó.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">呼ばれました</span> = bị gọi (thể bị động quá khứ lịch sự). <span class="jp">呼ぶ</span> (gọi) → <span class="jp">呼ばれる</span> (bị gọi) → <span class="jp">呼ばれました</span> (quá khứ). <span style="color:var(--purple,#5b4bbd);font-weight:600">呼 — Hán Việt: Hô</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent"><span class="vocab-hl"><ruby>海外<rt>かいがい</rt></ruby></span>では<span class="vocab-hl"><ruby>通用<rt>つうよう</rt></ruby></span>しなさそうな<span class="vocab-hl"><ruby>名前<rt>なまえ</rt></ruby></span>です</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s195.mp3')">▶</button>
+<p class="romaji romaji-line">kaigai de wa tsūyō shinasasō na namae desu</p>
+<p class="vi-line">Tên có vẻ không thông dụng ở nước ngoài.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">では</span> = ở (địa điểm + nhấn mạnh). <span class="jp">しなさそう</span> = có vẻ không (phủ định + đoán). <span class="jp">な</span> nối tính từ với danh từ. <span class="jp">です</span> = là.<br><span style="color:var(--purple,#5b4bbd);font-weight:600"><span style="color:var(--purple,#5b4bbd);font-weight:600">海 — Hán Việt: Hải</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">外 — Hán Việt: Ngoại</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">通 — Hán Việt: Thông</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">用 — Hán Việt: Dụng</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">名 — Hán Việt: Danh</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">前 — Hán Việt: Tiền</span></span>
+</div>
+</div>
+
+<!-- SCENE C -->
+<div class="scene-h"><span class="tag">C</span><span class="ttl">Ngắm đồ &amp; về — ウィンドウショッピングとトロリーバス</span></div>
+
+<div class="sent">
+<p class="jp-sent"><span class="vocab-hl">ウィンドウショッピング</span>を<span class="vocab-hl"><ruby>楽<rt>たの</rt></ruby>しんで</span></p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s196.mp3')">▶</button>
+<p class="romaji romaji-line">windō shoppingu o tanoshinde</p>
+<p class="vi-line">Đi ngắm đồ qua cửa sổ cho vui (window shopping).</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">を</span> (tân ngữ) + <span class="jp">楽しんで</span> = thể て của <span class="jp">楽しむ</span> (tận hưởng). Mẫu <span class="jp">〜て</span> liên kết câu hoặc chỉ phương tiện. <span style="color:var(--purple,#5b4bbd);font-weight:600">楽 — Hán Việt: Lạc</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent"><span class="vocab-hl">トロリーバス</span>で<span class="vocab-hl"><ruby>帰<rt>かえ</rt></ruby>ります</span></p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s197.mp3')">▶</button>
+<p class="romaji romaji-line">tororī basu de kaerimasu</p>
+<p class="vi-line">Về bằng xe buýt trolley.</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">で</span> = bằng (phương tiện). <span class="jp">帰ります</span> = về (lịch sự). Mẫu <span class="jp">Nで + V</span> = làm gì bằng N. <span style="color:var(--purple,#5b4bbd);font-weight:600">帰 — Hán Việt: Quy</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent">テーマパークに<span class="vocab-hl"><ruby>来<rt>き</rt></ruby>た</span>ような<span class="vocab-hl"><ruby>可愛<rt>かわい</rt></ruby>い</span>デザイン</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s198.mp3')">▶</button>
+<p class="romaji romaji-line">tēma pāku ni kita yōna kawaii dezain</p>
+<p class="vi-line">Thiết kế dễ thương như công viên giải trí…</p>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">に</span> (đến) + <span class="jp">来た</span> (quá khứ của 来る) + <span class="jp">ような</span> = giống như. <span class="jp">可愛い</span> = dễ thương. Mẫu <span class="jp">〜たような</span> so sánh. <span style="color:var(--purple,#5b4bbd);font-weight:600">来 — Hán Việt: Lai</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">可愛 — Hán Việt: Khả Ái</span></div>
+</div>
+
+<div class="sent">
+<p class="jp-sent">ザ・<span class="vocab-hl"><ruby>外国<rt>がいこく</rt></ruby></span>を<span class="vocab-hl"><ruby>味<rt>あじ</rt></ruby>わえて</span><span class="vocab-hl"><ruby>嬉<rt>うれ</rt></ruby>しい</span>です</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s199.mp3')">▶</button>
+<p class="romaji romaji-line">za gaikoku o ajiwaete ureshii desu</p>
+<p class="vi-line">Sướng vì được "thử" nước ngoài rõ rệt.</p>
+<div class="grammar-note"><strong>Ngữ法:</strong> <span class="jp">を</span> (tân ngữ) + <span class="jp">味わえて</span> = thể て khả năng của <span class="jp">味わう</span> (nếm/trải nghiệm). <span class="jp">嬉しいです</span> = vui (tính từ -i + です). <span style="color:var(--purple,#5b4bbd);font-weight:600">味 — Hán Việt: Vị</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">嬉 — Hán Việt: Hỷ</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">外 — Hán Việt: Ngoại</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">国 — Hán Việt: Quốc</span></div>
+</div>
+
+<div class="callout good"><div class="ct">Tóm tắt chuyện</div><div class="cb">
+<p>Đoạn này: ghé quán Cane's (đặc sản địa phương) → gọi món bằng tiếng Anh bập bẹ → bị gọi nhầm tên "shioneru" → ngắm đồ (window shopping) → lên <span class="jp">トロリーバス</span> về khách sạn. Bạn đã đọc được 22 câu JA ngắn từ vlog thật rồi đó!</p>
+</div></div>
+</section>
+
+<!-- ================= 3. TỪ VỰNG ================= -->
+<section class="card" id="s3">
+<h2><span class="num">03</span> 3. Từ vựng — Vocabulary (10 từ)</h2>
+<p class="small">Lấy từ đoạn vlog cue 178–199. Romaji theo chuẩn Hepburn.</p>
+
+<table class="data">
+<thead>
+<tr><th style="width:20%">漢字 / Từ</th><th style="width:16%">Kana</th><th style="width:14%">Romaji</th><th style="width:16%">Hán Việt</th><th style="width:34%">Nghĩa VI</th></tr>
+</thead>
+<tbody>
+<tr><td class="jp"><ruby>容器<rt>ようき</rt></ruby></td><td class="kana">ようき</td><td class="romaji">yōki</td><td class="hv">Dung Khí</td><td>Hộp, khối đựng</td></tr>
+<tr><td class="jp"><ruby>ご当地<rt>ごとうち</rt></ruby></td><td class="kana">ごとうち</td><td class="romaji">gotōchi</td><td class="hv">Đương Địa</td><td>Đặc sản địa phương</td></tr>
+<tr><td class="jp">ささみ</td><td class="kana">ささみ</td><td class="romaji">sasami</td><td class="hv">—</td><td>Ức/philê gà nạc</td></tr>
+<tr><td class="jp"><ruby>飲み物<rt>のみもの</rt></ruby></td><td class="kana">のみもの</td><td class="romaji">nomimono</td><td class="hv">Ẩm Vật</td><td>Đồ uống</td></tr>
+<tr><td class="jp"><ruby>注文<rt>ちゅうもん</rt></ruby></td><td class="kana">ちゅうもん</td><td class="romaji">chūmon</td><td class="hv">Chú Văn</td><td>Việc đặt món, gọi món</td></tr>
+<tr><td class="jp">カタコト</td><td class="kana">かたこと</td><td class="romaji">katakoto</td><td class="hv">—</td><td>Bập bẹ (nói tiếng nước ngoài)</td></tr>
+<tr><td class="jp"><ruby>受け取り<rt>うけとり</rt></ruby></td><td class="kana">うけとり</td><td class="romaji">uketori</td><td class="hv">Thụ Thủ</td><td>Việc nhận đồ</td></tr>
+<tr><td class="jp"><ruby>名前<rt>なまえ</rt></ruby></td><td class="kana">なまえ</td><td class="romaji">namae</td><td class="hv">Danh Tiền</td><td>Tên</td></tr>
+<tr><td class="jp">ウィンドウショッピング</td><td class="kana">うぃんどうしょっぴんぐ</td><td class="romaji">windō shoppingu</td><td class="hv">—</td><td>Ngắm đồ qua cửa sổ (không mua)</td></tr>
+<tr><td class="jp">トロリーバス</td><td class="kana">とろりーばす</td><td class="romaji">tororī basu</td><td class="hv">—</td><td>Xe buýt trolley (xe buýt có dây điện)</td></tr>
+</tbody>
+</table>
+<div class="grammar-note" style="margin-top:12px">
+<strong>Hán Việt (漢越) — đọc theo Hán ngữ, tra từng chữ để nhớ gốc Hán:</strong><br>
+<span class="jp">容器</span> = Dung Khí — <em>hộp, khối đựng</em> · <span class="jp">ご当地</span> = Đương Địa — <em>đặc sản địa phương</em> · <span class="jp">日本</span> = Nhật Bản — <em>Nhật Bản (quốc gia)</em> · <span class="jp">飲み物</span> = Ẩm Vật — <em>đồ uống</em> · <span class="jp">安定</span> = An Định — <em>ổn định, quen thuộc (luôn chọn)</em> · <span class="jp">注文</span> = Chú Văn — <em>việc đặt món, gọi món</em><br>
+<span class="jp">緊張</span> = Khẩn Trương — <em>hồi hộp, lo lắng</em> · <span class="jp">英語</span> = Anh Ngữ — <em>tiếng Anh</em> · <span class="jp">理解</span> = Lý Giải — <em>hiểu, hiểu được</em> · <span class="jp">受け取り</span> = Thụ Thủ — <em>việc nhận đồ</em> · <span class="jp">時</span> = Thời — <em>lúc, thời điểm</em> · <span class="jp">名前</span> = Danh Tiền — <em>tên</em><br>
+<span class="jp">呼</span> = Hô — <em>gọi, kêu</em> · <span class="jp">伝え</span> = Truyền — <em>truyền đạt, báo lại</em> · <span class="jp">海外</span> = Hải Ngoại — <em>nước ngoài</em> · <span class="jp">通用</span> = Thông Dụng — <em>thông dụng, dùng được</em> · <span class="jp">楽しんで</span> = Lạc — <em>tận hưởng, vui vẻ</em> · <span class="jp">帰ります</span> = Quy — <em>về (khách sạn)</em><br>
+<span class="jp">来</span> = Lai — <em>đến, tới</em> · <span class="jp">可愛い</span> = Khả Ái — <em>dễ thương</em> · <span class="jp">外国</span> = Ngoại Quốc — <em>nước ngoài</em> · <span class="jp">味わえて</span> = Vị — <em>nếm, trải nghiệm được</em> · <span class="jp">嬉しい</span> = Hỷ — <em>vui, hạnh phúc</em>
+</div>
+</section>
+
+<!-- ================= 4. BÀI TẬP ================= -->
+<section class="card" id="s4">
+<h2><span class="num">04</span> 4. Bài tập — Exercises (5 câu)</h2>
+<p class="small">Làm hết rồi mới bấm <em>Xem đáp án</em>.</p>
+
+<!-- EX 1 -->
+<div class="exercise">
+<div class="q-text"><span class="q-no">B1</span> Điền kana còn thiếu</div>
+<div class="q-hint"><span class="jp"><ruby>注文<rt>ちゅうもん</rt></ruby></span> = ちゅう<span class="blank">&nbsp;</span>ん · <span class="jp"><ruby>名前<rt>なまえ</rt></ruby></span> = なま<span class="blank">&nbsp;</span></div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p><span class="correct">B1:</span> ちゅう<strong>も</strong>ん · なま<strong>え</strong></p>
+<p>Cùng nhớ: <span class="jp">注文</span> đọc <span class="romaji">chūmon</span> (âm dài "ū"), <span class="jp">名前</span> đọc <span class="romaji">namae</span>.</p>
+</div></details>
+</div>
+
+<!-- EX 2 -->
+<div class="exercise">
+<div class="q-text"><span class="q-no">B2</span> Chọn nghĩa Việt đúng: <span class="jp"><ruby>ご当地<rt>ごとうち</rt></ruby>フード</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> Đồ ăn nhanh</li>
+<li><span class="opt">B.</span> Đồ ăn đặc sản địa phương</li>
+<li><span class="opt">C.</span> Đồ ăn Nhật Bản</li>
+<li><span class="opt">D.</span> Đồ ăn chay</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p><span class="correct">Đáp án: B — đồ ăn đặc sản địa phương.</span> Trong vlog: <span class="jp">このCane'sはご当地フードだそうで</span> = "Quán Cane's này nghe nói là đặc sản địa phương".</p>
+</div></details>
+</div>
+
+<!-- EX 3 -->
+<div class="exercise">
+<div class="q-text"><span class="q-no">B3</span> Điền romaji còn thiếu (chuẩn Hepburn)</div>
+<div class="q-hint"><span class="jp">ウィンドウショッピング</span> = <span class="romaji">windō sh____</span> · <span class="jp">トロリーバス</span> = <span class="romaji">tororī b____</span></div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p><span class="correct">B3:</span> windō <strong>shoppingu</strong> · tororī <strong>basu</strong></p>
+<p>Cả hai đều là từ mượn tiếng Anh — <span class="romaji">u</span> cuối đọc ngắn, không kéo dài.</p>
+</div></details>
+</div>
+
+<!-- EX 4 -->
+<div class="exercise">
+<div class="q-text"><span class="q-no">B4</span> Chọn nghĩa đúng: <span class="jp">カタコトの英語</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> Tiếng Anh trôi chảy</li>
+<li><span class="opt">B.</span> Tiếng Anh bập bẹ (nói lắp)</li>
+<li><span class="opt">C.</span> Tiếng Anh học chính thức</li>
+<li><span class="opt">D.</span> Tiếng Anh thương mại</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p><span class="correct">Đáp án: B — tiếng Anh bập bẹ.</span> <span class="jp">カタコト</span> nghĩa là nói một ngôn ngữ nước ngoài một cách ngập ngừng, không trôi chảy — đúng như nhân vật chính khi gọi món.</p>
+</div></details>
+</div>
+
+<!-- EX 5 -->
+<div class="exercise">
+<div class="q-text"><span class="q-no">B5</span> Sắp xếp thành câu JA đúng nghĩa: <em>"Đặt món hồi hộp lắm nhưng mà họ cũng hiểu."</em></div>
+<div class="q-hint">Thẻ từ: <span class="jp">注文が</span> · <span class="jp">緊張したんですけど</span> · <span class="jp">めちゃくちゃ</span> · <span class="jp">理解してくれました</span> · <span class="jp">でも</span></div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p><span class="correct"><ruby>注文<rt>ちゅうもん</rt></ruby>がめちゃくちゃ<ruby>緊張<rt>きんちょう</rt></ruby>したんですけど、カタコトの<ruby>英語<rt>えいご</rt></ruby>でも<ruby>理解<rt>りかい</rt></ruby>してくれました</span></p>
+<p class="romaji">chūmon ga mechakucha kinchō shita n desu kedo, katakoto no eigo demo rikai shite kuremashita</p>
+<p>Cấu trúc: <span class="jp">〜んですが/んですけど</span> (mềm mại trước khi nói thêm) + <span class="jp">でも</span> (ngay cả khi…).</p>
+</div></details>
+</div>
+</section>
+
+<!-- ================= 5. ĐOÁN HIỂU ================= -->
+<section class="card" id="s5">
+<h2><span class="num">05</span> 5. Đoán hiểu vlog — Comprehension</h2>
+<p class="small">2 câu hỏi tiếng Việt về nội dung — trả lời theo những gì đã đọc, rồi mở đáp án.</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Q1</span> Nhân vật chính gọi món ở quán nào, và món chính là gì?</div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p><span class="correct">Gọi món ở quán Cane's (ケインズ).</span> Món chính là <strong>ささみフライ (sasami fry)</strong> — gà nạc chiên. Đây là <strong>ご当地フード (đặc sản địa phương)</strong> của Guam, nên nhân vật nói "Ở Nhật không có... đúng không?".</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Q2</span> Tại sao tên nhân vật chính bị gọi nhầm thành "shioniru"? Điều này cho thấy gì?</div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p><span class="correct">Nhân vật ghi tên "しおねる (shioneru)" bằng chữ Latin (ローマ字), nhưng người bán hàng đọc thành "しおにる (shioniru)".</span> Nguyên nhân: <strong>e</strong> trong "shioneru" bị đọc nhầm thành <strong>i</strong> — vì cách phát âm tiếng Anh khác tiếng Nhật. Nhân vật nhận xét tên này "海外では通用しなさそう" (có vẻ không thông dụng ở nước ngoài).</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>2/2 → đọc lại cả đoạn JA không cần nhìn romaji rồi sang bài tiếp theo · 1/2 → xem lại câu sai · 0/2 → đọc lại mục 02.</p>
+</div></div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<nav class="pager">
+<a class="prev" href="bai_10.html"><span class="dir">← Bài trước</span><span class="ttl">Bài 10 — Starbucks, SUP & ăn trưa</span></a>
+<a class="next" href="bai_12.html"><span class="dir">Bài tiếp theo →</span><span class="ttl">Bài 12 — Xe buýt đỏ & BBQ hoàng hôn</span></a>
+<a class="home" href="index.html"><span class="dir">📚 Về trang tổng quan</span><span class="ttl">Danh sách bài học tiếng Nhật (Guam Vlog)</span></a>
+</nav>
+
+<footer class="end">Japanese Vlog Guam · Bài 11 · cue 178–199 — Canes &amp; chuyến xe buýt về</footer>
+
+</div>
+<script>
+var _au=null;
+function playSeg(btn,id){
+  if(_au){_au.pause();document.querySelectorAll(".play-btn.playing").forEach(function(b){b.classList.remove("playing");b.textContent="▶";});}
+  if(btn.classList.contains("playing")){_au=null;return;}
+  _au=new Audio("audio/"+id);
+  _au.onended=function(){btn.classList.remove("playing");btn.textContent="▶";};
+  btn.classList.add("playing");btn.textContent="⏸";
+  _au.play();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 82 — 講義「日本語の語順」（野田尚史）／言語学レクチャーシリーズVol.4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --hl: #fff4c8;
+  --hl-line: #e8c65a;
+  --code-bg: #111a26;
+  --code-fg: #e6edf5;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --jp-serif: "Noto Serif JP", "Hiragino Mincho", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --hl: #4a4216;
+    --hl-line: #a58b2e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 22px 80px;
+}
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.hero .badge-level {
+  display: inline-block;
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+h3 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+h4 { font-family: "Space Grotesk", sans-serif; font-size: 15px; margin: 18px 0 6px; }
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+.callout.tip { border-left-color: var(--purple); background: var(--purple-soft); }
+table.data { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.2px; background: var(--paper); }
+table.data th { text-align: left; background: var(--paper-2); border-bottom: 2px solid var(--line); padding: 8px 10px; font-size: 13px; letter-spacing: .01em; }
+table.data td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data td.hv { color: var(--purple, #5b4bbd); font-weight: 600; white-space: nowrap; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.badge.good { background: var(--green-soft); color: var(--green); }
+.badge.warn { background: var(--amber-soft); color: var(--amber); }
+.badge.soft { background: var(--accent-soft); color: var(--accent); }
+.badge.muted { background: var(--paper-2); color: var(--muted); }
+.badge.level { background: var(--purple-soft); color: var(--purple); }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+/* ===== Japanese-specific ===== */
+.jp { font-family: var(--jp); }
+.jp-serif { font-family: var(--jp-serif); }
+ruby { ruby-align: center; }
+rt {
+  font-family: var(--jp);
+  font-size: .55em;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+.kana { font-family: var(--jp); }
+/* Romaji: italic + muted + letter-spacing */
+.romaji {
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: .9em;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+.jp-sent {
+  font-family: var(--jp);
+  font-size: 1.12em;
+  line-height: 2.0;
+  margin: 4px 0;
+}
+/* New vocab highlight */
+.vocab-hl {
+  background: var(--hl);
+  border-bottom: 2px solid var(--hl-line);
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+/* ===== Lesson sentence block ===== */
+.line-block {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+.line-block .line-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.line-block .ja {
+  font-family: var(--jp);
+  font-size: 1.18em;
+  line-height: 2.05;
+  margin: 6px 0 2px;
+}
+.line-block .ro { margin: 2px 0; }
+.line-block .vi {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.seg-title {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin: 20px 0 6px;
+  color: var(--accent);
+}
+
+/* Grammar cards */
+.grammar-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  padding: 18px 20px;
+  margin: 14px 0;
+}
+.grammar-card .pattern {
+  font-family: var(--jp);
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+}
+.grammar-card .example {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0;
+}
+.grammar-card .example .ja {
+  font-family: var(--jp);
+  font-size: 1.08em;
+  line-height: 1.9;
+}
+.grammar-card .example .vi { font-size: 13.5px; color: var(--muted); }
+
+/* Question blocks */
+.question {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+.question .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.question .q-text { font-weight: 600; margin-bottom: 8px; }
+.question .q-text .jp-sent { font-weight: 500; }
+.choices { list-style: none; margin: 8px 0 0; padding: 0; }
+.choices li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.choices li .opt {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.choices li .jp { font-size: 1.02em; }
+.blank {
+  display: inline-block;
+  min-width: 90px;
+  border-bottom: 2px dashed var(--accent);
+  text-align: center;
+  font-family: var(--jp);
+  padding: 0 6px;
+}
+/* Answer reveal (details) */
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+details.answer .body ul { margin: 6px 0; }
+details.answer .body ul li { margin: 3px 0; }
+
+/* Prev / next navigation */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.pager a {
+  flex: 1 1 220px;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pager a .dir { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a .ttl { font-weight: 600; color: var(--accent); display: block; margin-top: 2px; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; flex: 1 1 100%; }
+
+/* ===== Audio play button ===== */
+.play-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:8px; border:none; border-radius:50%; background:var(--accent,#c94b3f); color:#fff; font-size:13px; cursor:pointer; vertical-align:middle; transition:transform .1s; }
+.play-btn:hover{transform:scale(1.15)}
+.play-btn.playing{background:#1f6a43}
+.play-btn::before{content:"\25B6"}
+.play-btn.playing::before{content:"\23F8"}
+
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 26px; }
+  .card { padding: 20px 16px; }
+  .choices li { flex-wrap: wrap; }
+}
+
+
+/* Grammar notes */
+.grammar-note {
+  margin: 8px 0 0 0;
+  padding: 10px 14px;
+  background: #fff8e1;
+  border-left: 3px solid #ffa726;
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.grammar-note strong {
+  color: #e65100;
+  font-weight: 600;
+}
+.grammar-note .pattern {
+  font-family: var(--jp);
+  font-size: 14px;
+  color: #bf360c;
+  margin: 2px 0;
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  .grammar-note {
+    background: #2a2520;
+    border-left-color: #ff9800;
+  }
+  .grammar-note strong { color: #ffb74d; }
+  .grammar-note .pattern { color: #ffcc80; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<header class="hero">
+<div class="eyebrow">Japanese YouTube · Bài 82 · Cues 1–223 · 言語学レクチャーシリーズVol.4</div>
+<span class="badge-level">🎓 N1 — 223 khối · 223 câu</span>
+<h1>Bài 82 — 講義「日本語の語順」（野田尚史）</h1>
+<p class="lead">Bài giảng ngôn ngữ học <span class="jp">野田尚史</span> (Đại học Sophia) về <strong>thứ tự từ vựng tiếng Nhật</span> (<span class="jp">日本語の語順</span>): đập tan hai "lời đồn" (語順 tự do /语順 Nhật hiếm), rồi phân tích ba lớp trật tự — thứ tự <span class="jp">格成分</span>, bên trong <span class="jp">述語成分</span>, và <span class="jp">副詞的成分</span> — kèm so sánh với tiếng Tây Ban Nha.</p>
+<div class="chips">
+<span class="chip">Cue range: <strong>1–223</strong> (223 câu)</span>
+<span class="chip">Thời lượng: <strong>24:53</strong> (0:00 → 24:53)</span>
+<span class="chip">🔊 Audio s0001–s0223 — mỗi khối 1 nút ▶</span>
+<span class="chip">📖 Thứ tự đọc: JA (có furigana) → romaji → nghĩa VI</span>
+</div>
+</header>
+
+<!-- ============================================================
+     01 — MỤC TIÊU
+     ============================================================ -->
+<section class="card" id="s1">
+<h2><span class="num">01</span> 1. Mục tiêu bài học</h2>
+<ul class="checklist">
+<li>Nghe–đọc được <strong>223 câu (223 khối)</strong> của bài giảng về ngữ pháp thứ tự tiếng Nhật: nghe audio thật rồi tự đọc lại theo romaji, từ lời mở đầu tới phần tài liệu tham khảo.</li>
+<li>Ghi nhớ <strong>12 từ vựng</strong> thuật ngữ ngôn ngữ học: <span class="jp">語順・主語・目的語・動詞・述語・格成分・主題・指示語・副詞的成分・修飾語・語幹・丁寧さ</span></li>
+<li>Nắm <strong>3 mẫu trật tự</strong> xuất hiện thật trong bài: thứ tự case <span class="jp">〜が→〜に→〜を→述語</span>, thứ tự bên trong <span class="jp">述語成分</span> (語幹→…→モダリティ), và quy tắc <span class="jp">主題・指示語・長い成分 ra đầu câu</span>.</li>
+</ul>
+</section>
+
+<!-- ============================================================
+     02 — BÀI HỌC (cues 1–223)
+     ============================================================ -->
+<section class="card" id="s2">
+<div class="line-block">
+<span class="line-tag">Câu 1 · cue 1</span>
+<p class="ja jp"><ruby>野田尚史<rt>のだなおし</rt></ruby>ですこれから 「<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby>」についてお<ruby>話<rt>はな</rt></ruby>します<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0001.mp3')"></button></p>
+<p class="ro romaji">Noda Naoshi desu. Kore kara nihongo no gojun ni tsuite o hanashi shimasu</p>
+<p class="vi">Mình là Nada Naoshita. Giây phút này mình sẽ nói về "thứ tự từ vựng" tiếng Nhật.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 2 · cue 2</span>
+<p class="ja jp">ゲストとして <ruby>大堂果林<rt>だいどうかりん</rt></ruby>さんに<ruby>来<rt>き</rt></ruby>ていただいていますこんにちは <ruby>大<rt>おお</rt></ruby>堂です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0002.mp3')"></button></p>
+<p class="ro romaji">Gesutotoshite daidōkarin san nikiteitadaitei masu konnichi wa ōdō desu</p>
+<p class="vi">Có khách mời Daidō Karin đến tham dự. Xin chào, mình là Daidō.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 3 · cue 3</span>
+<p class="ja jp"><ruby>上智大学大学院<rt>じょうちだいがくだいがくいん</rt></ruby>の<ruby>博士前期課程<rt>はくしぜんきかてい</rt></ruby>を <ruby>最近<rt>さいきん</rt></ruby> <ruby>修了<rt>しゅうりょう</rt></ruby>しました<ruby>スペイン語<rt>すぺいんご</rt></ruby>を<ruby>専攻<rt>せんこう</rt></ruby>しています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0003.mp3')"></button></p>
+<p class="ro romaji">Jōchi daigaku daigakuin no wa kushizenkikatei o saikin shūryōshi mashita supeingo o senkōshitei masu</p>
+<p class="vi">Mình vừa tốt nghiệp thạc sĩ (khóa trước tiến sĩ) tại Đại học Sophia, chuyên ngành tiếng Tây Ban Nha.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 4 · cue 4</span>
+<p class="ja jp">まず <ruby>日本語<rt>にほんご</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby>についての<ruby>迷信<rt>めいしん</rt></ruby>なのかどうかというそのあたりから <ruby>考<rt>かんがえ</rt></ruby>ていきたいと<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0004.mp3')"></button></p>
+<p class="ro romaji">Mazu nihongo no gojunnitsuite no meishinna no kadōka toiu sono atari kara kangaete itai to omoi masu</p>
+<p class="vi">Trước hết, mình muốn bắt đầu từ chỗ xem liệu "thứ tự tiếng Nhật" có phải là lời đồn (mê tín) hay không.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 5 · cue 5</span>
+<p class="ja jp"><ruby>日本語<rt>にほんご</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby>について <ruby>広<rt>こう</rt></ruby>く<ruby>信<rt>しん</rt></ruby>じられていることとして<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0005.mp3')"></button></p>
+<p class="ro romaji">Nihongo no gojunnitsuite kōkushinjirareteiru koto toshite</p>
+<p class="vi">Về thứ tự tiếng Nhật, điều được nhiều người tin rộng rãi là...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 6 · cue 6</span>
+<p class="ja jp"><ruby>日本語<rt>にほんご</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby>は<ruby>自由<rt>じゆう</rt></ruby>である ということがあります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0006.mp3')"></button></p>
+<p class="ro romaji">Nihongo no gojun wa jiyūdearu toiukoto ga arimasu</p>
+<p class="vi">Có câu rằng: "Thứ tự tiếng Nhật thì tự do."</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 7 · cue 7</span>
+<p class="ja jp"><ruby>例<rt>たとえ</rt></ruby>ば「10<ruby>月<rt>がつ</rt></ruby>にコンサートがあった」とも<ruby>言<rt>い</rt></ruby>えるし「コンサートが10<ruby>月<rt>がつ</rt></ruby>にあった」 とも<ruby>言<rt>い</rt></ruby>える<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0007.mp3')"></button></p>
+<p class="ro romaji">Tatoeba 10gatsunikonsātogātta tomoierushi konsātoga10gatsuniatta tomoieru</p>
+<p class="vi">Ví dụ: vừa nói được "tháng 10 có hòa nhạc", vừa nói được "hòa nhạc vào tháng 10".</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 8 · cue 8</span>
+<p class="ja jp">かなり <ruby>自由<rt>じゆう</rt></ruby>じゃないか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0008.mp3')"></button></p>
+<p class="ro romaji">Kanari jiyūjanaika</p>
+<p class="vi">Tự do ghê lắm phải không?</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 9 · cue 9</span>
+<p class="ja jp">それから <ruby>日本語<rt>にほんご</rt></ruby>のような<ruby>語順<rt>ごじゅん</rt></ruby>は<ruby>少<rt>すこし</rt></ruby>ない ということも<ruby>広<rt>こう</rt></ruby>く<ruby>信<rt>しん</rt></ruby>じられています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0009.mp3')"></button></p>
+<p class="ro romaji">Sorekara nihongo no yō nagojun wa sukoshinai toiukoto mokōkushinjiraretei masu</p>
+<p class="vi">Và lời đồn "thứ tự như tiếng Nhật thì ít" cũng được tin rộng rãi.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 10 · cue 10</span>
+<p class="ja jp"><ruby>日本語<rt>にほんご</rt></ruby>では 「<ruby>建<rt>たてる</rt></ruby>が <ruby>部屋<rt>へや</rt></ruby>を <ruby>掃除<rt>そうじ</rt></ruby>した」というかたちで <ruby>主語<rt>しゅご</rt></ruby>・<ruby>目的語<rt>もくてきご</rt></ruby>・<ruby>動詞<rt>どうし</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0010.mp3')"></button></p>
+<p class="ro romaji">Nihongo de wa Tateru ga heya o sōji shita to iu katachi de, shugo mokutekigo dōshi</p>
+<p class="vi">Ở tiếng Nhật, theo dạng "Ken dọn phòng": chủ ngữ, mục ngữ, động từ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 11 · cue 11</span>
+<p class="ja jp">という<ruby>順番<rt>じゅんばん</rt></ruby>になっていますが<ruby>例<rt>たとえ</rt></ruby>ば <ruby>英語<rt>えいご</rt></ruby>だと'Ken' という<ruby>主語<rt>しゅご</rt></ruby>が<ruby>来<rt>き</rt></ruby>て<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0011.mp3')"></button></p>
+<p class="ro romaji">Toiu junbannina tte i masu gatatoeba eigodato Ken toiu shugogakite</p>
+<p class="vi">Là trật tự như vậy, nhưng ví dụ trong tiếng Anh thì chủ ngữ "Ken" đứng trước...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 12 · cue 12</span>
+<p class="ja jp">'cleaned' という<ruby>動詞<rt>どうし</rt></ruby>が<ruby>来<rt>き</rt></ruby>てそれから 'the room' という<ruby>目的語<rt>もくてきご</rt></ruby>が<ruby>来<rt>き</rt></ruby>る<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0012.mp3')"></button></p>
+<p class="ro romaji">Cleaned toiu dōshigakite sorekara the rōm toiu mokutekigogakiru</p>
+<p class="vi">động từ "cleaned" tới, rồi mục ngữ "the room" mới tới.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 13 · cue 13</span>
+<p class="ja jp">こういう<ruby>英語<rt>えいご</rt></ruby>のような<ruby>語順<rt>ごじゅん</rt></ruby>のほうが <ruby>多<rt>おお</rt></ruby>いのではないかと<ruby>思<rt>おも</rt></ruby>っているということがあります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0013.mp3')"></button></p>
+<p class="ro romaji">Kōiu eigo no yō na gojun no hō ga ōi node wa nai ka to omotte iru to iu koto ga arimasu</p>
+<p class="vi">Có lúc mình nghĩ: "Thứ tự kiểu tiếng Anh có lẽ nhiều hơn chăng?"</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 14 · cue 14</span>
+<p class="ja jp"><ruby>実際<rt>じっさい</rt></ruby>にどうなのか ということを<ruby>少<rt>すこし</rt></ruby>し<ruby>考<rt>かんがえ</rt></ruby>てみましょう<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby>は<ruby>自由<rt>じゆう</rt></ruby>か？<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0014.mp3')"></button></p>
+<p class="ro romaji">Jissainidōna no ka toiukoto o sukoshi shi kangaete mimashō nihongo no gojun wa jiyūka?</p>
+<p class="vi">Cùng thử nghĩ xem thực tế thế nào nhé. Thứ tự tiếng Nhật có tự do không?</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 15 · cue 15</span>
+<p class="ja jp">ということですけれども「コンサートは10<ruby>月<rt>がつ</rt></ruby>にあった」 というのは <ruby>普通<rt>ふつう</rt></ruby>ですけれども<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0015.mp3')"></button></p>
+<p class="ro romaji">Toiukoto desukeredomo konsāto wa 10gatsuniatta toiuno wa futsū desukeredomo</p>
+<p class="vi">Là câu hỏi đó, nhưng "Hòa nhạc vào tháng 10" thì bình thường nhỉ...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 16 · cue 16</span>
+<p class="ja jp">「10<ruby>月<rt>がつ</rt></ruby>にコンサートはあった」 だと どうでしょうかなり <ruby>不自然<rt>ふしぜん</rt></ruby>になるのではないでしょうか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0016.mp3')"></button></p>
+<p class="ro romaji">10gatsunikonsāto wa atta dato dō deshō kanari fushizenninaru node wa nai deshō ka</p>
+<p class="vi">Nhưng "Tháng 10 thì có hòa nhạc" thì sao nhỉ? Chẳng phải sẽ trở nên bất tự nhiên sao?</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 17 · cue 17</span>
+<p class="ja jp">それから 「あった, コンサートは10<ruby>月<rt>がつ</rt></ruby>に」になると<ruby>書<rt>か</rt></ruby>きことばでは まず<ruby>無理<rt>むり</rt></ruby>でしょう<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0017.mp3')"></button></p>
+<p class="ro romaji">Sorekara atta konsāto wa 10gatsuni ninarutokaki koto bade wa mazumuri deshō</p>
+<p class="vi">Còn "Có, hòa nhạc vào tháng 10" thì trong văn viết gần như không được.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 18 · cue 18</span>
+<p class="ja jp"><ruby>話<rt>はな</rt></ruby>しことばでも<ruby>思<rt>おも</rt></ruby>いつくままに <ruby>話<rt>はな</rt></ruby>した<ruby>感<rt>かん</rt></ruby>じになってしまうと<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0018.mp3')"></button></p>
+<p class="ro romaji">Wa nashi koto bademōmoitsukumamani wa nashitakanjinina tte shimauto omoi masu</p>
+<p class="vi">Trong lời nói cũng sẽ thành cảm giác "nói bừa theo những gì chợt nghĩ".</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 19 · cue 19</span>
+<p class="ja jp">それから 「はコンサートに10<ruby>月<rt>がつ</rt></ruby>あった」これは もう ぜんぜん おかしいと<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0019.mp3')"></button></p>
+<p class="ro romaji">Sorekara wa konsātoni10gatsuatta kore wa mō zenzen okashīto omoi masu</p>
+<p class="vi">Còn "Wa hòa nhạc, tháng 10 có" thì hoàn toàn sai rồi.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 20 · cue 20</span>
+<p class="ja jp">ですから <ruby>日本語<rt>にほんご</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby>はそれほど <ruby>自由<rt>じゆう</rt></ruby>ではなさそうだ ということが <ruby>予想<rt>よそう</rt></ruby>されます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0020.mp3')"></button></p>
+<p class="ro romaji">Desukara nihongo no gojun wa sorehodo jiyūde wa nasasōda toiukoto ga yosōsare masu</p>
+<p class="vi">Vậy nên có thể dự đoán: thứ tự tiếng Nhật cũng không đến mức tự do như vậy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 21 · cue 21</span>
+<p class="ja jp">それから <ruby>日本語<rt>にほんご</rt></ruby>のような<ruby>語順<rt>ごじゅん</rt></ruby>は <ruby>少<rt>すこし</rt></ruby>ないか という<ruby>点<rt>てん</rt></ruby>ですけれども<ruby>山本秀樹<rt>やまもとひでき</rt></ruby> (2003)<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0021.mp3')"></button></p>
+<p class="ro romaji">Sorekara nihongo no yō nagojun wa sukoshinaika toiu ten desukeredomo yamamotohideki 2003</p>
+<p class="vi">Về phía "thứ tự như tiếng Nhật có ít không" — Yamamoto Hideki (2003)...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 22 · cue 22</span>
+<p class="ja jp">『<ruby>世界諸言語<rt>せかいしょげんご</rt></ruby>の<ruby>地理的<rt>ちりてき</rt></ruby>・<ruby>系統的<rt>けいとうてき</rt></ruby><ruby>語順<rt>ごじゅん</rt></ruby><ruby>分<rt>ぶん</rt></ruby>布とその<ruby>変遷<rt>へんせん</rt></ruby>』に<ruby>示<rt>しめ</rt></ruby>された<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0022.mp3')"></button></p>
+<p class="ro romaji">Sekaishogengo no chiriteki keitōteki gojunbunpu to sono hensen ni shimesareta</p>
+<p class="vi">Trong sách "Phân bố địa lý–hệ thống thứ tự của các ngôn ngữ thế giới và sự biến thiên của nó" nêu ra...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 23 · cue 23</span>
+<p class="ja jp"><ruby>約<rt>やく</rt></ruby>3000の<ruby>言語<rt>げんご</rt></ruby>の<ruby>調査<rt>ちょうさ</rt></ruby>によりますと<ruby>主語<rt>しゅご</rt></ruby>・<ruby>目的語<rt>もくてきご</rt></ruby>・<ruby>動詞<rt>どうし</rt></ruby>という<ruby>日本語<rt>にほんご</rt></ruby>と<ruby>同<rt>おなじ</rt></ruby>じ<ruby>語順<rt>ごじゅん</rt></ruby>の<ruby>言語<rt>げんご</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0023.mp3')"></button></p>
+<p class="ro romaji">Yaku3000 no gengo no chōsaniyori masu toshugo mokutekigo dōshi toiu nihongo to onaji ji jun no gengo wa</p>
+<p class="vi">Theo khảo sát khoảng 3000 ngôn ngữ, các ngôn ngữ có thứ tự chủ ngữ–mục ngữ–động từ như tiếng Nhật thì...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 24 · cue 24</span>
+<p class="ja jp">48.5パーセント<ruby>主語<rt>しゅご</rt></ruby>・<ruby>動詞<rt>どうし</rt></ruby>・<ruby>目的語<rt>もくてきご</rt></ruby>という<ruby>英語<rt>えいご</rt></ruby>と<ruby>同<rt>おなじ</rt></ruby>じ<ruby>語順<rt>ごじゅん</rt></ruby>の<ruby>言語<rt>げんご</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0024.mp3')"></button></p>
+<p class="ro romaji">48 5pāsentoshugo dōshi mokutekigo toiu eigo to onaji ji jun no gengo</p>
+<p class="vi">là 48.5%. Các ngôn ngữ có thứ tự chủ ngữ–động từ–mục ngữ như tiếng Anh thì...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 25 · cue 25</span>
+<p class="ja jp">こちらは 38.7パーセントとなっていますということは <ruby>日本語<rt>にほんご</rt></ruby>のような<ruby>語順<rt>ごじゅん</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0025.mp3')"></button></p>
+<p class="ro romaji">Kochira wa 38 7pāsentotona tte i masu toiukoto wa nihongo no yō nagojun wa</p>
+<p class="vi">phía này là 38.7%. Nghĩa là, thứ tự kiểu tiếng Nhật thì...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 26 · cue 26</span>
+<p class="ja jp">むしろ <ruby>多<rt>おお</rt></ruby>いんじゃないかということが <ruby>予想<rt>よそう</rt></ruby>されますそれでは <ruby>次<rt>つぎ</rt></ruby>に<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0026.mp3')"></button></p>
+<p class="ro romaji">Mushiro ōi n ja nai ka to iu koto ga yosō sare masu. Sore de wa tsugi ni</p>
+<p class="vi">ngược lại còn nhiều hơn. Vậy tiếp theo...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 27 · cue 27</span>
+<p class="ja jp">これからのお<ruby>話<rt>はな</rt></ruby>の<ruby>構成<rt>こうせい</rt></ruby>について ですけれども<ruby>述語成分<rt>じゅつごせいぶん</rt></ruby>と<ruby>格成分<rt>かくせいぶん</rt></ruby>ということで<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0027.mp3')"></button></p>
+<p class="ro romaji">Kore kara no o wa na no kōseinitsuite desukeredomo jutsugo seibun to kakuseibun toiukoto de</p>
+<p class="vi">Về cấu trúc phần sau của bài nói — vị ngữ (jitsugo seibun) và thành phần cách (kaku seibun)...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 28 · cue 28</span>
+<p class="ja jp"><ruby>例<rt>たとえ</rt></ruby>ば 「<ruby>建<rt>たてる</rt></ruby>が <ruby>部屋<rt>へや</rt></ruby>を <ruby>掃除<rt>そうじ</rt></ruby>した」 という<ruby>文<rt>ぶん</rt></ruby>があります「<ruby>掃除<rt>そうじ</rt></ruby>した」 という<ruby>述語<rt>じゅつご</rt></ruby>の<ruby>部分<rt>ぶぶん</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0028.mp3')"></button></p>
+<p class="ro romaji">Tatoeba Tateru ga heya o sōji shita to iu bun ga arimasu. Sōji shita to iu jutsugo no bubun</p>
+<p class="vi">Ví dụ có câu "Ken dọn phòng". Phần vị ngữ chính là "dọn phòng"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 29 · cue 29</span>
+<p class="ja jp">これが <ruby>最後<rt>さいご</rt></ruby>に<ruby>来<rt>き</rt></ruby>ますそれから 「<ruby>建<rt>たてる</rt></ruby>が」 という<ruby>格成分<rt>かくせいぶん</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0029.mp3')"></button></p>
+<p class="ro romaji">Korega saigoniki masu sorekara tateruga toiu kakuseibun</p>
+<p class="vi">Phần này đứng cuối câu. Rồi thành phần cách "Ken ga"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 30 · cue 30</span>
+<p class="ja jp">「<ruby>部屋<rt>へや</rt></ruby>を」 という<ruby>格成分<rt>かくせいぶん</rt></ruby>が <ruby>前<rt>まえ</rt></ruby>に<ruby>来<rt>き</rt></ruby>ています<ruby>述語成分<rt>じゅつごせいぶん</rt></ruby>が <ruby>文<rt>ぶん</rt></ruby>の<ruby>最後<rt>さいご</rt></ruby>に<ruby>来<rt>き</rt></ruby>るという<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0030.mp3')"></button></p>
+<p class="ro romaji">Heya o to iu kakuseibun ga mae ni kite imasu. Jutsugo seibun ga bun no saigo ni kiru to iu</p>
+<p class="vi">Thành phần cách "heya o" thì lại đứng trước. Tức là vị ngữ đứng ở cuối câu.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 31 · cue 31</span>
+<p class="ja jp">これは <ruby>日本語<rt>にほんご</rt></ruby>の<ruby>鉄則<rt>てっそく</rt></ruby>になりますこれは <ruby>動<rt>うご</rt></ruby>きませんそれから <ruby>次<rt>つぎ</rt></ruby>に<ruby>格成分<rt>かくせいぶん</rt></ruby>どうしの<ruby>語順<rt>ごじゅん</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0031.mp3')"></button></p>
+<p class="ro romaji">Kore wa nihongo no tessokuninari masu kore wa ugoki masen sorekara tsugi ni kakuseibun dōshi no gojun</p>
+<p class="vi">Đây là quy tắc sắt của tiếng Nhật, không đổi được. Rồi tiếp theo — thứ tự giữa các thành phần cách...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 32 · cue 32</span>
+<p class="ja jp">これについては <ruby>次<rt>つぎ</rt></ruby>に<ruby>考<rt>かんがえ</rt></ruby>ていきたいと<ruby>思<rt>おも</rt></ruby>いますそれから <ruby>格成分<rt>かくせいぶん</rt></ruby>の<ruby>内部<rt>ないぶ</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0032.mp3')"></button></p>
+<p class="ro romaji">Korenitsuite wa tsuginikangaete itai to omoi masu sorekara kakuseibun no naibu</p>
+<p class="vi">Về việc này mình sẽ nghĩ ở phần sau. Rồi đến bên trong thành phần cách...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 33 · cue 33</span>
+<p class="ja jp">「<ruby>建<rt>たてる</rt></ruby>」 と 「が」 の<ruby>語順<rt>ごじゅん</rt></ruby>ですねこういうものを その<ruby>後<rt>ご</rt></ruby> <ruby>考<rt>かんがえ</rt></ruby>たいと<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0033.mp3')"></button></p>
+<p class="ro romaji">Tateru to ga no gojun desu nekouiumo no o sono go kangaetaito omoi masu</p>
+<p class="vi">Là thứ tự giữa "Ken" và "ga" đấy. Mình sẽ nghĩ về những thứ như vậy sau.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 34 · cue 34</span>
+<p class="ja jp">そして <ruby>述語成分<rt>じゅつごせいぶん</rt></ruby>の<ruby>内部<rt>ないぶ</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby>つまり 「<ruby>掃除<rt>そうじ</rt></ruby>し」 と 「た」 の<ruby>語順<rt>ごじゅん</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0034.mp3')"></button></p>
+<p class="ro romaji">Soshite jutsugoseibun no naibu no gojuntsumari sōjishi to ta no gojun</p>
+<p class="vi">Rồi thứ tự bên trong vị ngữ — tức là thứ tự giữa "sōji shi" và "ta"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 35 · cue 35</span>
+<p class="ja jp">こういうものを その<ruby>後<rt>ご</rt></ruby> <ruby>考<rt>かんがえ</rt></ruby>ますさらに <ruby>副詞的成分<rt>ふくしてきせいぶん</rt></ruby>ですね<ruby>例<rt>たとえ</rt></ruby>ば 「きのう」 とか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0035.mp3')"></button></p>
+<p class="ro romaji">Kōiu mono o sono go kangaemasu. Sarani fukushiteki seibun desu ne. Tatoeba kinō toka</p>
+<p class="vi">Những thứ như vậy mình sẽ xét sau. Thêm nữa là thành phần trạng ngữ, ví dụ "kinō"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 36 · cue 36</span>
+<p class="ja jp">「しっかり」とかいうこういう<ruby>副詞的成分<rt>ふくしてきせいぶん</rt></ruby>が <ruby>出<rt>で</rt></ruby>てきたときの<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0036.mp3')"></button></p>
+<p class="ro romaji">Shikkari tokaiukouiufukushi teki seibunga detekita toki no</p>
+<p class="vi">...của những thành phần trạng ngữ kiểu "shikkari" này khi nó xuất hiện.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 37 · cue 37</span>
+<p class="ja jp"><ruby>副詞的成分<rt>ふくしてきせいぶん</rt></ruby>どうしの<ruby>語順<rt>ごじゅん</rt></ruby>が どうなっているかというのをまたその<ruby>後<rt>ご</rt></ruby> <ruby>考<rt>かんがえ</rt></ruby>たいと<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0037.mp3')"></button></p>
+<p class="ro romaji">Fukushiteki seibun dōshi no gojun ga dō natte iru ka to iu no o mata sono go kangaetai to omoi masu</p>
+<p class="vi">Thứ tự giữa các thành phần trạng ngữ ra sao — mình sẽ lại xét sau.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 38 · cue 38</span>
+<p class="ja jp">そして <ruby>最後<rt>さいご</rt></ruby>に<ruby>日本語以外<rt>にほんごいがい</rt></ruby>の<ruby>言語<rt>げんご</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby>についても <ruby>見<rt>み</rt></ruby>ていきたいと<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0038.mp3')"></button></p>
+<p class="ro romaji">Soshite saigoninihongoigai no gengo no gojunnitsuitemo miteikitaito omoi masu</p>
+<p class="vi">Và cuối cùng, mình cũng muốn xem thứ tự của các ngôn ngữ khác ngoài tiếng Nhật.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 39 · cue 39</span>
+<p class="ja jp">それでは <ruby>格成分<rt>かくせいぶん</rt></ruby>どうしの<ruby>語順<rt>ごじゅん</rt></ruby>ですけれども<ruby>格成分<rt>かくせいぶん</rt></ruby>の<ruby>基本的<rt>きほんてき</rt></ruby>な<ruby>語順<rt>ごじゅん</rt></ruby>としては<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0039.mp3')"></button></p>
+<p class="ro romaji">Sorede wa kakuseibundōshi no gojun desukeredomo kakuseibun no kihontekinagojuntoshite wa</p>
+<p class="vi">Vậy thì về thứ tự giữa các thành phần cách — thứ tự cơ bản của chúng là...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 40 · cue 40</span>
+<p class="ja jp">「<ruby>建<rt>たてる</rt></ruby>が <ruby>美咲<rt>みさき</rt></ruby>に チョコを あげた」こういう<ruby>文<rt>ぶん</rt></ruby>で<ruby>考<rt>かんがえ</rt></ruby>ますと<ruby>述語成分<rt>じゅつごせいぶん</rt></ruby>は もちろん<ruby>最後<rt>さいご</rt></ruby>に<ruby>来<rt>き</rt></ruby>ます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0040.mp3')"></button></p>
+<p class="ro romaji">Tateruga misakini choko o ageta kouiubundekangae masu tojutsugoseibun wa mochironsaigoniki masu</p>
+<p class="vi">Nếu nghĩ bằng câu "Ken cho Misaki sô-cô-la", thì vị ngữ dĩ nhiên vẫn đứng cuối.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 41 · cue 41</span>
+<p class="ja jp">で 「〜が」 が<ruby>来<rt>き</rt></ruby>て 「〜に」 が<ruby>来<rt>き</rt></ruby>て 「〜を」 が <ruby>来<rt>き</rt></ruby>るというこれが<ruby>基本<rt>きほん</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby>になります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0041.mp3')"></button></p>
+<p class="ro romaji">De 〜ga gakite 〜ni gakite 〜 o ga kiru toiu koregakihon no gojunninari masu</p>
+<p class="vi">Rồi "~ga" tới, "~ni" tới, "~o" tới — đó chính là thứ tự cơ bản.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 42 · cue 42</span>
+<p class="ja jp">ただ <ruby>意味<rt>いみ</rt></ruby>による<ruby>格成分<rt>かくせいぶん</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby>の<ruby>違<rt>ちが</rt></ruby>い というのも<ruby>見<rt>み</rt></ruby>られます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0042.mp3')"></button></p>
+<p class="ro romaji">Tada iminiyorukakuseibun no gojun no chigai toiuno momirare masu</p>
+<p class="vi">Tuy nhiên, sự khác nhau về thứ tự thành phần cách theo nghĩa cũng có thể thấy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 43 · cue 43</span>
+<p class="ja jp"><ruby>先<rt>さき</rt></ruby>ほどの この<ruby>文<rt>ぶん</rt></ruby>に<ruby>比<rt>くら</rt></ruby>べて ちょっと<ruby>違<rt>ちが</rt></ruby>う<ruby>語順<rt>ごじゅん</rt></ruby>があります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0043.mp3')"></button></p>
+<p class="ro romaji">Sakihodo no kono bun ni kurabete chotto chigau gojun ga arimasu</p>
+<p class="vi">So với câu vừa rồi, có một thứ tự hơi khác.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 44 · cue 44</span>
+<p class="ja jp"><ruby>例<rt>たとえ</rt></ruby>ば 「<ruby>頂上<rt>ちょうじょう</rt></ruby>に お<ruby>城<rt>しろ</rt></ruby>が ある」 というこれは<ruby>最後<rt>さいご</rt></ruby>が <ruby>述語成分<rt>じゅつごせいぶん</rt></ruby>ですが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0044.mp3')"></button></p>
+<p class="ro romaji">Tatoeba chōjōni oshiroga aru toiu kore wa saigoga jutsugoseibun desu ga</p>
+<p class="vi">Ví dụ "trên đỉnh có lâu đài" — cuối câu vẫn là vị ngữ, nhưng...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 45 · cue 45</span>
+<p class="ja jp">「<ruby>頂上<rt>ちょうじょう</rt></ruby>に」 という 「〜に」 が<ruby>最初<rt>さいしょ</rt></ruby>に<ruby>出<rt>で</rt></ruby>てその<ruby>後<rt>ご</rt></ruby>に 「〜が」 が<ruby>出<rt>で</rt></ruby>てきています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0045.mp3')"></button></p>
+<p class="ro romaji">Chōjōni toiu 〜ni gasaishonidete sono goni 〜ga gadetekitei masu</p>
+<p class="vi">Nhưng "~ni" của "chōjō ni" lại xuất hiện trước, rồi "~ga" mới tới.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 46 · cue 46</span>
+<p class="ja jp">これは <ruby>何<rt>なに</rt></ruby>が<ruby>違<rt>ちが</rt></ruby>うかというとこの 「〜に」 が <ruby>存在<rt>そんざい</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す 「〜に」 です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0046.mp3')"></button></p>
+<p class="ro romaji">Kore wa nanigachigauka toiuto kono 〜ni ga sonzai no basho o arawasu 〜ni desu</p>
+<p class="vi">Khác nhau ở chỗ nào? "~ni" này là "~ni" biểu thị nơi tồn tại.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 47 · cue 47</span>
+<p class="ja jp"><ruby>先<rt>さき</rt></ruby>ほどの 「<ruby>美咲<rt>みさき</rt></ruby>に」 は <ruby>相手<rt>あいて</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す 「〜に」 です「〜に」 と<ruby>言<rt>い</rt></ruby>っても<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0047.mp3')"></button></p>
+<p class="ro romaji">Sakihodo no Misaki ni wa aite o arawasu 〜ni desu. 〜ni to itte mo</p>
+<p class="vi">"Misaki ni" lúc nãy là "~ni" biểu thị người đối diện. Dù cùng là "~ni"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 48 · cue 48</span>
+<p class="ja jp"><ruby>違<rt>ちが</rt></ruby>う 「〜に」 なので <ruby>順序<rt>じゅんじょ</rt></ruby>が <ruby>違<rt>ちが</rt></ruby>ってきますそれから <ruby>例<rt>たとえ</rt></ruby>ば<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0048.mp3')"></button></p>
+<p class="ro romaji">Chigau 〜ni na node junjoga chiga tte ki masu sorekara tatoeba</p>
+<p class="vi">Vì là "~ni" khác nhau nên thứ tự cũng khác. Rồi ví dụ...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 49 · cue 49</span>
+<p class="ja jp">「<ruby>建<rt>たてる</rt></ruby>が <ruby>部屋<rt>へや</rt></ruby>を きれいに した」 というこれは もちろん<ruby>述語成分<rt>じゅつごせいぶん</rt></ruby>は<ruby>最後<rt>さいご</rt></ruby>ですが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0049.mp3')"></button></p>
+<p class="ro romaji">Tateru ga heya o kirei ni shita to iu. Kore wa mochiron jutsugo seibun wa saigo desu ga</p>
+<p class="vi">"Ken dọn phòng cho sạch" — vị ngữ dĩ nhiên vẫn ở cuối, nhưng...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 50 · cue 50</span>
+<p class="ja jp">「〜が」 が <ruby>来<rt>き</rt></ruby>て 「〜を」 が <ruby>来<rt>き</rt></ruby>て「〜に」 が その<ruby>後<rt>ご</rt></ruby>に <ruby>出<rt>で</rt></ruby>てきています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0050.mp3')"></button></p>
+<p class="ro romaji">〜ga ga kite 〜 o ga kite 〜ni ga sono goni detekitei masu</p>
+<p class="vi">"~ga" tới, "~o" tới, rồi "~ni" mới xuất hiện sau đó.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 51 · cue 51</span>
+<p class="ja jp">この 「〜に」 ですが<ruby>結果<rt>けっか</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す 「〜に」 ということになります<ruby>大<rt>おお</rt></ruby>堂さん<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0051.mp3')"></button></p>
+<p class="ro romaji">Kono 〜ni desu gakekka o arawasu 〜ni toiukoto ninari masu ōdō san</p>
+<p class="vi">"~ni" này là "~ni" biểu thị kết quả đấy, Daidō-san.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 52 · cue 52</span>
+<p class="ja jp">この 「〜に」 の<ruby>結果<rt>けっか</rt></ruby>が<ruby>後<rt>ご</rt></ruby>ろに<ruby>来<rt>き</rt></ruby>るのは どうしてか わかります？えー<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0052.mp3')"></button></p>
+<p class="ro romaji">Kono 〜ni no kekkagagoronikiru no wa dōshiteka wakari masu?ē</p>
+<p class="vi">Vì sao kết quả của "~ni" lại đứng đằng sau, bạn biết không? Erm...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 53 · cue 53</span>
+<p class="ja jp">でも <ruby>結果<rt>けっか</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すっていうことは<ruby>文<rt>ぶん</rt></ruby>の<ruby>後<rt>ご</rt></ruby>ろのほうに <ruby>来<rt>き</rt></ruby>そうだなという<ruby>予想<rt>よそう</rt></ruby>ですねそうですね<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0053.mp3')"></button></p>
+<p class="ro romaji">Demo kekka o arawasu tte iu koto wa bun no goro no hōni kisōdana toiu yosō desu nesō desu ne</p>
+<p class="vi">Nhưng biểu thị kết quả thì có lẽ sẽ đứng về phía sau của câu — đúng là dự đoán như vậy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 54 · cue 54</span>
+<p class="ja jp"><ruby>結局<rt>けっきょく</rt></ruby> きれいにするのは<ruby>部屋<rt>へや</rt></ruby>ですよね<ruby>部屋<rt>へや</rt></ruby>がわからないのに きれいにということだけわかってもね<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0054.mp3')"></button></p>
+<p class="ro romaji">Kekkyoku kirei ni suru no wa heya desu yo ne. Heya ga wakaranai noni kirei to iu koto dake wakatte mo ne</p>
+<p class="vi">Rốt cuộc thì thứ được làm sạch là phòng cơ. Không biết là phòng nào mà chỉ biết "cho sạch" thì...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 55 · cue 55</span>
+<p class="ja jp"><ruby>困<rt>こま</rt></ruby>るわけですよねだから 「<ruby>部屋<rt>へや</rt></ruby>」 が まず<ruby>出<rt>で</rt></ruby>てきて<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0055.mp3')"></button></p>
+<p class="ro romaji">Komaru wake desu yo. Neda kara heya ga mazu detekite</p>
+<p class="vi">Thì phiền đúng không? Nên "heya" phải xuất hiện trước...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 56 · cue 56</span>
+<p class="ja jp">それから 「きれいに」 というのが<ruby>出<rt>で</rt></ruby>てくるという<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0056.mp3')"></button></p>
+<p class="ro romaji">Sorekara kireini toiuno gadetekuru toiu</p>
+<p class="vi">Rồi "kirei ni" mới tới — tức là...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 57 · cue 57</span>
+<p class="ja jp">これが <ruby>論理的<rt>ろんりてき</rt></ruby>な<ruby>語順<rt>ごじゅん</rt></ruby>になっているんだろうと<ruby>考<rt>かんがえ</rt></ruby>ます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0057.mp3')"></button></p>
+<p class="ro romaji">Korega ronritekinagojunnina tte irundarōtokangae masu</p>
+<p class="vi">Mình nghĩ đó là thứ tự mang tính logic.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 58 · cue 58</span>
+<p class="ja jp">それから <ruby>主題<rt>しゅだい</rt></ruby>による<ruby>格成分<rt>かくせいぶん</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby>の<ruby>違<rt>ちが</rt></ruby>い ですが「<ruby>建<rt>たてる</rt></ruby>が <ruby>美咲<rt>みさき</rt></ruby>に チョコを あげた」 に<ruby>対<rt>たい</rt></ruby>して<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0058.mp3')"></button></p>
+<p class="ro romaji">Sorekara shudainiyorukakuseibun no gojun no chigai desu ga tateruga misakini choko o ageta nitaishite</p>
+<p class="vi">Rồi sự khác nhau về thứ tự theo chủ đề: so với "Ken cho Misaki sô-cô-la"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 59 · cue 59</span>
+<p class="ja jp">「<ruby>建<rt>たてる</rt></ruby>は <ruby>美咲<rt>みさき</rt></ruby>に チョコを あげた」という<ruby>文<rt>ぶん</rt></ruby>になるとこの 「<ruby>建<rt>たてる</rt></ruby>は」 というのは<ruby>主題<rt>しゅだい</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0059.mp3')"></button></p>
+<p class="ro romaji">Tateru wa misakini choko o ageta toiu bunninaruto kono tateru wa toiuno wa shudai desu</p>
+<p class="vi">Nếu thành câu "Ken thì cho Misaki sô-cô-la", thì "Ken wa" này là chủ đề.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 60 · cue 60</span>
+<p class="ja jp">その<ruby>文<rt>ぶん</rt></ruby>が <ruby>何<rt>なに</rt></ruby>について<ruby>述<rt>の</rt></ruby>べるか を<ruby>表<rt>あらわ</rt></ruby>す<ruby>部分<rt>ぶぶん</rt></ruby>ですこういう<ruby>主題<rt>しゅだい</rt></ruby>というのは<ruby>前<rt>まえ</rt></ruby>のほうに<ruby>来<rt>き</rt></ruby>ます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0060.mp3')"></button></p>
+<p class="ro romaji">Sono bun ga nani ni tsuite noberu ka o arawasu bubun desu. Kōiu shudai to iu no wa mae no hō ni kimasu</p>
+<p class="vi">Đó là phần biểu thị câu này nói về điều gì. Chủ đề như vậy thì hay đứng về đầu.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 61 · cue 61</span>
+<p class="ja jp">この 「<ruby>建<rt>たてる</rt></ruby>が」 は もともと<ruby>前<rt>まえ</rt></ruby>にあるので わかりにくいですが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0061.mp3')"></button></p>
+<p class="ro romaji">Kono tateruga wa motomotomaeniaru node wakarinikui desu ga</p>
+<p class="vi">"Ken ga" này vốn đã ở trước rồi nên khó nhận ra, nhưng...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 62 · cue 62</span>
+<p class="ja jp"><ruby>例<rt>たとえ</rt></ruby>ば 「チョコ」 を<ruby>主題<rt>しゅだい</rt></ruby>にして「チョコは <ruby>建<rt>たてる</rt></ruby>が <ruby>美咲<rt>みさき</rt></ruby>に あげた」にした<ruby>場合<rt>ばあい</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0062.mp3')"></button></p>
+<p class="ro romaji">Tatoeba choko o shudainishite choko wa tateruga misakini ageta nishitabaai</p>
+<p class="vi">Ví dụ nếu đặt "sô-cô-la" làm chủ đề thành "Sô-cô-la thì Ken cho Misaki"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 63 · cue 63</span>
+<p class="ja jp">この 「チョコ」 という<ruby>主題<rt>しゅだい</rt></ruby>は <ruby>文<rt>ぶん</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>のほうに<ruby>来<rt>き</rt></ruby>ますそれから <ruby>例<rt>たとえ</rt></ruby>ば<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0063.mp3')"></button></p>
+<p class="ro romaji">Kono choko toiu shudai wa bun no mae no hōniki masu sorekara tatoeba</p>
+<p class="vi">Chủ đề "choko" này sẽ đứng về đầu câu. Rồi ví dụ...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 64 · cue 64</span>
+<p class="ja jp">「<ruby>頂上<rt>ちょうじょう</rt></ruby>に お<ruby>城<rt>しろ</rt></ruby>が ある」という<ruby>文<rt>ぶん</rt></ruby>で「お<ruby>城<rt>しろ</rt></ruby>が」を<ruby>主題<rt>しゅだい</rt></ruby>にして 「は」 にすると<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0064.mp3')"></button></p>
+<p class="ro romaji">Chōjōni oshiroga aru toiu bunde oshiroga o shudainishite wa nisuruto</p>
+<p class="vi">Trong câu "trên đỉnh có lâu đài", nếu biến "oshiro ga" thành chủ đề bằng "wa"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 65 · cue 65</span>
+<p class="ja jp">「お<ruby>城<rt>しろ</rt></ruby>は <ruby>頂上<rt>ちょうじょう</rt></ruby>に ある」 という「お<ruby>城<rt>しろ</rt></ruby>は」 は <ruby>前<rt>まえ</rt></ruby>のほうに<ruby>出<rt>で</rt></ruby>てきます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0065.mp3')"></button></p>
+<p class="ro romaji">Oshiro wa chōjōni aru toiu oshiro wa wa mae no hōnideteki masu</p>
+<p class="vi">Thì "oshiro wa" của câu "Lâu đài thì ở trên đỉnh" sẽ xuất hiện về phía đầu.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 66 · cue 66</span>
+<p class="ja jp">こういうふうに <ruby>主題<rt>しゅだい</rt></ruby>が<ruby>前<rt>まえ</rt></ruby>に<ruby>来<rt>き</rt></ruby>ることがありますこれは <ruby>主題<rt>しゅだい</rt></ruby>というのは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0066.mp3')"></button></p>
+<p class="ro romaji">Kōiu fū ni shudai ga mae ni kiru koto ga arimasu. Kore wa shudai to iu no wa</p>
+<p class="vi">Thì chủ đề có khi đứng trước. Chủ đề này là...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 67 · cue 67</span>
+<p class="ja jp">この<ruby>文<rt>ぶん</rt></ruby>が <ruby>何<rt>なに</rt></ruby>について<ruby>述<rt>の</rt></ruby>べるかを<ruby>表<rt>あらわ</rt></ruby>すタイトル みたいなものですから<ruby>前<rt>まえ</rt></ruby>に<ruby>来<rt>き</rt></ruby>るということですね<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0067.mp3')"></button></p>
+<p class="ro romaji">Kono bun ga nani ni tsuite noberu ka o arawasu taitoru mitai na mono desu kara, mae ni kiru to iu koto desu ne</p>
+<p class="vi">Nó như cái "tiêu đề" cho biết câu này nói về gì, nên đứng đầu là vậy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 68 · cue 68</span>
+<p class="ja jp">それから<ruby>指示語<rt>しじご</rt></ruby>による<ruby>格成分<rt>かくせいぶん</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby>の<ruby>違<rt>ちが</rt></ruby>いというのも<ruby>見<rt>み</rt></ruby>られます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0068.mp3')"></button></p>
+<p class="ro romaji">Sorekara shijigoniyorukakuseibun no gojun no chigai toiuno momirare masu</p>
+<p class="vi">Rồi sự khác thứ tự thành phần cách theo từ chỉ (shijigo) cũng có thể thấy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 69 · cue 69</span>
+<p class="ja jp"><ruby>例<rt>たとえ</rt></ruby>ば 「<ruby>建<rt>たてる</rt></ruby>が <ruby>美咲<rt>みさき</rt></ruby>に チョコを あげた」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0069.mp3')"></button></p>
+<p class="ro romaji">Tatoeba tateruga misakini choko o ageta</p>
+<p class="vi">Ví dụ: "Ken cho Misaki sô-cô-la".</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 70 · cue 70</span>
+<p class="ja jp">「<ruby>美咲<rt>みさき</rt></ruby>は <ruby>弟<rt>おとうと</rt></ruby>に それを <ruby>食<rt>た</rt></ruby>べさせた」 というこの<ruby>文<rt>ぶん</rt></ruby>ですが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0070.mp3')"></button></p>
+<p class="ro romaji">Misaki wa otōtoni sore o tabesaseta toiu kono bun desu ga</p>
+<p class="vi">Còn câu "Misaki bắt em trai ăn nó" này thì...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 71 · cue 71</span>
+<p class="ja jp">たぶん こういうふうにしたほうが <ruby>自然<rt>しぜん</rt></ruby>ではないかと<ruby>思<rt>おも</rt></ruby>います<ruby>多<rt>おお</rt></ruby>いんじゃないかと<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0071.mp3')"></button></p>
+<p class="ro romaji">Tabun kōiu fū ni shita hō ga shizen de wa nai ka to omoi masu. Ōi n ja nai ka to omoi masu</p>
+<p class="vi">Có lẽ làm vậy sẽ tự nhiên hơn. Mình nghĩ sẽ nhiều (sự tự nhiên) hơn.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 72 · cue 72</span>
+<p class="ja jp">「<ruby>建<rt>たてる</rt></ruby>が <ruby>美咲<rt>みさき</rt></ruby>に チョコを あげた。それを <ruby>美咲<rt>みさき</rt></ruby>は <ruby>弟<rt>おとうと</rt></ruby>に <ruby>食<rt>た</rt></ruby>べさせた」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0072.mp3')"></button></p>
+<p class="ro romaji">Tateruga misakini choko o ageta. Sore o misaki wa otōtoni tabesaseta</p>
+<p class="vi">"Ken cho Misaki sô-cô-la. Nó thì Misaki bắt em trai ăn."</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 73 · cue 73</span>
+<p class="ja jp"><ruby>大<rt>おお</rt></ruby>堂さん これは どうしてか わかります？<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0073.mp3')"></button></p>
+<p class="ro romaji">ōdō san kore wa dōshiteka wakari masu?</p>
+<p class="vi">Daidō-san, bạn biết vì sao không?</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 74 · cue 74</span>
+<p class="ja jp">でも<ruby>上<rt>うえ</rt></ruby>の<ruby>文<rt>ぶん</rt></ruby>の 「<ruby>美咲<rt>みさき</rt></ruby>は <ruby>弟<rt>おとうと</rt></ruby>に それを<ruby>食<rt>た</rt></ruby>べさせた」 という<ruby>語順<rt>ごじゅん</rt></ruby>でも<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0074.mp3')"></button></p>
+<p class="ro romaji">Demoue no bun no misaki wa otōtoni sore o tabesaseta toiu gojundemo</p>
+<p class="vi">Nhưng thứ tự "Misaki bắt em trai ăn nó" ở câu trên thì...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 75 · cue 75</span>
+<p class="ja jp"><ruby>結構<rt>けっこう</rt></ruby> <ruby>自然<rt>しぜん</rt></ruby>に<ruby>感<rt>かん</rt></ruby>じるんですけど・・・そうですね<ruby>上<rt>うえ</rt></ruby>の<ruby>文<rt>ぶん</rt></ruby>でも もちろん<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>なんですけれども<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0075.mp3')"></button></p>
+<p class="ro romaji">Kekkō shizennikanjirun desukedo sō desu neue no bundemo mochirondaijōbunan desukeredomo</p>
+<p class="vi">Mình thấy cũng khá tự nhiên mà... Đúng vậy, câu trên dĩ nhiên vẫn ổn thôi, nhưng...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 76 · cue 76</span>
+<p class="ja jp">たぶん <ruby>下<rt>した</rt></ruby>の<ruby>文<rt>ぶん</rt></ruby>にしたほうが<ruby>特<rt>とく</rt></ruby>に<ruby>後<rt>ご</rt></ruby>ろが<ruby>長<rt>なが</rt></ruby>いと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0076.mp3')"></button></p>
+<p class="ro romaji">Tabun shita no bunnishitahōgatokunigoroganagaito</p>
+<p class="vi">Có lẽ nếu chuyển sang câu dưới thì — đặc biệt khi phần sau dài...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 77 · cue 77</span>
+<p class="ja jp"><ruby>下<rt>した</rt></ruby>の<ruby>文<rt>ぶん</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby>のほうが <ruby>良<rt>よい</rt></ruby>いということになるんですがなぜかというと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0077.mp3')"></button></p>
+<p class="ro romaji">Shita no bun no gojun no hōga yoī toiukoto ninarun desu ganazeka toiuto</p>
+<p class="vi">thì thứ tự của câu dưới sẽ tốt hơn. Tại sao ư...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 78 · cue 78</span>
+<p class="ja jp">この<ruby>指示語<rt>しじご</rt></ruby>ですが これは<ruby>何<rt>なに</rt></ruby>かを<ruby>受<rt>う</rt></ruby>けているわけですこの<ruby>場合<rt>ばあい</rt></ruby>は 「チョコ」 を<ruby>受<rt>う</rt></ruby>けていますよね<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0078.mp3')"></button></p>
+<p class="ro romaji">Kono shijigo desu ga kore wa nanika o uketeiru wake desu kono baai wa choko o uketei masu yone</p>
+<p class="vi">Từ chỉ (shijigo) này đang thay thế cho một thứ gì đó. Trong trường hợp này là thay cho "sô-cô-la" đấy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 79 · cue 79</span>
+<p class="ja jp">そうすると「チョコ」 からこの<ruby>指示語<rt>しじご</rt></ruby>までの<ruby>距離<rt>きょり</rt></ruby>ですね<ruby>上<rt>うえ</rt></ruby>の<ruby>文<rt>ぶん</rt></ruby>は ちょっと<ruby>長<rt>なが</rt></ruby>い<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0079.mp3')"></button></p>
+<p class="ro romaji">Sōsuruto choko kara kono shijigomade no kyori desu neue no bun wa chottonagai</p>
+<p class="vi">Như vậy là khoảng cách từ "sô-cô-la" tới từ chỉ này — câu trên hơi dài.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 80 · cue 80</span>
+<p class="ja jp">それに<ruby>対<rt>たい</rt></ruby>して <ruby>下<rt>した</rt></ruby>の<ruby>文<rt>ぶん</rt></ruby>のほうが<ruby>短<rt>みじか</rt></ruby>いやっぱり <ruby>近<rt>ちか</rt></ruby>くに<ruby>置<rt>お</rt></ruby>きたいという<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0080.mp3')"></button></p>
+<p class="ro romaji">Sorenitaishite shita no bun no hōgamijikaiyappari chikakuniokitai toiu</p>
+<p class="vi">Ngược lại, câu dưới ngắn hơn. Quả thật là "muốn đặt gần nhau"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 81 · cue 81</span>
+<p class="ja jp"><ruby>指示語<rt>しじご</rt></ruby>は <ruby>前<rt>まえ</rt></ruby>の<ruby>部分<rt>ぶぶん</rt></ruby>を<ruby>指<rt>ゆび</rt></ruby>すことが<ruby>多<rt>おお</rt></ruby>いので<ruby>前<rt>まえ</rt></ruby>に<ruby>来<rt>き</rt></ruby>やすいということだろうと <ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0081.mp3')"></button></p>
+<p class="ro romaji">Shijigo wa mae no bubun o yubisu koto ga ōi node, mae ni kiyasui to iu koto darō to omoi masu</p>
+<p class="vi">Từ chỉ thường chỉ về phần trước, nên hay đứng trước — mình nghĩ là vậy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 82 · cue 82</span>
+<p class="ja jp">それから <ruby>格成分<rt>かくせいぶん</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さによる<ruby>格成分<rt>かくせいぶん</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby>の<ruby>違<rt>ちが</rt></ruby>い というのも あります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0082.mp3')"></button></p>
+<p class="ro romaji">Sorekara kakuseibun no nagasaniyorukakuseibun no gojun no chigai toiuno mo ari masu</p>
+<p class="vi">Rồi còn khác thứ tự theo độ dài của thành phần cách nữa.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 83 · cue 83</span>
+<p class="ja jp">「<ruby>山田<rt>やまだ</rt></ruby>さんが <ruby>去年買<rt>きょねんかい</rt></ruby>ってまかずにそのまま<ruby>置<rt>お</rt></ruby>いてあったコスモスの<ruby>種<rt>たね</rt></ruby>を <ruby>庭<rt>にわ</rt></ruby>にまいてくれた」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0083.mp3')"></button></p>
+<p class="ro romaji">Yamada san ga kyonenkai tte makazuni sono mamaoiteattakosumosu no tane o niwanimaitekureta</p>
+<p class="vi">"Hạt cosmos mà Yamada-san mua năm ngoái rồi bỏ đó không gieo, đã gieo giúp vào vườn."</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 84 · cue 84</span>
+<p class="ja jp">という<ruby>文<rt>ぶん</rt></ruby>これは たぶん<ruby>下<rt>した</rt></ruby>のほうが<ruby>自然<rt>しぜん</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0084.mp3')"></button></p>
+<p class="ro romaji">Toiu bunkore wa tabunshita no hōgashizendato omoi masu</p>
+<p class="vi">Câu này có lẽ câu dưới sẽ tự nhiên hơn.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 85 · cue 85</span>
+<p class="ja jp">「<ruby>去年買<rt>きょねんかい</rt></ruby>ってまかずにそのまま<ruby>置<rt>お</rt></ruby>いてあったコスモスの<ruby>種<rt>たね</rt></ruby>を <ruby>山田<rt>やまだ</rt></ruby>さんが <ruby>庭<rt>にわ</rt></ruby>に まいてくれた」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0085.mp3')"></button></p>
+<p class="ro romaji">Kyonenkai tte makazuni sono mamaoiteattakosumosu no tane o yamada san ga niwani maitekureta</p>
+<p class="vi">"Hạt cosmos mua năm ngoái rồi bỏ đó không gieo, Yamada-san đã gieo giúp vào vườn."</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 86 · cue 86</span>
+<p class="ja jp">これは <ruby>短<rt>みじか</rt></ruby>い<ruby>成分<rt>せいぶん</rt></ruby>と<ruby>長<rt>なが</rt></ruby>い<ruby>成分<rt>せいぶん</rt></ruby>の<ruby>順序<rt>じゅんじょ</rt></ruby>ですね<ruby>長<rt>なが</rt></ruby>い<ruby>成分<rt>せいぶん</rt></ruby>が <ruby>前<rt>まえ</rt></ruby>に<ruby>来<rt>き</rt></ruby>るというほうが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0086.mp3')"></button></p>
+<p class="ro romaji">Kore wa mijikaiseibuntonagaiseibun no junjo desu nenagaiseibunga maenikiru toiu hōga</p>
+<p class="vi">Đây là thứ tự giữa thành phần ngắn và thành phần dài — thành phần dài đứng trước thì...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 87 · cue 87</span>
+<p class="ja jp"><ruby>自然<rt>しぜん</rt></ruby>だということになるのですがこれは どうしてだかわかります？<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0087.mp3')"></button></p>
+<p class="ro romaji">Shizenda toiukoto ninaru node sugakore wa dōshitedakawakari masu?</p>
+<p class="vi">...thì sẽ tự nhiên hơn. Bạn biết tại sao không?</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 88 · cue 88</span>
+<p class="ja jp"><ruby>スペイン語<rt>すぺいんご</rt></ruby>だと こうならずに むしろ<ruby>長<rt>なが</rt></ruby>い<ruby>成分<rt>せいぶん</rt></ruby>が <ruby>後<rt>ご</rt></ruby>ろに<ruby>来<rt>き</rt></ruby>る<ruby>気<rt>き</rt></ruby>が するんですけど<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0088.mp3')"></button></p>
+<p class="ro romaji">Supeingodato kōnarazuni mushironagaiseibunga goronikirukiga surun desukedo</p>
+<p class="vi">Trong tiếng Tây Ban Nha thì không như vậy, mình cảm thấy thành phần dài lại đứng sau...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 89 · cue 89</span>
+<p class="ja jp">はい はい はい はいそうですね <ruby>日本語<rt>にほんご</rt></ruby>の<ruby>場合<rt>ばあい</rt></ruby> まずですね<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0089.mp3')"></button></p>
+<p class="ro romaji">Hai hai hai hai sō desu ne nihongo no baai mazu desu ne</p>
+<p class="vi">Vâng vâng vâng vâng, đúng vậy. Với tiếng Nhật, trước hết...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 90 · cue 90</span>
+<p class="ja jp">「<ruby>山田<rt>やまだ</rt></ruby>さんが」 が 「まいてくれた」 に かかってきますこれ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0090.mp3')"></button></p>
+<p class="ro romaji">Yamada san ga ga maitekureta ni kaka tte ki masu kore</p>
+<p class="vi">"Yamada-san ga" gắn với "maite kureta" đấy. Cái này...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 91 · cue 91</span>
+<p class="ja jp"><ruby>上<rt>うえ</rt></ruby>の<ruby>文<rt>ぶん</rt></ruby>だと ここまで<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>長<rt>なが</rt></ruby>いですよね<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0091.mp3')"></button></p>
+<p class="ro romaji">Ue no bundato kokomadehijōninagai desu yone</p>
+<p class="vi">Câu trên thì từ đây tới đó dài khủng khiếp đúng không?</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 92 · cue 92</span>
+<p class="ja jp"><ruby>下<rt>した</rt></ruby>の<ruby>文<rt>ぶん</rt></ruby>だと 「<ruby>山田<rt>やまだ</rt></ruby>さん」 は 「まいてくれた」 にかかっていますがすぐ<ruby>近<rt>ちか</rt></ruby>くですよね<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0092.mp3')"></button></p>
+<p class="ro romaji">Shita no bundato yamada san wa maitekureta nikaka tte i masu gasuguchikaku desu yone</p>
+<p class="vi">Câu dưới thì "Yamada-san" cũng gắn với "maite kureta" nhưng ở ngay gần.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 93 · cue 93</span>
+<p class="ja jp">だから <ruby>近<rt>ちか</rt></ruby>いところに<ruby>置<rt>お</rt></ruby>いてあったほうがわかりやすいということだと<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0093.mp3')"></button></p>
+<p class="ro romaji">Da kara chikaitokoronioiteattahōgawakariyasui toiukoto dato omoi masu</p>
+<p class="vi">Nên đặt ở chỗ gần thì dễ hiểu hơn — mình nghĩ là vậy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 94 · cue 94</span>
+<p class="ja jp">たぶん <ruby>スペイン語<rt>すぺいんご</rt></ruby>の<ruby>場合<rt>ばあい</rt></ruby>は <ruby>述語<rt>じゅつご</rt></ruby>が<ruby>前<rt>まえ</rt></ruby>のほうに<ruby>来<rt>き</rt></ruby>ると<ruby>思<rt>おも</rt></ruby>うので<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0094.mp3')"></button></p>
+<p class="ro romaji">Tabun supeingo no baai wa jutsugo ga mae no hō ni kuru to omou node</p>
+<p class="vi">Có lẽ trong tiếng Tây Ban Nha vị ngữ đứng về phía trước, nên...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 95 · cue 95</span>
+<p class="ja jp">その<ruby>場合<rt>ばあい</rt></ruby>は ちょうどこの<ruby>逆<rt>ぎゃく</rt></ruby>になって<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0095.mp3')"></button></p>
+<p class="ro romaji">Sono baai wa chōdo kono gyakunina tte</p>
+<p class="vi">Trong trường hợp đó thì đúng là đảo ngược lại...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 96 · cue 96</span>
+<p class="ja jp"><ruby>長<rt>なが</rt></ruby>いほうがむしろ<ruby>後<rt>ご</rt></ruby>ろ ということに なっているのだろうと<ruby>思<rt>おも</rt></ruby>いますそれでは <ruby>次<rt>つぎ</rt></ruby>に<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0096.mp3')"></button></p>
+<p class="ro romaji">Nagaihōgamushirogoro toiukoto ni na tte iru no darōto omoi masu sorede wa tsugini</p>
+<p class="vi">Phần dài ngược lại nằm phía sau — mình nghĩ là vậy. Vậy tiếp theo...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 97 · cue 97</span>
+<p class="ja jp"><ruby>格成分<rt>かくせいぶん</rt></ruby>の<ruby>内部<rt>ないぶ</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby>です<ruby>述語成分<rt>じゅつごせいぶん</rt></ruby>があって その<ruby>前<rt>まえ</rt></ruby>に<ruby>格成分<rt>かくせいぶん</rt></ruby>が<ruby>来<rt>き</rt></ruby>ますが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0097.mp3')"></button></p>
+<p class="ro romaji">Kakuseibun no naibu no gojun desu jutsugoseibungā tte sono maenikakuseibungaki masu ga</p>
+<p class="vi">Giờ là thứ tự bên trong thành phần cách. Vị ngữ có đó, và thành phần cách đứng trước nó...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 98 · cue 98</span>
+<p class="ja jp"><ruby>格成分<rt>かくせいぶん</rt></ruby> 「<ruby>山田<rt>やまだ</rt></ruby>さん が」 というこの<ruby>部分<rt>ぶぶん</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0098.mp3')"></button></p>
+<p class="ro romaji">Kakuseibun yamada san ga toiu kono bubun wa</p>
+<p class="vi">Thành phần cách "Yamada-san ga" này thì...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 99 · cue 99</span>
+<p class="ja jp"><ruby>名詞<rt>めいし</rt></ruby>があって その<ruby>後<rt>ご</rt></ruby>ろに<ruby>格<rt>かく</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>要素<rt>ようそ</rt></ruby>が <ruby>出<rt>で</rt></ruby>てきます<ruby>修飾語<rt>しゅうしょくご</rt></ruby>がついたとき<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0099.mp3')"></button></p>
+<p class="ro romaji">Meishigā tte sono goronikaku o arawasu yō soga deteki masu shūshokugogatsuita toki</p>
+<p class="vi">Có danh từ, rồi đằng sau nó là yếu tố biểu thị cách. Khi có thêm tu ngữ...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 100 · cue 100</span>
+<p class="ja jp">「<ruby>大<rt>おお</rt></ruby>阪の <ruby>山田<rt>やまだ</rt></ruby>さん が <ruby>来<rt>き</rt></ruby>る」 になります<ruby>名詞<rt>めいし</rt></ruby>を<ruby>修飾<rt>しゅうしょく</rt></ruby>する<ruby>部分<rt>ぶぶん</rt></ruby>は <ruby>前<rt>まえ</rt></ruby>に<ruby>来<rt>き</rt></ruby>ます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0100.mp3')"></button></p>
+<p class="ro romaji">ōsaka no yamada san ga kiru ninari masu meishi o shūshokusurububun wa maeniki masu</p>
+<p class="vi">Thành "Yamada-san ở Osaka tới". Phần tu sức danh từ thì đứng trước.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 101 · cue 101</span>
+<p class="ja jp">「この<ruby>本<rt>もと</rt></ruby>を<ruby>書<rt>か</rt></ruby>いた <ruby>山田<rt>やまだ</rt></ruby>さん が <ruby>来<rt>き</rt></ruby>る」 でも<ruby>同<rt>おなじ</rt></ruby>じです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0101.mp3')"></button></p>
+<p class="ro romaji">Kono moto o kaita yamada san ga kiru demōnajiji desu</p>
+<p class="vi">"Yamada-san đã viết cuốn sách này tới" cũng vậy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 102 · cue 102</span>
+<p class="ja jp">こういう<ruby>順序<rt>じゅんじょ</rt></ruby>になっているのは どうしてかわかります？えー<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0102.mp3')"></button></p>
+<p class="ro romaji">Kouiujunjonina tte iru no wa dōshitekawakari masu?ē</p>
+<p class="vi">Vì sao lại có trật tự như vậy, bạn biết không? Erm...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 103 · cue 103</span>
+<p class="ja jp">なんでこの<ruby>順番<rt>じゅんばん</rt></ruby>なのかなと<ruby>思<rt>おも</rt></ruby>って ずっと<ruby>不思議<rt>ふしぎ</rt></ruby>に<ruby>見<rt>み</rt></ruby>ていたんですけど<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0103.mp3')"></button></p>
+<p class="ro romaji">Nande kono junbanna no kana to omotte zuttofushiginimiteitan desukedo</p>
+<p class="vi">Mình luôn thắc mắc "sao lại theo trật tự này nhỉ" và nhìn mãi rất ngạc nhiên...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 104 · cue 104</span>
+<p class="ja jp"><ruby>スペイン語<rt>すぺいんご</rt></ruby>だと この<ruby>順番<rt>じゅんばん</rt></ruby>が<ruby>逆<rt>ぎゃく</rt></ruby>になりますねああ<ruby>日本語特有<rt>にほんごとくゆう</rt></ruby>なのでしょうか？はい<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0104.mp3')"></button></p>
+<p class="ro romaji">Supeingo dato kono junban ga gyaku ni narimasu ne. Ā, nihongo tokuyū na no deshō ka? Hai</p>
+<p class="vi">Trong tiếng Tây Ban Nha thì trật tự này đảo ngược nhé. À, lẽ nào là đặc thù của tiếng Nhật? Vâng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 105 · cue 105</span>
+<p class="ja jp">まず <ruby>日本語<rt>にほんご</rt></ruby>の<ruby>場合<rt>ばあい</rt></ruby>ですが「〜が」 とか 「〜を」 とか 「〜に」 とか <ruby>格<rt>かく</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>要素<rt>ようそ</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0105.mp3')"></button></p>
+<p class="ro romaji">Mazu nihongo no baai desu ga 〜ga toka 〜 o toka 〜ni toka kaku o arawasu yō so wa</p>
+<p class="vi">Với tiếng Nhật trước hết — các yếu tố biểu thị cách như "~ga", "~o", "~ni" thì...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 106 · cue 106</span>
+<p class="ja jp">「<ruby>山田<rt>やまだ</rt></ruby>さん」 と 「<ruby>来<rt>き</rt></ruby>る」 っていうこの<ruby>関係<rt>かんけい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>していますそれに<ruby>対<rt>たい</rt></ruby>して<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0106.mp3')"></button></p>
+<p class="ro romaji">Yamada san to kiru tte iu kono kankei o arawashitei masu sorenitaishite</p>
+<p class="vi">...biểu thị mối quan hệ giữa "Yamada-san" và "kuru". Ngược lại...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 107 · cue 107</span>
+<p class="ja jp">「この<ruby>本<rt>もと</rt></ruby>を<ruby>書<rt>か</rt></ruby>いた」 は 「<ruby>山田<rt>やまだ</rt></ruby>さん」 とは<ruby>関係<rt>かんけい</rt></ruby>しますけれども「<ruby>来<rt>き</rt></ruby>る」 とは<ruby>直接関係<rt>ちょくせつかんけい</rt></ruby>しません<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0107.mp3')"></button></p>
+<p class="ro romaji">Kono moto o kaita wa yamada san to wa kankeishi masu keredomo kiru to wa chokusetsukankeishi masen</p>
+<p class="vi">"Đã viết cuốn sách này" có liên quan tới "Yamada-san" nhưng không liên quan trực tiếp với "kuru".</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 108 · cue 108</span>
+<p class="ja jp">ですから「<ruby>来<rt>き</rt></ruby>る」 に<ruby>関係<rt>かんけい</rt></ruby>あるものを <ruby>近<rt>ちか</rt></ruby>くに<ruby>置<rt>お</rt></ruby>いて<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0108.mp3')"></button></p>
+<p class="ro romaji">Desukara kiru nikankeiarumo no o chikakunioite</p>
+<p class="vi">Vậy nên cái gì liên quan tới "kuru" thì đặt gần...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 109 · cue 109</span>
+<p class="ja jp"><ruby>関係<rt>かんけい</rt></ruby>ないものを <ruby>逆<rt>ぎゃく</rt></ruby>に<ruby>置<rt>お</rt></ruby>くということだと <ruby>思<rt>おも</rt></ruby>いますたぶん <ruby>スペイン語<rt>すぺいんご</rt></ruby>の<ruby>場合<rt>ばあい</rt></ruby>は<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>逆<rt>ぎゃく</rt></ruby>になるので<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0109.mp3')"></button></p>
+<p class="ro romaji">Kankeinaimo no o gyakunioku toiukoto dato omoi masu tabun supeingo no baai wa zenbugyakuninaru node</p>
+<p class="vi">...cái gì không liên quan thì đặt ngược lại — mình nghĩ vậy. Có lẽ trong tiếng Tây Ban Nha mọi thứ đều đảo hết, nên...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 110 · cue 110</span>
+<p class="ja jp"><ruby>述語成分<rt>じゅつごせいぶん</rt></ruby>が<ruby>前<rt>まえ</rt></ruby>のほうに<ruby>来<rt>き</rt></ruby>るので<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>逆<rt>ぎゃく</rt></ruby><ruby>転<rt>ころ</rt></ruby>するとそういうふうになっているんだろうと<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0110.mp3')"></button></p>
+<p class="ro romaji">Jutsugo seibun ga mae no hō ni kiru node, zenbu gyaku ni korosu to sōiu fū ni natte iru darō to omoi masu</p>
+<p class="vi">Vì vị ngữ đứng về đầu, nên nếu đảo hết lại thì sẽ như vậy — mình nghĩ thế.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 111 · cue 111</span>
+<p class="ja jp">それでは <ruby>次<rt>つぎ</rt></ruby>に<ruby>述語成分<rt>じゅつごせいぶん</rt></ruby>の<ruby>内部<rt>ないぶ</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby>に <ruby>移<rt>うつ</rt></ruby>ります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0111.mp3')"></button></p>
+<p class="ro romaji">Sorede wa tsuginijutsugoseibun no naibu no gojunni utsuri masu</p>
+<p class="vi">Vậy chuyển sang thứ tự bên trong vị ngữ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 112 · cue 112</span>
+<p class="ja jp"><ruby>述語成分<rt>じゅつごせいぶん</rt></ruby>の<ruby>内部<rt>ないぶ</rt></ruby>の<ruby>文法<rt>ぶんぽう</rt></ruby>カテゴリーと<ruby>語順<rt>ごじゅん</rt></ruby> ということなんですが<ruby>例<rt>たとえ</rt></ruby>ば<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0112.mp3')"></button></p>
+<p class="ro romaji">Jutsugoseibun no naibu no bunpōkategorītogojun toiukoto nan desu gatatoeba</p>
+<p class="vi">Là hệ thống từ loại ngữ pháp bên trong vị ngữ và thứ tự của chúng, ví dụ...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 113 · cue 113</span>
+<p class="ja jp">「<ruby>並<rt>なら</rt></ruby>べ られ てい なかった です ね」 というちょっと <ruby>複雑<rt>ふくざつ</rt></ruby>な<ruby>述語<rt>じゅつご</rt></ruby>ですけれども<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0113.mp3')"></button></p>
+<p class="ro romaji">Narabe rare tei nakatta desu ne toiu chotto fukuzatsunajutsugo desukeredomo</p>
+<p class="vi">"...chưa từng được xếp" — vị ngữ hơi phức tạp, nhưng...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 114 · cue 114</span>
+<p class="ja jp">こういうものが あったときこういうふうに<ruby>分<rt>ぶん</rt></ruby>かれてきます「<ruby>並<rt>なら</rt></ruby>べ」 という<ruby>述語<rt>じゅつご</rt></ruby>の<ruby>語幹<rt>ごかん</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0114.mp3')"></button></p>
+<p class="ro romaji">Kōiu mono ga atta toki, kōiu fū ni bunkareteki masu narabe to iu jutsugo no gokan</p>
+<p class="vi">Khi có thứ này thì nó tách ra như sau: ngữ can của vị ngữ là "narabe"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 115 · cue 115</span>
+<p class="ja jp">「られ」 というヴォイス「てい」 というアスペクト「なかっ」 という<ruby>肯定否定<rt>こうていひてい</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0115.mp3')"></button></p>
+<p class="ro romaji">Rare to iu voisu, tei to iu asupekuto, nakatta to iu kōtei hitei</p>
+<p class="vi">"rare" là voice, "tei" là aspects, "nakat" là khẳng định–phủ định...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 116 · cue 116</span>
+<p class="ja jp">「た」 というテンス「です」 という<ruby>丁寧<rt>ていねい</rt></ruby>さ「ね」 というモダリティを<ruby>表<rt>あらわ</rt></ruby>すという<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0116.mp3')"></button></p>
+<p class="ro romaji">Ta toiu tensu desu toiu teineisa ne toiu modariti o arawasu toiu</p>
+<p class="vi">"ta" là tense, "desu" là sự lịch sự, "ne" là modality — biểu thị như vậy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 117 · cue 117</span>
+<p class="ja jp">こういうかたちで <ruby>並<rt>なら</rt></ruby>んでいくというのが<ruby>原則<rt>げんそく</rt></ruby>になりますこれは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0117.mp3')"></button></p>
+<p class="ro romaji">Kouiuka tachi de narandeiku toiuno gagensokuninari masu kore wa</p>
+<p class="vi">Xếp theo hình thức như vậy là nguyên tắc. Cái này...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 118 · cue 118</span>
+<p class="ja jp"><ruby>前<rt>まえ</rt></ruby>のほうが <ruby>事態<rt>じたい</rt></ruby>についての<ruby>客観的<rt>かっかんてき</rt></ruby>なこと<ruby>後<rt>ご</rt></ruby>ろに<ruby>行<rt>い</rt></ruby>くほど <ruby>話<rt>はな</rt></ruby>し<ruby>手<rt>て</rt></ruby>の<ruby>主観的<rt>しゅかんてき</rt></ruby>なことと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0118.mp3')"></button></p>
+<p class="ro romaji">Mae no hōga jitainitsuite no kakkantekina koto goronīkuhodo wa nashite no shukantekina koto to</p>
+<p class="vi">Phía trước là khách quan về tình huống, càng về sau càng chủ quan của người nói — theo...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 119 · cue 119</span>
+<p class="ja jp"><ruby>言<rt>い</rt></ruby>ってもいいかと<ruby>思<rt>おも</rt></ruby>います<ruby>具体的<rt>ぐたいてき</rt></ruby>に<ruby>見<rt>み</rt></ruby>ていきますと<ruby>述語<rt>じゅつご</rt></ruby>の<ruby>語幹<rt>ごかん</rt></ruby>というのは「<ruby>食<rt>た</rt></ruby>べる」 の 「<ruby>食<rt>た</rt></ruby>べ」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0119.mp3')"></button></p>
+<p class="ro romaji">I tte moīkato omoi masu gutaitekinimiteiki masu tojutsugo no gokan toiuno wa taberu no tabe</p>
+<p class="vi">Cũng có thể nói vậy. Cụ thể mà xem — ngữ can vị ngữ là "tabe" trong "taberu"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 120 · cue 120</span>
+<p class="ja jp">「<ruby>新<rt>あた</rt></ruby>しい」 の 「<ruby>新<rt>あた</rt></ruby>し」「<ruby>静<rt>しず</rt></ruby>かだ」 の 「<ruby>静<rt>しず</rt></ruby>か」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0120.mp3')"></button></p>
+<p class="ro romaji">Ameshi da no ameshi, shizuka da no shizuka</p>
+<p class="vi">"atarashi" trong "atarashii", "shizuka" trong "shizuka da"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 121 · cue 121</span>
+<p class="ja jp">「<ruby>雨<rt>あめ</rt></ruby>だ」 の 「<ruby>雨<rt>あめ</rt></ruby>」という こういう<ruby>部分<rt>ぶぶん</rt></ruby>ですヴォイスというのは「<ruby>食<rt>た</rt></ruby>べさせる」 の 「させ」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0121.mp3')"></button></p>
+<p class="ro romaji">Tabesaseru no sase to iu kōiu bubun desu. Voisu to iu no wa tabesaseru no sase</p>
+<p class="vi">"Ame" trong "ame da" — những phần như vậy. Voice là "sase" trong "tabesaseru"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 122 · cue 122</span>
+<p class="ja jp">「<ruby>見<rt>み</rt></ruby>られる」 の 「られ」 みたいなものこれは <ruby>述語<rt>じゅつご</rt></ruby>の<ruby>語幹<rt>ごかん</rt></ruby>の<ruby>後<rt>ご</rt></ruby>に<ruby>出<rt>で</rt></ruby>てきます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0122.mp3')"></button></p>
+<p class="ro romaji">Mirareru no rare mitai na mono no. Kore wa jutsugo no gokan no go ni deteki masu</p>
+<p class="vi">...như "rare" trong "mirareru". Cái này xuất hiện sau ngữ can của vị ngữ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 123 · cue 123</span>
+<p class="ja jp">それからアスペクトですが「<ruby>見<rt>み</rt></ruby>られ "tei" る 」 という<ruby>状態<rt>じょうたい</rt></ruby>を <ruby>表<rt>あらわ</rt></ruby>す<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0123.mp3')"></button></p>
+<p class="ro romaji">Sorekara asupekuto desu ga, mirarete iru to iu jōtai o arawasu</p>
+<p class="vi">Rồi aspects — biểu thị trạng thái như "mirarete iru"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 124 · cue 124</span>
+<p class="ja jp">「<ruby>食<rt>た</rt></ruby>べ させ "<ruby>始<rt>はじ</rt></ruby>め" る」 という<ruby>始<rt>はじ</rt></ruby>まりを <ruby>表<rt>あらわ</rt></ruby>すもの<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0124.mp3')"></button></p>
+<p class="ro romaji">Tabesase hajimeru to iu wa, hajimari o arawasu mono</p>
+<p class="vi">...biểu thị sự bắt đầu như "ăn bắt đầu"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 125 · cue 125</span>
+<p class="ja jp">「<ruby>食<rt>た</rt></ruby>べ させ "<ruby>終<rt>おわり</rt></ruby>わ" る」 という<ruby>終<rt>おわり</rt></ruby>わりを <ruby>表<rt>あらわ</rt></ruby>すものなどが ありますが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0125.mp3')"></button></p>
+<p class="ro romaji">Tabesase owaru to iu oiwari o arawasu mono nado ga ari masu ga</p>
+<p class="vi">...biểu thị sự kết thúc như "ăn xong" v.v., nhưng...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 126 · cue 126</span>
+<p class="ja jp">ヴォイスの<ruby>後<rt>ご</rt></ruby>に<ruby>出<rt>で</rt></ruby>てきていますそれから <ruby>肯定否定<rt>こうていひてい</rt></ruby>ですが「<ruby>見<rt>み</rt></ruby> られ てい ない」 というふうに<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0126.mp3')"></button></p>
+<p class="ro romaji">Voisu no go ni detekite imasu. Sorekara kōtei hitei desu ga, mirarete inai toiu fū ni</p>
+<p class="vi">...xuất hiện sau voice. Rồi khẳng định–phủ định thì như "mirarete inai"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 127 · cue 127</span>
+<p class="ja jp">「ない」 で<ruby>出<rt>で</rt></ruby>てくることが<ruby>多<rt>おお</rt></ruby>いのですがアスペクトの<ruby>後<rt>ご</rt></ruby>に<ruby>出<rt>で</rt></ruby>てきていますそれから テンスですが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0127.mp3')"></button></p>
+<p class="ro romaji">Nai de detekuru koto ga ōi nodesu ga, asupekuto no go ni detekite imasu. Sorekara tensu desu ga</p>
+<p class="vi">...thường xuất hiện bằng "nai", và nó đứng sau aspects. Rồi tense thì...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 128 · cue 128</span>
+<p class="ja jp">「た」 で<ruby>表<rt>あらわ</rt></ruby>されますこれは<ruby>肯定否定<rt>こうていひてい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す 「なかっ」 の<ruby>後<rt>ご</rt></ruby>に<ruby>来<rt>き</rt></ruby>ています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0128.mp3')"></button></p>
+<p class="ro romaji">Ta de arawasare masu. Kore wa kōtei hitei o arawasu nakanno go ni kite imasu</p>
+<p class="vi">...được biểu thị bằng "ta". Nó đứng sau "nakat" biểu thị khẳng định–phủ định.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 129 · cue 129</span>
+<p class="ja jp">それから <ruby>丁寧<rt>ていねい</rt></ruby>さを<ruby>表<rt>あらわ</rt></ruby>すもの「<ruby>見<rt>み</rt></ruby> られ てい なかっ た です」 の<ruby>場合<rt>ばあい</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0129.mp3')"></button></p>
+<p class="ro romaji">Sorekara teineisa o arawasumo no mirarete nakatta desu no baai wa</p>
+<p class="vi">Rồi thứ biểu thị sự lịch sự — trong trường hợp "mirarete inakatta desu"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 130 · cue 130</span>
+<p class="ja jp">「です」 がテンスの<ruby>後<rt>ご</rt></ruby>に<ruby>出<rt>で</rt></ruby>てきています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0130.mp3')"></button></p>
+<p class="ro romaji">Desu ga tensu no go ni detekite imasu</p>
+<p class="vi">"Desu" xuất hiện sau tense.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 131 · cue 131</span>
+<p class="ja jp">ただ この「<ruby>見<rt>み</rt></ruby> られ てい なかっ た です」と<ruby>同<rt>おなじ</rt></ruby>じ<ruby>意味<rt>いみ</rt></ruby>で<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0131.mp3')"></button></p>
+<p class="ro romaji">Tada kono mirarete nakatta desu to onaji jīmi de</p>
+<p class="vi">Nhưng với cùng nghĩa như "mirarete inakatta desu"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 132 · cue 132</span>
+<p class="ja jp">「<ruby>見<rt>み</rt></ruby> られ てい  ませ ん でし た」 というのも あります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0132.mp3')"></button></p>
+<p class="ro romaji">Mirarete imasen deshita to iu no mo arimasu</p>
+<p class="vi">Cũng có "mirarete imasen deshita".</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 133 · cue 133</span>
+<p class="ja jp">こちらのほうが <ruby>書<rt>か</rt></ruby>きことばとしては<ruby>普通<rt>ふつう</rt></ruby>かもしれませんこの<ruby>場合<rt>ばあい</rt></ruby> ちょっと<ruby>変<rt>へん</rt></ruby>わっているんですが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0133.mp3')"></button></p>
+<p class="ro romaji">Kochira no hō ga kakikotoba to shite wa futsū kamo shiremasen. Kono baai chotto henwatte iru n desu ga</p>
+<p class="vi">Phía này có lẽ bình thường hơn trong văn viết. Trong trường hợp này hơi khác...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 134 · cue 134</span>
+<p class="ja jp">「でし」 という<ruby>後<rt>ご</rt></ruby>ろのほうが テンスの 「た」 の<ruby>前<rt>まえ</rt></ruby>に<ruby>来<rt>き</rt></ruby>ていますね<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0134.mp3')"></button></p>
+<p class="ro romaji">Deshi to iu goro no hō ga, tensu no ta no mae ni kite imasu ne</p>
+<p class="vi">...sự lịch sự lại đứng trước "ta" của tense.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 135 · cue 135</span>
+<p class="ja jp">それから 「ませ」 というのがまた<ruby>別<rt>べつ</rt></ruby>にあってという<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>不思議<rt>ふしぎ</rt></ruby>なことになっています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0135.mp3')"></button></p>
+<p class="ro romaji">Sorekara mase to iu no ga mata betsu ni atte to iu hijō ni fushigi na koto ni natte imasu</p>
+<p class="vi">Rồi còn có cả "mase" nữa — thành ra rất kỳ lạ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 136 · cue 136</span>
+<p class="ja jp">この<ruby>場合<rt>ばあい</rt></ruby> ちょっと<ruby>乱<rt>みだ</rt></ruby>れているというね・・・いうことになると<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0136.mp3')"></button></p>
+<p class="ro romaji">Kono baai chottomidareteiru toiu ne iu koto ninaruto omoi masu</p>
+<p class="vi">Trong trường hợp này, tôi nghĩ nó hơi rối loạn.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 137 · cue 137</span>
+<p class="ja jp"><ruby>乱<rt>みだ</rt></ruby>れている というのはどういう<ruby>意味<rt>いみ</rt></ruby>ですか？はい<ruby>普通<rt>ふつう</rt></ruby>に<ruby>考<rt>かんがえ</rt></ruby>ると というか<ruby>理論的<rt>りろんてき</rt></ruby>に<ruby>考<rt>かんがえ</rt></ruby>ると<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0137.mp3')"></button></p>
+<p class="ro romaji">Midarete iru to iu no wa dōiu imi desu ka? Hai, futsū ni kangaeru to, to iu ka rironteki ni kangaeru to</p>
+<p class="vi">"Rối loạn" nghĩa là sao? Vâng, nếu nghĩ bình thường hay lý thuyết thì...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 138 · cue 138</span>
+<p class="ja jp"><ruby>丁寧<rt>ていねい</rt></ruby>さというのは テンスの<ruby>後<rt>ご</rt></ruby>に<ruby>来<rt>き</rt></ruby>て<ruby>普通<rt>ふつう</rt></ruby> ということなんですけれども<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0138.mp3')"></button></p>
+<p class="ro romaji">Teineisa toiuno wa tensu no gonikitefutsū toiukoto nan desukeredomo</p>
+<p class="vi">Sự lịch sự thường đứng sau tense, nhưng...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 139 · cue 139</span>
+<p class="ja jp"><ruby>丁寧<rt>ていねい</rt></ruby>さは <ruby>相手<rt>あいて</rt></ruby>に<ruby>対<rt>たい</rt></ruby>してのことなのでテンスよりも <ruby>主観的<rt>しゅかんてき</rt></ruby>なものなんですね<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0139.mp3')"></button></p>
+<p class="ro romaji">Teineisa wa aitenitaishite no koto na node tensuyorimo shukantekinamo no nan desu ne</p>
+<p class="vi">Sự lịch sự là đối với người nghe, nên nó chủ quan hơn tense.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 140 · cue 140</span>
+<p class="ja jp">ですから <ruby>後<rt>ご</rt></ruby>ろに<ruby>来<rt>き</rt></ruby>て<ruby>当然<rt>とうぜん</rt></ruby>なんですけれども<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>場合<rt>ばあい</rt></ruby>「ませ」 と 「でし」 という<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0140.mp3')"></button></p>
+<p class="ro romaji">Desukara goronikitetōzennan desukeredomo nihongo no baai mase to deshi toiu</p>
+<p class="vi">Đáng lẽ nó phải đứng sau, nhưng trong tiếng Nhật thì có "mase" và "deshi"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 141 · cue 141</span>
+<p class="ja jp"><ruby>二<rt>に</rt></ruby>つが<ruby>出<rt>で</rt></ruby>てきているということも <ruby>不思議<rt>ふしぎ</rt></ruby>ですし<ruby>位置<rt>いち</rt></ruby>も <ruby>非常<rt>ひじょう</rt></ruby>に<ruby>変<rt>へん</rt></ruby>わっている<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0141.mp3')"></button></p>
+<p class="ro romaji">Nitsugadetekiteiru toiukoto mo fushigi desu shīchimo hijōni e nwa tte iru</p>
+<p class="vi">Hai cái xuất hiện cũng kỳ lạ, mà vị trí cũng rất khác.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 142 · cue 142</span>
+<p class="ja jp">これは いろんな<ruby>歴史的<rt>れきしてき</rt></ruby>な<ruby>経緯<rt>けいい</rt></ruby>でこうなっているということですそれから<ruby>次<rt>つぎ</rt></ruby>に モダリティですが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0142.mp3')"></button></p>
+<p class="ro romaji">Kore wa ironna rekishiteki na keii de kō natte iru to iu koto desu. Sorekara tsugi ni modariti desu ga</p>
+<p class="vi">Điều này là do nhiều nguyên nhân lịch sử. Rồi tiếp theo là modality...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 143 · cue 143</span>
+<p class="ja jp">「<ruby>見<rt>み</rt></ruby> られ てい なかっ た です よ」 の 「よ」 のようなもの<ruby>最後<rt>さいご</rt></ruby>ですそれから<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0143.mp3')"></button></p>
+<p class="ro romaji">Mirarete nakatta desu yo no, yo no yō na mono no saigo desu. Sorekara</p>
+<p class="vi">Như "yo" trong "mirarete inakatta desu yo". Cuối cùng. Rồi...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 144 · cue 144</span>
+<p class="ja jp">「<ruby>明日<rt>あした</rt></ruby>は<ruby>雨<rt>あめ</rt></ruby> らしい」 の 「らしい」 とか「<ruby>来<rt>き</rt></ruby> てください」 の 「てください」 とか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0144.mp3')"></button></p>
+<p class="ro romaji">Ashita wa ame rashī no rashī toka ki tekudasai no tekudasai toka</p>
+<p class="vi">Như "rashii" trong "mai mưa đấy", hay "kudasai" trong "hãy đến"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 145 · cue 145</span>
+<p class="ja jp">「3<ruby>歳<rt>さい</rt></ruby>です か？」 の 「か？」 の<ruby>質問<rt>しつもん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すようなもの<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0145.mp3')"></button></p>
+<p class="ro romaji">3sai desu ka? No ka? No shitsumon o arawasu yō namo no</p>
+<p class="vi">Hay "ka" trong "3 tuổi hả?" biểu thị câu hỏi. Những thứ này cũng là modality.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 146 · cue 146</span>
+<p class="ja jp">こういうものも モダリティになりますこの 「らしい」 の<ruby>部分<rt>ぶぶん</rt></ruby>って<ruby>スペイン語<rt>すぺいんご</rt></ruby>だと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0146.mp3')"></button></p>
+<p class="ro romaji">Kouiumo no mo modaritininari masu kono rashī no bubun tte supeingodato</p>
+<p class="vi">Phần "rashii" này trong tiếng Tây Ban Nha mình cảm thấy hay đứng trước hơn. Vâng, cảm ơn.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 147 · cue 147</span>
+<p class="ja jp"><ruby>結構<rt>けっこう</rt></ruby><ruby>前<rt>まえ</rt></ruby>に<ruby>来<rt>き</rt></ruby>ることのほうが<ruby>多<rt>おお</rt></ruby>い<ruby>気<rt>き</rt></ruby>がしますはい ありがとうございます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0147.mp3')"></button></p>
+<p class="ro romaji">Kekkō mae ni kiru koto no hō ga ōi ki ga shimasu. Hai, arigatō gozaimasu</p>
+<p class="vi">Cái này có lẽ trong tiếng Tây Ban Nha cũng ngược lại.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 148 · cue 148</span>
+<p class="ja jp">これもたぶん <ruby>スペイン語<rt>すぺいんご</rt></ruby>ではある<ruby>意味<rt>いみ</rt></ruby> <ruby>逆<rt>ぎゃく</rt></ruby>になるんですよね<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0148.mp3')"></button></p>
+<p class="ro romaji">Koremotabun supeingode wa aruimi gyakuninarun desu yone</p>
+<p class="vi">Nên có thể nói đại khái là trật tự sẽ ngược lại với cái này.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 149 · cue 149</span>
+<p class="ja jp">だから これとちょうど<ruby>逆<rt>ぎゃく</rt></ruby>のような<ruby>順序<rt>じゅんじょ</rt></ruby>になると<ruby>大<rt>おお</rt></ruby>まかには<ruby>言<rt>い</rt></ruby>えると <ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0149.mp3')"></button></p>
+<p class="ro romaji">Dakara kore to chōdo gyaku no yō na gojun ni naru to ōmaka ni wa ieru to omoi masu</p>
+<p class="vi">Có những thứ cứ đảo ngược hết nhỉ. Vậy tiếp theo...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 150 · cue 150</span>
+<p class="ja jp">なんでも <ruby>逆<rt>ぎゃく</rt></ruby>になるものってあるっていうことなんですよねそれでは <ruby>次<rt>つぎ</rt></ruby>に<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0150.mp3')"></button></p>
+<p class="ro romaji">Nandemo gyakuninarumo no tte aru tte iu koto nan desu yonesorede wa tsugini</p>
+<p class="vi">Giờ là thứ tự giữa các thành phần trạng ngữ. Loại và thứ tự của chúng, ví dụ...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 151 · cue 151</span>
+<p class="ja jp"><ruby>副詞的成分<rt>ふくしてきせいぶん</rt></ruby>どうしの<ruby>語順<rt>ごじゅん</rt></ruby>です<ruby>副詞的成分<rt>ふくしてきせいぶん</rt></ruby>の<ruby>種類<rt>しゅるい</rt></ruby>と<ruby>語順<rt>ごじゅん</rt></ruby>ですが<ruby>例<rt>たとえ</rt></ruby>ば<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0151.mp3')"></button></p>
+<p class="ro romaji">Fukushitekiseibundōshi no gojun desu fukushi teki seibun no shuruitogojun desu gatatoeba</p>
+<p class="vi">Trong trường hợp "có lẽ ngày mai anh ấy bỗng đến đây"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 152 · cue 152</span>
+<p class="ja jp">「たぶん <ruby>明日<rt>あした</rt></ruby> <ruby>彼<rt>あれ</rt></ruby>が <ruby>突然<rt>とつぜん</rt></ruby> ここに <ruby>来<rt>き</rt></ruby>るよ」 という<ruby>場合<rt>ばあい</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0152.mp3')"></button></p>
+<p class="ro romaji">Tabun ashita arega totsuzen kokoni kiruyo toiu baai</p>
+<p class="vi">"Tabun" là thành phần trạng ngữ biểu thị modality.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 153 · cue 153</span>
+<p class="ja jp">「たぶん」 というのは モダリティを<ruby>表<rt>あらわ</rt></ruby>す<ruby>副詞的成分<rt>ふくしてきせいぶん</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0153.mp3')"></button></p>
+<p class="ro romaji">Tabun toiuno wa modariti o arawasufukushi teki seibun desu</p>
+<p class="vi">"Ashita" là thành phần trạng ngữ biểu thị tense.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 154 · cue 154</span>
+<p class="ja jp">「<ruby>明日<rt>あした</rt></ruby>」 というのは テンスを<ruby>表<rt>あらわ</rt></ruby>す<ruby>副詞的成分<rt>ふくしてきせいぶん</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0154.mp3')"></button></p>
+<p class="ro romaji">Ashita toiuno wa tensu o arawasufukushi teki seibun desu</p>
+<p class="vi">"Totsuzen" là thành phần trạng ngữ biểu thị aspects. Chúng xuất hiện theo thứ tự này. Rồi ví dụ...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 155 · cue 155</span>
+<p class="ja jp">「<ruby>突然<rt>とつぜん</rt></ruby>」 は アスペクトを<ruby>表<rt>あらわ</rt></ruby>す<ruby>副詞的成分<rt>ふくしてきせいぶん</rt></ruby>になりますこういう<ruby>順序<rt>じゅんじょ</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>れますそれから <ruby>例<rt>たとえ</rt></ruby>ば<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0155.mp3')"></button></p>
+<p class="ro romaji">Totsuzen wa asupekuto o arawasufukushi teki seibunninari masu kouiujunjodearaware masu sorekara tatoeba</p>
+<p class="vi">Nếu là "anh ấy hiếm khi cố ý nói chậm" thì "metta ni"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 156 · cue 156</span>
+<p class="ja jp">「<ruby>彼<rt>あれ</rt></ruby>は めったに わざと ゆっくり <ruby>話<rt>はな</rt></ruby>さない」であれば 「めったに」 は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0156.mp3')"></button></p>
+<p class="ro romaji">Are wa mettani wazato yukkuri wa nasanai deareba mettani wa</p>
+<p class="vi">...là thành phần trạng ngữ vừa biểu thị khẳng định–phủ định, vừa biểu thị aspects.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 157 · cue 157</span>
+<p class="ja jp"><ruby>肯定否定<rt>こうていひてい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すと<ruby>同時<rt>どうじ</rt></ruby>にアスペクトも<ruby>表<rt>あらわ</rt></ruby>す <ruby>副詞的成分<rt>ふくしてきせいぶん</rt></ruby>になります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0157.mp3')"></button></p>
+<p class="ro romaji">Kōteihitei o arawasutodōjiniasupekutomoarawasu fukushi teki seibunninari masu</p>
+<p class="vi">"Wazato" là trạng ngữ biểu thị voice, "yukkuri" là trạng ngữ biểu thị ngữ can vị ngữ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 158 · cue 158</span>
+<p class="ja jp">「わざと」 はヴォイスを<ruby>表<rt>あらわ</rt></ruby>す<ruby>副詞的成分<rt>ふくしてきせいぶん</rt></ruby>「ゆっくり」 は<ruby>述語<rt>じゅつご</rt></ruby>の<ruby>語幹<rt>ごかん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>副詞的成分<rt>ふくしてきせいぶん</rt></ruby>になります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0158.mp3')"></button></p>
+<p class="ro romaji">Wazato wa voisu o arawasufukushi teki seibun yukkuri wa jutsugo no gokan o arawasufukushi teki seibunninari masu</p>
+<p class="vi">Không có thành phần trạng ngữ nào biểu thị sự lịch sự. Về thứ tự này...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 159 · cue 159</span>
+<p class="ja jp"><ruby>丁寧<rt>ていねい</rt></ruby>さを<ruby>表<rt>あらわ</rt></ruby>す<ruby>副詞的成分<rt>ふくしてきせいぶん</rt></ruby>というのは ありませんこの<ruby>語順<rt>ごじゅん</rt></ruby>ですが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0159.mp3')"></button></p>
+<p class="ro romaji">Teineisa o arawasufukushi teki seibun toiuno wa ari masen kono gojun desu ga</p>
+<p class="vi">Tóm lại, theo hình thức này: modality, tense, khẳng định–phủ định...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 160 · cue 160</span>
+<p class="ja jp">まとめると こういうかたちで モダリティ・テンス・<ruby>肯定否定<rt>こうていひてい</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0160.mp3')"></button></p>
+<p class="ro romaji">Matomeruto kouiuka tachi de modariti tensu kōteihitei</p>
+<p class="vi">aspects, voice, ngữ can vị ngữ — xếp như vậy. Đây đúng là thứ tự bên trong vị ngữ...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 161 · cue 161</span>
+<p class="ja jp">アスペクト・ヴォイス・<ruby>述語<rt>じゅつご</rt></ruby>の<ruby>語幹<rt>ごかん</rt></ruby>というふうに<ruby>並<rt>なら</rt></ruby>びますこれはちょうど<ruby>述語成分<rt>じゅつごせいぶん</rt></ruby>の<ruby>内部<rt>ないぶ</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0161.mp3')"></button></p>
+<p class="ro romaji">Asupekuto voisu jutsugo no gokan toiu fūninarabi masu kore wa chōdojutsugoseibun no naibu no gojun</p>
+<p class="vi">...ngược với cái vừa xem lúc nãy. Ở đây cũng xảy ra chuyện đảo ngược.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 162 · cue 162</span>
+<p class="ja jp"><ruby>先<rt>さき</rt></ruby>ほど<ruby>見<rt>み</rt></ruby>ていただいたものと <ruby>逆<rt>ぎゃく</rt></ruby>になりますここでも <ruby>逆<rt>ぎゃく</rt></ruby>ということが <ruby>起<rt>おき</rt></ruby>こっています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0162.mp3')"></button></p>
+<p class="ro romaji">Sakihodo mite itadaita mono to gyaku ni narimasu. Koko demo gyaku to iu koto ga okotte imasu</p>
+<p class="vi">Cuối cùng, mình muốn xem về thứ tự của các ngôn ngữ không phải tiếng Nhật.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 163 · cue 163</span>
+<p class="ja jp">それでは <ruby>最後<rt>さいご</rt></ruby>に<ruby>日本語以外<rt>にほんごいがい</rt></ruby>の<ruby>言語<rt>げんご</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby>について <ruby>見<rt>み</rt></ruby>ていきたいと<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0163.mp3')"></button></p>
+<p class="ro romaji">Sorede wa saigoninihongoigai no gengo no gojunnitsuite miteikitaito omoi masu</p>
+<p class="vi">Khi nghĩ về ngôn ngữ khác tiếng Nhật, trước hết việc tách riêng thứ tự giữa các thành phần và thứ tự bên trong thành phần là rất quan trọng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 164 · cue 164</span>
+<p class="ja jp"><ruby>日本語以外<rt>にほんごいがい</rt></ruby>の<ruby>言語<rt>げんご</rt></ruby>を<ruby>考<rt>かんがえ</rt></ruby>るときは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0164.mp3')"></button></p>
+<p class="ro romaji">Nihongoigai no gengo o kangaeru toki wa</p>
+<p class="vi">Rồi việc tìm ra điểm chung ẩn sau sự khác biệt bề ngoài cũng rất quan trọng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 165 · cue 165</span>
+<p class="ja jp">まず <ruby>成分<rt>せいぶん</rt></ruby>どうしの<ruby>語順<rt>ごじゅん</rt></ruby>と <ruby>成分<rt>せいぶん</rt></ruby>の<ruby>内部<rt>ないぶ</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby>を <ruby>分<rt>ぶん</rt></ruby>けて<ruby>考<rt>かんがえ</rt></ruby>る ということが<ruby>大事<rt>だいじ</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0165.mp3')"></button></p>
+<p class="ro romaji">Mazu seibundōshi no gojunto seibun no naibu no gojun o bunketekangaeru toiukoto gadaiji desu</p>
+<p class="vi">Rồi cũng cần nghĩ về nguyên lý có vẻ chung cho nhiều ngôn ngữ. Và...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 166 · cue 166</span>
+<p class="ja jp">それから <ruby>表面的<rt>ひょうめんてき</rt></ruby>な<ruby>違<rt>ちが</rt></ruby>いの<ruby>奥<rt>おく</rt></ruby>にある<ruby>共通性<rt>きょうつうせい</rt></ruby>を <ruby>見<rt>み</rt></ruby>つけるということも<ruby>大事<rt>だいじ</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0166.mp3')"></button></p>
+<p class="ro romaji">Sorekara hyōmentekinachigai no okuniarukyōtsūsei o mitsukeru toiukoto modaiji desu</p>
+<p class="vi">Nếu có yếu tố làm rối nguyên tắc thứ tự, thì cũng phải chú ý đến chúng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 167 · cue 167</span>
+<p class="ja jp">それから <ruby>多<rt>おお</rt></ruby>くの<ruby>言語<rt>げんご</rt></ruby>に<ruby>共通<rt>きょうつう</rt></ruby>しそうな<ruby>原理<rt>げんり</rt></ruby>を<ruby>考<rt>かんがえ</rt></ruby>るということも<ruby>必要<rt>ひつよう</rt></ruby>ですそれから<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0167.mp3')"></button></p>
+<p class="ro romaji">Sorekara ōku no gengo ni kyōtsū shisō na genri o kangaeru to iu koto mo hitsuyō desu. Sorekara</p>
+<p class="vi">Mình muốn mọi người cũng suy nghĩ về các ngôn ngữ khác, nhưng...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 168 · cue 168</span>
+<p class="ja jp"><ruby>語順<rt>ごじゅん</rt></ruby>の<ruby>原理<rt>げんり</rt></ruby>を<ruby>乱<rt>みだ</rt></ruby>している<ruby>要因<rt>よういん</rt></ruby>がある<ruby>場合<rt>ばあい</rt></ruby>はそれにも<ruby>注意<rt>ちゅうい</rt></ruby>しないといけないと<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0168.mp3')"></button></p>
+<p class="ro romaji">Gojun no genri o midashite iru yō in to iu no ga aru baai wa, sore ni mo chūi shinaito ikenai to omoi masu</p>
+<p class="vi">Trước hết là thứ tự giữa các thành phần và thứ tự bên trong thành phần. Thứ tự giữa các thành phần thì...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 169 · cue 169</span>
+<p class="ja jp"><ruby>他<rt>ほか</rt></ruby>の<ruby>言語<rt>げんご</rt></ruby>のことは <ruby>皆<rt>みな</rt></ruby>さんにも <ruby>考<rt>かんがえ</rt></ruby>ていただきたいと<ruby>思<rt>おも</rt></ruby>うのですけれども<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0169.mp3')"></button></p>
+<p class="ro romaji">Hoka no gengo no koto wa mina san nimo kangaeteitadakitaitōmō node su keredomo</p>
+<p class="vi">Ở mức độ nào đó, ngôn ngữ nào cũng có độ tự do. Với tiếng Nhật, "cho Misaki sô-cô-la"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 170 · cue 170</span>
+<p class="ja jp">まず <ruby>成分<rt>せいぶん</rt></ruby>どうしの<ruby>語順<rt>ごじゅん</rt></ruby>と<ruby>成分<rt>せいぶん</rt></ruby>の<ruby>内部<rt>ないぶ</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby>ですが<ruby>成分<rt>せいぶん</rt></ruby>どうしの<ruby>語順<rt>ごじゅん</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0170.mp3')"></button></p>
+<p class="ro romaji">Mazu seibundōshi no gojuntoseibun no naibu no gojun desu gaseibundōshi no gojun wa</p>
+<p class="vi">hay "đưa sô-cô-la cho Misaki" cũng được. Còn thứ tự bên trong thành phần thì...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 171 · cue 171</span>
+<p class="ja jp">ある<ruby>程度<rt>てんど</rt></ruby>は どの<ruby>言語<rt>げんご</rt></ruby>でも<ruby>自由度<rt>じゆうど</rt></ruby>があります<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>場合<rt>ばあい</rt></ruby> 「<ruby>美咲<rt>みさき</rt></ruby>に チョコを あげた」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0171.mp3')"></button></p>
+<p class="ro romaji">Arutendo wa dono gengodemojiyūdoga arimasu nihongo no baai misakini choko o ageta</p>
+<p class="vi">Ngôn ngữ nào cũng gần như không có độ tự do, có thể nói vậy. Với tiếng Nhật, "naraberarete ita"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 172 · cue 172</span>
+<p class="ja jp">「チョコを <ruby>美咲<rt>みさき</rt></ruby>に あげた」でもまあ <ruby>大丈夫<rt>だいじょうぶ</rt></ruby>でしょう<ruby>成分<rt>せいぶん</rt></ruby>の<ruby>内部<rt>ないぶ</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0172.mp3')"></button></p>
+<p class="ro romaji">Choko o misakini ageta demomā daijōbu deshō seibun no naibu no gojun wa</p>
+<p class="vi">Nếu đổi thành "narabete irareta" thì không cùng nghĩa. Vốn dĩ những thứ như vậy...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 173 · cue 173</span>
+<p class="ja jp">どの<ruby>言語<rt>げんご</rt></ruby>でも ほとんど<ruby>自由度<rt>じゆうど</rt></ruby>がないと<ruby>言<rt>い</rt></ruby>っていいと<ruby>思<rt>おも</rt></ruby>います<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>場合<rt>ばあい</rt></ruby> 「<ruby>並<rt>なら</rt></ruby>べられていた」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0173.mp3')"></button></p>
+<p class="ro romaji">Dono gengodemo hotondojiyūdoganaitoi tte īto omoi masu nihongo no baai naraberareteita</p>
+<p class="vi">...rất ít khi đổi được thứ tự. Nói cách khác, đây giống như nguyên tử...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 174 · cue 174</span>
+<p class="ja jp">これを 「<ruby>並<rt>なら</rt></ruby>べていられた」 にしても <ruby>同<rt>おなじ</rt></ruby>じ<ruby>意味<rt>いみ</rt></ruby>にはならないそもそもこういう<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0174.mp3')"></button></p>
+<p class="ro romaji">Kore o narabeteirareta nishitemo onajijīmini wa naranaisomosomokouiu</p>
+<p class="vi">Thành phần thì giống như electron quay quanh hạt nhân, khá tự do di chuyển, nhưng...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 175 · cue 175</span>
+<p class="ja jp"><ruby>順序<rt>じゅんじょ</rt></ruby>を<ruby>変<rt>かえ</rt></ruby>られるということも <ruby>非常<rt>ひじょう</rt></ruby>に<ruby>少<rt>すこし</rt></ruby>ないですこれは <ruby>言<rt>い</rt></ruby>ってみれば<ruby>原子<rt>げんし</rt></ruby>なんですけれども<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0175.mp3')"></button></p>
+<p class="ro romaji">Junjo o kaerareru to iu koto mo hijō ni sukoshi nai desu. Kore wa itte mireba genshi nan desu keredo mo</p>
+<p class="vi">Proton và neutron trong hạt nhân thì hầu như không động, nằm ở trung tâm...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 176 · cue 176</span>
+<p class="ja jp"><ruby>成分<rt>せいぶん</rt></ruby>というのは<ruby>原子核<rt>げんしかく</rt></ruby>の<ruby>周<rt>まわ</rt></ruby>りを<ruby>回<rt>まわ</rt></ruby>っている<ruby>電子<rt>でんし</rt></ruby>みたいに <ruby>結構<rt>けっこう</rt></ruby><ruby>自由<rt>じゆう</rt></ruby>に<ruby>動<rt>うご</rt></ruby>いているのですが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0176.mp3')"></button></p>
+<p class="ro romaji">Seibun toiuno wa genshikaku no mawari o mawa tte irudenshi mitai ni kekkōjiyūniugoiteiru node suga</p>
+<p class="vi">Mình nghĩ hình ảnh là như vậy. Rồi điểm chung ẩn sau khác biệt bề ngoài...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 177 · cue 177</span>
+<p class="ja jp"><ruby>原子核<rt>げんしかく</rt></ruby>の<ruby>陽子<rt>ようし</rt></ruby>と<ruby>中性子<rt>ちゅうせいし</rt></ruby>は ほとんど<ruby>動<rt>うご</rt></ruby>かないで <ruby>真<rt>ま</rt></ruby>ん<ruby>中<rt>なか</rt></ruby>にいる という<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0177.mp3')"></button></p>
+<p class="ro romaji">Genshikaku no yō shitochūseishi wa hotondōgokanaide mannakanīru toiu</p>
+<p class="vi">Bề ngoài có khi thấy thứ tự khác nhau lớn. Như "từ đỉnh núi" trong tiếng Nhật...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 178 · cue 178</span>
+<p class="ja jp">こういうイメージかなと <ruby>思<rt>おも</rt></ruby>いますそれから <ruby>表面的<rt>ひょうめんてき</rt></ruby>な<ruby>違<rt>ちが</rt></ruby>いの<ruby>奥<rt>おく</rt></ruby>にある<ruby>共通性<rt>きょうつうせい</rt></ruby>ですが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0178.mp3')"></button></p>
+<p class="ro romaji">Kouiuimējikanato omoi masu sorekara hyōmentekinachigai no okuniarukyōtsūsei desu ga</p>
+<p class="vi">Trong tiếng Anh thì thứ tự thế này. "Núi" trong tiếng Anh lại đứng cuối.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 179 · cue 179</span>
+<p class="ja jp"><ruby>表面的<rt>ひょうめんてき</rt></ruby>には <ruby>語順<rt>ごじゅん</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きく<ruby>違<rt>ちが</rt></ruby>うように<ruby>見<rt>みえ</rt></ruby>ることがあります<ruby>日本語<rt>にほんご</rt></ruby>の「<ruby>山<rt>やま</rt></ruby> の <ruby>頂上<rt>ちょうじょう</rt></ruby> から」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0179.mp3')"></button></p>
+<p class="ro romaji">Hyōmenteki ni wa gojun ga ōkiku chigau yō ni mieru koto ga arimasu. Nihongo no yama no chōjō kara</p>
+<p class="vi">"No" đứng trước đó. "Đỉnh" đứng trước nữa. "Kara" đứng đầu.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 180 · cue 180</span>
+<p class="ja jp">これは <ruby>英語<rt>えいご</rt></ruby>で<ruby>言<rt>い</rt></ruby>うと こういう<ruby>順序<rt>じゅんじょ</rt></ruby>になります「<ruby>山<rt>やま</rt></ruby>」 というのが<ruby>英語<rt>えいご</rt></ruby>で<ruby>言<rt>い</rt></ruby>うと <ruby>最後<rt>さいご</rt></ruby>に<ruby>来<rt>き</rt></ruby>ます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0180.mp3')"></button></p>
+<p class="ro romaji">Kore wa eigodeiuto kouiujunjoninari masu yama toiuno gaeigodeiuto saigoniki masu</p>
+<p class="vi">Nhìn vậy có thể nghĩ hoàn toàn khác, nhưng...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 181 · cue 181</span>
+<p class="ja jp">「の」 が その<ruby>前<rt>まえ</rt></ruby>ですね「<ruby>頂上<rt>ちょうじょう</rt></ruby>」 が その<ruby>前<rt>まえ</rt></ruby>「から」 が <ruby>最初<rt>さいしょ</rt></ruby>に<ruby>来<rt>き</rt></ruby>ています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0181.mp3')"></button></p>
+<p class="ro romaji">No ga sono mae desu ne chōjō ga sono mae kara ga saishonikitei masu</p>
+<p class="vi">Chỉ là hướng khác thôi, còn thứ tự hoàn toàn giống nhau, có thể nói vậy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 182 · cue 182</span>
+<p class="ja jp">そうすると ぜんぜん<ruby>違<rt>ちが</rt></ruby>うなと<ruby>思<rt>おも</rt></ruby>うかもしれないんですが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0182.mp3')"></button></p>
+<p class="ro romaji">Sōsuruto zenzenchigaunatōmōkamoshirenain desu ga</p>
+<p class="vi">Khi đi tàu từ Tokyo đến Osaka, toa số 1 ở đầu, nhưng khi về...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 183 · cue 183</span>
+<p class="ja jp"><ruby>向<rt>む</rt></ruby>きが<ruby>違<rt>ちが</rt></ruby>うだけで <ruby>語順<rt>ごじゅん</rt></ruby>は<ruby>全<rt>すべて</rt></ruby>く<ruby>同<rt>おなじ</rt></ruby>じと<ruby>言<rt>い</rt></ruby>えると<ruby>思<rt>おも</rt></ruby>います<ruby>言<rt>い</rt></ruby>ってみれば<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0183.mp3')"></button></p>
+<p class="ro romaji">Mukigachigaudakede gojun wa subetekuonajijitoieruto omoi masu i tte mireba</p>
+<p class="vi">Toa số 4 lại ở đầu, nhưng rốt cuộc vẫn là cùng một đoàn tàu. Mình nghĩ cảm giác là như vậy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 184 · cue 184</span>
+<p class="ja jp"><ruby>電車<rt>でんしゃ</rt></ruby>で <ruby>東京<rt>とうきょう</rt></ruby>から<ruby>大<rt>おお</rt></ruby>阪に<ruby>行<rt>い</rt></ruby>くときに 1<ruby>号車<rt>ごうしゃ</rt></ruby>が<ruby>先頭<rt>せんとう</rt></ruby>なのですが<ruby>帰<rt>かえ</rt></ruby>りは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0184.mp3')"></button></p>
+<p class="ro romaji">Densha de Tōkyō kara Ōsaka ni iku toki ni ichi gōsha ga sentō na nodesu ga, kaeri wa</p>
+<p class="vi">Minh họa này dễ hiểu quá. Vậy hả?</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 185 · cue 185</span>
+<p class="ja jp">4<ruby>号車<rt>ごうしゃ</rt></ruby>が<ruby>先頭<rt>せんとう</rt></ruby>になりますが <ruby>結局<rt>けっきょく</rt></ruby> <ruby>同<rt>おなじ</rt></ruby>じ<ruby>電車<rt>でんしゃ</rt></ruby>ですよねなんかこんな<ruby>感<rt>かん</rt></ruby>じだろうと<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0185.mp3')"></button></p>
+<p class="ro romaji">4gōshagasentōninari masu ga kekkyoku onajijidensha desu yonenankakonnakanjidarōto omoi masu</p>
+<p class="vi">Tiếng Tây Ban Nha và tiếng Nhật cũng có quan hệ như vậy đúng không? Vâng vâng, đúng vậy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 186 · cue 186</span>
+<p class="ja jp">このイラスト すごくわかりやすかったですそうですか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0186.mp3')"></button></p>
+<p class="ro romaji">Kono irasuto sugokuwakariyasukatta desu sō desuka</p>
+<p class="vi">Chính xác là như vậy. Rồi nguyên lý có vẻ chung cho nhiều ngôn ngữ: chủ đề câu thì...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 187 · cue 187</span>
+<p class="ja jp">これ <ruby>スペイン語<rt>すぺいんご</rt></ruby>と<ruby>日本語<rt>にほんご</rt></ruby>も こんな<ruby>関係<rt>かんけい</rt></ruby>ですよねはいはい そうです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0187.mp3')"></button></p>
+<p class="ro romaji">Kore, Supeingo to nihongo mo konnakankei desu yo ne. Hai, hai, sō desu</p>
+<p class="vi">...thường đứng đầu câu. Chủ đề "choko wa" thì ở phía trước.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 188 · cue 188</span>
+<p class="ja jp">まさに その<ruby>通<rt>とお</rt></ruby>りだと<ruby>思<rt>おも</rt></ruby>いますそれから <ruby>多<rt>おお</rt></ruby>くの<ruby>言語<rt>げんご</rt></ruby>に<ruby>共通<rt>きょうつう</rt></ruby>しそうな<ruby>原理<rt>げんり</rt></ruby>として<ruby>文<rt>ぶん</rt></ruby>の<ruby>主題<rt>しゅだい</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0188.mp3')"></button></p>
+<p class="ro romaji">Masani sono tōri da to omoi masu. Sorekara ōku no gengo ni kyōtsū shisō na genri to shite, bun no shudai wa</p>
+<p class="vi">Rồi từ chỉ thị thì ở đầu câu. Mình đã giải thích trường hợp tiếng Nhật rồi, nhưng...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 189 · cue 189</span>
+<p class="ja jp"><ruby>文<rt>ぶん</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>のほうに ということがあります「チョコは」 という<ruby>主題<rt>しゅだい</rt></ruby>は <ruby>前<rt>まえ</rt></ruby>のほう<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0189.mp3')"></button></p>
+<p class="ro romaji">Bun no mae no hōni toiukoto ga arimasu choko wa toiu shudai wa mae no hō</p>
+<p class="vi">Mình nghĩ ngôn ngữ khác cũng vậy. Rồi thành phần dài thì từ vị ngữ...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 190 · cue 190</span>
+<p class="ja jp">それから <ruby>指示語<rt>しじご</rt></ruby>は<ruby>文<rt>ぶん</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>のほうというね<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>場合<rt>ばあい</rt></ruby>の<ruby>説明<rt>せつめい</rt></ruby>はしましたが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0190.mp3')"></button></p>
+<p class="ro romaji">Sorekara shijigo wa bun no mae no hō toiu nenihongo no baai no setsumei wa shi mashita ga</p>
+<p class="vi">...ở xa. Trong tiếng Nhật thì ở trước, nhưng ngôn ngữ nào vị ngữ đứng trước thì...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 191 · cue 191</span>
+<p class="ja jp"><ruby>他<rt>ほか</rt></ruby>の<ruby>言語<rt>げんご</rt></ruby>でもあるんじゃないかなと<ruby>思<rt>おも</rt></ruby>いますそれから <ruby>長<rt>なが</rt></ruby>い<ruby>成分<rt>せいぶん</rt></ruby>は<ruby>述語成分<rt>じゅつごせいぶん</rt></ruby>から<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0191.mp3')"></button></p>
+<p class="ro romaji">Hoka no gengo demo aru n ja nai ka na to omoi masu. Sorekara nagai seibun wa jutsugo seibun kara</p>
+<p class="vi">...thì ở phía sau, nói chung là ở xa.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 192 · cue 192</span>
+<p class="ja jp"><ruby>遠<rt>とお</rt></ruby>くに・・・<ruby>日本語場合<rt>にほんごばあい</rt></ruby>は <ruby>前<rt>まえ</rt></ruby>のほうにですが<ruby>他<rt>ほか</rt></ruby>の<ruby>言語<rt>げんご</rt></ruby>だと <ruby>述語<rt>じゅつご</rt></ruby>が<ruby>前<rt>まえ</rt></ruby>に<ruby>来<rt>き</rt></ruby>る<ruby>言語<rt>げんご</rt></ruby>だと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0192.mp3')"></button></p>
+<p class="ro romaji">Tōkuni nihongobaai wa mae no hōni desu gahoka no gengodato jutsugogamaenikirugengodato</p>
+<p class="vi">Rồi có trường hợp có yếu tố làm rối nguyên tắc thứ tự, nên...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 193 · cue 193</span>
+<p class="ja jp"><ruby>後<rt>ご</rt></ruby>ろのほうに とにかく<ruby>遠<rt>とお</rt></ruby>くに ということになります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0193.mp3')"></button></p>
+<p class="ro romaji">Goro no hōni tonikakutōkuni toiukoto ninari masu</p>
+<p class="vi">Phải chú ý. Có trường hợp nhiều nguyên lý xen lẫn do tiếp xúc ngôn ngữ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 194 · cue 194</span>
+<p class="ja jp">それから <ruby>語順<rt>ごじゅん</rt></ruby>の<ruby>原理<rt>げんり</rt></ruby>を<ruby>乱<rt>みだ</rt></ruby>している<ruby>要因<rt>よういん</rt></ruby>というのがある<ruby>場合<rt>ばあい</rt></ruby>がありますので<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0194.mp3')"></button></p>
+<p class="ro romaji">Sorekara gojun no genri o midashite iru yō in to iu no ga aru baai ga arimasu node</p>
+<p class="vi">Ngôn ngữ nào có xung quanh là ngôn ngữ thứ tự khác thì bị ảnh hưởng hoặc xen lẫn...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 195 · cue 195</span>
+<p class="ja jp"><ruby>気<rt>き</rt></ruby>をつけないといけません<ruby>言語接触<rt>げんごせっしょく</rt></ruby>などによる<ruby>複数<rt>ふくすう</rt></ruby>の<ruby>原理<rt>げんり</rt></ruby>が<ruby>混交<rt>こんこう</rt></ruby>している という<ruby>場合<rt>ばあい</rt></ruby>があります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0195.mp3')"></button></p>
+<p class="ro romaji">Ki o tsukenaitoike masen gengosesshokunadoniyorufukusū no genrigakonkōshiteiru toiu baaiga arimasu</p>
+<p class="vi">...có khi hơi rối. Rồi tiếng Anh, tiếng Trung...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 196 · cue 196</span>
+<p class="ja jp"><ruby>違<rt>ちが</rt></ruby>う<ruby>語順<rt>ごじゅん</rt></ruby>の<ruby>言語<rt>げんご</rt></ruby>が <ruby>周<rt>まわ</rt></ruby>りにある<ruby>言語<rt>げんご</rt></ruby>はそういう<ruby>言語<rt>げんご</rt></ruby>の<ruby>影響<rt>えいきょう</rt></ruby>を <ruby>受<rt>う</rt></ruby>けたり<ruby>混交<rt>こんこう</rt></ruby>したりして<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0196.mp3')"></button></p>
+<p class="ro romaji">Chigau gojun no gengo ga mawari ni aru gengo wa, sōiu gengo no eikyō o uketari konkōshitari shite</p>
+<p class="vi">Những ngôn ngữ này cũng có nhiều thứ khác lạ, nên phải chú ý.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 197 · cue 197</span>
+<p class="ja jp">ちょっと <ruby>乱<rt>みだ</rt></ruby>れているようなことがありますそれから<ruby>英語<rt>えいご</rt></ruby>とか<ruby>中国語<rt>ちゅうごくご</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0197.mp3')"></button></p>
+<p class="ro romaji">Chotto midareteiru yō na koto ga arimasu sorekara eigotokachūgokugo</p>
+<p class="vi">Rồi còn có sự rối loạn thứ tự do nguyên nhân lịch sử. Với tiếng Nhật thì...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 198 · cue 198</span>
+<p class="ja jp">これも ちょっと いろいろ<ruby>変<rt>へん</rt></ruby>わったことがあるので<ruby>注意<rt>ちゅうい</rt></ruby>しないといけません<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0198.mp3')"></button></p>
+<p class="ro romaji">Kore mo chotto iroiro enwatta koto ga aru node, chūi shinaito ikemasen</p>
+<p class="vi">Là "desu" và "masu" biểu thị sự lịch sự. Thứ tự của "desu" và "masu" khác nhau...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 199 · cue 199</span>
+<p class="ja jp">それから <ruby>歴史的<rt>れきしてき</rt></ruby>な<ruby>経緯<rt>けいい</rt></ruby>による<ruby>語順<rt>ごじゅん</rt></ruby>の<ruby>乱<rt>みだ</rt></ruby>れ というのもあります<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>場合<rt>ばあい</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0199.mp3')"></button></p>
+<p class="ro romaji">Sorekara rekishitekinakeīniyorugojun no midare toiuno moari masu nihongo no baai wa</p>
+<p class="vi">Vốn dĩ cả "desu" lẫn "masu" đều biểu thị sự lịch sự, mà lại có hai cái...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 200 · cue 200</span>
+<p class="ja jp"><ruby>丁寧<rt>ていねい</rt></ruby>さを<ruby>表<rt>あらわ</rt></ruby>す 「です」 と「ます」 ですね「です」 と 「ます」 で <ruby>語順<rt>ごじゅん</rt></ruby>が<ruby>違<rt>ちが</rt></ruby>うという<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0200.mp3')"></button></p>
+<p class="ro romaji">Teineisa o arawasu desu to masu desu ne. Desu to masu de gojun ga chigau to iu</p>
+<p class="vi">Thật ra lạ, nhưng chúng làm rối khá nhiều. Theo dự đoán của tôi...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 201 · cue 201</span>
+<p class="ja jp">そもそも 「です」 も「ます」 も<ruby>丁寧<rt>ていねい</rt></ruby>さを<ruby>表<rt>あらわ</rt></ruby>すのに<ruby>二<rt>に</rt></ruby>つあるというところから<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0201.mp3')"></button></p>
+<p class="ro romaji">Somosomo desu mo masu moteineisa o arawasu noni nitsuaru toiuto koro kara</p>
+<p class="vi">Trong tương lai, có lẽ "masu" sẽ biến mất, tất cả thành "desu"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 202 · cue 202</span>
+<p class="ja jp"><ruby>変<rt>へん</rt></ruby>なんですけれども<ruby>結構<rt>けっこう</rt></ruby> <ruby>乱<rt>みだ</rt></ruby>しています<ruby>私<rt>わたし</rt></ruby>の<ruby>予想<rt>よそう</rt></ruby>では<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0202.mp3')"></button></p>
+<p class="ro romaji">Hen nan desu keredo mo, kekkō midashite imasu. Watashi no yosō de wa</p>
+<p class="vi">Như vậy thì thứ tự cũng sẽ gọn gàng hơn.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 203 · cue 203</span>
+<p class="ja jp"><ruby>将来的<rt>しょうらいてき</rt></ruby>にはたぶん 「ます」 はなくなって <ruby>全部<rt>ぜんぶ</rt></ruby> 「です」 になって<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0203.mp3')"></button></p>
+<p class="ro romaji">Shōraitekini wa tabun masu wa nakuna tte zenbu desu nina tte</p>
+<p class="vi">Sau 100, 200, 300 năm nữa, có lẽ chỉ còn "desu" thôi.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 204 · cue 204</span>
+<p class="ja jp">そうすると<ruby>語順<rt>ごじゅん</rt></ruby>も きれいになりますからね<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0204.mp3')"></button></p>
+<p class="ro romaji">Sōsurutogojunmo kireininari masu kara ne</p>
+<p class="vi">Mình nghĩ vậy. Cuối cùng là tóm tắt. Về thứ tự giữa các thành phần cách: "~ga", "~ni", "~o"...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 205 · cue 205</span>
+<p class="ja jp">100<ruby>年後<rt>ねんご</rt></ruby> 200<ruby>年後<rt>ねんご</rt></ruby> 300<ruby>年後<rt>ねんご</rt></ruby>には 「です」 だけになっているんじゃないかなと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0205.mp3')"></button></p>
+<p class="ro romaji">Hyakunengo, nihyakunengo, sanbyakunengo ni wa desu dake ni natte iru n ja nai ka na to</p>
+<p class="vi">Rồi cuối cùng là vị ngữ, mình đã nói.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 206 · cue 206</span>
+<p class="ja jp"><ruby>思<rt>おも</rt></ruby>ってます<ruby>最後<rt>さいご</rt></ruby>に まとめになります<ruby>格成分<rt>かくせいぶん</rt></ruby>どうしの<ruby>語順<rt>ごじゅん</rt></ruby>としては「〜が」 「〜に」 「〜を」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0206.mp3')"></button></p>
+<p class="ro romaji">Omo tte masu saigoni matomeninari masu kakuseibundōshi no gojuntoshite wa 〜ga 〜ni 〜 o</p>
+<p class="vi">Rồi chủ đề câu, từ chỉ thị, thành phần dài thì ở đầu câu.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 207 · cue 207</span>
+<p class="ja jp">それから <ruby>最後<rt>さいご</rt></ruby>に<ruby>述語成分<rt>じゅつごせいぶん</rt></ruby> ということを お<ruby>話<rt>はな</rt></ruby>しました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0207.mp3')"></button></p>
+<p class="ro romaji">Sorekara saigonijutsugoseibun toiukoto o o wa nashi mashita</p>
+<p class="vi">Rồi thứ tự bên trong thành phần cách: lấy danh từ làm trung tâm, phía sau là yếu tố biểu thị cách...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 208 · cue 208</span>
+<p class="ja jp">それから <ruby>文<rt>ぶん</rt></ruby>の<ruby>主題<rt>しゅだい</rt></ruby>・<ruby>指示語<rt>しじご</rt></ruby>・<ruby>長<rt>なが</rt></ruby>い<ruby>成分<rt>せいぶん</rt></ruby>は <ruby>文<rt>ぶん</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>のほうにということでした<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0208.mp3')"></button></p>
+<p class="ro romaji">Sorekara bun no shudai shijigo nagaiseibun wa bun no mae no hōni toiukoto deshita</p>
+<p class="vi">Phía trước là bộ phận tu sức danh từ. Rồi thứ tự bên trong vị ngữ...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 209 · cue 209</span>
+<p class="ja jp">それから <ruby>格成分<rt>かくせいぶん</rt></ruby>の<ruby>内部<rt>ないぶ</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby>ですが<ruby>名詞<rt>めいし</rt></ruby>を<ruby>中心<rt>ちゅうしん</rt></ruby>に <ruby>後<rt>ご</rt></ruby>ろに<ruby>格<rt>かく</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>要素<rt>ようそ</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0209.mp3')"></button></p>
+<p class="ro romaji">Sorekara kakuseibun no naibu no gojun desu gameishi o chūshinni goronikaku o arawasu yō so</p>
+<p class="vi">Ngữ can vị ngữ, voice, aspects, khẳng định–phủ định, tense...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 210 · cue 210</span>
+<p class="ja jp"><ruby>前<rt>まえ</rt></ruby>に <ruby>名詞修飾部<rt>めいししゅうしょくぶ</rt></ruby>が <ruby>来<rt>き</rt></ruby>るということでしたそれから <ruby>述語成分<rt>じゅつごせいぶん</rt></ruby>の<ruby>内部<rt>ないぶ</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby>ですが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0210.mp3')"></button></p>
+<p class="ro romaji">Maeni meishishūshokubuga kiru toiukoto deshita sorekara jutsugoseibun no naibu no gojun desu ga</p>
+<p class="vi">Sự lịch sự, modality — xếp theo thứ tự này. Rồi thứ tự thành phần trạng ngữ thì...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 211 · cue 211</span>
+<p class="ja jp"><ruby>述語<rt>じゅつご</rt></ruby>の<ruby>語幹<rt>ごかん</rt></ruby>・ ヴォイス・ アスペクト・ <ruby>肯定否定<rt>こうていひてい</rt></ruby>・ テンス・<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0211.mp3')"></button></p>
+<p class="ro romaji">Jutsugo no gokan voisu asupekuto kōteihitei tensu</p>
+<p class="vi">Modality, tense, khẳng định–phủ định, aspects, voice, ngữ can vị ngữ — theo thứ tự này.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 212 · cue 212</span>
+<p class="ja jp"><ruby>丁寧<rt>ていねい</rt></ruby>さ・ モダリティ こういう<ruby>順序<rt>じゅんじょ</rt></ruby>に<ruby>並<rt>なら</rt></ruby>ぶということでしたそれから <ruby>副詞的成分<rt>ふくしてきせいぶん</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0212.mp3')"></button></p>
+<p class="ro romaji">Teineisa modariti kouiujunjoninarabu toiukoto deshita sorekara fukushi teki seibun no gojun wa</p>
+<p class="vi">Đây là ngược với thứ tự bên trong vị ngữ. Khi nghĩ về ngôn ngữ không phải tiếng Nhật...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 213 · cue 213</span>
+<p class="ja jp">モダリティ・ テンス・ <ruby>肯定否定<rt>こうていひてい</rt></ruby>・ アスペクト・ ヴォイス・ <ruby>述語<rt>じゅつご</rt></ruby>の<ruby>語幹<rt>ごかん</rt></ruby> という<ruby>順番<rt>じゅんばん</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0213.mp3')"></button></p>
+<p class="ro romaji">Modariti tensu kōteihitei asupekuto voisu jutsugo no gokan toiu junban</p>
+<p class="vi">Tách riêng thứ tự giữa các thành phần và thứ tự bên trong thành phần, suy nghĩ về điểm chung ẩn sau khác biệt bề ngoài...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 214 · cue 214</span>
+<p class="ja jp">これは <ruby>述語成分<rt>じゅつごせいぶん</rt></ruby>の<ruby>内部<rt>ないぶ</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby>と<ruby>逆<rt>ぎゃく</rt></ruby>だということでした<ruby>日本語以外<rt>にほんごいがい</rt></ruby>の<ruby>言語<rt>げんご</rt></ruby>を<ruby>考<rt>かんがえ</rt></ruby>るときは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0214.mp3')"></button></p>
+<p class="ro romaji">Kore wa jutsugoseibun no naibu no gojuntogyakuda toiukoto deshita nihongoigai no gengo o kangaeru toki wa</p>
+<p class="vi">Suy nghĩ về nguyên lý chung cho nhiều ngôn ngữ, suy nghĩ về yếu tố làm rối nguyên tắc thứ tự...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 215 · cue 215</span>
+<p class="ja jp"><ruby>成分<rt>せいぶん</rt></ruby>どうしの<ruby>語順<rt>ごじゅん</rt></ruby>と <ruby>成分<rt>せいぶん</rt></ruby>の<ruby>内部<rt>ないぶ</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby>を <ruby>分<rt>ぶん</rt></ruby>ける<ruby>表面的<rt>ひょうめんてき</rt></ruby>な<ruby>違<rt>ちが</rt></ruby>いの<ruby>奥<rt>おく</rt></ruby>にある<ruby>共通性<rt>きょうつうせい</rt></ruby>を<ruby>考<rt>かんがえ</rt></ruby>る<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0215.mp3')"></button></p>
+<p class="ro romaji">Seibundōshi no gojunto seibun no naibu no gojun o bunkeruhyōmentekinachigai no okuniarukyōtsūsei o kangaeru</p>
+<p class="vi">Những điều này là quan trọng, nên hãy suy nghĩ về nhiều ngôn ngữ khác nhau...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 216 · cue 216</span>
+<p class="ja jp"><ruby>多<rt>おお</rt></ruby>くの<ruby>言語<rt>げんご</rt></ruby>に<ruby>共通<rt>きょうつう</rt></ruby>しそうな<ruby>原理<rt>げんり</rt></ruby>を<ruby>考<rt>かんがえ</rt></ruby>る<ruby>語順<rt>ごじゅん</rt></ruby>の<ruby>原理<rt>げんり</rt></ruby>を<ruby>乱<rt>みだ</rt></ruby>している<ruby>要因<rt>よういん</rt></ruby>を<ruby>考<rt>かんがえ</rt></ruby>ると<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0216.mp3')"></button></p>
+<p class="ro romaji">Ōku no gengo ni kyōtsū shisō na genri o kangaeru, gojun no genri o midashite iru yō in o kangaeru to</p>
+<p class="vi">Mình muốn mọi người suy nghĩ về thứ tự đó. Mình sẽ giới thiệu tài liệu tham khảo chính.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 217 · cue 217</span>
+<p class="ja jp">こういうことが<ruby>大事<rt>だいじ</rt></ruby>だということでぜひ いろんな<ruby>言語<rt>げんご</rt></ruby>のことを<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0217.mp3')"></button></p>
+<p class="ro romaji">Kouiu koto gadaijida toiukoto dezehi ironnagengo no koto o</p>
+<p class="vi">Về thứ tự tiếng Nhật, có sách "Thứ tự tiếng Nhật hiện đại" của Saeki Tetsuo. Về thứ tự các ngôn ngữ trên thế giới...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 218 · cue 218</span>
+<p class="ja jp">その<ruby>語順<rt>ごじゅん</rt></ruby>のことを <ruby>皆<rt>みな</rt></ruby>さんに<ruby>考<rt>かんがえ</rt></ruby>ていただきたいと<ruby>思<rt>おも</rt></ruby>います<ruby>主要<rt>しゅよう</rt></ruby>な<ruby>参考文献<rt>さんこうぶんけん</rt></ruby>を<ruby>紹介<rt>しょうかい</rt></ruby>しておきます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0218.mp3')"></button></p>
+<p class="ro romaji">Sono gojun no koto o mina san nikangaeteitadakitaito omoi masu shu yō na san kōbunken o shōkaishiteoki masu</p>
+<p class="vi">Có sách "Phân bố địa lý–hệ thống thứ tự của các ngôn ngữ thế giới và sự biến thiên của nó" của Yamamoto Hideki.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 219 · cue 219</span>
+<p class="ja jp"><ruby>日本語<rt>にほんご</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby>については<ruby>佐伯哲夫<rt>さえきてつお</rt></ruby>の『<ruby>現代日本語<rt>げんだいにほんご</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby>』があります<ruby>世界<rt>せかい</rt></ruby>の<ruby>諸言語<rt>しょげんご</rt></ruby>の<ruby>語順<rt>ごじゅん</rt></ruby>については<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0219.mp3')"></button></p>
+<p class="ro romaji">Nihongo no gojunnitsuite wa saekitetsuo no gendainihongo no gojun ga arimasu sekai no shogengo no gojunnitsuite wa</p>
+<p class="vi">Rồi còn có tài liệu về thứ tự do chính tôi viết. Cảm ơn các bạn đã lắng nghe.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 220 · cue 220</span>
+<p class="ja jp"><ruby>山本秀樹<rt>やまもとひでき</rt></ruby>の『<ruby>世界諸言語<rt>せかいしょげんご</rt></ruby>の<ruby>地理的<rt>ちりてき</rt></ruby><ruby>系統的<rt>けいとうてき</rt></ruby><ruby>語順<rt>ごじゅん</rt></ruby><ruby>分<rt>ぶん</rt></ruby>布とその<ruby>変遷<rt>へんせん</rt></ruby>』があります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0220.mp3')"></button></p>
+<p class="ro romaji">Yamamoto Hideki no 『Sekaishogengo no chiriteki keitōteki gojunbunpu to sono hensen』 ga arimasu</p>
+<p class="vi">Cảm ơn Daidō-san. Cảm ơn các bạn. Xin hết.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 221 · cue 221</span>
+<p class="ja jp">それから <ruby>私<rt>わたし</rt></ruby>が<ruby>書<rt>か</rt></ruby>いた<ruby>語順<rt>ごじゅん</rt></ruby>についての<ruby>文献<rt>ぶんけん</rt></ruby>もありますご<ruby>清<rt>せい</rt></ruby><ruby>聴<rt>ちょう</rt></ruby> どうもありがとうございました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0221.mp3')"></button></p>
+<p class="ro romaji">Sorekara watashi ga kaita gojun ni tsuite no bunken mo ari masu. Goseichō, dōmo arigatō gozaimashita</p>
+<p class="vi">Xin cảm ơn.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 222 · cue 222</span>
+<p class="ja jp"><ruby>大<rt>おお</rt></ruby>堂さんも ありがとうございましたありがとうございました<ruby>以上<rt>いじょう</rt></ruby>になります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0222.mp3')"></button></p>
+<p class="ro romaji">ōdō san mo arigatōgozai mashita arigatōgozai mashita ijōninari masu</p>
+<p class="vi">Xin cảm ơn.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 223 · cue 223</span>
+<p class="ja jp">ありがとうございました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0223.mp3')"></button></p>
+<p class="ro romaji">Arigatōgozai mashita</p>
+<p class="vi">Xin cảm ơn.</p>
+</div>
+</section>
+<!-- ============================================================
+     03 — TỪ VỰNG
+     ============================================================ -->
+<section class="card" id="s3">
+<h2><span class="num">03</span> 3. Từ vựng — Vocabulary (12 từ)</h2>
+<p class="small">12 thuật ngữ ngôn ngữ học rút ra từ 223 câu của bài giảng. Cột cuối ghi cue xuất hiện.</p>
+
+<table class="data">
+<thead>
+<tr><th style="width:16%">漢字 / Từ</th><th style="width:14%">Kana</th><th style="width:14%">Romaji</th><th style="width:18%">Hán Việt</th><th style="width:38%">Nghĩa VI &amp; trong bài</th></tr>
+</thead>
+<tbody>
+<tr><td class="jp">語順</td><td class="kana">ごじゅん</td><td class="romaji">gojun</td><td class="hv">Ngữ - Thuận</td><td>Thứ tự từ/câu — <span class="jp">日本語の語順は自由である</span> (cue 6)</td></tr>
+<tr><td class="jp">主語</td><td class="kana">しゅご</td><td class="romaji">shugo</td><td class="hv">Chủ - Ngữ</td><td>Chủ ngữ (S) — <span class="jp">主語・目的語・動詞</span> (cue 10)</td></tr>
+<tr><td class="jp">目的語</td><td class="kana">もくてきご</td><td class="romaji">mokuteki go</td><td class="hv">Mục - Đích - Ngữ</td><td>Mục ngữ, tân ngữ (O) — <span class="jp">'the room'という目的語</span> (cue 12)</td></tr>
+<tr><td class="jp">動詞</td><td class="kana">どうし</td><td class="romaji">dōshi</td><td class="hv">Động - Từ</td><td>Động từ (V) — <span class="jp">'cleaned'という動詞</span> (cue 12)</td></tr>
+<tr><td class="jp">述語</td><td class="kana">じゅつご</td><td class="romaji">jutsugo</td><td class="hv">Thuyết - Ngữ</td><td>Vị ngữ (predicate) — <span class="jp">「掃除した」という述語の部分</span> (cue 28)</td></tr>
+<tr><td class="jp">格成分</td><td class="kana">かくせいぶん</td><td class="romaji">kaku seibun</td><td class="hv">Cách - Thành - Phần</td><td>Thành phần mang ngữ cách (が/に/を) — <span class="jp">「建が」という格成分</span> (cue 29)</td></tr>
+<tr><td class="jp">主題</td><td class="kana">しゅだい</td><td class="romaji">shudai</td><td class="hv">Chủ - Đề</td><td>Chủ đề (với は) — <span class="jp">「建は」というのは主題です</span> (cue 59)</td></tr>
+<tr><td class="jp">指示語</td><td class="kana">しじご</td><td class="romaji">shijigo</td><td class="hv">Chỉ - Thị - Ngữ</td><td>Từ chỉ (それ/この…) — <span class="jp">指示語による格成分の語順</span> (cue 68)</td></tr>
+<tr><td class="jp">副詞的成分</td><td class="kana">ふくしてきせいぶん</td><td class="romaji">fukushiteki seibun</td><td class="hv">Phúc - Từ - Đích - Thành - Phần</td><td>Thành phần trạng ngữ (たぶん/明日/…) — <span class="jp">副詞的成分どうしの語順</span> (cue 149)</td></tr>
+<tr><td class="jp">修飾語</td><td class="kana">しゅうしょくご</td><td class="romaji">shūshoku go</td><td class="hv">Tu - Sức - Ngữ</td><td>Tu ngữ (修饰) — <span class="jp">名詞を修飾する部分は前に来ます</span> (cue 100)</td></tr>
+<tr><td class="jp">語幹</td><td class="kana">ごかん</td><td class="romaji">gokan</td><td class="hv">Ngữ - Cán</td><td>Ngữ can động/tính từ — <span class="jp">「食べ」述語の語幹</span> (cue 119)</td></tr>
+<tr><td class="jp">丁寧さ</td><td class="kana">ていねいさ</td><td class="romaji">teineisa</td><td class="hv">Đinh - Ninh</td><td>Sự lịch sự (です/ます) — <span class="jp">「です」という丁寧さ</span> (cue 116)</td></tr>
+</tbody>
+</table>
+
+<div class="grammar-note" style="margin-top:12px">
+<strong>Hán Việt (漢越) — đọc theo Hán ngữ, tra từng chữ để nhớ gốc Hán:</strong><br>
+<span class="jp">語順</span> = Ngữ Thuận — <em>thứ tự từ</em> · <span class="jp">主語</span> = Chủ Ngữ — <em>chủ ngữ</em> · <span class="jp">目的語</span> = Mục Đích Ngữ — <em>mục ngữ</em> · <span class="jp">動詞</span> = Động Từ — <em>động từ</em><br>
+<span class="jp">述語</span> = Thuyết Ngữ — <em>vị ngữ</em> · <span class="jp">格</span> = Cách — <em>ngữ cách (が・に・を)</em> · <span class="jp">成分</span> = Thành Phần — <em>thành phần</em> · <span class="jp">主題</span> = Chủ Đề — <em>chủ đề</em><br>
+<span class="jp">指示</span> = Chỉ Thị — <em>chỉ định (指示語 = từ chỉ)</em> · <span class="jp">副詞</span> = Phúc Từ — <em>trạng từ</em> · <span class="jp">的</span> = Đích — <em>hậu tố tính từ (的な = thuộc về)</em> · <span class="jp">修飾</span> = Tu Sức — <em>tu sức (修飾 = trang trí, sửa đổi)</em><br>
+<span class="jp">語幹</span> = Ngữ Cán — <em>ngữ can</em> · <span class="jp">丁寧</span> = Đinh Ninh — <em>lịch sự, nhã nhặn</em> · <span class="jp">文法</span> = Văn Pháp — <em>ngữ pháp</em><br>
+<span class="jp">語</span> = Ngữ — <em>từ, lời</em> · <span class="jp">言語</span> = Ngôn Ngữ — <em>ngôn ngữ</em> · <span class="jp">名詞</span> = Danh Từ — <em>danh từ</em> · <span class="jp">内部</span> = Nội Bộ — <em>bên trong</em><br>
+<span class="jp">原理</span> = Nguyên Lý — <em>nguyên lý</em> · <span class="jp">原則</span> = Nguyên Tắc — <em>nguyên tắc</em> · <span class="jp">構成</span> = Cấu Thành — <em>cấu trúc, kết cấu</em> · <span class="jp">文</span> = Văn — <em>câu</em><br>
+<span class="jp">鉄則</span> = Thiết Tắc — <em>quy tắc sắt</em> · <span class="jp">調査</span> = Điều Tra — <em>khảo sát</em> · <span class="jp">予想</span> = Dự Tưởng — <em>dự đoán</em> · <span class="jp">結果</span> = Kết Quả — <em>kết quả</em><br>
+<span class="jp">存在</span> = Tồn Tại — <em>tồn tại</em> · <span class="jp">論理</span> = Luận Lý — <em>logic</em> · <span class="jp">肯定否定</span> = Khẳng Định Phủ Định — <em>khẳng định–phủ định</em> · <span class="jp">歴史</span> = Lịch Sử — <em>lịch sử</em>
+
+<span style="color:var(--purple,#5b4bbd);font-weight:600">語順 — Hán Việt: Ngữ Thuận</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">主語 — Hán Việt: Chủ Ngữ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">動詞 — Hán Việt: Động Từ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">述語 — Hán Việt: Thuyết Ngữ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">主題 — Hán Việt: Chủ Đề</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">修飾 — Hán Việt: Tu Sức</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">丁寧 — Hán Việt: Đinh Ninh</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">文法 — Hán Việt: Văn Pháp</span>
+</div>
+</section>
+
+<!-- ============================================================
+     04 — BÀI TẬP
+     ============================================================ -->
+<section class="card" id="s4">
+<h2><span class="num">04</span> 4. Bài tập — Exercises (5 câu)</h2>
+<p class="small">Làm hết rồi mới bấm <em>Xem đáp án</em>. Các dạng: điền kana (2 câu), chọn nghĩa (2 câu), romaji → JA (1 câu).</p>
+
+<!-- EX 1 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B1</span> <strong>Điền kana:</strong> 「日本語の語順は〈 <span class="blank">&nbsp;</span> 〉であるということがあります」（tự do）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">じゆう</span></li>
+<li><span class="opt">B.</span> <span class="jp">じゅう</span></li>
+<li><span class="opt">C.</span> <span class="jp">ゆじゅう</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — じゆう (jiyū)</p>
+<p><span class="jp">自由</span> đọc <span class="kana">じゆう</span> (じ + ゆ + う → jiyū), nghĩa là "tự do". Chữ B <span class="kana">じゅう</span> là「十/中」(số 10, bên trong) — dễ nhầm vì bỏ mất âm い. Mẫu: <span class="jp">〜は自由である</span> = ~ thì tự do.</p>
+</div></details>
+</div>
+
+<!-- EX 2 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B2</span> <strong>Điền kana:</strong> 「〈 <span class="blank">&nbsp;</span> 〉・目的語・動詞という日本語と同じ語順」（chủ ngữ）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">しゅご</span></li>
+<li><span class="opt">B.</span> <span class="jp">しゅうご</span></li>
+<li><span class="opt">C.</span> <span class="jp">じゅご</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — しゅご (shugo)</p>
+<p><span class="jp">主語</span> đọc <span class="kana">しゅご</span> (shu + go), Hán Việt "Chủ Ngữ" = chủ ngữ. Chữ B <span class="kana">しゅうご</span> thêm âm u kéo dài (chỉ có trong dạng kéo dài như 主張 shuchō, 主義 shugi không có う). Câu gốc: <span class="jp">主語・目的語・動詞</span> = S–O–V, trật tự của tiếng Nhật (cue 10, 23).</p>
+</div></details>
+</div>
+
+<!-- EX 3 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B3</span> <strong>Chọn nghĩa đúng:</strong> 「10月にコンサートはあった」とどうでしょうか。なり<em>不自然</em>になるのではないでしょうか。</div>
+<ul class="choices">
+<li><span class="opt">A.</span> "Tháng 10 thì có hòa nhạc" — nghe bình thường, không vấn đề gì.</li>
+<li><span class="opt">B.</span> "Tháng 10 thì có hòa nhạc" — sẽ trở nên bất tự nhiên, đúng không?</li>
+<li><span class="opt">C.</span> "Hòa nhạc thì vào tháng 10" — đây là cách nói chuẩn của tiếng Nhật.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p>Cue 16: đặt 「は」 sau 「10月に」 khiến câu <span class="jp">不自然</span> (bất tự nhiên). Đây là bằng chứng đầu tiên đập tan "lời đồn" ngữ序 tự do: thứ tự thực ra <strong>không</strong> tự do hoàn toàn (cue 20: <span class="jp">それほど自由ではなさそうだ</span>). C nói ngược — 「コンサートは10月にあった」 mới là câu bình thường (cue 15).</p>
+</div></details>
+</div>
+
+<!-- EX 4 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B4</span> <strong>Chọn nghĩa đúng:</strong> 長い成分が前に来るというほうが自然だということになるのですが。</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Thành phần dài nên đứng sau thành phần ngắn thì mới tự nhiên.</li>
+<li><span class="opt">B.</span> Thành phần dài đứng trước thành phần ngắn thì tự nhiên hơn.</li>
+<li><span class="opt">C.</span> Thành phần nào đứng trước cũng được, miễn là ngắn.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p>Câu 86: <span class="jp">長い成分が前に来るというほうが自然</span> — "thành phần dài đứng trước thì tự nhiên hơn". Ví dụ cue 83/85: cụm <span class="jp">去年買ってまかずにそのまま置いてあったコスモスの種を</span> (dài) phải lên trước <span class="jp">山田さんが</span> (ngắn), để「山田さんが」 nằm sát 「まいてくれた」(cue 90–93).</p>
+</div></details>
+</div>
+
+<!-- EX 5 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B5</span> <strong>Chọn JA đúng từ romaji:</strong> <em>"Shugo, mokuteki go, dōshi to iu nihongo to onaji gojun."</em></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">主語・動詞・目的語という日本語と同じ語順</span></li>
+<li><span class="opt">B.</span> <span class="jp">主語・目的語・動詞という日本語と同じ語順</span></li>
+<li><span class="opt">C.</span> <span class="jp">目的語・主語・動詞という日本語と同じ語順</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B — 主語・目的語・動詞…</p>
+<p><span class="jp">shugo</span> = 主語, <span class="jp">mokuteki go</span> = 目的語, <span class="jp">dōshi</span> = 動詞 → đúng thứ tự S–O–V (cue 10, 23). Đáp án A là trật tự S–V–O của tiếng Anh (cue 24: <span class="jp">主語・動詞・目的語という英語と同じ語順</span>).</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>5/5 bài tập → chuyển sang <a href="https://nguyenluunhatminh02.github.io/japanese-vlog-lessons/">danh sách bài học</a> · làm sai 1–2 câu → đọc lại câu tương ứng ở mục 02 rồi làm lại · sai ≥3 → ôn lại 12 thuật ngữ (mục 03).</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     05 — ĐOÁN HIỂU
+     ============================================================ -->
+<section class="card" id="s5">
+<h2><span class="num">05</span> 5. Đoán hiểu — Comprehension (2 câu)</h2>
+<p class="small">Trả lời theo nội dung 223 câu ở mục 02. Bấm mở đáp án để đối chiếu.</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H1</span> Theo khảo sát khoảng 3000 ngôn ngữ (山本秀樹 2003), ngôn ngữ có cùng thứ tự S–O–V như tiếng Nhật chiếm bao nhiêu phần trăm?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> 38.7%</li>
+<li><span class="opt">B.</span> 48.5%</li>
+<li><span class="opt">C.</span> Khoảng 50% (hai kiểu S-O-V và S-V-O chia đều)</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B — 48.5%</p>
+<p>Cue 23–25: <span class="jp">主語・目的語・動詞という日本語と同じ語順の言語は48.5パーセント</span>, còn S–V–O kiểu Anh là 38.7%. Kết luận (cue 26): thứ tự kiểu Nhật <span class="jp">むしろ多い</span> — trái ngược lời đồn "語順 Nhật hiếm" (cue 9).</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H2</span> Trong「見られていなかったです」, "desu" (丁寧さ) đứng ở đâu so với "ta" (テンス)?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Trước "ta" — vì丁寧さ là thành phần "khách quan hơn".</li>
+<li><span class="opt">B.</span> Sau "ta" — đúng nguyên tắc chung (tense → lịch sự).</li>
+<li><span class="opt">C.</span> Cùng vị trí với "ta".</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B — Sau "ta"</p>
+<p>Câu 128–130: 「た」sau「なかっ」, rồi「です」sau tense — <span class="jp">「です」がテンスの後に出てきています</span>. Đúng quy tắc: đầu tiên là客観的事態 (trước), sau là主観 (sau) —丁寧さ针对 người nghe nên chủ quan hơn tense, lẽ ra phải đứng sau (cue 137–139). Riêng「〜ませんでした」(cue 132–136) là trường hợp "乱れている" —「でし」đứng trước「た」và「ませ」tách riêng, vị trí rất lạ.</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>2/2 hiểu → hoàn thành Bài 82 · sai 1 câu → nghe lại cue tương ứng rồi trả lời lại · sai cả 2 → đọc lại toàn bộ 223 khối (mục 02) trước khi học bài mới.</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     FOOTER — pager (single home link)
+     ============================================================ -->
+<nav class="pager">
+<a class="home" href="https://nguyenluunhatminh02.github.io/japanese-vlog-lessons/"><span class="dir">📚 Về trang tổng quan</span><span class="ttl">Danh sách bài — Japanese YouTube Lessons</span></a>
+</nav>
+
+<footer class="end">Japanese YouTube · Bài 82 / cues 1–223 — 講義「日本語の語順」（野田尚史） · Notion-ready HTML</footer>
+
+</div>
+<script>
+var _au=null;
+function playSeg(btn,id){
+  if(_au){_au.pause();document.querySelectorAll(".play-btn.playing").forEach(function(b){b.classList.remove("playing");});}
+  if(btn.classList.contains("playing")){_au=null;return;}
+  _au=new Audio("audio/"+id);
+  _au.onended=function(){btn.classList.remove("playing");};
+  btn.classList.add("playing");
+  _au.play();
+}
+</script>
+</body>
+</html>

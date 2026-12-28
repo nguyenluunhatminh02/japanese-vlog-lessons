@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 34 — 能を楽しむための基礎知識 ❖ 日本の伝統芸能</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --hl: #fff4c8;
+  --hl-line: #e8c65a;
+  --code-bg: #111a26;
+  --code-fg: #e6edf5;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --jp-serif: "Noto Serif JP", "Hiragino Mincho", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --hl: #4a4216;
+    --hl-line: #a58b2e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 22px 80px;
+}
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.hero .badge-level {
+  display: inline-block;
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+h3 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+h4 { font-family: "Space Grotesk", sans-serif; font-size: 15px; margin: 18px 0 6px; }
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+.callout.tip { border-left-color: var(--purple); background: var(--purple-soft); }
+table.data { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.2px; background: var(--paper); }
+table.data th { text-align: left; background: var(--paper-2); border-bottom: 2px solid var(--line); padding: 8px 10px; font-size: 13px; letter-spacing: .01em; }
+table.data td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data td.hv { color: var(--purple, #5b4bbd); font-weight: 600; white-space: nowrap; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.badge.good { background: var(--green-soft); color: var(--green); }
+.badge.warn { background: var(--amber-soft); color: var(--amber); }
+.badge.soft { background: var(--accent-soft); color: var(--accent); }
+.badge.muted { background: var(--paper-2); color: var(--muted); }
+.badge.level { background: var(--purple-soft); color: var(--purple); }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+/* ===== Japanese-specific ===== */
+.jp { font-family: var(--jp); }
+.jp-serif { font-family: var(--jp-serif); }
+ruby { ruby-align: center; }
+rt {
+  font-family: var(--jp);
+  font-size: .55em;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+.kana { font-family: var(--jp); }
+.romaji {
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: .9em;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+.jp-sent {
+  font-family: var(--jp);
+  font-size: 1.12em;
+  line-height: 2.0;
+  margin: 4px 0;
+}
+.vocab-hl {
+  background: var(--hl);
+  border-bottom: 2px solid var(--hl-line);
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+/* ===== Lesson sentence block ===== */
+.line-block {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+.line-block .line-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.line-block .ja {
+  font-family: var(--jp);
+  font-size: 1.18em;
+  line-height: 2.05;
+  margin: 6px 0 2px;
+}
+.line-block .ro { margin: 2px 0; }
+.line-block .vi {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.seg-title {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin: 20px 0 6px;
+  color: var(--accent);
+}
+
+/* Grammar cards */
+.grammar-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  padding: 18px 20px;
+  margin: 14px 0;
+}
+.grammar-card .pattern {
+  font-family: var(--jp);
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+}
+.grammar-card .example {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0;
+}
+.grammar-card .example .ja {
+  font-family: var(--jp);
+  font-size: 1.08em;
+  line-height: 1.9;
+}
+.grammar-card .example .vi { font-size: 13.5px; color: var(--muted); }
+
+/* Question blocks */
+.question {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+.question .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.question .q-text { font-weight: 600; margin-bottom: 8px; }
+.question .q-text .jp-sent { font-weight: 500; }
+.choices { list-style: none; margin: 8px 0 0; padding: 0; }
+.choices li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.choices li .opt {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.choices li .jp { font-size: 1.02em; }
+.blank {
+  display: inline-block;
+  min-width: 90px;
+  border-bottom: 2px dashed var(--accent);
+  text-align: center;
+  font-family: var(--jp);
+  padding: 0 6px;
+}
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+details.answer .body ul { margin: 6px 0; }
+details.answer .body ul li { margin: 3px 0; }
+
+/* Prev / next navigation */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.pager a {
+  flex: 1 1 220px;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pager a .dir { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a .ttl { font-weight: 600; color: var(--accent); display: block; margin-top: 2px; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; flex: 1 1 100%; }
+
+/* ===== Audio play button ===== */
+.play-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:8px; border:none; border-radius:50%; background:var(--accent,#c94b3f); color:#fff; font-size:13px; cursor:pointer; vertical-align:middle; transition:transform .1s; }
+.play-btn:hover{transform:scale(1.15)}
+.play-btn.playing{background:#1f6a43}
+
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 26px; }
+  .card { padding: 20px 16px; }
+  .choices li { flex-wrap: wrap; }
+}
+
+/* Grammar notes */
+.grammar-note {
+  margin: 8px 0 0 0;
+  padding: 10px 14px;
+  background: #fff8e1;
+  border-left: 3px solid #ffa726;
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.grammar-note strong {
+  color: #e65100;
+  font-weight: 600;
+}
+.grammar-note .pattern {
+  font-family: var(--jp);
+  font-size: 14px;
+  color: #bf360c;
+  margin: 2px 0;
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  .grammar-note {
+    background: #2a2520;
+    border-left-color: #ff9800;
+  }
+  .grammar-note strong { color: #ffb74d; }
+  .grammar-note .pattern { color: #ffcc80; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero">
+<div class="eyebrow">Japanese Youtube · Bài 34 · Cues 1–89 · Nō — Nghệ thuật sân khấu cổ Nhật</div>
+<span class="badge-level">🎓 N3 — 89 khối · 89 câu</span>
+<h1>Bài 34 — 能を楽しむための基礎知識 ❖ 日本の伝統芸能</h1>
+<p class="lead">Video giới thiệu <span class="jp">能</span> (Nō) — kịch nghệ truyền thống 650 năm của Nhật, được UNESCO công nhận di sản văn hóa phi vật thể. Cùng tìm hiểu lịch sử, vai trò diễn viên (<span class="jp">シテ・ワキ・ツレ</span>), nhạc cụ (<span class="jp">笛・小鼓・大鼓・太鼓</span>), và cấu trúc <span class="jp">能舞台</span> đặc trưng.</p>
+<div class="chips">
+<span class="chip">Cue range: <strong>1–89</strong> (89 câu)</span>
+<span class="chip">🔊 Audio s0001–s0089 — mỗi khối 1 nút ▶</span>
+<span class="chip">📖 Thứ tự đọc: JA (có furigana) → romaji → nghĩa VI</span>
+</div>
+</header>
+
+<!-- ============================================================
+     01 — MỤC TIÊU
+     ============================================================ -->
+<section class="card" id="s1">
+<h2><span class="num">01</span> 1. Mục tiêu bài học</h2>
+<ul class="checklist">
+<li>Nghe–đọc được <strong>89 câu (89 khối)</strong> về nghệ thuật Nō: lịch sử, cách thưởng thức, vai trò diễn viên, nhạc cụ, sân khấu.</li>
+<li>Ghi nhớ <strong>10 từ vựng</strong> chuyên ngành Nō: <span class="jp">能・能面・能舞台・伝統・芸能・主人公・登場人物・楽器・装束・舞台</span>.</li>
+<li>Nắm <strong>3 mẫu câu</strong> xuất hiện trong video: <span class="jp">〜と呼ばれる</span> (được gọi là), <span class="jp">〜によって</span> (bởi vì / tùy theo), <span class="jp">〜に分かれる</span> (chia thành).</li>
+</ul>
+</section>
+
+<!-- ============================================================
+     02 — BÀI HỌC (cues 1–89)
+     ============================================================ -->
+<section class="card" id="s2">
+<h2><span class="num">02</span> 2. Bài học — Lesson (cues 1–89)</h2>
+
+<div class="line-block">
+<span class="line-tag">Câu 1 · cue 1</span>
+<p class="ja jp"><ruby>能<rt>のう</rt></ruby>を<ruby>楽<rt>たの</rt></ruby>しむための<ruby>基礎<rt>きそ</rt></ruby><ruby>知識<rt>ちしき</rt></ruby>【<ruby>協力<rt>きょうりょく</rt></ruby>：<ruby>代々木<rt>よよぎ</rt></ruby><ruby>能舞台<rt>のうぶたい</rt></ruby>】<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0001.mp3')">▶</button></p>
+<p class="ro romaji">Nō o tanoshimu tame no kiso chishiki. [Kyōryoku: Yoyogi Nōbutai]</p>
+<p class="vi">Kiến thức cơ bản để thưởng thức Nō. [Hợp tác: Sân khấu Nō Yoyogi]</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 2 · cue 2</span>
+<p class="ja jp">【<ruby>取材協力<rt>しゅざつきょうりょく</rt></ruby>：<ruby>代々木<rt>よよぎ</rt></ruby><ruby>果迢会<rt>かちょうかい</rt></ruby>】この<ruby>映像<rt>えいぞう</rt></ruby>では、<ruby>日本<rt>にほん</rt></ruby>の<ruby>伝統<rt>でんとう</rt></ruby><ruby>芸能<rt>げいのう</rt></ruby>である「<ruby>能<rt>のう</rt></ruby>」についてご<ruby>紹介<rt>しょうかい</rt></ruby>します。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0002.mp3')">▶</button></p>
+<p class="ro romaji">[Shuzai kyōryoku: Yoyogi Kachōkai.] Kono eizō de wa, Nihon no dentō geinō de aru "nō" ni tsuite go-shōkai shimasu.</p>
+<p class="vi">[Phối hợp phỏng vấn: Hiệp hội Kachō Yoyogi.] Trong video này, chúng tôi sẽ giới thiệu về "Nō" — nghệ thuật truyền thống của Nhật Bản.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 3 · cue 3</span>
+<p class="ja jp">【<ruby>能<rt>のう</rt></ruby>とは】<ruby>能<rt>のう</rt></ruby>は<ruby>歌舞伎<rt>かぶき</rt></ruby>と<ruby>肩<rt>かた</rt></ruby>を<ruby>並<rt>なら</rt></ruby>べる、<ruby>世界<rt>せかい</rt></ruby>に<ruby>誇<rt>ほこ</rt></ruby>る<ruby>日本<rt>にほん</rt></ruby><ruby>独特<rt>どくとく</rt></ruby>の<ruby>演劇<rt>えんげき</rt></ruby>で<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0003.mp3')">▶</button></p>
+<p class="ro romaji">[Nō to wa.] Nō wa kabuki to kata o naraberu, sekai ni hokoru Nihon dokutoku no engeki de,</p>
+<p class="vi">[Nō là gì.] Nō là loại kịch độc đáo của Nhật, sánh ngang với Kabuki, tự hào với thế giới…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 4 · cue 4</span>
+<p class="ja jp"><ruby>主人公役<rt>しゅじんこうやく</rt></ruby>が「<ruby>能面<rt>のうめん</rt></ruby>（のうめん）」と<ruby>呼<rt>よ</rt></ruby>ばれるお<ruby>面<rt>おもて</rt></ruby>をつけて<ruby>演舞<rt>えんぶ</rt></ruby>するのが<ruby>特徴<rt>とくちょう</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0004.mp3')">▶</button></p>
+<p class="ro romaji">Shujinkō yaku ga "nōmen" to yobareru omote o tsukete enbu suru no ga tokuchō desu.</p>
+<p class="vi">Đặc trưng là vai chính đeo mặt nạ gọi là "nōmen" và múa diễn.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 5 · cue 5</span>
+<p class="ja jp">そして650<ruby>年<rt>ねん</rt></ruby>という<ruby>伝統<rt>でんとう</rt></ruby>を<ruby>持<rt>も</rt></ruby>つ<ruby>能<rt>のう</rt></ruby>は、ユネスコの<ruby>無形文化遺産<rt>むけいぶんかいさん</rt></ruby>にも<ruby>指定<rt>してい</rt></ruby>されています。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0005.mp3')">▶</button></p>
+<p class="ro romaji">Soshite roppyaku-gojū-nen to iu dentō o motsu nō wa, Yunesuko no mukei bunka isan ni mo shitei sarete imasu.</p>
+<p class="vi">Và Nō — với truyền thống 650 năm — cũng được UNESCO công nhận là Di sản văn hóa phi vật thể.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 6 · cue 6</span>
+<p class="ja jp">はじめに、<ruby>能<rt>のう</rt></ruby>の<ruby>歴史<rt>れきし</rt></ruby>を<ruby>簡単<rt>かんたん</rt></ruby>に<ruby>解説<rt>かいせつ</rt></ruby>します<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0006.mp3')">▶</button></p>
+<p class="ro romaji">Hajime ni, nō no rekishi o kantan ni kaisetsu shimasu.</p>
+<p class="vi">Trước tiên, chúng tôi sẽ giải thích ngắn gọn lịch sử của Nō.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 7 · cue 7</span>
+<p class="ja jp">そのあと、<ruby>演劇<rt>えんげき</rt></ruby>が<ruby>行<rt>おこな</rt></ruby>われる<ruby>舞台<rt>ぶたい</rt></ruby>と<ruby>登場人物<rt>とうじょうじんぶつ</rt></ruby>の<ruby>役割<rt>やくわり</rt></ruby>、<ruby>使<rt>つか</rt></ruby>われる<ruby>楽器<rt>がっき</rt></ruby>について<ruby>解説<rt>かいせつ</rt></ruby>します<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0007.mp3')">▶</button></p>
+<p class="ro romaji">Sono ato, engeki ga okonawareru butai to tōjō jinbutsu no yakuwari, tsukawareru gakki ni tsuite kaisetsu shimasu.</p>
+<p class="vi">Sau đó, giải thích về sân khấu biểu diễn, vai trò nhân vật, và nhạc cụ được sử dụng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 8 · cue 8</span>
+<p class="ja jp"><ruby>日本<rt>にほん</rt></ruby>の<ruby>伝統<rt>でんとう</rt></ruby><ruby>芸能<rt>げいのう</rt></ruby>である<ruby>能<rt>のう</rt></ruby>ですが<ruby>大本<rt>おおもと</rt></ruby>は<ruby>遥<rt>はる</rt></ruby>か<ruby>昔<rt>むかし</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0008.mp3')">▶</button></p>
+<p class="ro romaji">Nihon no dentō geinō de aru nō desu ga, ōmoto wa haruka mukashi,</p>
+<p class="vi">Nō là nghệ thuật truyền thống Nhật, nhưng nguồn gốc thì từ thuở xa xưa…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 9 · cue 9</span>
+<p class="ja jp">6<ruby>世紀<rt>せいき</rt></ruby>から7<ruby>世紀<rt>せいき</rt></ruby><ruby>頃<rt>ごろ</rt></ruby>に<ruby>中国<rt>ちゅうごく</rt></ruby>より<ruby>伝<rt>つた</rt></ruby>わった<ruby>芸能<rt>げいのう</rt></ruby>が<ruby>日本古来<rt>にほんこらい</rt></ruby>の<ruby>芸能<rt>げいのう</rt></ruby>と<ruby>混<rt>ま</rt></ruby>ざり<ruby>合<rt>あ</rt></ruby>ったもの、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0009.mp3')">▶</button></p>
+<p class="ro romaji">Rokuseiki kara nanaseiki goro ni Chūgoku yori tsutawatta geinō ga, Nihon korai no geinō to mazariatta mono,</p>
+<p class="vi">loại hình nghệ thuật truyền từ Trung Quốc thế kỷ 6–7, trộn với nghệ thuật bản địa Nhật…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 10 · cue 10</span>
+<p class="ja jp">とされています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0010.mp3')">▶</button></p>
+<p class="ro romaji">to sarete imasu.</p>
+<p class="vi">— được cho là như vậy.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 11 · cue 11</span>
+<p class="ja jp">そして<ruby>更<rt>さら</rt></ruby>に<ruby>長<rt>なが</rt></ruby>い<ruby>年月<rt>ねんげつ</rt></ruby>をかけて<ruby>様々<rt>さまざま</rt></ruby>な<ruby>踊<rt>おど</rt></ruby>りや<ruby>歌<rt>うた</rt></ruby>などが<ruby>混<rt>ま</rt></ruby>ざり<ruby>合<rt>あ</rt></ruby>い<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0011.mp3')">▶</button></p>
+<p class="ro romaji">Soshite sarani nagai nengetsu o kakete, samazama na odori ya uta nado ga mazariai,</p>
+<p class="vi">rồi qua năm tháng dài hơn, các điệu múa, bài hát… hòa quyện vào nhau,</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 12 · cue 12</span>
+<p class="ja jp"><ruby>結果<rt>けっか</rt></ruby>、ストーリーに<ruby>合<rt>あ</rt></ruby>わせた<ruby>舞<rt>まい</rt></ruby>が<ruby>加<rt>くわ</rt></ruby>わった<ruby>今日<rt>こんにち</rt></ruby>（こんにち）の<ruby>能<rt>のう</rt></ruby>となりました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0012.mp3')">▶</button></p>
+<p class="ro romaji">Kekka, sutōrī ni awaseta mai ga kuwawatta konnichi no nō to narimashita.</p>
+<p class="vi">kết quả, điệu múa theo cốt truyện được thêm vào — tạo nên Nō ngày nay.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 13 · cue 13</span>
+<p class="ja jp"><ruby>長<rt>なが</rt></ruby>い<ruby>歴史<rt>れきし</rt></ruby>の<ruby>中<rt>なか</rt></ruby>には<ruby>存亡<rt>ぞんぼう</rt></ruby>の<ruby>危機<rt>きき</rt></ruby>もありました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0013.mp3')">▶</button></p>
+<p class="ro romaji">Nagai rekishi no naka ni wa zonbō no kiki mo arimashita.</p>
+<p class="vi">Trong dòng lịch sử dài ấy cũng có những lúc nguy cơ diệt vong.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 14 · cue 14</span>
+<p class="ja jp">しかしその<ruby>度<rt>たび</rt></ruby>に、<ruby>能<rt>のう</rt></ruby>を<ruby>愛<rt>あい</rt></ruby>する<ruby>人達<rt>ひとたち</rt></ruby>と、<ruby>日本<rt>にほん</rt></ruby>の<ruby>古典芸能<rt>こてんげいのう</rt></ruby>として<ruby>後世<rt>こうせい</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>えようとする<ruby>人達<rt>ひとたち</rt></ruby>の<ruby>努力<rt>どりょく</rt></ruby>によ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0014.mp3')">▶</button></p>
+<p class="ro romaji">Shikashi sono tabi ni, nō o aisuru hitotachi to, Nihon no koten geinō toshite kōsei ni tsutaeyō to suru hitotachi no doryoku ni yo,</p>
+<p class="vi">Nhưng mỗi lần như vậy, nhờ nỗ lực của những người yêu Nō và những người muốn lưu truyền nó cho hậu thế như một nghệ thuật cổ điển Nhật…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 15 · cue 15</span>
+<p class="ja jp">って<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0015.mp3')">▶</button></p>
+<p class="ro romaji">tte,</p>
+<p class="vi">…nhờ (nối tiếp câu trước)</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 16 · cue 16</span>
+<p class="ja jp"><ruby>脈々<rt>みゃくみゃく</rt></ruby>と<ruby>受<rt>う</rt></ruby>け<ruby>継<rt>つ</rt></ruby>がれてきたのです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0016.mp3')">▶</button></p>
+<p class="ro romaji">Myakumyaku to uketsugarete kita no desu.</p>
+<p class="vi">mà nó đã được kế thừa một cách liên tục.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 17 · cue 17</span>
+<p class="ja jp">【<ruby>能<rt>のう</rt></ruby>の<ruby>楽<rt>たの</rt></ruby>しみ<ruby>方<rt>かた</rt></ruby>】ではここで、<ruby>能楽師<rt>のうがくし</rt></ruby>の<ruby>浅見<rt>あさみ</rt></ruby><ruby>慈一<rt>じいち</rt></ruby>さんに<ruby>能<rt>のう</rt></ruby>の<ruby>楽<rt>たの</rt></ruby>しみ<ruby>方<rt>かた</rt></ruby>について<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0017.mp3')">▶</button></p>
+<p class="ro romaji">[Nō no tanoshimikata.] Dewa koko de, nōgakushi no Asami Jiichi-san ni nō no tanoshimikata ni tsuite,</p>
+<p class="vi">[Cách thưởng thức Nō.] Giờ đây, chúng tôi sẽ hỏi nghệ sĩ Nō Asami Jiichi về cách thưởng thức Nō…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 18 · cue 18</span>
+<p class="ja jp">お<ruby>聞<rt>き</rt></ruby>したいと<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0018.mp3')">▶</button></p>
+<p class="ro romaji">o-kiki shitai to omoimasu.</p>
+<p class="vi">…chúng tôi muốn được lắng nghe.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 19 · cue 19</span>
+<p class="ja jp">こんにちは、シテ<ruby>方<rt>かた</rt></ruby><ruby>観世流<rt>かんぜりゅう</rt></ruby><ruby>能楽師<rt>のうがくし</rt></ruby>の<ruby>浅見<rt>あさみ</rt></ruby><ruby>慈一<rt>じいち</rt></ruby>と<ruby>申<rt>もう</rt></ruby>します、よろしくお<ruby>願<rt>ねが</rt></ruby>いいたします<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0019.mp3')">▶</button></p>
+<p class="ro romaji">Konnichiwa, shite-kata Kanze-ryū nōgakushi no Asami Jiichi to mōshimasu. Yoroshiku onegai itashimasu.</p>
+<p class="vi">Xin chào, tôi là Asami Jiichi, nghệ sĩ Nō phái Kanze, vai shite. Rất hân hạnh.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 20 · cue 20</span>
+<p class="ja jp"><ruby>能<rt>のう</rt></ruby>の<ruby>魅力<rt>みりょく</rt></ruby>というのは、なんといっても<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0020.mp3')">▶</button></p>
+<p class="ro romaji">Nō no miryoku to iu no wa, nantomo itte mo,</p>
+<p class="vi">Điểm hấp dẫn của Nō, trước hết phải nói rằng…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 21 · cue 21</span>
+<p class="ja jp">この<ruby>能舞台<rt>のうぶたい</rt></ruby>で、<ruby>背景<rt>はいけい</rt></ruby>がない、そして、<ruby>照明<rt>しょうめい</rt></ruby>も<ruby>一定<rt>いってい</rt></ruby>であるこの<ruby>能舞台<rt>のうぶたい</rt></ruby>で<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0021.mp3')">▶</button></p>
+<p class="ro romaji">kono nōbutai de, haikei ga nai, soshite, shōmei mo ittei de aru kono nōbutai de,</p>
+<p class="vi">trên sân khấu Nō này, không có phông nền, và ánh sáng cũng luôn cố định — trên chính sân khấu Nō này…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 22 · cue 22</span>
+<p class="ja jp">いかに<ruby>演者<rt>えんじゃ</rt></ruby>がその<ruby>一曲<rt>いっきょく</rt></ruby>の<ruby>人物<rt>じんぶつ</rt></ruby>になりきって<ruby>物語<rt>ものがたり</rt></ruby>を<ruby>表現<rt>ひょうげん</rt></ruby>していくかそれにかかっていると<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0022.mp3')">▶</button></p>
+<p class="ro romaji">ikani enja ga sono ikkyoku no jinbutsu ni narikitte monogatari o hyōgen shite iku ka, sore ni kakatte iru to omoimasu.</p>
+<p class="vi">tùy vào việc diễn viên hóa thân vào nhân vật của vở diễn đó và thể hiện câu chuyện ra sao — tôi nghĩ mọi thứ nằm ở đó.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 23 · cue 23</span>
+<p class="ja jp">お<ruby>客<rt>きゃく</rt></ruby>さまである<ruby>見<rt>み</rt></ruby>る<ruby>側<rt>がわ</rt></ruby>も、この<ruby>背景<rt>はいけい</rt></ruby>のない<ruby>照明<rt>しょうめい</rt></ruby>も<ruby>変<rt>か</rt></ruby>わらない<ruby>舞台<rt>ぶたい</rt></ruby><ruby>上<rt>じょう</rt></ruby>をご<ruby>覧<rt>らん</rt></ruby>になって<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0023.mp3')">▶</button></p>
+<p class="ro romaji">Okyakusama de aru miru gawa mo, kono haikei no nai, shōmei mo kawaranai butai-jō o goran ni natte,</p>
+<p class="vi">phía người xem — khán giả — khi ngắm nhìn sân khấu không phông nền, ánh sáng không đổi ấy…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 24 · cue 24</span>
+<p class="ja jp"><ruby>自分<rt>じぶん</rt></ruby>でいろんなことを<ruby>想像<rt>そうぞう</rt></ruby>しながら<ruby>見<rt>み</rt></ruby>るそういう<ruby>面白<rt>おもしろ</rt></ruby>さが、この<ruby>能<rt>のう</rt></ruby>にはあると<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0024.mp3')">▶</button></p>
+<p class="ro romaji">jibun de ironna koto o sōzō shinagara miru, sōiu omoshirosa ga, kono nō ni wa aru to omoimasu.</p>
+<p class="vi">tự mình tưởng tượng đủ thứ trong khi xem — cái thú vị như thế, tôi nghĩ Nō có.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 25 · cue 25</span>
+<p class="ja jp"><ruby>能<rt>のう</rt></ruby>の<ruby>物語<rt>ものがたり</rt></ruby>は<ruby>数多<rt>かずおお</rt></ruby>く<ruby>作成<rt>さくせい</rt></ruby>されましたが、<ruby>現在<rt>げんざい</rt></ruby>ではおよそ<ruby>二百数十話<rt>にひゃくすうじゅうわ</rt></ruby>が<ruby>上演<rt>じょうえん</rt></ruby>に<ruby>使用<rt>しよう</rt></ruby>されています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0025.mp3')">▶</button></p>
+<p class="ro romaji">Nō no monogatari wa kazuōku sakusei saremasu ga, genzai de wa oyoso nihyaku-sūjū-wa ga jōen ni shiyō sarete imasu.</p>
+<p class="vi">Có rất nhiều câu chuyện Nō được sáng tác, nhưng hiện nay khoảng hơn 200 vở được dùng để diễn.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 26 · cue 26</span>
+<p class="ja jp">そしてそれらは、「シテ」と<ruby>呼<rt>よ</rt></ruby>ばれる<ruby>主人公<rt>しゅじんこう</rt></ruby>の<ruby>役<rt>やく</rt></ruby>がらによって、5つに<ruby>分類<rt>ぶんるい</rt></ruby>されています。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0026.mp3')">▶</button></p>
+<p class="ro romaji">Soshite sorera wa, "shite" to yobareru shujinkō no yakugara ni yotte, itsutsu ni bunrui sarete imasu.</p>
+<p class="vi">Và chúng được phân thành 5 loại theo vai chính gọi là "shite".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 27 · cue 27</span>
+<p class="ja jp">それでは、ひとつずつ<ruby>見<rt>み</rt></ruby>ていきましょう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0027.mp3')">▶</button></p>
+<p class="ro romaji">Sore de wa, hitotsuzutsu mite ikimashō.</p>
+<p class="vi">Vậy thì, cùng xem từng loại một.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 28 · cue 28</span>
+<p class="ja jp">【<ruby>物語<rt>ものがたり</rt></ruby>の<ruby>主人公<rt>しゅじんこう</rt></ruby>】<ruby>脇能物<rt>わきのうもの</rt></ruby>（<ruby>初番目物<rt>しょばんめもの</rt></ruby>）は、<ruby>神<rt>かみ</rt></ruby>がシテになります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0028.mp3')">▶</button></p>
+<p class="ro romaji">[Monogatari no shujinkō.] Waki-nōmono (shobanme-mono) wa, kami ga shite ni narimasu.</p>
+<p class="vi">[Nhân vật chính của truyện.] Waki-nōmono (vở thứ nhất) — thần đóng vai shite.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 29 · cue 29</span>
+<p class="ja jp"><ruby>修羅物<rt>しゅらもの</rt></ruby>（しゅらもの：<ruby>二番目物<rt>にばんめもの</rt></ruby>）は、<ruby>修羅道<rt>しゅらどう</rt></ruby>（しゅらどう）に<ruby>落<rt>お</rt></ruby>ちた<ruby>武人<rt>ぶじん</rt></ruby>（ぶじん）がシテになり<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0029.mp3')">▶</button></p>
+<p class="ro romaji">Shuramono (nibanme-mono) wa, shuradō ni ochita bujin ga shite ni nari,</p>
+<p class="vi">Shuramono (vở thứ hai) — võ tướng đọa vào cõi tu la đóng shite…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 30 · cue 30</span>
+<p class="ja jp">ます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0030.mp3')">▶</button></p>
+<p class="ro romaji">masu.</p>
+<p class="vi">…thành vai.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 31 · cue 31</span>
+<p class="ja jp"><ruby>鬘物<rt>かずらもの</rt></ruby>（かずらもの：<ruby>三番目物<rt>さんばんめもの</rt></ruby>）は、<ruby>女性<rt>じょせい</rt></ruby>がシテになります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0031.mp3')">▶</button></p>
+<p class="ro romaji">Kazuramono (sanbanme-mono) wa, josei ga shite ni narimasu.</p>
+<p class="vi">Kazuramono (vở thứ ba) — phụ nữ đóng shite.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 32 · cue 32</span>
+<p class="ja jp"><ruby>他<rt>ほか</rt></ruby>の4つに<ruby>当<rt>あ</rt></ruby>てはまらない<ruby>物語<rt>ものがたり</rt></ruby>は、この<ruby>雑能<rt>ざつのう</rt></ruby>（ざつのう：<ruby>四番目物<rt>よんばんめもの</rt></ruby>）に<ruby>分類<rt>ぶんるい</rt></ruby>されます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0032.mp3')">▶</button></p>
+<p class="ro romaji">Hoka no yotsu ni atehamaranai monogatari wa, kono zatsunō (yobanme-mono) ni bunrui saremasu.</p>
+<p class="vi">Những truyện không thuộc 4 loại trên được xếp vào Zatsunō (vở thứ tư).</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 33 · cue 33</span>
+<p class="ja jp">その<ruby>内容<rt>ないよう</rt></ruby>は<ruby>様々<rt>さまざま</rt></ruby>です<ruby>切能<rt>きりのう</rt></ruby>（きりのう：<ruby>五番目物<rt>ごばんめもの</rt></ruby>）は、<ruby>人間以外<rt>にんげんいがい</rt></ruby>がシテになります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0033.mp3')">▶</button></p>
+<p class="ro romaji">Sono naiyō wa samazama desu. Kirinō (gobanme-mono) wa, ningen igai ga shite ni narimasu.</p>
+<p class="vi">Nội dung rất đa dạng. Kirinō (vở thứ năm) — nhân vật không phải con người đóng shite.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 34 · cue 34</span>
+<p class="ja jp">【<ruby>出演者<rt>しゅつえんしゃ</rt></ruby>の<ruby>役割<rt>やくわり</rt></ruby>】<ruby>能<rt>のう</rt></ruby>の<ruby>物語<rt>ものがたり</rt></ruby>は、<ruby>物語<rt>ものがたり</rt></ruby>の<ruby>登場人物<rt>とうじょうじんぶつ</rt></ruby>を<ruby>演<rt>えん</rt></ruby>じる<ruby>人達<rt>ひとたち</rt></ruby><ruby>以外<rt>いがい</rt></ruby>にも<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0034.mp3')">▶</button></p>
+<p class="ro romaji">[Shutsuensha no yakuwari.] Nō no monogatari wa, monogatari no tōjō jinbutsu o enjiru hitotachi igai ni mo,</p>
+<p class="vi">[Vai trò người biểu diễn.] Trong câu chuyện Nō, ngoài những người đóng nhân vật…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 35 · cue 35</span>
+<p class="ja jp"><ruby>楽器<rt>がっき</rt></ruby>を<ruby>演奏<rt>えんそう</rt></ruby>する<ruby>人達<rt>ひとたち</rt></ruby>や、<ruby>合唱<rt>がっしょう</rt></ruby>する<ruby>人達<rt>ひとたち</rt></ruby>など、<ruby>様々<rt>さまざま</rt></ruby>な<ruby>出演者<rt>しゅつえんしゃ</rt></ruby>がそれぞれの<ruby>役割<rt>やくわり</rt></ruby>を<ruby>担<rt>にな</rt></ruby>うことで<ruby>成<rt>な</rt></ruby>り<ruby>立<rt>た</rt></ruby>っ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0035.mp3')">▶</button></p>
+<p class="ro romaji">gakki o ensō suru hitotachi ya, gasshō suru hitotachi nado, samazama na shutsuensha ga sorezore no yakuwari o ninau koto de naritatte,</p>
+<p class="vi">còn có người chơi nhạc cụ, người hát hợp xướng… nhiều người biểu diễn gánh vác vai trò riêng, tạo nên…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 36 · cue 36</span>
+<p class="ja jp">ています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0036.mp3')">▶</button></p>
+<p class="ro romaji">te imasu.</p>
+<p class="vi">…(tạo thành vở diễn).</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 37 · cue 37</span>
+<p class="ja jp">【<ruby>登場人物<rt>とうじょうじんぶつ</rt></ruby>の<ruby>役割<rt>やくわり</rt></ruby>】まずは<ruby>物語<rt>ものがたり</rt></ruby>の<ruby>登場人物<rt>とうじょうじんぶつ</rt></ruby>と、それぞれの<ruby>役割<rt>やくわり</rt></ruby>についてみていきましょう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0037.mp3')">▶</button></p>
+<p class="ro romaji">[Tōjō jinbutsu no yakuwari.] Mazu wa monogatari no tōjō jinbutsu to, sorezore no yakuwari ni tsuite mite ikimashō.</p>
+<p class="vi">[Vai trò nhân vật.] Trước tiên, cùng xem các nhân vật trong truyện và vai trò của họ.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 38 · cue 38</span>
+<p class="ja jp"><ruby>登場人物<rt>とうじょうじんぶつ</rt></ruby>には、「シテ(<ruby>主人公<rt>しゅじんこう</rt></ruby>)」「ワキ(<ruby>主人公<rt>しゅじんこう</rt></ruby>の<ruby>助演者<rt>じょえんしゃ</rt></ruby>)」「ツレ(<ruby>主人公<rt>しゅじんこう</rt></ruby>の<ruby>相手役<rt>あいてやく</rt></ruby>)」「ワ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0038.mp3')">▶</button></p>
+<p class="ro romaji">Tōjō jinbutsu ni wa, "shite (shujinkō)", "waki (shujinkō no joensha)", "tsure (shujinkō no aiteyaku)", "wa-</p>
+<p class="vi">Nhân vật có: "shite (vai chính)", "waki (phụ diễn cho vai chính)", "tsure (vai đối của vai chính)", "wa…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 39 · cue 39</span>
+<p class="ja jp">キツレ(<ruby>相手役<rt>あいてやく</rt></ruby>の<ruby>助演者<rt>じょえんしゃ</rt></ruby>)」とあり、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0039.mp3')">▶</button></p>
+<p class="ro romaji">-kitsure (aiteyaku no joensha)" to ari,</p>
+<p class="vi">…kitsure (phụ diễn cho vai đối)" — và còn có…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 40 · cue 40</span>
+<p class="ja jp">「<ruby>間狂言<rt>あいきょうげん</rt></ruby>（あいきょうげん：<ruby>画面<rt>がめん</rt></ruby>のつなぎに<ruby>人物解説<rt>じんぶつかいせつ</rt></ruby>や<ruby>状況説明<rt>じょうきょうせつめい</rt></ruby>をする<ruby>役<rt>やく</rt></ruby>）」というものもありま<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0040.mp3')">▶</button></p>
+<p class="ro romaji">"aikyōgen: gamen no tsunagi ni jinbutsu kaisetsu ya jōkyō setsumei o suru yaku" to iu mono mo arima-</p>
+<p class="vi">"aikyōgen: vai nối cảnh, giải thích nhân vật và tình huống" — cũng có loại vai như vậy…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 41 · cue 41</span>
+<p class="ja jp">す。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0041.mp3')">▶</button></p>
+<p class="ro romaji">su.</p>
+<p class="vi">…(kết câu).</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 42 · cue 42</span>
+<p class="ja jp">「シテ」は<ruby>主人公<rt>しゅじんこう</rt></ruby>の<ruby>役割<rt>やくわり</rt></ruby>のことです。「ツレ」はその<ruby>助演者<rt>じょえんしゃ</rt></ruby>（じょえんしゃ）です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0042.mp3')">▶</button></p>
+<p class="ro romaji">"Shite" wa shujinkō no yakuwari no koto desu. "Tsure" wa sono joensha desu.</p>
+<p class="vi">"Shite" là vai chính. "Tsure" là người phụ diễn cho vai chính.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 43 · cue 43</span>
+<p class="ja jp">シテが<ruby>連<rt>つ</rt></ruby>れるので、シテツレとも<ruby>呼<rt>よ</rt></ruby>びます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0043.mp3')">▶</button></p>
+<p class="ro romaji">Shite ga tsureru node, shite-zure to mo yobimasu.</p>
+<p class="vi">Vì shite dẫn theo nên cũng gọi là shite-zure.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 44 · cue 44</span>
+<p class="ja jp"><ruby>物語<rt>ものがたり</rt></ruby>によってはシテと<ruby>同<rt>おな</rt></ruby>じくらいの<ruby>役柄<rt>やくがら</rt></ruby>を<ruby>持<rt>も</rt></ruby>つものもあります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0044.mp3')">▶</button></p>
+<p class="ro romaji">Monogatari ni yotte wa shite to onaji kurai no yakugara o motsu mono mo arimasu.</p>
+<p class="vi">Tùy vở, có nhân vật tầm quan trọng ngang shite.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 45 · cue 45</span>
+<p class="ja jp">ツレは<ruby>登場<rt>とうじょう</rt></ruby>しない<ruby>場合<rt>ばあい</rt></ruby>もあれば、<ruby>複数<rt>ふくすう</rt></ruby>いる<ruby>場合<rt>ばあい</rt></ruby>もあります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0045.mp3')">▶</button></p>
+<p class="ro romaji">Tsure wa tōjō shinai baai mo areba, fukusū iru baai mo arimasu.</p>
+<p class="vi">Có khi tsure không xuất hiện, cũng có khi có nhiều tsure.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 46 · cue 46</span>
+<p class="ja jp">またシテ・ツレは、<ruby>多<rt>おお</rt></ruby>くの<ruby>場合<rt>ばあい</rt></ruby><ruby>能面<rt>のうめん</rt></ruby>を<ruby>付<rt>つ</rt></ruby>けます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0046.mp3')">▶</button></p>
+<p class="ro romaji">Mata shite-tsure wa, ōku no baai nōmen o tsukemasu.</p>
+<p class="vi">Ngoài ra, shite và tsure thường đeo mặt nạ Nō.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 47 · cue 47</span>
+<p class="ja jp">「ワキ」はシテの<ruby>相手役<rt>あいてやく</rt></ruby>で、シテが<ruby>神<rt>かみ</rt></ruby>や<ruby>亡霊<rt>ぼうれい</rt></ruby>などを<ruby>演<rt>えん</rt></ruby>じることが<ruby>多<rt>おお</rt></ruby>いのに<ruby>対<rt>たい</rt></ruby>して、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0047.mp3')">▶</button></p>
+<p class="ro romaji">"Waki" wa shite no aiteyaku de, shite ga kami ya bōrei nado o enjiru koto ga ōi no ni taishite,</p>
+<p class="vi">"Waki" là vai đối của shite; trong khi shite thường đóng thần, linh hồn…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 48 · cue 48</span>
+<p class="ja jp">ワキは<ruby>生身<rt>なまみ</rt></ruby>の<ruby>人間<rt>にんげん</rt></ruby>を<ruby>演<rt>えん</rt></ruby>じます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0048.mp3')">▶</button></p>
+<p class="ro romaji">waki wa namami no ningen o enjimasu.</p>
+<p class="vi">thì waki đóng người sống bằng xương bằng thịt.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 49 · cue 49</span>
+<p class="ja jp">「ワキツレ」は、ワキの<ruby>助演者<rt>じょえんしゃ</rt></ruby>ですこれらワキとワキツレは、<ruby>能面<rt>のうめん</rt></ruby>をつけません<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0049.mp3')">▶</button></p>
+<p class="ro romaji">"Waki-zure" wa, waki no joensha desu. Korera waki to waki-zure wa, nōmen o tsukemasen.</p>
+<p class="vi">"Waki-zure" là phụ diễn cho waki. Waki và waki-zure không đeo mặt nạ Nō.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 50 · cue 50</span>
+<p class="ja jp">そして「<ruby>間狂言<rt>あいきょうげん</rt></ruby>（あいきょうげん）」ですが、<ruby>能<rt>のう</rt></ruby>の<ruby>物語<rt>ものがたり</rt></ruby>の<ruby>多<rt>おお</rt></ruby>くは２<ruby>場面<rt>ばめん</rt></ruby>に<ruby>分<rt>わ</rt></ruby>かれており、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0050.mp3')">▶</button></p>
+<p class="ro romaji">Soshite "aikyōgen" desu ga, nō no monogatari no ōku wa ni-bamen ni wakarete ori,</p>
+<p class="vi">Và "aikyōgen" — phần lớn câu chuyện Nō chia làm 2 cảnh…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 51 · cue 51</span>
+<p class="ja jp">その<ruby>間<rt>あいだ</rt></ruby>をつなぐ<ruby>役割<rt>やくわり</rt></ruby>をします<ruby>物語<rt>ものがたり</rt></ruby>の<ruby>人物<rt>じんぶつ</rt></ruby>の<ruby>解説<rt>かいせつ</rt></ruby>をしたり、<ruby>状況<rt>じょうきょう</rt></ruby>を<ruby>説明<rt>せつめい</rt></ruby>したりします<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0051.mp3')">▶</button></p>
+<p class="ro romaji">sono aida o tsunagu yakuwari o shimasu. Monogatari no jinbutsu no kaisetsu o shitari, jōkyō o setsumei shitari shimasu.</p>
+<p class="vi">đóng vai trò nối giữa hai cảnh: giải thích nhân vật, mô tả tình huống.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 52 · cue 52</span>
+<p class="ja jp">【<ruby>登場人物<rt>とうじょうじんぶつ</rt></ruby><ruby>以外<rt>いがい</rt></ruby>の<ruby>出演者<rt>しゅつえんしゃ</rt></ruby>の<ruby>役割<rt>やくわり</rt></ruby>】<ruby>次<rt>つぎ</rt></ruby>に、<ruby>登場人物<rt>とうじょうじんぶつ</rt></ruby><ruby>以外<rt>いがい</rt></ruby>の<ruby>出演者<rt>しゅつえんしゃ</rt></ruby>の<ruby>役割<rt>やくわり</rt></ruby>についてみていきましょう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0052.mp3')">▶</button></p>
+<p class="ro romaji">[Tōjō jinbutsu igai no shutsuensha no yakuwari.] Tsugi ni, tōjō jinbutsu igai no shutsuensha no yakuwari ni tsuite mite ikimashō.</p>
+<p class="vi">[Vai trò người biểu diễn ngoài nhân vật.] Tiếp theo, cùng xem vai trò của những người biểu diễn không phải nhân vật.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 53 · cue 53</span>
+<p class="ja jp">「<ruby>後見<rt>こうけん</rt></ruby>（こうけん）」「<ruby>地謡<rt>じうたい</rt></ruby>（じうたい）」「<ruby>囃子<rt>はやし</rt></ruby>（はやし）」と、あります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0053.mp3')">▶</button></p>
+<p class="ro romaji">"Kōken", "jiutai", "hayashi" to, arimasu.</p>
+<p class="vi">Có "kōken", "jiutai", "hayashi".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 54 · cue 54</span>
+<p class="ja jp"><ruby>舞台後方<rt>ぶたいこうほう</rt></ruby>で<ruby>座<rt>ざ</rt></ruby>っている<ruby>人達<rt>ひとたち</rt></ruby>が「<ruby>後見<rt>こうけん</rt></ruby>」です<ruby>演者<rt>えんじゃ</rt></ruby>の<ruby>乱<rt>みだ</rt></ruby>れた<ruby>装束<rt>しょうぞく</rt></ruby>（しょうぞく）を<ruby>正<rt>ただ</rt></ruby>したり、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0054.mp3')">▶</button></p>
+<p class="ro romaji">Butai kōhō de suwatte iru hitotachi ga "kōken" desu. Enja no midareta shōzoku o tadashitari,</p>
+<p class="vi">Những người ngồi phía sau sân khấu là "kōken". Họ chỉnh lại trang phục bị xộc xệch của diễn viên…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 55 · cue 55</span>
+<p class="ja jp"><ruby>小道具<rt>こどうぐ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>して<ruby>渡<rt>わた</rt></ruby>したりします<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0055.mp3')">▶</button></p>
+<p class="ro romaji">kodōgu o dashite watashitari shimasu.</p>
+<p class="vi">…và đưa đạo cụ nhỏ cho diễn viên.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 56 · cue 56</span>
+<p class="ja jp">また<ruby>後見<rt>こうけん</rt></ruby>は、もしもシテに<ruby>事故<rt>じこ</rt></ruby>が<ruby>起<rt>お</rt></ruby>きた<ruby>際<rt>さい</rt></ruby>には、すぐさま<ruby>代役<rt>だいやく</rt></ruby>を<ruby>演<rt>えん</rt></ruby>じなければならないという<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0056.mp3')">▶</button></p>
+<p class="ro romaji">Mata kōken wa, moshimo shite ni jiko ga okita sai ni wa, sugusama daiyaku o enjinakereba naranai to iu,</p>
+<p class="vi">Ngoài ra, kōken khi shite gặp sự cố thì phải lập tức đóng thay…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 57 · cue 57</span>
+<p class="ja jp"><ruby>非常<rt>ひじょう</rt></ruby>に<ruby>重要<rt>じゅうよう</rt></ruby>な<ruby>役割<rt>やくわり</rt></ruby>を<ruby>持<rt>も</rt></ruby>っています。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0057.mp3')">▶</button></p>
+<p class="ro romaji">hijō ni jūyō na yakuwari o motte imasu.</p>
+<p class="vi">— mang vai trò vô cùng quan trọng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 58 · cue 58</span>
+<p class="ja jp">「<ruby>地謡<rt>じうたい</rt></ruby>」は<ruby>通常<rt>つうじょう</rt></ruby>は<ruby>計<rt>けい</rt></ruby>8<ruby>名<rt>めい</rt></ruby>で<ruby>構成<rt>こうせい</rt></ruby>されています<ruby>場面<rt>ばめん</rt></ruby>の<ruby>情景<rt>じょうけい</rt></ruby>や、<ruby>登場人物<rt>とうじょうじんぶつ</rt></ruby>の<ruby>内面<rt>ないめん</rt></ruby>などを<ruby>謡<rt>うた</rt></ruby>う<ruby>合唱隊<rt>がっしょうたい</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0058.mp3')">▶</button></p>
+<p class="ro romaji">"Jiutai" wa tsūjō wa kei hachi-mei de kōsei sarete imasu. Bamen no jōkei ya, tōjō jinbutsu no naimen nado o utau gasshōtai desu.</p>
+<p class="vi">"Jiutai" thường gồm 8 người — dàn hợp xướng hát về cảnh sắc, nội tâm nhân vật…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 59 · cue 59</span>
+<p class="ja jp">「<ruby>囃子<rt>はやし</rt></ruby>」は<ruby>楽器<rt>がっき</rt></ruby>を<ruby>演奏<rt>えんそう</rt></ruby>する<ruby>役<rt>やく</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0059.mp3')">▶</button></p>
+<p class="ro romaji">"Hayashi" wa gakki o ensō suru yaku desu.</p>
+<p class="vi">"Hayashi" là vai chơi nhạc cụ.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 60 · cue 60</span>
+<p class="ja jp">また、<ruby>笛<rt>ふえ</rt></ruby><ruby>以外<rt>いがい</rt></ruby>の<ruby>奏者<rt>そうじゃ</rt></ruby>は<ruby>掛<rt>か</rt></ruby>け<ruby>声<rt>ごえ</rt></ruby>を<ruby>上<rt>あ</rt></ruby>げて、さらに<ruby>演奏<rt>えんそう</rt></ruby>を<ruby>盛<rt>も</rt></ruby>り<ruby>上<rt>あ</rt></ruby>げます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0060.mp3')">▶</button></p>
+<p class="ro romaji">Mata, fue igai no sōja wa kakegoe o agete, sarani ensō o moriagemasu.</p>
+<p class="vi">Ngoài ra, nhạc công ngoài sáo còn hô kakegoe để đẩy phần biểu diễn lên cao.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 61 · cue 61</span>
+<p class="ja jp">【<ruby>能<rt>のう</rt></ruby>で<ruby>使用<rt>しよう</rt></ruby>される<ruby>楽器<rt>がっき</rt></ruby>】<ruby>笛<rt>ふえ</rt></ruby>・<ruby>小鼓<rt>こつづみ</rt></ruby>（こつづみ）・<ruby>大鼓<rt>おおつづみ</rt></ruby>（おおつづみ）・<ruby>太鼓<rt>たいこ</rt></ruby>（たいこ）を<ruby>持<rt>も</rt></ruby>った<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0061.mp3')">▶</button></p>
+<p class="ro romaji">[Nō de shiyō sareru gakki.] Fue, kotsuzumi, ōtsuzumi, taiko o motta,</p>
+<p class="vi">[Nhạc cụ dùng trong Nō.] Nắm giữ sáo, kotsuzumi, ōtsuzumi, taiko…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 62 · cue 62</span>
+<p class="ja jp"><ruby>計<rt>けい</rt></ruby>4<ruby>名<rt>めい</rt></ruby>で<ruby>構成<rt>こうせい</rt></ruby>されていますが、<ruby>太鼓<rt>たいこ</rt></ruby>はない<ruby>場合<rt>ばあい</rt></ruby>もあります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0062.mp3')">▶</button></p>
+<p class="ro romaji">kei yon-mei de kōsei sarete imasu ga, taiko wa nai baai mo arimasu.</p>
+<p class="vi">tổng 4 người, nhưng cũng có khi không có taiko.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 63 · cue 63</span>
+<p class="ja jp">【<ruby>能舞台<rt>のうぶたい</rt></ruby>】<ruby>能<rt>のう</rt></ruby>は「<ruby>能舞台<rt>のうぶたい</rt></ruby>（のうぶたい）」で<ruby>行<rt>おこな</rt></ruby>われます(<ruby>撮影<rt>さつえい</rt></ruby>にご<ruby>協力<rt>きょうりょく</rt></ruby><ruby>頂<rt>いただ</rt></ruby>いた「<ruby>代々木<rt>よよぎ</rt></ruby><ruby>能舞台<rt>のうぶたい</rt></ruby>」は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0063.mp3')">▶</button></p>
+<p class="ro romaji">[Nōbutai.] Nō wa "nōbutai" de okonawaremasu. (Satsuei ni go-kyōryoku itadaita "Yoyogi Nōbutai" wa,</p>
+<p class="vi">[Sân khấu Nō.] Nō diễn trên "nōbutai". (Sân khấu Nō Yoyogi được hợp tác quay phim là…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 64 · cue 64</span>
+<p class="ja jp"><ruby>国<rt>くに</rt></ruby>の<ruby>有形文化財<rt>ゆうけいぶんかざい</rt></ruby>)<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0064.mp3')">▶</button></p>
+<p class="ro romaji">koku no yūkei bunkazai.)</p>
+<p class="vi">…tài sản văn hóa hữu hình quốc gia.)</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 65 · cue 65</span>
+<p class="ja jp"><ruby>現在<rt>げんざい</rt></ruby>は<ruby>観客席<rt>かんきゃくせき</rt></ruby>ごと<ruby>能楽堂<rt>のうがくどう</rt></ruby>（のうがくどう）という(※<ruby>東京<rt>とうきょう</rt></ruby>にある<ruby>野外<rt>やがい</rt></ruby><ruby>舞台<rt>ぶたい</rt></ruby>としては<ruby>唯一<rt>ゆいいつ</rt></ruby>のものにな<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0065.mp3')">▶</button></p>
+<p class="ro romaji">Genzai wa kyakuseki-goto nōgakudō to iu (※ Tōkyō ni aru yagai butai to shite wa yuiitsu no mono ni na-</p>
+<p class="vi">Hiện nay là "nōgakudō" (nhà hát Nō) gồm cả khán đài (※ sân khấu ngoài trời duy nhất ở Tokyo…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 66 · cue 66</span>
+<p class="ja jp">ります)<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0066.mp3')">▶</button></p>
+<p class="ro romaji">rimasu.)</p>
+<p class="vi">…trở thành.)</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 67 · cue 67</span>
+<p class="ja jp"><ruby>建物内<rt>たてものない</rt></ruby>にありますが、<ruby>昔<rt>むかし</rt></ruby>は<ruby>屋外<rt>おくがい</rt></ruby>に<ruby>作<rt>つく</rt></ruby>られていました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0067.mp3')">▶</button></p>
+<p class="ro romaji">Tatemono-nai ni arimasu ga, mukashi wa okugai ni tsukurarete imashita.</p>
+<p class="vi">Nằm trong tòa nhà, nhưng ngày xưa được xây ngoài trời.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 68 · cue 68</span>
+<p class="ja jp">【<ruby>能舞台<rt>のうぶたい</rt></ruby>の<ruby>構造<rt>こうぞう</rt></ruby>】<ruby>能舞台<rt>のうぶたい</rt></ruby>の<ruby>形状<rt>けいじょう</rt></ruby>はとても<ruby>独特<rt>どくとく</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0068.mp3')">▶</button></p>
+<p class="ro romaji">[Nōbutai no kōzō.] Nōbutai no keijō wa totemo dokutoku desu.</p>
+<p class="vi">[Cấu trúc sân khấu Nō.] Hình dạng sân khấu Nō rất độc đáo.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 69 · cue 69</span>
+<p class="ja jp"><ruby>大<rt>だい</rt></ruby>きく4つに<ruby>分<rt>わ</rt></ruby>かれており、「<ruby>本舞台<rt>ほんぶたい</rt></ruby>（ほんぶたい）」「<ruby>地謡座<rt>じうたいざ</rt></ruby>（じうたいざ）」「<ruby>後座<rt>あとざ</rt></ruby>（あとざ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0069.mp3')">▶</button></p>
+<p class="ro romaji">Ōkiku yotsu ni wakarete ori, "honbutai", "jiutaiza", "atoza"</p>
+<p class="vi">Chia làm 4 phần lớn: "honbutai" (sân khấu chính), "jiutaiza" (chỗ ngồi hợp xướng), "atoza"…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 70 · cue 70</span>
+<p class="ja jp">）」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0070.mp3')">▶</button></p>
+<p class="ro romaji">)".</p>
+<p class="vi">…(hậu tọa).</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 71 · cue 71</span>
+<p class="ja jp">「<ruby>橋掛<rt>はしが</rt></ruby>かり（はしがかり）」と、なっています。<ruby>観客席<rt>かんきゃくせき</rt></ruby>の<ruby>配置<rt>はいち</rt></ruby>も<ruby>独特<rt>どくとく</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0071.mp3')">▶</button></p>
+<p class="ro romaji">"hashigakari" to, natte imasu. Kyakuseki no haichi mo dokutoku desu.</p>
+<p class="vi">"hashigakari" (cầu treo). Cách bố trí khán đài cũng độc đáo.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 72 · cue 72</span>
+<p class="ja jp"><ruby>通常<rt>つうじょう</rt></ruby>は「<ruby>正面<rt>しょうめん</rt></ruby>（しょうめん）」「<ruby>中正面<rt>なかしょうめん</rt></ruby>（なかしょうめん）」「<ruby>脇正面<rt>わきしょうめん</rt></ruby>（しょうめん）」に<ruby>分<rt>わ</rt></ruby>かれ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0072.mp3')">▶</button></p>
+<p class="ro romaji">Tsūjō wa "shōmen", "naka-shōmen", "waki-shōmen" ni wakare,</p>
+<p class="vi">Thường chia thành "shōmen" (chính diện), "naka-shōmen" (trung chính diện), "waki-shōmen"…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 73 · cue 73</span>
+<p class="ja jp">ています。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0073.mp3')">▶</button></p>
+<p class="ro romaji">te imasu.</p>
+<p class="vi">…phân ra.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 74 · cue 74</span>
+<p class="ja jp">「<ruby>正面<rt>しょうめん</rt></ruby>」は<ruby>役者<rt>やくしゃ</rt></ruby>の<ruby>演技<rt>えんぎ</rt></ruby>を<ruby>正面<rt>しょうめん</rt></ruby>から<ruby>見<rt>み</rt></ruby>ることができるので、<ruby>一番<rt>いちばん</rt></ruby><ruby>料金<rt>りょうきん</rt></ruby>が<ruby>高<rt>たか</rt></ruby>いです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0074.mp3')">▶</button></p>
+<p class="ro romaji">"Shōmen" wa yakusha no engi o shōmen kara miru koto ga dekiru node, ichiban ryōkin ga takai desu.</p>
+<p class="vi">"Shōmen" xem được diễn xuất trực diện nên giá vé cao nhất.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 75 · cue 75</span>
+<p class="ja jp">「<ruby>脇正面<rt>わきしょうめん</rt></ruby>」は<ruby>橋掛<rt>はしが</rt></ruby>かり（はしがかり）のそばに<ruby>来<rt>き</rt></ruby>た<ruby>役者<rt>やくしゃ</rt></ruby>を<ruby>間近<rt>まじか</rt></ruby>に<ruby>見<rt>み</rt></ruby>ることができます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0075.mp3')">▶</button></p>
+<p class="ro romaji">"Waki-shōmen" wa hashigakari no soba ni kita yakusha o majika ni miru koto ga dekimasu.</p>
+<p class="vi">"Waki-shōmen" có thể ngắm diễn viên đến gần hashigakari ở cự ly gần.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 76 · cue 76</span>
+<p class="ja jp">「<ruby>中正面<rt>なかしょうめん</rt></ruby>」は<ruby>全体<rt>ぜんたい</rt></ruby>を<ruby>見通<rt>みとお</rt></ruby>せますが<ruby>料金<rt>りょうきん</rt></ruby>は<ruby>一番<rt>いちばん</rt></ruby><ruby>安<rt>やす</rt></ruby>いです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0076.mp3')">▶</button></p>
+<p class="ro romaji">"Naka-shōmen" wa zentai o mitōsemasu ga ryōkin wa ichiban yasui desu.</p>
+<p class="vi">"Naka-shōmen" nhìn được toàn cảnh nhưng giá vé rẻ nhất.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 77 · cue 77</span>
+<p class="ja jp">それは<ruby>本舞台<rt>ほんぶたい</rt></ruby>（ほんぶたい）の<ruby>役者<rt>やくしゃ</rt></ruby>を<ruby>見<rt>み</rt></ruby>る<ruby>際<rt>さい</rt></ruby>に<ruby>目付柱<rt>めつけばしら</rt></ruby>（めつけばしら）が<ruby>邪魔<rt>じゃま</rt></ruby>になるからです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0077.mp3')">▶</button></p>
+<p class="ro romaji">Sore wa honbutai no yakusha o miru sai ni metsuke-bashira ga jama ni naru kara desu.</p>
+<p class="vi">Bởi vì khi xem diễn viên ở honbutai, cột metsuke-bashira sẽ che tầm nhìn.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 78 · cue 78</span>
+<p class="ja jp"><ruby>料金<rt>りょうきん</rt></ruby>に<ruby>差<rt>さ</rt></ruby>はありますが、どの<ruby>場所<rt>ばしょ</rt></ruby>にもメリットがあります<ruby>曲目<rt>きょくもく</rt></ruby>ごとの<ruby>見<rt>み</rt></ruby>どころによっても<ruby>違<rt>ちが</rt></ruby>ってく<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0078.mp3')">▶</button></p>
+<p class="ro romaji">Ryōkin ni sa wa arimasu ga, dōno basho ni mo meritto ga arimasu. Kyokumoku-goto no midokoro ni yotte mo chigatte ku-</p>
+<p class="vi">Giá có chênh lệch, nhưng chỗ nào cũng có ưu điểm. Tùy điểm nhấn của từng vở mà cũng khác…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 79 · cue 79</span>
+<p class="ja jp">るでしょう<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0079.mp3')">▶</button></p>
+<p class="ro romaji">ru deshō.</p>
+<p class="vi">…khác đi.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 80 · cue 80</span>
+<p class="ja jp">【<ruby>装束<rt>しょうぞく</rt></ruby>の<ruby>着付<rt>きつ</rt></ruby>け】それではここで、<ruby>装束<rt>しょうぞく</rt></ruby>（しょうぞく）の<ruby>着付<rt>きつ</rt></ruby>けの<ruby>様子<rt>ようす</rt></ruby>をご<ruby>覧<rt>らん</rt></ruby>ください。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0080.mp3')">▶</button></p>
+<p class="ro romaji">[Shōzoku no kitsuke.] Sore de wa koko de, shōzoku no kitsuke no yōsu o goran kudasai.</p>
+<p class="vi">[Mặc trang phục.] Bây giờ, mời xem cảnh mặc trang phục.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 81 · cue 81</span>
+<p class="ja jp"><ruby>古作<rt>こさく</rt></ruby>の<ruby>一<rt>ひと</rt></ruby>つ、<ruby>通小町<rt>かよいこまち</rt></ruby>（かよいこまち）の<ruby>演目<rt>えんもく</rt></ruby>の<ruby>装束<rt>しょうぞく</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0081.mp3')">▶</button></p>
+<p class="ro romaji">Kosaku no hitotsu, Kayoi Komachi no enmoku no shōzoku desu.</p>
+<p class="vi">Đây là trang phục cho vở Kayoi Komachi — một trong các kiệt tác cổ.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 82 · cue 82</span>
+<p class="ja jp"><ruby>四番目物<rt>よんばんめもの</rt></ruby>(<ruby>妄執物<rt>もうしゅうもの</rt></ruby>)で、<ruby>小野小町<rt>おののこまち</rt></ruby>を<ruby>想<rt>おも</rt></ruby>い<ruby>百夜<rt>ももよ</rt></ruby><ruby>通<rt>かよ</rt></ruby>いをした<ruby>小将<rt>こしょう</rt></ruby>がシテの<ruby>秋<rt>あき</rt></ruby>の<ruby>季節<rt>きせつ</rt></ruby>の<ruby>曲<rt>きょく</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0082.mp3')">▶</button></p>
+<p class="ro romaji">Yobanme-mono (mōshū-mono) de, Ono no Komachi o omoi momoyo kayoi o shita koshō ga shite no aki no kisetsu no kyoku desu.</p>
+<p class="vi">Vở thứ tư (mōshū-mono) — mùa thu, shite là vị tiểu tướng đã tương tư Ono no Komachi, đi lại trăm đêm.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 83 · cue 83</span>
+<p class="ja jp">【<ruby>装束<rt>しょうぞく</rt></ruby>の<ruby>着付<rt>きつ</rt></ruby>け】<ruby>三番目物<rt>さんばんめもの</rt></ruby>(<ruby>鬘物<rt>かずらもの</rt></ruby>)「<ruby>松風<rt>まつかぜ</rt></ruby>」の<ruby>装束<rt>しょうぞく</rt></ruby>の<ruby>着付<rt>きつ</rt></ruby>け<ruby>風景<rt>ふうけい</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0083.mp3')">▶</button></p>
+<p class="ro romaji">[Shōzoku no kitsuke.] Sanbanme-mono (kazura-mono) "Matsukaze" no shōzoku no kitsuke fūkei desu.</p>
+<p class="vi">[Mặc trang phục.] Cảnh mặc trang phục cho vở thứ ba (kazura-mono) "Matsukaze".</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 84 · cue 84</span>
+<p class="ja jp">「<ruby>松風<rt>まつかせ</rt></ruby>」は<ruby>在原行平<rt>ありわらのゆきひら</rt></ruby>を<ruby>思<rt>おも</rt></ruby>う<ruby>美<rt>うつく</rt></ruby>しい<ruby>姉妹<rt>しまい</rt></ruby>、<ruby>松風<rt>まつかせ</rt></ruby>、<ruby>村雨<rt>むらさめ</rt></ruby>の<ruby>夢幻能<rt>むげんのう</rt></ruby><ruby>秋<rt>あき</rt></ruby>の<ruby>季節曲<rt>きせつきょく</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0084.mp3')">▶</button></p>
+<p class="ro romaji">"Matsukaze" wa Ariwara no Yukihiro o omou utsukushii shimai, Matsukaze, Murasame no mugen-nō, aki no kisetsu-kyoku desu.</p>
+<p class="vi">"Matsukaze" là vở mugen-nō mùa thu về hai chị em xinh đẹp Matsukaze, Murasame tương tư Ariwara no Yukihiro.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 85 · cue 85</span>
+<p class="ja jp"><ruby>行平<rt>ゆきひら</rt></ruby>の<ruby>形見<rt>かたみ</rt></ruby>の<ruby>装束<rt>しょうぞく</rt></ruby>(<ruby>烏帽子<rt>えぼし</rt></ruby>・<ruby>狩衣<rt>かりぎぬ</rt></ruby>)を<ruby>身<rt>み</rt></ruby>に<ruby>付<rt>つ</rt></ruby>けた<ruby>松風<rt>まつかぜ</rt></ruby>は<ruby>恋慕<rt>れんぼ</rt></ruby>と<ruby>追憶<rt>ついおく</rt></ruby>に<ruby>涙<rt>なみだ</rt></ruby>し、<ruby>狂<rt>くる</rt></ruby>おしく<ruby>舞<rt>ま</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0085.mp3')">▶</button></p>
+<p class="ro romaji">Yukihiro no katami no shōzoku (eboshi, kariginu) o mi ni tsuketa Matsukaze wa, renbo to tsuioku ni namidashi, kuruoshiku maimasu.</p>
+<p class="vi">Matsukaze khoác di vật của Yukihiro (eboshi, kariginu), khóc vì tương tư và hồi ức, múa cuồng nhiệt.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 86 · cue 86</span>
+<p class="ja jp">いかがでしたでしょうか<ruby>能<rt>のう</rt></ruby>の<ruby>魅力<rt>みりょく</rt></ruby>を<ruby>少<rt>すこ</rt></ruby>しでも<ruby>感<rt>かん</rt></ruby>じとっていただけたでしょうか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0086.mp3')">▶</button></p>
+<p class="ro romaji">Ikaga deshita deshō ka. Nō no miryoku o sukoshi demo kanjitorete itadaketa deshō ka.</p>
+<p class="vi">Quý vị thấy thế nào? Có cảm nhận được phần nào sức hấp dẫn của Nō không?</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 87 · cue 87</span>
+<p class="ja jp">なんといっても650<ruby>年<rt>ねん</rt></ruby>の<ruby>歴史<rt>れきし</rt></ruby>を<ruby>持<rt>も</rt></ruby>つ<ruby>最古<rt>さいこ</rt></ruby>の<ruby>舞台芸術<rt>ぶたいげいじゅつ</rt></ruby>ですまずは<ruby>一度<rt>いちど</rt></ruby>ご<ruby>覧<rt>らん</rt></ruby>になってはいかがでしょ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0087.mp3')">▶</button></p>
+<p class="ro romaji">Nantomo itte mo roppyaku-gojū-nen no rekishi o motsu saiko no butai geijutsu desu. Mazu wa ichido goran ni natte wa ikaga desho-</p>
+<p class="vi">Trước hết phải nói: đây là nghệ thuật sân khấu cổ nhất với lịch sử 650 năm. Sao không thử xem một lần…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 88 · cue 88</span>
+<p class="ja jp">うか？<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0088.mp3')">▶</button></p>
+<p class="ro romaji">-u ka?</p>
+<p class="vi">…nhỉ?</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 89 · cue 89</span>
+<p class="ja jp">ご<ruby>視聴<rt>しちょう</rt></ruby>いただき、ありがとうございました<ruby>取材協力<rt>しゅざいきょうりょく</rt></ruby>【<ruby>代々木<rt>よよぎ</rt></ruby><ruby>能舞台<rt>のうぶたい</rt></ruby>】<ruby>主催<rt>しゅさい</rt></ruby>：<ruby>代々木<rt>よよぎ</rt></ruby><ruby>果迢会<rt>かちょうかい</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0089.mp3')">▶</button></p>
+<p class="ro romaji">Go-shichō itadaki, arigatō gozaimashita. Shuzai kyōryoku [Yoyogi Nōbutai]. Shusai: Yoyogi Kachōkai.</p>
+<p class="vi">Cảm ơn quý vị đã xem. Phối hợp phỏng vấn [Sân khấu Nō Yoyogi]. Chủ trì: Hiệp hội Kachō Yoyogi.</p>
+</div>
+
+<h3>Ngữ pháp trong đoạn này — Grammar notes</h3>
+
+<div class="grammar-note">
+<strong>〜と呼ばれる</strong> (được gọi là) — kiến <span class="jp">呼</span> = Hô; <span class="jp">被</span> bị động ẩn: <span class="jp">能面と呼ばれる</span> = "mặt nạ được gọi là nōmen".<br>
+<span class="pattern">能面（のうめん）と呼ばれるお面をつけて演舞する。</span>
+Cấu trúc: N1 と N2 と呼ばれる = N1 được gọi là N2. Xuất hiện cue 4, 26.
+<span style="color:var(--purple,#5b4bbd);font-weight:600">能 — Hán Việt: Năng</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">面 — Hán Việt: Diện</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">呼 — Hán Việt: Hô</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">演 — Hán Việt: Diễn</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">舞 — Hán Việt: Vũ</span>
+</div>
+
+<div class="grammar-note">
+<strong>〜によって</strong> (dựa vào / bởi vì) — kiến <span class="jp">依</span> = Y; <span class="jp">頼</span> = Lại: <span class="jp">役柄によって分類</span> = "phân loại theo vai diễn".<br>
+<span class="pattern">「シテ」と呼ばれる主人公の役がらによって、5つに分類されています。</span>
+Cấu trúc: N によって + động từ = do/dựa theo N mà… (cue 26, 78).
+<span style="color:var(--purple,#5b4bbd);font-weight:600">呼 — Hán Việt: Hô</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">主 — Hán Việt: Chủ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">人 — Hán Việt: Nhân</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">公 — Hán Việt: Công</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">役 — Hán Việt: Dịch</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">柄 — Hán Việt: Bính</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">分 — Hán Việt: Phân</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">類 — Hán Việt: Loại</span>
+</div>
+
+<div class="grammar-note">
+<strong>〜に分かれる</strong> (chia thành) — kiến <span class="jp">分</span> = Phân; <span class="jp">別</span> = Biệt: <span class="jp">２場面に分かれる</span> = "chia làm 2 cảnh".<br>
+<span class="pattern">能の物語の多くは２場面に分かれており、その間をつなぐ役割をします。</span>
+Cấu trúc: N に分かれる = được chia thành N (cue 50; còn cue 69 dùng 4つに分かれており).
+<span style="color:var(--purple,#5b4bbd);font-weight:600">能 — Hán Việt: Năng</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">物 — Hán Việt: Vật</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">語 — Hán Việt: Ngữ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">多 — Hán Việt: Đa</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">場 — Hán Việt: Trường</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">面 — Hán Việt: Diện</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">分 — Hán Việt: Phân</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">間 — Hán Việt: Gian</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">役 — Hán Việt: Dịch</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">割 — Hán Việt: Cắt</span>
+</div>
+
+</section>
+
+<!-- ============================================================
+     03 — TỪ VỰNG
+     ============================================================ -->
+<section class="card" id="s3">
+<h2><span class="num">03</span> 3. Từ vựng — Vocabulary (10 từ)</h2>
+<p class="small">10 từ rút ra từ 89 câu của video này. Cột cuối ghi câu/cue xuất hiện.</p>
+
+<table class="data">
+<thead>
+<tr><th style="width:16%">漢字 / Từ</th><th style="width:14%">Kana</th><th style="width:14%">Romaji</th><th style="width:18%">Hán Việt</th><th style="width:38%">Nghĩa VI &amp; trong bài</th></tr>
+</thead>
+<tbody>
+<tr><td class="jp">能</td><td class="kana">のう</td><td class="romaji">nō</td><td class="hv">Năng</td><td>Nō — kịch nghệ truyền thống Nhật — <span class="jp">能を楽しむ</span> (cue 1)</td></tr>
+<tr><td class="jp">能面</td><td class="kana">のうめん</td><td class="romaji">nōmen</td><td class="hv">Năng - Diện</td><td>Mặt nạ Nō — <span class="jp">能面と呼ばれる面</span> (cue 4)</td></tr>
+<tr><td class="jp">伝統</td><td class="kana">でんとう</td><td class="romaji">dentō</td><td class="hv">Truyền - Thống</td><td>Truyền thống — <span class="jp">650年という伝統</span> (cue 5)</td></tr>
+<tr><td class="jp">芸能</td><td class="kana">げいのう</td><td class="romaji">geinō</td><td class="hv">Nghệ - Năng</td><td>Nghệ thuật biểu diễn — <span class="jp">日本の伝統芸能</span> (cue 2)</td></tr>
+<tr><td class="jp">主人公</td><td class="kana">しゅじんこう</td><td class="romaji">shujinkō</td><td class="hv">Chủ - Nhân - Công</td><td>Nhân vật chính — <span class="jp">主人公役</span> (cue 4)</td></tr>
+<tr><td class="jp">登場人物</td><td class="kana">とうじょうじんぶつ</td><td class="romaji">tōjō jinbutsu</td><td class="hv">Đăng - Trường - Nhân - Vật</td><td>Nhân vật xuất hiện — <span class="jp">登場人物の役割</span> (cue 37)</td></tr>
+<tr><td class="jp">能舞台</td><td class="kana">のうぶたい</td><td class="romaji">nōbutai</td><td class="hv">Năng - Vũ - Đài</td><td>Sân khấu Nō — <span class="jp">能舞台の構造</span> (cue 68)</td></tr>
+<tr><td class="jp">楽器</td><td class="kana">がっき</td><td class="romaji">gakki</td><td class="hv">Nhạc - Khí</td><td>Nhạc cụ — <span class="jp">能で使用される楽器</span> (cue 61)</td></tr>
+<tr><td class="jp">装束</td><td class="kana">しょうぞく</td><td class="romaji">shōzoku</td><td class="hv">Trang - Thúc</td><td>Trang phục (diễn) — <span class="jp">装束の着付け</span> (cue 80)</td></tr>
+<tr><td class="jp">後見</td><td class="kana">こうけん</td><td class="romaji">kōken</td><td class="hv">Hậu - Kiến</td><td>Người hỗ trợ sau sân khấu — <span class="jp">後見は非常に重要な役割</span> (cue 56–57)</td></tr>
+</tbody>
+</table>
+
+<div class="grammar-note" style="margin-top:12px">
+<strong>Hán Việt (漢越) — đọc theo Hán ngữ, tra từng chữ để nhớ gốc Hán:</strong><br>
+<span class="jp">能</span> = Năng — <em>kịch Nō</em> · <span class="jp">面</span> = Diện — <em>mặt, mặt nạ (能面)</em> · <span class="jp">伝統</span> = Truyền Thống — <em>truyền thống</em> · <span class="jp">芸</span> = Nghệ — <em>nghệ thuật</em> · <span class="jp">能</span> = Năng — <em>tài năng (芸能 = nghệ năng)</em><br>
+<span class="jp">主人公</span> = Chủ Nhân Công — <em>nhân vật chính</em> · <span class="jp">登場</span> = Đăng Trường — <em>xuất hiện (trên sân khấu)</em> · <span class="jp">人物</span> = Nhân Vật — <em>nhân vật</em><br>
+<span class="jp">舞台</span> = Vũ Đài — <em>sân khấu</em> · <span class="jp">楽器</span> = Nhạc Khí — <em>nhạc cụ</em> · <span class="jp">装束</span> = Trang Thúc — <em>trang phục diễn</em> · <span class="jp">後見</span> = Hậu Kiến — <em>người đứng sau (hỗ trợ)</em><br>
+<span class="jp">地謡</span> = Địa Dao — <em>hợp xướng ngồi dưới</em> · <span class="jp">囃子</span> = Phả Tử — <em>dàn nhạc</em> · <span class="jp">笛</span> = Địch — <em>sáo</em> · <span class="jp">鼓</span> = Cổ — <em>trống (小鼓・大鼓)</em><br>
+<span class="jp">橋掛</span> = Kiều Quải — <em>cầu treo (hashigakari)</em> · <span class="jp">正面</span> = Chính Diện — <em>mặt chính</em> · <span class="jp">目付柱</span> = Mục Phụ Trụ — <em>cột ngắm</em> · <span class="jp">有形文化財</span> = Hữu Hình Văn Hóa Tài — <em>tài sản văn hóa hữu hình</em><br>
+<span class="jp">無形文化遺産</span> = Vô Hình Văn Hóa Di Sản — <em>di sản văn hóa phi vật thể</em> · <span class="jp">狂言</span> = Cuồng Ngôn — <em>kịch nói xen (間狂言)</em> · <span class="jp">修羅</span> = Tu La — <em>Asura (修羅道)</em> · <span class="jp">鬘</span> = Mấn — <em>tóc (鬘物 = vở nữ chính)</em>
+</div>
+</section>
+
+<!-- ============================================================
+     04 — BÀI TẬP
+     ============================================================ -->
+<section class="card" id="s4">
+<h2><span class="num">04</span> 4. Bài tập — Exercises (5 câu)</h2>
+<p class="small">Làm hết rồi mới bấm <em>Xem đáp án</em>. Các dạng: điền kana (2 câu), chọn nghĩa (2 câu), romaji → JA (1 câu).</p>
+
+<!-- EX 1 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B1</span> <strong>Điền kana:</strong> 「能面（<span class="blank">&nbsp;</span>）」と呼ばれる面をつけて演舞する。（のうめん — mặt nạ Nō）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">のうめん</span></li>
+<li><span class="opt">B.</span> <span class="jp">のうべん</span></li>
+<li><span class="opt">C.</span> <span class="jp">のうめん</span> (trùng A — kiểm tra mặt nạ)</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — のうめん (nōmen)</p>
+<p><span class="jp">能面</span> đọc <span class="kana">のうめん</span> (のう + めん), nghĩa là "mặt nạ Nō". Chữ B <span class="kana">のうべん</span> là sai vì 面 = めん (âm Hán), không phải べん. Mẫu: 面 (めん) xuất hiện trong nhiều từ: 仮面 (かめん), 面目 (めんぼく).</p>
+</div></details>
+</div>
+
+<!-- EX 2 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B2</span> <strong>Điền kana cho từ được bold:</strong> 地謡は通常は計8<ruby>名<rt>めい</rt></ruby>で<ruby>構成<rt>こうせい</rt></ruby>されています。(けい — tổng cộng)</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">け</span></li>
+<li><span class="opt">B.</span> <span class="jp">げ</span></li>
+<li><span class="opt">C.</span> <span class="jp">けい</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: C — けい (kei)</p>
+<p><span class="jp">計</span> = けい (kei), nghĩa là "tổng cộng". <span class="jp">計8名</span> = "tổng 8 người". Chữ A <span class="kana">け</span> thiếu trường âm; chữ B <span class="kana">げ</span> là âm đục — sai. Hán Việt: Kế = đếm, tính → 計.</p>
+</div></details>
+</div>
+
+<!-- EX 3 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B3</span> <strong>Chọn nghĩa đúng:</strong> 「シテ」と呼ばれる主人公の役柄によって、5つに分類されています。</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Được phân thành 5 loại theo vai chính gọi là "shite".</li>
+<li><span class="opt">B.</span> Được phân thành 5 loại vì nhân vật tên "shite".</li>
+<li><span class="opt">C.</span> Có 5 vai chính gọi là "shite".</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="jp">〜によって</span> ở đây = "tùy theo / dựa theo": <span class="jp">役柄によって5つに分類</span> = "phân loại thành 5, dựa theo vai diễn". B sai vì 〜によって không phải "vì" trong ngữ cảnh này; C sai vì không phải "có 5 shite".</p>
+</div></details>
+</div>
+
+<!-- EX 4 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B4</span> <strong>Chọn nghĩa đúng:</strong> 能の物語の多くは２場面に分かれており、その間をつなぐ役割をします。</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Hầu hết câu chuyện Nō chia làm 2 cảnh, và (aikyōgen) đóng vai trò nối giữa chúng.</li>
+<li><span class="opt">B.</span> Câu chuyện Nō có 2 nhân vật chia nhau vai diễn.</li>
+<li><span class="opt">C.</span> Nō chia làm 2 phần vì có 2 diễn viên chính.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="jp">〜に分かれる</span> = "chia thành"; <span class="jp">２場面</span> = "2 cảnh"; <span class="jp">間をつなぐ</span> = "nối giữa". Cue 50–51 nói về aikyōgen — vai nối cảnh. B, C đều hiểu sai 場面 (cảnh diễn) thành "nhân vật".</p>
+</div></details>
+</div>
+
+<!-- EX 5 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B5</span> <strong>Chọn JA đúng từ romaji:</strong> <em>"Yunesuko no mukei bunka isan ni mo shitei sarete imasu."</em></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">ユネスコの有形文化遺産にも指定されています。</span></li>
+<li><span class="opt">B.</span> <span class="jp">ユネスコの無形文化遺産にも指定されています。</span></li>
+<li><span class="opt">C.</span> <span class="jp">ユネスコの無形文化財にも登録されています。</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B — ユネスコの無形文化遺産にも指定されています。</p>
+<p><span class="jp">無形</span> = むけい (mukei) = "phi vật thể"; <span class="jp">文化遺産</span> = ぶんかいさん (bunka isan) = "di sản văn hóa"; <span class="jp">指定</span> = してい (shitei) = "chỉ định, công nhận". A sai vì 有形 (hữu hình); C sai vì 文化財 thay vì 文化遺産 và 登録 thay vì 指定.</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>5/5 bài tập → chuyển sang bài kế tiếp · làm sai 1–2 câu → đọc lại câu tương ứng ở mục 02 rồi làm lại · sai ≥3 → ôn lại 10 từ vựng (mục 03).</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     05 — ĐOÁN HIỂU
+     ============================================================ -->
+<section class="card" id="s5">
+<h2><span class="num">05</span> 5. Đoán hiểu — Comprehension (2 câu)</h2>
+<p class="small">Trả lời theo nội dung 89 câu ở mục 02. Bấm mở đáp án để đối chiếu.</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H1</span> Theo video, Nō có nguồn gốc từ thời kỳ nào?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Thế kỷ 1–2, từ Hàn Quốc</li>
+<li><span class="opt">B.</span> Thế kỷ 6–7, từ Trung Quốc trộn với nghệ thuật bản địa Nhật</li>
+<li><span class="opt">C.</span> Thế kỷ 15, do Zeami sáng tạo</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p>Cue 9: <span class="jp">6世紀から7世紀頃に中国より伝わった芸能が日本古来の芸能と混ざり合ったもの</span> — "Nghệ thuật truyền từ Trung Quốc thế kỷ 6–7 trộn với nghệ thuật bản địa Nhật."</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H2</span> Vai "waki" khác "shite" ở điểm nào?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Waki đeo mặt nạ, shite không đeo.</li>
+<li><span class="opt">B.</span> Waki đóng người sống; shite thường đóng thần, linh hồn.</li>
+<li><span class="opt">C.</span> Waki là vai chính, shite là vai phụ.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p>Cue 47–48: <span class="jp">シテが神や亡霊などを演じることが多いのに対して、ワキは生身の人間を演じます。</span> — "Shite thường đóng thần, linh hồn; còn waki đóng người sống." A ngược lại (cue 49: waki KHÔNG đeo mặt nạ); C ngược vai.</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>2/2 hiểu → chuyển sang bài kế tiếp · sai 1 câu → nghe lại cue tương ứng rồi trả lời lại · sai cả 2 → đọc lại toàn bộ 89 khối (mục 02) trước khi qua bài mới.</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     FOOTER — home
+     ============================================================ -->
+<nav class="pager">
+<a class="home" href="https://nguyenluunhatminh02.github.io/japanese-vlog-lessons/"><span class="dir">📚 Về trang tổng quan</span><span class="ttl">Danh sách bài — Japanese Youtube</span></a>
+</nav>
+
+<footer class="end">Japanese Youtube · Bài 34 / cues 1–89 — 能を楽しむための基礎知識 ❖ 日本の伝統芸能 · Notion-ready HTML</footer>
+
+</div>
+<script>
+var _au=null;
+function playSeg(btn,id){
+  if(_au){_au.pause();document.querySelectorAll(".play-btn.playing").forEach(function(b){b.classList.remove("playing");b.textContent="▶";});}
+  if(btn.classList.contains("playing")){_au=null;return;}
+  _au=new Audio("audio/"+id);
+  _au.onended=function(){btn.classList.remove("playing");btn.textContent="▶";};
+  btn.classList.add("playing");btn.textContent="⏸";
+  _au.play();
+}
+</script>
+</body>
+</html>

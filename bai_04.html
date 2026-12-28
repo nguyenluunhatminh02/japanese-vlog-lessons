@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 4 — Bữa ăn trên máy bay &amp; tiện ích</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --hl: #fff4c8;
+  --hl-line: #e8c65a;
+  --code-bg: #111a26;
+  --code-fg: #e6edf5;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --hl: #4a4216;
+    --hl-line: #a58b2e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 22px 80px;
+}
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.hero .badge-level {
+  display: inline-block;
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+h3 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+h4 { font-family: "Space Grotesk", sans-serif; font-size: 15px; margin: 18px 0 6px; }
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+.callout.tip { border-left-color: var(--purple); background: var(--purple-soft); }
+table.data { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.2px; background: var(--paper); }
+table.data th { text-align: left; background: var(--paper-2); border-bottom: 2px solid var(--line); padding: 8px 10px; font-size: 13px; letter-spacing: .01em; }
+table.data td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data td.hv { color: var(--purple, #5b4bbd); font-weight: 600; white-space: nowrap; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.badge.good { background: var(--green-soft); color: var(--green); }
+.badge.warn { background: var(--amber-soft); color: var(--amber); }
+.badge.soft { background: var(--accent-soft); color: var(--accent); }
+.badge.muted { background: var(--paper-2); color: var(--muted); }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+/* ===== Japanese-specific ===== */
+.jp { font-family: var(--jp); }
+ruby { ruby-align: center; }
+rt {
+  font-family: var(--jp);
+  font-size: .55em;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+.kana { font-family: var(--jp); }
+.romaji {
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: .9em;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+.jp-sent {
+  font-family: var(--jp);
+  font-size: 1.12em;
+  line-height: 2.0;
+  margin: 4px 0;
+}
+.vocab-hl {
+  background: var(--hl);
+  border-bottom: 2px solid var(--hl-line);
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+/* ===== Lesson sentence block ===== */
+.line-block {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+.line-block .line-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.line-block .ja {
+  font-family: var(--jp);
+  font-size: 1.18em;
+  line-height: 2.05;
+  margin: 6px 0 2px;
+}
+.line-block .ro { margin: 2px 0; }
+.line-block .vi {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.seg-title {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin: 20px 0 6px;
+  color: var(--accent);
+}
+
+/* Question blocks */
+.question {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+.question .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.question .q-text { font-weight: 600; margin-bottom: 8px; }
+.choices { list-style: none; margin: 8px 0 0; padding: 0; }
+.choices li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.choices li .opt {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.choices li .jp { font-size: 1.02em; }
+.blank {
+  display: inline-block;
+  min-width: 90px;
+  border-bottom: 2px dashed var(--accent);
+  text-align: center;
+  font-family: var(--jp);
+  padding: 0 6px;
+}
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+details.answer .body ul { margin: 6px 0; }
+details.answer .body ul li { margin: 3px 0; }
+
+/* Prev / next navigation */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.pager a {
+  flex: 1 1 220px;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pager a .dir { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a .ttl { font-weight: 600; color: var(--accent); display: block; margin-top: 2px; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; flex: 1 1 100%; }
+
+/* ===== Audio play button ===== */
+.play-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:8px; border:none; border-radius:50%; background:var(--accent,#c94b3f); color:#fff; font-size:13px; cursor:pointer; vertical-align:middle; transition:transform .1s; }
+.play-btn:hover{transform:scale(1.15)}
+.play-btn.playing{background:#1f6a43}
+
+/* ===== Grammar note (per sentence) ===== */
+.grammar-note {
+  margin: 8px 0 4px;
+  padding: 10px 14px;
+  background: var(--paper);
+  border: 1px dashed var(--accent);
+  border-radius: 8px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.grammar-note .gn-title {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: 11.5px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: 4px;
+  display: block;
+}
+.grammar-note .gn-pattern {
+  font-family: var(--jp);
+  font-weight: 700;
+  color: var(--accent-2);
+  background: var(--accent-soft);
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-size: 13px;
+  display: inline-block;
+  margin: 0 2px;
+}
+.grammar-note ul { margin: 4px 0 4px 18px; padding: 0; }
+.grammar-note li { margin: 2px 0; font-size: 13px; }
+.grammar-note li::marker { color: var(--accent); }
+
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 26px; }
+  .card { padding: 20px 16px; }
+  .choices li { flex-wrap: wrap; }
+}
+
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HERO -->
+<header class="hero">
+<div class="eyebrow">Japanese Vlog Lesson · Bài 004 · Guam Travel Vlog (nhẹ)</div>
+<span class="badge-level">🎓 Đọc câu JA theo cue</span>
+<h1>Bài 4 — Bữa ăn trên máy bay &amp; tiện ích</h1>
+<p class="lead">Tiếp tục chuyến bay United tới Guam: bữa <span class="jp">機内食</span> trên chuyến bay ngắn, đồ uống đặc trưng, chuyến bay thẳng từ Haneda, chênh lệch múi giờ và… "cửa sổ" đặc biệt chỉ có trên bầu trời.</p>
+<div class="chips">
+<span class="chip">Cue <strong>52–70</strong> (19 câu JA)</span>
+<span class="chip">⏱ Thời lượng: <strong>00:57</strong> (214.8s → 272.1s)</span>
+<span class="chip">🔊 Audio thật từ video — mỗi câu có nút ▶</span>
+<span class="chip">📖 Đọc theo thứ tự JA → romaji → tiếng Việt, bấm ▶ nghe rồi lặp lại</span>
+</div>
+</header>
+
+<!-- 01 — MỤC TIÊU -->
+<section class="card" id="s1">
+<h2><span class="num">01</span> 1. Mục tiêu bài học</h2>
+<ul class="checklist">
+<li>Đọc hiểu được <strong>19 câu</strong> từ đoạn vlog về bữa ăn &amp; tiện ích trên máy bay (cue 52–70), với furigana, romaji và tiếng Việt cho từng câu.</li>
+<li>Ghi nhớ <strong>10 từ vựng</strong> quanh chủ đề máy bay: <span class="jp">機内食・チキン・直行便・時差・車窓…</span></li>
+<li>Nắm các mẫu thường gặp: <span class="jp">〜のですが</span> (mắc mớ nhưng), <span class="jp">〜ならではの</span> (đặc trưng của), <span class="jp">〜ので</span> (vì/nên) và cách nói cảm nhận về đồ ăn.</li>
+</ul>
+<div class="callout note"><div class="ct">Cách dùng file này</div><div class="cb">
+<p>Đọc từng câu theo thứ tự: nhìn <strong>JA</strong> (có furigana) → đọc <em>romaji</em> → đối chiếu <strong>tiếng Việt</strong> → bấm ▶ nghe audio thật rồi lặp lại. Làm bài tập (mục 04) và câu hỏi hiểu nội dung (mục 05), bấm <em>Xem đáp án</em> để tự chấm.</p>
+</div></div>
+</section>
+
+<!-- 02 — BÀI HỌC -->
+<section class="card" id="s2">
+<h2><span class="num">02</span> 2. Bài học — Nghe đọc vlog (19 câu)</h2>
+<p class="small">Đoạn cue 52–70. Mỗi câu có nút ▶ phát audio thật (<span class="romaji">s052.mp3 … s070.mp3</span>). Từ mới được <span class="vocab-hl">highlight vàng</span>.</p>
+
+<div class="seg-title">A. Bữa ăn trên máy bay (フライト時間が短いのですが…)</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 52 · s052</span>
+<p class="ja jp">フライト<ruby>時間<rt>じかん</rt></ruby>が<ruby>短<rt>みじか</rt></ruby>いのですが、<span class="vocab-hl">機内食</span>が出てきます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s052.mp3')">▶</button></p>
+<p class="ro romaji">furaito jikan ga mijikai no desu ga, kinaishoku ga dete kimasu.</p>
+<p class="vi">Thời gian bay ngắn nhưng vẫn có bữa ăn trên máy bay.</p>
+<div class="grammar-note">
+<span class="gn-title">📝 Ngữ pháp câu này</span>
+<ul>
+<li>Mẫu chính: <span class="gn-pattern">〜のですが</span> — "nhưng mà…" (mắc mớ, lấp lửng sang vế sau). <span class="jp">短い</span> + <span class="jp">のです</span> (khẳng định nhẹ) + <span class="jp">が</span> (nhưng).</li>
+<li>Particles: <span class="jp">が</span> #1 = chủ ngữ <span class="jp">時間が短い</span>; <span class="jp">が</span> #2 = chủ ngữ <span class="jp">機内食が出てきます</span>.</li>
+<li>Động từ: <span class="jp">出てきます</span> = <span class="jp">出る → 出てき</span> + <span class="jp">ます</span> — "được mang ra / xuất hiện" (<span class="jp">〜てくる</span>: việc hướng về người nói).</li>
+<li>Từ vựng: <span class="jp">機内食</span> (きないしょく) = bữa ăn trên máy bay.</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">短 — Hán Việt: Đoản</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">時 — Hán Việt: Thời</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">間 — Hán Việt: Gian</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">機 — Hán Việt: Cơ</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">内 — Hán Việt: Nội</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">食 — Hán Việt: Thực</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">出 — Hán Việt: Xuất</span>
+</div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 53 · s053</span>
+<p class="ja jp">今回はパスタor<span class="vocab-hl">チキン</span>と聞かれました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s053.mp3')">▶</button></p>
+<p class="ro romaji">konkai wa pasuta or chikin to kikaremashita.</p>
+<p class="vi">Lần này mình được hỏi chọn mì Ý hay gà.</p>
+<div class="grammar-note">
+<span class="gn-title">📝 Ngữ pháp câu này</span>
+<ul>
+<li>Mẫu chính: <span class="gn-pattern">〜と聞かれました</span> — "được hỏi (rằng)…". Thể bị động <span class="jp">聞かれる</span> (bị/nghe → được hỏi) + <span class="jp">〜ました</span> (quá khứ lịch sự).</li>
+<li>Particles: <span class="jp">は</span> = chủ đề <span class="jp">今回は</span>; <span class="jp">と</span> = trích dẫn nội dung được hỏi (パスタ or チキン<b>と</b>聞かれる).</li>
+<li>Động từ: <span class="jp">聞く</span> → <span class="jp">聞か</span> (bị động) + <span class="jp">れ</span> + <span class="jp">ました</span> = quá khứ.</li>
+<li>Từ vựng: <span class="jp">今回は</span> = lần này; <span class="jp">or</span> (viết Latin) = hoặc — trộn ngôn ngữ (code-switch) thường thấy trong lời nói tự nhiên.</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">聞 — Hán Việt: Vấn</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">今 — Hán Việt: Kim</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">回 — Hán Việt: Hồi</span>
+</div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 54 · s054</span>
+<p class="ja jp">私はチキン。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s054.mp3')">▶</button></p>
+<p class="ro romaji">watashi wa chikin.</p>
+<p class="vi">Mình chọn gà.</p>
+<div class="grammar-note">
+<span class="gn-title">📝 Ngữ pháp câu này</span>
+<ul>
+<li>Mẫu chính: câu <strong>thiếu động từ (省略)</strong> — <span class="jp">私はチキン。</span> = "Mình thì (chọn) gà." Trong lời nói, <span class="jp">〜です</span>/<span class="jp">〜にします</span> bị lược bỏ sau khi đã hỏi đáp ngữ cảnh.</li>
+<li>Particles: <span class="jp">は</span> = chủ đề "riêng mình thì…".</li>
+<li>Không có biến đổi động từ — chỉ danh từ + は, kiểu trả lời ngắn gọn.</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">省 — Hán Việt: Tỉnh</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">略 — Hán Việt: Lược</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">私 — Hán Việt: Tư</span>
+</div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 55 · s055</span>
+<p class="ja jp"><span class="vocab-hl">サラダ</span>は<ruby>若干<rt>じゃっかん</rt></ruby><ruby>味<rt>あじ</rt></ruby>が<ruby>濃<rt>こ</rt></ruby>い（<ruby>辛<rt>から</rt></ruby>い）ですが、<ruby>美味<rt>おい</rt></ruby>しいです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s055.mp3')">▶</button></p>
+<p class="ro romaji">sarada wa jakkan' aji ga koi (karai) desu ga, oishii desu.</p>
+<p class="vi">Salad hơi nhiều vị (hơi cay/mặn) nhưng ngon.</p>
+<div class="grammar-note">
+<span class="gn-title">📝 Ngữ pháp câu này</span>
+<ul>
+<li>Mẫu chính: <span class="gn-pattern">〜が、〜です</span> — "…nhưng …" (đối chiếu). Câu 1 <span class="jp">味が濃いですが</span> + câu 2 <span class="jp">美味しいです</span>.</li>
+<li>Particles: <span class="jp">は</span> = chủ đề (サラダは); <span class="jp">が</span> = chủ ngữ của tính từ (味<b>が</b>濃い) — sau tính từ i dùng <b>が</b> không dùng は.</li>
+<li>Tính từ i: <span class="jp">濃い</span> (koi, nồng/nhiều vị), <span class="jp">辛い</span> (karai, cay/mặn), <span class="jp">美味しい</span> (oishii, ngon) — đều chia <span class="jp">〜い</span>, thêm <span class="jp">です</span> cho lịch sự.</li>
+<li>Từ vựng: <span class="jp">若干</span> (じゃっかん) = hơi, một chút.</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">味 — Hán Việt: Vị</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">濃 — Hán Việt: Nồng</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">美 — Hán Việt: Mĩ</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">辛 — Hán Việt: Tân</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">若 — Hán Việt: Nhược</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">干 — Hán Việt: Can</span>
+</div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 56 · s056</span>
+<p class="ja jp">メインのチキンは、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s056.mp3')">▶</button></p>
+<p class="ro romaji">mein no chikin wa,</p>
+<p class="vi">Phần gà chính thì…</p>
+<div class="grammar-note">
+<span class="gn-title">📝 Ngữ pháp câu này</span>
+<ul>
+<li>Mẫu chính: mảnh câu (tách theo cue) — chủ đề + dấu phẩy, phần sau nói tiếp ở câu 57–59.</li>
+<li>Particles: <span class="jp">の</span> = mạo từ định ngữ nối <span class="jp">メイン</span> (món chính) + <span class="jp">チキン</span>; <span class="jp">は</span> = chủ đề "phần gà chính thì…".</li>
+<li>Không có động từ — câu chờ bổ nghĩa, kiểu nói ngắt quãng tự nhiên trong vlog.</li>
+</ul>
+</div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 57 · s057</span>
+<p class="ja jp">なんだかすごい<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s057.mp3')">▶</button></p>
+<p class="ro romaji">nandaka sugoi</p>
+<p class="vi">hình như có gì đó…</p>
+<div class="grammar-note">
+<span class="gn-title">📝 Ngữ pháp câu này</span>
+<ul>
+<li>Mẫu chính: <span class="gn-pattern">なんだか〜</span> — "hình như, sao đó…" (không rõ, cảm giác mơ hồ).</li>
+<li>Tính từ i: <span class="jp">すごい</span> ở đây mang nghĩa "ghê gớm / lạ lạ", đặt trước danh từ/tình huống chưa nói hết → tạo cảm giác lấp lửng.</li>
+<li>Câu thiếu vị ngữ — nối tiếp câu 58–59: "hình như có gì đó… ờ… có một vị khá đặc biệt."</li>
+</ul>
+</div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 58 · s058</span>
+<p class="ja jp">あのー、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s058.mp3')">▶</button></p>
+<p class="ro romaji">anō,</p>
+<p class="vi">ờ…</p>
+<div class="grammar-note">
+<span class="gn-title">📝 Ngữ pháp câu này</span>
+<ul>
+<li>Không phải mẫu ngữ pháp — <span class="gn-pattern">あのー</span> là <strong>từ đệm (フィラー)</strong>: "ờ…", "à…", dùng khi đang tìm từ / ngập ngừng.</li>
+<li>Gia âm <span class="jp">ー</span> kéo dài âm cuối tạo nhịp ngập ngừng; thường đi kèm <span class="jp">、</span> rồi mới nói tiếp ý chính (câu 59).</li>
+</ul>
+</div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 59 · s059</span>
+<p class="ja jp"><span class="vocab-hl">独特</span>なお<ruby>味<rt>あじ</rt></ruby>でした。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s059.mp3')">▶</button></p>
+<p class="ro romaji">dokutoku na aji deshita.</p>
+<p class="vi">có một vị khá… đặc biệt.</p>
+<div class="grammar-note">
+<span class="gn-title">📝 Ngữ pháp câu này</span>
+<ul>
+<li>Mẫu chính: <span class="gn-pattern">〜でした</span> — quá khứ của <span class="jp">です</span>: "…(hồi đó) là …".</li>
+<li>Thành phần: <span class="jp">独特</span> (na-adj, đọc どくとく) + <span class="jp">な</span> (cho na-adj định ngữ) + <span class="jp">お味</span> (お = tiền tố lịch sự) + <span class="jp">でした</span>.</li>
+<li>Lưu ý romaji đúng là <em>dokutoku na aji</em> — na-adj nối danh từ bằng <b>な</b> (独特<b>な</b>お味), không phải の (の chỉ cho i-adj/danh từ).</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">独 — Hán Việt: Độc</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">特 — Hán Việt: Đặc</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">味 — Hán Việt: Vị</span>
+</div>
+</div>
+
+<div class="seg-title">B. Đồ uống &amp; cà phê (レモネードやDr.pepper…)</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 60 · s060</span>
+<p class="ja jp">レモネードやDr.pepperなど、<ruby>海外<rt>かいがい</rt></ruby><ruby>路線<rt>ろせん</rt></ruby>ならではの<span class="vocab-hl">飲み物</span>があります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s060.mp3')">▶</button></p>
+<p class="ro romaji">remonēdo ya Dr. Peppā nado, kaigai rosen naradewa no nomimono ga arimasu.</p>
+<p class="vi">Có lemonade, Dr. Pepper… — những loại đồ uống đặc trưng cho đường bay quốc tế.</p>
+<div class="grammar-note">
+<span class="gn-title">📝 Ngữ pháp câu này</span>
+<ul>
+<li>Mẫu chính: <span class="gn-pattern">AやBなど</span> — "A, B… và những thứ tương tự" (liệt kê mở). <span class="gn-pattern">〜ならではの</span> — "đặc trưng riêng của… / chỉ có ở…".</li>
+<li>Particles: <span class="jp">や</span> = "và" (liệt kê không đầy đủ, khác với と); <span class="jp">など</span> = "vân vân"; <span class="jp">の</span> = định ngữ nối <span class="jp">路線</span> + <span class="jp">飲み物</span>; <span class="jp">が</span> = chủ ngữ của <span class="jp">あります</span>.</li>
+<li>Động từ: <span class="jp">あります</span> = "có" (vật phiếm), thể lịch sự của <span class="jp">ある</span>.</li>
+<li>Từ vựng: <span class="jp">海外路線</span> (かいがいろせん) = đường bay quốc tế; <span class="jp">ならでは</span> = điểm độc đáo chỉ nơi đó có.</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">路 — Hán Việt: Lộ</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">線 — Hán Việt: Tuyến</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">飲 — Hán Việt: Ẩm</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">物 — Hán Việt: Vật</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">海 — Hán Việt: Hải</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">外 — Hán Việt: Ngoại</span>
+</div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 61 · s061</span>
+<p class="ja jp">機内食の<span class="vocab-hl">後</span>は、コーヒーも持ってきてくれました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s061.mp3')">▶</button></p>
+<p class="ro romaji">kinaishoku no ato wa, kōhī mo motte kite kuremashita.</p>
+<p class="vi">Sau bữa ăn, họ còn mang cà phê tới cho mình.</p>
+<div class="grammar-note">
+<span class="gn-title">📝 Ngữ pháp câu này</span>
+<ul>
+<li>Mẫu chính: <span class="gn-pattern">〜てくれました</span> — "họ làm gì đó <b>cho mình</b>" (quá khứ, biết ơn/giá trị cảm xúc). Từ <span class="jp">持ってきてくれました</span> = mang tới cho mình.</li>
+<li>Động từ: <span class="jp">持つ</span> → <span class="jp">持って</span> (thể て) + <span class="jp">来る</span> → <span class="jp">きて</span> + <span class="jp">くれ</span> + <span class="jp">ました</span>.</li>
+<li>Particles: <span class="jp">の後は</span> = "sau … thì" (<span class="jp">の</span> định ngữ, <span class="jp">は</span> chủ đề mốc thời gian); <span class="jp">も</span> = "còn / nữa" (bổ sung thêm).</li>
+<li>Từ vựng: <span class="jp">後</span> (あと) = sau.</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">持 — Hán Việt: Trì</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">来 — Hán Việt: Lai</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">後 — Hán Việt: Hậu</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">内 — Hán Việt: Nội</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">機 — Hán Việt: Cơ</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">食 — Hán Việt: Thực</span></div>
+</div>
+
+<div class="seg-title">C. Chuyến bay thẳng, múi giờ &amp; cửa sổ (ユナイテッド航空は去年から…)</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 62 · s062</span>
+<p class="ja jp">ユナイテッド<ruby>航空<rt>こうくう</rt></ruby>は<span class="vocab-hl">去年</span>から、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s062.mp3')">▶</button></p>
+<p class="ro romaji">yunaiteddo kōkū wa kyonen kara,</p>
+<p class="vi">United Airlines thì từ năm ngoái…</p>
+<div class="grammar-note">
+<span class="gn-title">📝 Ngữ pháp câu này</span>
+<ul>
+<li>Mẫu chính: mảnh câu theo cue — <span class="gn-pattern">〜から</span> ở đây = <strong>"từ (thời điểm)"</strong>, không phải "vì" (cùng chữ, khác nghĩa theo ngữ cảnh).</li>
+<li>Particles: <span class="jp">は</span> = chủ đề (ユナイテッド航空は); <span class="jp">から</span> = mốc bắt đầu thời gian (去年<b>から</b> = từ năm ngoái).</li>
+<li>Câu nối tiếp câu 63: "United thì từ năm ngoái… [còn bay chuyến thẳng từ Haneda lúc khuya nữa, nên…]".</li>
+<li>Từ vựng: <span class="jp">去年</span> (きょねん) = năm ngoái.</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">航 — Hán Việt: Hàng</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">空 — Hán Việt: Không</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">去 — Hán Việt: Khứ</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">年 — Hán Việt: Niên</span>
+</div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 63 · s063</span>
+<p class="ja jp"><ruby>羽田<rt>はねだ</rt></ruby>から<ruby>深夜<rt>しんや</rt></ruby>に<ruby>出発<rt>しゅっぱつ</rt></ruby>する<span class="vocab-hl">直行便</span>も<ruby>飛<rt>と</rt></ruby>んでいるので、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s063.mp3')">▶</button></p>
+<p class="ro romaji">haneda kara shin'ya ni shuppatsu suru chokkōbin mo tonde iru node,</p>
+<p class="vi">còn bay chuyến thẳng từ Haneda lúc khuya nữa, nên…</p>
+<div class="grammar-note">
+<span class="gn-title">📝 Ngữ pháp câu này</span>
+<ul>
+<li>Mẫu chính: <span class="gn-pattern">〜ので</span> — "vì / nên" (lịch sự hơn から). Câu có phần mở rộng <span class="jp">出発する直行便も〜ている</span> rồi mới tới ので.</li>
+<li>Định ngữ: <span class="jp">出発する</span> (động từ nguyên thể) bổ nghĩa cho <span class="jp">直行便</span> — "chuyến bay <b>khởi hành</b> lúc khuya" (không dùng の cho động từ).</li>
+<li>Động từ: <span class="jp">飛んでいる</span> = <span class="jp">飛ぶ → 飛んで</span> + <span class="jp">いる</span> — trạng thái "đang/đã bay (tuyến này hoạt động)".</li>
+<li>Particles: <span class="jp">から</span> = xuất phát (羽田<b>から</b>); <span class="jp">に</span> = mốc giờ (深夜<b>に</b>); <span class="jp">も</span> = "cũng / nữa".</li>
+<li>Từ vựng: <span class="jp">直行便</span> (ちょっこうびん) = chuyến bay thẳng; <span class="jp">深夜</span> (しんや) = lúc khuya.</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">出 — Hán Việt: Xuất</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">発 — Hán Việt: Phát</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">直 — Hán Việt: Trực</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">行 — Hán Việt: Hành</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">便 — Hán Việt: Tiện</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">飛 — Hán Việt: Phi</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">羽 — Hán Việt: Vũ</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">田 — Hán Việt: Điền</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">深 — Hán Việt: Thâm</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">夜 — Hán Việt: Dạ</span>
+</div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 64 · s064</span>
+<p class="ja jp">より<ruby>気軽<rt>きがる</rt></ruby>にグアムに行けますよね。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s064.mp3')">▶</button></p>
+<p class="ro romaji">yori kigaru ni guamu ni ikemasu yo ne.</p>
+<p class="vi">đi Guam giờ thoải mái hơn nhiều đấy, đúng không?</p>
+<div class="grammar-note">
+<span class="gn-title">📝 Ngữ pháp câu này</span>
+<ul>
+<li>Mẫu chính: <span class="gn-pattern">〜ますよね</span> — vừa khẳng định vừa <b>nhờ đối phương xác nhận</b>: "…đúng không? / …phải không?".</li>
+<li>Động từ: <span class="jp">行けます</span> = thể khả năng của <span class="jp">行く</span>: <span class="jp">行</span> + <span class="jp">け</span> (る → え) + <span class="jp">ます</span> = "đi được / đi (nếu muốn) tiện hơn".</li>
+<li>Particles: <span class="jp">より</span> = "hơn" (so sánh, đặt trước tính từ/trạng ngữ); <span class="jp">に</span> = đích đến (グアム<b>に</b>行く).</li>
+<li>Từ vựng: <span class="jp">気軽に</span> (きがるに) = thoải mái, tiện lợi (な-adverb hóa của 気軽); <span class="jp">グアム</span> = Guam (đảo / địa danh).</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">行 — Hán Việt: Hành</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">気 — Hán Việt: Khí</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">軽 — Hán Việt: Khinh</span>
+</div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 65 · s065</span>
+<p class="ja jp"><span class="vocab-hl">時差</span>は1<ruby>時間<rt>じかん</rt></ruby>で、<ruby>日本<rt>にほん</rt></ruby>の方が<ruby>遅<rt>おそ</rt></ruby>いです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s065.mp3')">▶</button></p>
+<p class="ro romaji">jisa wa ichijikan de, nihon no hō ga osoi desu.</p>
+<p class="vi">Chênh lệch múi giờ 1 tiếng — bên Nhật chậm hơn.</p>
+<div class="grammar-note">
+<span class="gn-title">📝 Ngữ pháp câu này</span>
+<ul>
+<li>Mẫu chính: <span class="gn-pattern">〜は…で、〜の方が〜</span> — nêu thông số rồi <b>so sánh</b>: "A là …, còn B thì hơn/thấp hơn".</li>
+<li>Particles: <span class="jp">は</span> = chủ đề (時差<b>は</b>); <span class="jp">で</span> ở đây = <b>nối hai vế</b> (1時間<b>で</b> — "là 1 tiếng, và…"), không phải "bằng/phương tiện"; <span class="jp">の</span> + <span class="jp">方</span> = "bên/chiều" trong so sánh (日本<b>の方</b>が遅い = bên Nhật chậm hơn).</li>
+<li>Tính từ i: <span class="jp">遅い</span> (おそい) = chậm/ muộn; thêm <span class="jp">です</span> cho lịch sự.</li>
+<li>Từ vựng: <span class="jp">時差</span> (じさ) = chênh lệch múi giờ.</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">時 — Hán Việt: Thời</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">間 — Hán Việt: Gian</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">差 — Hán Việt: Sai</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">日 — Hán Việt: Nhật</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">本 — Hán Việt: Bản</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">遅 — Hán Việt: Trì</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">方 — Hán Việt: Phương</span>
+</div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 66 · s066</span>
+<p class="ja jp">そういえば、Wi-Fiの<span class="vocab-hl">使い方</span>わからなかった…<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s066.mp3')">▶</button></p>
+<p class="ro romaji">sō ieba, wai-fai no tsukaikata wakaranakatta…</p>
+<p class="vi">À phải, mình không biết cách dùng Wi-Fi luôn…</p>
+<div class="grammar-note">
+<span class="gn-title">📝 Ngữ pháp câu này</span>
+<ul>
+<li>Mẫu chính: <span class="gn-pattern">そういえば〜</span> — "à phải, nói tới mới nhớ…" (khơi gợi lại chủ đề). <b>Không</b> phải cấu trúc điều kiện 〜ば.</li>
+<li>Động từ: <span class="jp">わからなかった</span> = quá khứ phủ định của <span class="jp">分かる</span>: <span class="jp">分かる → わから</span> + <span class="jp">ない</span> → <span class="jp">なかった</span> ("(hồi đó) không biết / không hiểu").</li>
+<li>Thành phần: <span class="jp">Wi-Fiの使い方</span> — <span class="jp">の</span> định ngữ; <span class="jp">使い方</span> (つかいかた) = "cách dùng" (bỏ ます形 của động từ + 方 = cách làm).</li>
+<li>Dấu "…" giữ nhịp nói ngắt quãng, chuyển ý sang câu 67.</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">分 — Hán Việt: Phân</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">使 — Hán Việt: Sứ</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">方 — Hán Việt: Phương</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">形 — Hán Việt: Hình</span>
+</div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 67 · s067</span>
+<p class="ja jp">私は<ruby>鉄道<rt>てつどう</rt></ruby><ruby>旅<rt>たび</rt></ruby>で<span class="vocab-hl">車窓</span>が好きなので、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s067.mp3')">▶</button></p>
+<p class="ro romaji">watashi wa tetsudō tabi de shasō ga suki na node,</p>
+<p class="vi">Mình thích ngắm cảnh cửa sổ tàu hỏa, nên…</p>
+<div class="grammar-note">
+<span class="gn-title">📝 Ngữ pháp câu này</span>
+<ul>
+<li>Mẫu chính: <span class="gn-pattern">〜なので</span> — "vì … nên …" (な-adjective + で + ので, dạng trung tính lịch sự của だから).</li>
+<li>Particles: <span class="jp">は</span> = chủ đề (私は); <span class="jp">で</span> = bối cảnh/hoàn cảnh "trong lúc đi tàu" (鉄道旅<b>で</b>); <span class="jp">が</span> = chủ ngữ của cảm xúc (車窓<b>が</b>好き — thích/làm/ghét/hiểu dùng が không dùng は).</li>
+<li>Cấu trúc: <span class="jp">好き</span> (na-adj) + <span class="jp">な</span> + <span class="jp">ので</span>. Đặt trước <span class="jp">ので</span> → lấp lửng sang câu 68 (kết quả).</li>
+<li>Từ vựng: <span class="jp">車窓</span> (しゃそう) = cửa sổ (tàu/máy bay); <span class="jp">鉄道旅</span> = chuyến đi tàu hỏa.</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">車 — Hán Việt: Xa</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">窓 — Hán Việt: Song</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">鉄 — Hán Việt: Thiết</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">道 — Hán Việt: Đạo</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">旅 — Hán Việt: Lữ</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">私 — Hán Việt: Tư</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">好 — Hán Việt: Hảo</span>
+</div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 68 · s068</span>
+<p class="ja jp"><ruby>飛行機<rt>ひこうき</rt></ruby>ではその<ruby>楽<rt>たの</rt></ruby>しみがないのが<span class="vocab-hl">残念</span>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s068.mp3')">▶</button></p>
+<p class="ro romaji">hikōki de wa sono tanoshimi ga nai no ga zannen desu.</p>
+<p class="vi">Trên máy bay không có thú vui đó — thật đáng tiếc.</p>
+<div class="grammar-note">
+<span class="gn-title">📝 Ngữ pháp câu này</span>
+<ul>
+<li>Mẫu chính: <span class="gn-pattern">〜ないのが〜です</span> — "việc không có … thì …" (phủ định + <span class="jp">の</span> danh từ hóa + <span class="jp">が</span> chủ ngữ → nhận định cảm xúc).</li>
+<li>Particles: <span class="jp">で</span> + <span class="jp">は</span> = <span class="jp">では</span> "ở/trên …" (khắc với nơi khác: máy bay<b>では</b>ない tàu); <span class="jp">の</span> = danh từ hóa cụm <span class="jp">その楽しみがない</span>; <span class="jp">が</span> = chủ ngữ của nhận xét (〜<b>が</b>残念です).</li>
+<li>Negation: <span class="jp">ない</span> = không có/không tồn tại (phủ định của ある).</li>
+<li>Từ vựng: <span class="jp">残念</span> (ざんねん) = đáng tiếc (な-adjective); <span class="jp">楽しみ</span> = niềm vui, điều thú vị.</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">残 — Hán Việt: Tàn</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">念 — Hán Việt: Niệm</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">楽 — Hán Việt: Lạc</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">飛 — Hán Việt: Phi</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">行 — Hán Việt: Hành</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">機 — Hán Việt: Cơ</span>
+</div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 69 · s069</span>
+<p class="ja jp">でも、こういう<ruby>雲<rt>くも</rt></ruby>に<ruby>突<rt>つ</rt></ruby>っ込む<ruby>瞬間<rt>しゅんかん</rt></ruby>とかは、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s069.mp3')">▶</button></p>
+<p class="ro romaji">demo, kōiu kumo ni tsukkomu shunkan toka wa,</p>
+<p class="vi">Nhưng khoảnh khắc lao vào những đám mây thế này thì…</p>
+<div class="grammar-note">
+<span class="gn-title">📝 Ngữ pháp câu này</span>
+<ul>
+<li>Mẫu chính: mảnh câu theo cue — liệt kê <span class="gn-pattern">〜とかは</span> "những thứ như … thì…" rồi lấp lửng sang câu 70.</li>
+<li>Particles: <span class="jp">でも</span> = "nhưng" (đối chiếu với câu 68); <span class="jp">に</span> = hướng/đích (雲<b>に</b>突っ込む = lao vào mây); <span class="jp">とか</span> = "kiểu như, ví dụ" (liệt kê ví dụ); <span class="jp">は</span> = chủ đề mảnh ý.</li>
+<li>Động từ: <span class="jp">突っ込む</span> (つっこむ) = lao vào, chui tọt vào — mẫu <span class="jp">〜込む</span> = đi/vào bên trong.</li>
+<li>Thành phần: <span class="jp">こういう</span> = "loại này" (これ + よう な → こういう, đứng trước danh từ); <span class="jp">瞬間</span> (しゅんかん) = khoảnh khắc.</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">瞬 — Hán Việt: Thuấn</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">間 — Hán Việt: Gian</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">雲 — Hán Việt: Vân</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">突 — Hán Việt: Đột</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">込 — Hán Việt: không có (chữ Nhật)</span>
+</div>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 70 · s070</span>
+<p class="ja jp"><ruby>空<rt>そら</rt></ruby>だけの<ruby>特別<rt>とくべつ</rt></ruby>な<span class="vocab-hl">車窓</span>ですよね。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s070.mp3')">▶</button></p>
+<p class="ro romaji">sora dake no tokubetsu na shasō desu yo ne.</p>
+<p class="vi">là "cửa sổ" đặc biệt chỉ có ở trên bầu trời thôi nhỉ.</p>
+<div class="grammar-note">
+<span class="gn-title">📝 Ngữ pháp câu này</span>
+<ul>
+<li>Mẫu chính: <span class="gn-pattern">〜ですよね</span> — "…phải không?" / "…đúng không?" (khẳng định mong đối phương đồng ý). <span class="jp">です</span> + <span class="jp">よ</span> (nhắc nhở/định nghĩa) + <span class="jp">ね</span> (nhận xác nhận).</li>
+<li>Particles: <span class="jp">だけ</span> = "chỉ, duy nhất" (空<b>だけ</b>の = chỉ có trên bầu trời); <span class="jp">の</span> = định ngữ nối <span class="jp">空だけ</span> + <span class="jp">車窓</span>.</li>
+<li>Thành phần: <span class="jp">特別な</span> (とくべつな) = na-adjective + な bổ nghĩa danh từ (特別<b>な</b>車窓).</li>
+<li>Từ vựng: <span class="jp">空</span> (そら) = bầu trời; <span class="jp">車窓</span> = cửa sổ — ở đây nói vui cửa sổ máy bay cũng là "cửa sổ" chỉ có trên trời.</li>
+</ul>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">特 — Hán Việt: Đặc</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">別 — Hán Việt: Biệt</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">空 — Hán Việt: Không</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">車 — Hán Việt: Xa</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">窓 — Hán Việt: Song</span></div>
+</div>
+
+<div class="callout warn"><div class="ct">Ghi chú khi nghe</div><div class="cb">
+<p>Các câu 56–59 và 62–64, 67–70 là mảnh lời nói tách theo cue trong video — bấm ▶ từng câu để nghe đúng đoạn audio, rồi ghép lại thành một câu trôi chảy khi nói.</p>
+</div></div>
+</section>
+
+<!-- 03 — TỪ VỰNG -->
+<section class="card" id="s3">
+<h2><span class="num">03</span> 3. Từ vựng — Vocabulary (10 từ)</h2>
+<p class="small">10 từ mới lấy từ đoạn cue 52–70. Cột cuối ghi câu xuất hiện trong vlog.</p>
+
+<table class="data">
+<thead>
+<tr><th style="width:16%">漢字 / Từ</th><th style="width:14%">Kana</th><th style="width:14%">Romaji</th><th style="width:18%">Hán Việt</th><th style="width:38%">Nghĩa VI &amp; trong bài</th></tr>
+</thead>
+<tbody>
+<tr><td class="jp">機内食</td><td class="kana">きないしょく</td><td class="romaji">kinaishoku</td><td class="hv">Cơ Nội Thực</td><td>Bữa ăn trên máy bay — <span class="jp">機内食が出てきます</span> (câu 52)</td></tr>
+<tr><td class="jp">チキン</td><td class="kana">ちきん</td><td class="romaji">chikin</td><td class="hv">—</td><td>Thịt gà (món ăn được chọn) — <span class="jp">私はチキン</span> (câu 54)</td></tr>
+<tr><td class="jp">サラダ</td><td class="kana">さらだ</td><td class="romaji">sarada</td><td class="hv">—</td><td>Salad — <span class="jp">サラダは若干味が濃い</span> (câu 55)</td></tr>
+<tr><td class="jp">独特</td><td class="kana">どくとく</td><td class="romaji">dokutoku</td><td class="hv">Độc Đặc</td><td>Đặc biệt, riêng biệt (không giống ai) — <span class="jp">独特なお味でした</span> (câu 59)</td></tr>
+<tr><td class="jp">飲み物</td><td class="kana">のみもの</td><td class="romaji">nomimono</td><td class="hv">Ẩm Vật</td><td>Đồ uống — <span class="jp">海外路線ならではの飲み物</span> (câu 60)</td></tr>
+<tr><td class="jp">路線</td><td class="kana">ろせん</td><td class="romaji">rosen</td><td class="hv">Lộ Tuyến</td><td>Tuyến (bay) — <span class="jp">海外路線</span> = đường bay quốc tế (câu 60)</td></tr>
+<tr><td class="jp">直行便</td><td class="kana">ちょっこうびん</td><td class="romaji">chokkōbin</td><td class="hv">Trực Hành Tiện</td><td>Chuyến bay thẳng — <span class="jp">羽田から深夜に出発する直行便</span> (câu 63)</td></tr>
+<tr><td class="jp">時差</td><td class="kana">じさ</td><td class="romaji">jisa</td><td class="hv">Thời Sai</td><td>Chênh lệch múi giờ — <span class="jp">時差は1時間</span> (câu 65)</td></tr>
+<tr><td class="jp">車窓</td><td class="kana">しゃそう</td><td class="romaji">shasō</td><td class="hv">Xa Song</td><td>Cửa sổ (tàu hỏa / máy bay) — <span class="jp">空だけの特別な車窓</span> (câu 67, 70)</td></tr>
+<tr><td class="jp">残念</td><td class="kana">ざんねん</td><td class="romaji">zannen</td><td class="hv">Tàn Niệm</td><td>Đáng tiếc — <span class="jp">その楽しみがないのが残念です</span> (câu 68)</td></tr>
+</tbody>
+</table>
+
+<div class="grammar-note" style="margin-top:12px">
+<strong>Hán Việt (漢越) — đọc theo Hán ngữ, tra từng chữ để nhớ gốc Hán:</strong><br>
+<span class="jp">時間</span> = Thời Gian — <em>thời gian (bay)</em> · <span class="jp">短</span> = Đoản — <em>ngắn</em> · <span class="jp">若干</span> = Nhược Can — <em>hơi, một chút</em> · <span class="jp">味</span> = Vị — <em>vị (nêm nếm)</em> · <span class="jp">濃</span> = Nồng — <em>nồng, đậm vị</em> · <span class="jp">辛</span> = Tân — <em>cay, mặn</em><br>
+<span class="jp">美味</span> = Mĩ Vị — <em>ngon</em> · <span class="jp">海外</span> = Hải Ngoại — <em>quốc tế, nước ngoài</em> · <span class="jp">路線</span> = Lộ Tuyến — <em>tuyến (bay)</em> · <span class="jp">航空</span> = Hàng Không — <em>hàng không</em> · <span class="jp">羽田</span> = Vũ Điền — <em>Haneda (sân bay Tokyo)</em> · <span class="jp">深夜</span> = Thâm Dạ — <em>lúc khuya, nửa đêm</em><br>
+<span class="jp">出発</span> = Xuất Phát — <em>khởi hành</em> · <span class="jp">飛</span> = Phi — <em>bay (飛んでいる = tuyến này đang bay/hoạt động)</em> · <span class="jp">気軽</span> = Khí Khinh — <em>thoải mái, tiện lợi</em> · <span class="jp">日本</span> = Nhật Bản — <em>Nhật Bản</em> · <span class="jp">遅</span> = Trì — <em>chậm, muộn</em> · <span class="jp">鉄道</span> = Thiết Đạo — <em>đường sắt, tàu hỏa</em><br>
+<span class="jp">旅</span> = Lữ — <em>chuyến đi, hành trình</em> · <span class="jp">飛行機</span> = Phi Hành Cơ — <em>máy bay</em> · <span class="jp">楽</span> = Lạc — <em>vui, thú (楽しみ = niềm vui)</em> · <span class="jp">雲</span> = Vân — <em>mây</em> · <span class="jp">突</span> = Đột — <em>lao (突っ込む = lao vào)</em> · <span class="jp">瞬間</span> = Thuấn Gian — <em>khoảnh khắc</em><br>
+<span class="jp">空</span> = Không — <em>bầu trời</em> · <span class="jp">特別</span> = Đặc Biệt — <em>đặc biệt</em>
+</div>
+</section>
+
+<!-- 04 — BÀI TẬP -->
+<section class="card" id="s4">
+<h2><span class="num">04</span> 4. Bài tập — Exercises (5 câu)</h2>
+<p class="small">Làm hết rồi mới bấm <em>Xem đáp án</em>. Các dạng: điền kana, chọn nghĩa, sắp xếp từ.</p>
+
+<!-- EX 1 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B1</span> <strong>Điền kana:</strong> 〈 <span class="blank">&nbsp;</span> 〉食が出てきます。（機内食 — bữa ăn trên máy bay）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">きない</span></li>
+<li><span class="opt">B.</span> <span class="jp">きとう</span></li>
+<li><span class="opt">C.</span> <span class="jp">ないしょく</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — きない (ki-nai)</p>
+<p><span class="jp">機内</span> = <span class="kana">きない</span> (bên trong máy bay), <span class="jp">食</span> = <span class="kana">しょく</span> (đồ ăn) → <span class="kana">きないしょく</span>. B <span class="kana">きとう</span> đọc sai hàng た (とう ≠ ない); C <span class="kana">ないしょく</span> chỉ đúng phần <span class="jp">内食</span>, thiếu <span class="jp">機内</span> (きない).</p>
+</div></details>
+</div>
+
+<!-- EX 2 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B2</span> <strong>Chọn nghĩa đúng:</strong> 時差は1時間で、日本の方が遅いです。</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Múi giờ muộn 1 tiếng — Nhật Bản về sau hơn.</li>
+<li><span class="opt">B.</span> Chênh lệch múi giờ 1 tiếng — bên Nhật chậm hơn.</li>
+<li><span class="opt">C.</span> Máy bay trễ 1 tiếng — Nhật Bản bị chậm.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p><span class="jp">時差</span> = chênh lệch múi giờ, <span class="jp">日本の方が遅い</span> = bên Nhật (giờ) chậm hơn. Guam nhanh hơn Nhật 1 tiếng; A nói ngược hướng, C nhầm 時差 với giờ bay/trễ.</p>
+</div></details>
+</div>
+
+<!-- EX 3 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B3</span> <strong>Sắp xếp từ thành câu đúng:</strong> より / 行けますよね / 気軽に / グアムに</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">グアムに 行けますよね より 気軽に</span></li>
+<li><span class="opt">B.</span> <span class="jp">より 気軽に グアムに 行けますよね</span></li>
+<li><span class="opt">C.</span> <span class="jp">気軽に より グアムに 行けますよね</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B — より 気軽に グアムに 行けますよね</p>
+<p>Thứ tự chuẩn: trạng từ mức độ <span class="jp">より</span> → tính từ tách <span class="jp">気軽に</span> (thoải mái) → đích đến <span class="jp">グアムに</span> → động từ <span class="jp">行けます</span> (dạng khả năng "đi được") + <span class="jp">よね</span> (hỏi xác nhận nhẹ). Nghĩa: "đi Guam giờ thoải mái hơn nhiều, đúng không?"</p>
+</div></details>
+</div>
+
+<!-- EX 4 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B4</span> <strong>Chọn nghĩa đúng:</strong> 私は鉄道旅で車窓が好きなので、飛行機ではその楽しみがないのが残念です。</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Mình thích cửa sổ máy bay, nên đi tàu hỏa thật đáng tiếc.</li>
+<li><span class="opt">B.</span> Mình thích ngắm cảnh cửa sổ tàu hỏa, nên trên máy bay không có thú vui đó — thật đáng tiếc.</li>
+<li><span class="opt">C.</span> Mình không thích tàu hỏa, nên máy bay mới là tuyệt nhất.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p><span class="jp">鉄道旅で車窓が好き</span> = thích cửa sổ (ngắm cảnh) khi đi tàu, <span class="jp">〜ので</span> = vì, <span class="jp">飛行機では…ない</span> = trên máy bay không có, <span class="jp">残念</span> = đáng tiếc. A đảo ngược tàu/máy bay; C phủ định "không thích tàu" sai với 好き.</p>
+</div></details>
+</div>
+
+<!-- EX 5 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B5</span> <strong>Điền nghĩa:</strong> <span class="jp">直行便</span> (ちょっこうびん) nghĩa là gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Chuyến bay đêm khuya</li>
+<li><span class="opt">B.</span> Chuyến bay thẳng (không transit)</li>
+<li><span class="opt">C.</span> Chuyến bay bị hoãn</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p><span class="jp">直</span> (ちょく) = thẳng, <span class="jp">行</span> (こう) = đi, <span class="jp">便</span> (びん) = chuyến (bay/tàu) → <span class="jp">直行便</span> = chuyến bay thẳng. Câu 63: <span class="jp">羽田から深夜に出発する直行便</span> — chuyến thẳng từ Haneda lúc khuya (深夜 chỉ nói giờ bay, không phải nghĩa của 直行便).</p>
+</div></details>
+</div>
+</section>
+
+<!-- 05 — ĐOÁN HIỂU -->
+<section class="card" id="s5">
+<h2><span class="num">05</span> 5. Đoán hiểu — Comprehension (2 câu)</h2>
+<p class="small">Trả lời theo nội dung vlog ở mục 02. Bấm mở đáp án để đối chiếu.</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H1</span> Trong bữa ăn, Shioneru được hỏi chọn món gì, và cô chọn món nào?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Mì Ý hay gà — cô chọn mì Ý.</li>
+<li><span class="opt">B.</span> Gà hay salad — cô chọn gà.</li>
+<li><span class="opt">C.</span> Mì Ý hay gà — cô chọn gà.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: C</p>
+<p>Câu 53–54: <span class="jp">今回はパスタorチキンと聞かれました。私はチキン。</span> — được hỏi <strong>パスタ (mì Ý) hay チキン (gà)</strong>, trả lời <strong>チキン</strong>. Salad (câu 55) là món ăn kèm được nhận xét riêng, không phải lựa chọn.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H2</span> Vì sao Shioneru thấy đáng tiếc khi đi máy bay, và cô ví cửa sổ máy bay bằng gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Vì máy bay không có Wi-Fi — ví như cửa sổ tàu hỏa.</li>
+<li><span class="opt">B.</span> Vì không được ngắm cảnh như đi tàu — ví như "cửa sổ" đặc biệt chỉ có trên bầu trời.</li>
+<li><span class="opt">C.</span> Vì đồ ăn trên máy bay không ngon — ví như cửa sổ nhà hàng.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p>Câu 67–70: thích <span class="jp">車窓</span> khi đi <span class="jp">鉄道旅</span> nên trên máy bay <span class="jp">その楽しみがないのが残念</span> (câu 68); nhưng khoảnh khắc <span class="jp">雲に突っ込む</span> (câu 69) thì <span class="jp">空だけの特別な車窓</span> (câu 70). Wi-Fi (câu 66) chỉ là chi tiết nhớ ra vẩn vơ, đồ ăn (52–59) là đoạn khác.</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>5/5 bài tập + 2/2 hiểu → sẵn sàng sang <a href="bai_05.html">Bài 5</a> · làm sai 1–2 câu → đọc lại câu tương ứng ở mục 02 rồi làm lại · sai ≥3 → ôn lại từ vựng (mục 03) và nghe lại audio từng câu bằng nút ▶.</p>
+</div></div>
+</section>
+
+<!-- FOOTER — prev / next -->
+<nav class="pager">
+<a class="prev" href="bai_03.html"><span class="dir">← Bài trước</span><span class="ttl">Bài 03 (nhẹ) — VI: Cảnh chờ &amp; chuẩn bị trước khi bay</span></a>
+<a class="next" href="bai_05.html"><span class="dir">Bài tiếp theo →</span><span class="ttl">Bài 5 — Đến Guam &amp; khám phá</span></a>
+<a class="home" href="index.html"><span class="dir">📚 Về trang tổng quan</span><span class="ttl">Danh sách bài — Guam Travel Vlog</span></a>
+</nav>
+
+<footer class="end">Japanese Vlog Lesson · Bài 004 — cue 52–70 · Bữa ăn trên máy bay &amp; tiện ích</footer>
+
+</div>
+<script>
+var _au=null;
+function playSeg(btn,id){
+  if(_au){_au.pause();document.querySelectorAll(".play-btn.playing").forEach(function(b){b.classList.remove("playing");b.textContent="▶";});}
+  if(btn.classList.contains("playing")){_au=null;return;}
+  _au=new Audio("audio/"+id);
+  _au.onended=function(){btn.classList.remove("playing");btn.textContent="▶";};
+  btn.classList.add("playing");btn.textContent="⏸";
+  _au.play();
+}
+</script>
+</body>
+</html>

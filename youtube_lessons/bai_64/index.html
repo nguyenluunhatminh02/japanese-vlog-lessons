@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 64 — 人生の価値は、何を得るかではなく、何を残すかにある。 | Kazunari Taguchi | TE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --hl: #fff4c8;
+  --hl-line: #e8c65a;
+  --code-bg: #111a26;
+  --code-fg: #e6edf5;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --jp-serif: "Noto Serif JP", "Hiragino Mincho", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --hl: #4a4216;
+    --hl-line: #a58b2e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 22px 80px;
+}
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.hero .badge-level {
+  display: inline-block;
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+h3 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+h4 { font-family: "Space Grotesk", sans-serif; font-size: 15px; margin: 18px 0 6px; }
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+.callout.tip { border-left-color: var(--purple); background: var(--purple-soft); }
+table.data { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.2px; background: var(--paper); }
+table.data th { text-align: left; background: var(--paper-2); border-bottom: 2px solid var(--line); padding: 8px 10px; font-size: 13px; letter-spacing: .01em; }
+table.data td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data td.hv { color: var(--purple, #5b4bbd); font-weight: 600; white-space: nowrap; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.badge.good { background: var(--green-soft); color: var(--green); }
+.badge.warn { background: var(--amber-soft); color: var(--amber); }
+.badge.soft { background: var(--accent-soft); color: var(--accent); }
+.badge.muted { background: var(--paper-2); color: var(--muted); }
+.badge.level { background: var(--purple-soft); color: var(--purple); }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+/* ===== Japanese-specific ===== */
+.jp { font-family: var(--jp); }
+.jp-serif { font-family: var(--jp-serif); }
+ruby { ruby-align: center; }
+rt {
+  font-family: var(--jp);
+  font-size: .55em;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+.kana { font-family: var(--jp); }
+/* Romaji: italic + muted + letter-spacing */
+.romaji {
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: .9em;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+.jp-sent {
+  font-family: var(--jp);
+  font-size: 1.12em;
+  line-height: 2.0;
+  margin: 4px 0;
+}
+/* New vocab highlight */
+.vocab-hl {
+  background: var(--hl);
+  border-bottom: 2px solid var(--hl-line);
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+/* ===== Lesson sentence block ===== */
+.line-block {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+.line-block .line-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.line-block .ja {
+  font-family: var(--jp);
+  font-size: 1.18em;
+  line-height: 2.05;
+  margin: 6px 0 2px;
+}
+.line-block .ro { margin: 2px 0; }
+.line-block .vi {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.seg-title {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin: 20px 0 6px;
+  color: var(--accent);
+}
+
+/* Grammar cards */
+.grammar-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  padding: 18px 20px;
+  margin: 14px 0;
+}
+.grammar-card .pattern {
+  font-family: var(--jp);
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+}
+.grammar-card .example {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0;
+}
+.grammar-card .example .ja {
+  font-family: var(--jp);
+  font-size: 1.08em;
+  line-height: 1.9;
+}
+.grammar-card .example .vi { font-size: 13.5px; color: var(--muted); }
+
+/* Question blocks */
+.question {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+.question .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.question .q-text { font-weight: 600; margin-bottom: 8px; }
+.question .q-text .jp-sent { font-weight: 500; }
+.choices { list-style: none; margin: 8px 0 0; padding: 0; }
+.choices li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.choices li .opt {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.choices li .jp { font-size: 1.02em; }
+.blank {
+  display: inline-block;
+  min-width: 90px;
+  border-bottom: 2px dashed var(--accent);
+  text-align: center;
+  font-family: var(--jp);
+  padding: 0 6px;
+}
+/* Answer reveal (details) */
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+details.answer .body ul { margin: 6px 0; }
+details.answer .body ul li { margin: 3px 0; }
+
+/* Prev / next navigation */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.pager a {
+  flex: 1 1 220px;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pager a .dir { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a .ttl { font-weight: 600; color: var(--accent); display: block; margin-top: 2px; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; flex: 1 1 100%; }
+
+/* ===== Audio play button ===== */
+.play-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:8px; border:none; border-radius:50%; background:var(--accent,#c94b3f); color:#fff; font-size:13px; cursor:pointer; vertical-align:middle; transition:transform .1s; }
+.play-btn:hover{transform:scale(1.15)}
+.play-btn.playing{background:#1f6a43}
+
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 26px; }
+  .card { padding: 20px 16px; }
+  .choices li { flex-wrap: wrap; }
+}
+
+
+/* Grammar notes */
+.grammar-note {
+  margin: 8px 0 0 0;
+  padding: 10px 14px;
+  background: #fff8e1;
+  border-left: 3px solid #ffa726;
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.grammar-note strong {
+  color: #e65100;
+  font-weight: 600;
+}
+.grammar-note .pattern {
+  font-family: var(--jp);
+  font-size: 14px;
+  color: #bf360c;
+  margin: 2px 0;
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  .grammar-note {
+    background: #2a2520;
+    border-left-color: #ff9800;
+  }
+  .grammar-note strong { color: #ffb74d; }
+  .grammar-note .pattern { color: #ffcc80; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<header class="hero">
+<div class="eyebrow">Japanese TEDx · Bài 64 · Cues 1–136 · 人生の価値は、何を残すかにある</div>
+<span class="badge-level">🎓 N2 — 136 khối · 136 câu</span>
+<h1>Bài 64 — 人生の価値は、何を得るかではなく、何を残すかにある。 | Kazunari Taguchi | TE</h1>
+<p class="lead">Bài diễn thuyết TEDx của <span class="jp">田口和成</span> (Kazunari Taguchi) về <span class="jp">人生の価値は何を得るかではなく何を残すかにある</span>: từ câu chuyện share house cho du học sinh, thảo mộc hữu cơ ở Myanmar, đến xưởng thuộc da ở Bangladesh — thông điệp "<span class="jp">心の中のモヤモヤを大切に</span>" và "<span class="jp">全部やったらいい</span>".</p>
+<div class="chips">
+<span class="chip">Cue range: <strong>1–136</strong> (136 câu)</span>
+<span class="chip">Thời lượng: <strong>16:11</strong> (0:00 → 16:11)</span>
+<span class="chip">🔊 Audio s0001–s0136 — mỗi khối 1 nút ▶</span>
+<span class="chip">📖 Thứ tự đọc: JA (có furigana) → romaji → nghĩa VI</span>
+<span class="chip">🎯 Lesson angle: persuasive discourse + life-philosophy vocabulary N2</span>
+</div>
+</header>
+
+<!-- ============================================================
+     01 — MỤC TIÊU
+     ============================================================ -->
+<section class="card" id="s1">
+<h2><span class="num">01</span> 1. Mục tiêu bài học</h2>
+<ul class="checklist">
+<li>Nghe–đọc được <strong>136 câu (136 khối)</strong> của bài TEDx: mở đầu bằng câu hỏi "làm việc vì gì?", qua 3 câu chuyện xã hội (share house / thảo mộc Myanmar / xưởng da Bangladesh), rồi kết bằng thông điệp "giá trị cuộc đời nằm ở điều để lại".</li>
+<li>Ghi nhớ <strong>12 từ vựng</strong> quanh chủ đề xã hội &amp; kinh doanh xã hội: <span class="jp">働く・貢献・現実・外国人・シェアハウス・農薬・起業家・社会問題・選択・価値…</span></li>
+<li>Nắm <strong>3 mẫu câu</strong> xuất hiện thật trong bài: <span class="jp">〜一方だ</span> (đang tiếp tục xu hướng), <span class="jp">〜にすぎない</span> (chỉ là, không hơn gì) và <span class="jp">〜じゃないですか</span> (chẳng phải là sao — tu từ).</li>
+<li><strong>Lesson angle:</strong> nghe lập luận 3 phần (mở → 3 ví dụ → kết) rồi tóm tắt thông điệp chính bằng 150 chữ tiếng Việt.</li>
+</ul>
+</section>
+
+<!-- ============================================================
+     02 — BÀI HỌC (cues 1–136)
+     ============================================================ -->
+<section class="card" id="s2">
+<h2><span class="num">02</span> 2. Bài học — Cues 1–136 (136 khối)</h2>
+<div class="line-block">
+<span class="line-tag">Câu 1 · cue 1</span>
+<p class="ja jp"><ruby>皆<rt>みな</rt></ruby>さんは<ruby>何<rt>なん</rt></ruby>のために<ruby>働<rt>はたら</rt></ruby>いていますか<ruby>皆<rt>みな</rt></ruby>さんにとって<ruby>働<rt>はたら</rt></ruby>く<ruby>意味<rt>いみ</rt></ruby>って<ruby>何<rt>なん</rt></ruby>ですか<ruby>学校<rt>がっこう</rt></ruby>を<ruby>卒業<rt>そつぎょう</rt></ruby>して<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0001.mp3')">▶</button></p>
+<p class="ro romaji">Minasan wa nan no tame ni hataraite imasu ka minasan ni totte hataraku imi tte nan desu ka gakkō o sotsugyō shite</p>
+<p class="vi">Mọi người làm việc vì điều gì? Ý nghĩa của việc làm việc đối với bạn là gì? Sau khi tốt nghiệp...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 2 · cue 2</span>
+<p class="ja jp">これからは<ruby>自立<rt>じりつ</rt></ruby>しなきゃと<ruby>会社<rt>かいしゃ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>って<ruby>早<rt>はや</rt></ruby>く<ruby>仕事<rt>しごと</rt></ruby>を<ruby>覚<rt>おぼ</rt></ruby>えようと<ruby>朝<rt>あさ</rt></ruby>から<ruby>晩<rt>ばん</rt></ruby>までがむしゃらに<ruby>働<rt>はたら</rt></ruby>いて<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0002.mp3')">▶</button></p>
+<p class="ro romaji">Kore kara wa jiritsu shinakya to kaisha ni haitte hayaku shigoto o oboeyō to asa kara ban made gamushara ni hataraite</p>
+<p class="vi">...từ giờ phải tự lập thôi, vào công ty, cố học việc nhanh, làm việc điên cuồng từ sáng đến tối...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 3 · cue 3</span>
+<p class="ja jp">いろんな<ruby>仕事<rt>しごと</rt></ruby>がそのうちにできるようになってきて<ruby>気<rt>き</rt></ruby>づけば<ruby>部下<rt>ぶか</rt></ruby>がいて<ruby>人間<rt>にんげん</rt></ruby>としても<ruby>成長<rt>せいちょう</rt></ruby>しようと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0003.mp3')">▶</button></p>
+<p class="ro romaji">Ironna shigoto ga sono uchi ni dekiru yō ni natte kite kizukeba buka ga ite ningen to shite mo seichō shiyō to</p>
+<p class="vi">...rồi dần dần làm được nhiều việc, khi nhận ra thì đã có cấp dưới, và cũng muốn trưởng thành hơn với tư cách con người...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 4 · cue 4</span>
+<p class="ja jp"><ruby>一生<rt>いっしょう</rt></ruby><ruby>懸命<rt>けんめい</rt></ruby><ruby>努力<rt>どりょく</rt></ruby>し<ruby>続<rt>つづ</rt></ruby>けてきたでもふと<ruby>俺<rt>おれ</rt></ruby>って<ruby>何<rt>なん</rt></ruby>のために<ruby>働<rt>はたら</rt></ruby>いているんだろう<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0004.mp3')">▶</button></p>
+<p class="ro romaji">Isshō kenmei doryoku shi tsuzukete ki ta de mo futo ore tte nan no tame ni hataraite iru n darō</p>
+<p class="vi">Đã nỗ lực hết mình suốt thời gian qua. Nhưng rồi chợt tự hỏi: rốt cuộc mình làm việc vì điều gì?</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 5 · cue 5</span>
+<p class="ja jp">そんなふうに<ruby>思<rt>おも</rt></ruby>ったことはありませんかある<ruby>調査<rt>ちょうさ</rt></ruby>によると72%の<ruby>人<rt>ひと</rt></ruby>が<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0005.mp3')">▶</button></p>
+<p class="ro romaji">Sonna fū ni omotta koto wa arimasen ka aru chōsa ni yoru to 72% no hito ga</p>
+<p class="vi">Các bạn đã bao giờ nghĩ như vậy chưa? Theo một khảo sát, 72% người...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 6 · cue 6</span>
+<p class="ja jp"><ruby>働<rt>はたら</rt></ruby>く<ruby>意味<rt>いみ</rt></ruby>を<ruby>見失<rt>みうしな</rt></ruby>ったっていう<ruby>経験<rt>けいけん</rt></ruby>があるそうですそしてみんな<ruby>口<rt>くち</rt></ruby>をそろえて<ruby>言<rt>い</rt></ruby>うそうです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0006.mp3')">▶</button></p>
+<p class="ro romaji">Hataraku imi o miushinatta tte iu keiken ga aru sō desu soshite minna kuchi o soroete iu sō desu</p>
+<p class="vi">...có trải nghiệm đánh mất ý nghĩa làm việc. Và mọi người đều đồng thanh nói rằng...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 7 · cue 7</span>
+<p class="ja jp">お<ruby>金<rt>かね</rt></ruby>のためだけに<ruby>働<rt>はたら</rt></ruby>くのは<ruby>嫌<rt>いや</rt></ruby>だもっと<ruby>社会<rt>しゃかい</rt></ruby>に<ruby>貢献<rt>こうけん</rt></ruby>できていると<ruby>実感<rt>じっかん</rt></ruby>できる<ruby>仕事<rt>しごと</rt></ruby>がしたいと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0007.mp3')">▶</button></p>
+<p class="ro romaji">Okane no tame dake ni hataraku no wa iya da motto shakai ni kōken dekite iru to jikkan dekiru shigoto ga shi tai to</p>
+<p class="vi">Không muốn chỉ làm việc vì tiền, muốn làm công việc mà mình cảm nhận được mình đang cống hiến cho xã hội nhiều hơn.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 8 · cue 8</span>
+<p class="ja jp">でも<ruby>現実<rt>げんじつ</rt></ruby><ruby>問題<rt>もんだい</rt></ruby><ruby>生活<rt>せいかつ</rt></ruby>は<ruby>大切<rt>たいせつ</rt></ruby>だから<ruby>給料<rt>きゅうりょう</rt></ruby>は<ruby>減<rt>へ</rt></ruby>らせない<ruby>社会<rt>しゃかい</rt></ruby><ruby>貢献<rt>こうけん</rt></ruby>は<ruby>老後<rt>ろうご</rt></ruby>にだってできるし<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0008.mp3')">▶</button></p>
+<p class="ro romaji">Demo genjitsu mondai seikatsu wa taisetsu dakara kyūryō wa herasenai shakai kōken wa rōgo ni datte dekiru shi</p>
+<p class="vi">Nhưng vấn đề thực tế, cuộc sống quan trọng nên không thể giảm lương. Cống hiến xã hội thì về già cũng làm được.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 9 · cue 9</span>
+<p class="ja jp"><ruby>稼<rt>かせ</rt></ruby>いだお<ruby>金<rt>かね</rt></ruby>で<ruby>寄付<rt>きふ</rt></ruby>することだってできるだから<ruby>今<rt>いま</rt></ruby>はやっぱり<ruby>一生<rt>いっしょう</rt></ruby><ruby>懸命<rt>けんめい</rt></ruby><ruby>稼<rt>かせ</rt></ruby>ぐことのほうが<ruby>大切<rt>たいせつ</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0009.mp3')">▶</button></p>
+<p class="ro romaji">Kasei de okane de kifu suru koto datte dekiru dakara ima wa yappari isshō kenmei kasegu koto no hō ga taisetsu</p>
+<p class="vi">Có thể quyên góp bằng tiền kiếm được, nên bây giờ vẫn là quan trọng nhất phải kiếm tiền chăm chỉ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 10 · cue 10</span>
+<p class="ja jp">そう<ruby>分<rt>わ</rt></ruby>かっちゃいるんだけどやっぱりなんだかモヤモヤしたものが<ruby>心<rt>こころ</rt></ruby>のどこかに<ruby>残<rt>のこ</rt></ruby>っちゃってる<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0010.mp3')">▶</button></p>
+<p class="ro romaji">Sō wakaccha iru n da kedo yappari na n da ka moyamoya shita mono ga kokoro no doko ka ni nokocchatteru</p>
+<p class="vi">Dù biết vậy nhưng rốt cuộc vẫn có gì đó bâng khuâng còn sót lại đâu đó trong lòng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 11 · cue 11</span>
+<p class="ja jp">そんなことってありませんかここで<ruby>皆<rt>みな</rt></ruby>さんにちょっと<ruby>質問<rt>しつもん</rt></ruby>ですもしこんな<ruby>問題<rt>もんだい</rt></ruby>が<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0011.mp3')">▶</button></p>
+<p class="ro romaji">Sonna koto tte arimasen ka koko de minasan ni chotto shitsumon desu moshi konna mondai ga</p>
+<p class="vi">Các bạn có thấy vậy không? Giờ tôi xin hỏi mọi người một câu. Nếu có vấn đề như thế này...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 12 · cue 12</span>
+<p class="ja jp"><ruby>皆<rt>みな</rt></ruby>さんの<ruby>目<rt>め</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>にあったら<ruby>皆<rt>みな</rt></ruby>さんはどうしますか<ruby>日本<rt>にっぽん</rt></ruby>に<ruby>来<rt>き</rt></ruby>た<ruby>外国<rt>がいこく</rt></ruby><ruby>人<rt>じん</rt></ruby>が<ruby>部屋<rt>へや</rt></ruby>を<ruby>貸<rt>か</rt></ruby>してもらえない<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0012.mp3')">▶</button></p>
+<p class="ro romaji">Minasan no me no mae ni attara minasan wa dōshimasu ka nippon ni ki ta gaikokujin ga heya o kashite moraenai</p>
+<p class="vi">...nếu ở trước mắt các bạn, các bạn sẽ làm gì? Người nước ngoài đến Nhật mà không được thuê phòng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 13 · cue 13</span>
+<p class="ja jp"><ruby>外国<rt>がいこく</rt></ruby><ruby>人<rt>じん</rt></ruby>はルールを<ruby>守<rt>まも</rt></ruby>らないうるさい<ruby>保証<rt>ほしょう</rt></ruby><ruby>人<rt>にん</rt></ruby>が<ruby>立<rt>た</rt></ruby>てられない<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0013.mp3')">▶</button></p>
+<p class="ro romaji">Gaikokujin wa rūru o mamora nai urusai hoshō nin ga tate rare nai</p>
+<p class="vi">Người nước ngoài không giữ quy tắc, ồn ào, không có người bảo lãnh.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 14 · cue 14</span>
+<p class="ja jp">いろんな<ruby>理由<rt>りゆう</rt></ruby>で<ruby>外国<rt>がいこく</rt></ruby><ruby>人<rt>じん</rt></ruby>の<ruby>入居<rt>にゅうきょ</rt></ruby><ruby>拒否<rt>きょひ</rt></ruby>が<ruby>起<rt>お</rt></ruby>こっていましたさて<ruby>皆<rt>みな</rt></ruby>さんならどうしますか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0014.mp3')">▶</button></p>
+<p class="ro romaji">Ironna riyū de gaikokujin no nyūkyō kyohi ga okotte imashita sate minasan nara dōshimasu ka</p>
+<p class="vi">Đã xảy ra việc từ chối cho người nước ngoài thuê vì nhiều lý do. Vậy các bạn sẽ làm gì?</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 15 · cue 15</span>
+<p class="ja jp"><ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>不<rt>ふ</rt></ruby><ruby>動産<rt>どうさん</rt></ruby><ruby>屋<rt>や</rt></ruby>をまわって<ruby>部屋探<rt>へやさが</rt></ruby>しを<ruby>手伝<rt>てつだ</rt></ruby>ってあげますか？<ruby>人種<rt>じんしゅ</rt></ruby><ruby>差別<rt>さべつ</rt></ruby>だとどっかに<ruby>訴<rt>うった</rt></ruby>えますか？<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0015.mp3')">▶</button></p>
+<p class="ro romaji">Issho ni fudōsan ya o mawatte heya sagashi o tetsudatte age masu ka? jinshu sabetsu da to dokka ni uttae masu ka?</p>
+<p class="vi">Cùng đi vòng các công ty bất động sản để giúp tìm phòng? Hay kiện vì phân biệt chủng tộc?</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 16 · cue 16</span>
+<p class="ja jp">せっかく<ruby>日本<rt>にっぽん</rt></ruby>に<ruby>来<rt>き</rt></ruby>てくれた<ruby>外国<rt>がいこく</rt></ruby><ruby>人<rt>じん</rt></ruby>が<ruby>部屋<rt>へや</rt></ruby>を<ruby>貸<rt>か</rt></ruby>してもらえないもう<ruby>最悪<rt>さいあく</rt></ruby>ですよね<ruby>僕<rt>ぼく</rt></ruby>は<ruby>頭<rt>あたま</rt></ruby>に<ruby>来<rt>き</rt></ruby>て<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0016.mp3')">▶</button></p>
+<p class="ro romaji">Sekkaku nippon ni kite kureta gaikokujin ga heya o kashite moraenai mō saiaku desu yo ne boku wa atama ni kite</p>
+<p class="vi">Người nước ngoài đã cất công đến Nhật mà không được thuê phòng, thật tệ hại. Tôi đã nổi giận.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 17 · cue 17</span>
+<p class="ja jp">だったら<ruby>僕<rt>ぼく</rt></ruby>が<ruby>家賃<rt>やちん</rt></ruby><ruby>保証<rt>ほしょう</rt></ruby>するからその<ruby>上<rt>うえ</rt></ruby>で<ruby>僕<rt>ぼく</rt></ruby>が<ruby>代<rt>かわ</rt></ruby>わりに<ruby>大家<rt>おおや</rt></ruby>さんの<ruby>代<rt>かわ</rt></ruby>わりに<ruby>僕<rt>ぼく</rt></ruby>が<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0017.mp3')">▶</button></p>
+<p class="ro romaji">Dattara boku ga yachin hoshō suru kara sono ue de boku ga kawari ni ōyasan no kawari ni boku ga</p>
+<p class="vi">Vậy thì tôi sẽ bảo lãnh tiền thuê, và thay vì chủ nhà, tôi sẽ...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 18 · cue 18</span>
+<p class="ja jp"><ruby>外国<rt>がいこく</rt></ruby><ruby>人<rt>じん</rt></ruby>の<ruby>皆<rt>みな</rt></ruby>さんに<ruby>部屋<rt>へや</rt></ruby>を<ruby>貸<rt>か</rt></ruby>したらいいですよねとそう<ruby>大家<rt>おおや</rt></ruby>さんに<ruby>話<rt>はなし</rt></ruby>をしました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0018.mp3')">▶</button></p>
+<p class="ro romaji">Gaikokujin no minasan ni heya o kashitara ii desu yo ne to sō ōyasan ni hanashi o shimashita</p>
+<p class="vi">...cho mọi người nước ngoài thuê phòng, được chứ? Tôi đã nói vậy với chủ nhà.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 19 · cue 19</span>
+<p class="ja jp">そして<ruby>留学<rt>りゅうがく</rt></ruby><ruby>生<rt>せい</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>たちに<ruby>話<rt>はなし</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いてみるとみんなこう言いました「<ruby>日本<rt>にっぽん</rt></ruby><ruby>人<rt>じん</rt></ruby>の<ruby>友達<rt>ともだち</rt></ruby>が<ruby>欲<rt>ほ</rt></ruby>しい」と<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0019.mp3')">▶</button></p>
+<p class="ro romaji">Soshite ryūgakusei no hitotachi ni hanashi o kiite miru to minna kō iimashita (nipponjin no tomodachi ga hoshii) to</p>
+<p class="vi">Và khi hỏi các du học sinh, mọi người đều nói: 'Muốn có bạn người Nhật'.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 20 · cue 20</span>
+<p class="ja jp"><ruby>確<rt>たし</rt></ruby>かにせっかく<ruby>日本<rt>にっぽん</rt></ruby>に<ruby>来<rt>き</rt></ruby>てアパートに<ruby>一人暮<rt>ひとりぐ</rt></ruby>らしは<ruby>寂<rt>さび</rt></ruby>しいですよねだから<ruby>僕<rt>ぼく</rt></ruby>たちは<ruby>日本<rt>にっぽん</rt></ruby><ruby>人<rt>じん</rt></ruby>と<ruby>外国<rt>がいこく</rt></ruby><ruby>人<rt>じん</rt></ruby>が<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0020.mp3')">▶</button></p>
+<p class="ro romaji">Tashika ni sekkaku nippon ni kite apāto ni hitorigurashi wa sabishii desu yo ne dakara bokutachi wa nipponjin to gaikokujin ga</p>
+<p class="vi">Đúng thật, đã cất công đến Nhật mà ở căn hộ một mình thì cô đơn nhỉ. Vì vậy chúng tôi đã để người Nhật và người nước ngoài...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 21 · cue 21</span>
+<p class="ja jp"><ruby>半分<rt>はんぶん</rt></ruby><ruby>半分<rt>はんぶん</rt></ruby>で<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>暮<rt>く</rt></ruby>らすシェアハウスを<ruby>作<rt>つく</rt></ruby>ることにしました<ruby>僕<rt>ぼく</rt></ruby>らがこの<ruby>事業<rt>じぎょう</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めた８<ruby>年<rt>ねん</rt></ruby><ruby>前<rt>まえ</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0021.mp3')">▶</button></p>
+<p class="ro romaji">Hanbun hanbun de issho ni kurasu shea hausu o tsukuru koto ni shimashita bokura ga kono jigyō o hajimeta 8 nen mae wa</p>
+<p class="vi">...quyết định tạo share house sống chung nửa-nửa. Khi chúng tôi bắt đầu kinh doanh này 8 năm trước...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 22 · cue 22</span>
+<p class="ja jp">シェアハウスという<ruby>言葉<rt>ことば</rt></ruby>すら<ruby>理解<rt>りかい</rt></ruby>してもらえませんでしたが<ruby>今<rt>いま</rt></ruby>では<ruby>東京<rt>とうきょう</rt></ruby><ruby>都内<rt>とない</rt></ruby>に72ハウス<ruby>大阪<rt>おおさか</rt></ruby>と<ruby>京都<rt>きょうと</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0022.mp3')">▶</button></p>
+<p class="ro romaji">Shea hausu to iu kotoba sura rikai shite morae masen deshita ga ima de wa tōkyō tonai ni 72 hausu ōsaka to kyōto</p>
+<p class="vi">...thậm chí từ 'share house' còn không được hiểu, nhưng giờ ở Tokyo có 72 nhà, ở Osaka và Kyoto...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 23 · cue 23</span>
+<p class="ja jp">そして<ruby>韓国<rt>かんこく</rt></ruby><ruby>台湾<rt>たいわん</rt></ruby>を<ruby>合<rt>あ</rt></ruby>わせて<ruby>約<rt>やく</rt></ruby>120ハウスを<ruby>運営<rt>うんえい</rt></ruby>しています<ruby>今<rt>いま</rt></ruby>まで47カ<ruby>国<rt>こく</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0023.mp3')">▶</button></p>
+<p class="ro romaji">Soshite kankoku taiwan o awase te yaku 120 hausu o un'ei shite imasu ima made 47 kakoku</p>
+<p class="vi">...và tổng cộng Hàn Quốc, Đài Loan đang vận hành khoảng 120 nhà. Cho đến nay 47 quốc gia...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 24 · cue 24</span>
+<p class="ja jp"><ruby>約<rt>やく</rt></ruby>4000<ruby>人<rt>にん</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>がこのシェアハウスに<ruby>住<rt>す</rt></ruby>み<ruby>同<rt>おな</rt></ruby>じ<ruby>釜<rt>かま</rt></ruby>の<ruby>飯<rt>めし</rt></ruby>を<ruby>食<rt>く</rt></ruby>い<ruby>一生<rt>いっしょう</rt></ruby>の<ruby>友人<rt>ゆうじん</rt></ruby>に<ruby>出会<rt>であ</rt></ruby>い<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0024.mp3')">▶</button></p>
+<p class="ro romaji">Yaku 4000 nin ijō ga kono shea hausu ni sumi onaji kama no meshi o kui isshō no yūjin ni deai</p>
+<p class="vi">...khoảng hơn 4000 người đã sống ở share house này, ăn cùng một nồi cơm, gặp được bạn bè cả đời...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 25 · cue 25</span>
+<p class="ja jp"><ruby>今<rt>いま</rt></ruby>では<ruby>単<rt>たん</rt></ruby>なる<ruby>住居<rt>じゅうきょ</rt></ruby><ruby>問題<rt>もんだい</rt></ruby>を<ruby>超<rt>こ</rt></ruby>えた<ruby>価値<rt>かち</rt></ruby>を<ruby>生<rt>う</rt></ruby>み<ruby>出<rt>だ</rt></ruby>しています<ruby>次<rt>つぎ</rt></ruby>にこんな<ruby>問題<rt>もんだい</rt></ruby>に<ruby>出会<rt>であ</rt></ruby>いました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0025.mp3')">▶</button></p>
+<p class="ro romaji">Ima de wa tannaru jūkyo mondai o koeta kachi o umidashite imasu tsugi ni konna mondai ni deaimashita</p>
+<p class="vi">Giờ đây đã tạo ra giá trị vượt xa cả vấn đề nhà ở. Tiếp theo chúng tôi gặp vấn đề như thế này.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 26 · cue 26</span>
+<p class="ja jp">ミャンマーの<ruby>農家<rt>のうか</rt></ruby>さんが<ruby>生活<rt>せいかつ</rt></ruby>に<ruby>苦<rt>くる</rt></ruby>しんでいるこの<ruby>村<rt>むら</rt></ruby>はリンレイ<ruby>村<rt>むら</rt></ruby>といって<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0026.mp3')">▶</button></p>
+<p class="ro romaji">Myanmā no nōka san ga seikatsu ni kurushin de iru kono mura wa rinrei mura to itte</p>
+<p class="vi">Nông dân Myanmar đang vất vả với cuộc sống. Làng này gọi là làng Linlei...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 27 · cue 27</span>
+<p class="ja jp"><ruby>約<rt>やく</rt></ruby>250<ruby>世帯<rt>せたい</rt></ruby>ほどが<ruby>暮<rt>く</rt></ruby>らすミャンマーの<ruby>小<rt>ちい</rt></ruby>さな<ruby>村<rt>むら</rt></ruby>なんですか<ruby>農家<rt>のうか</rt></ruby>さんのほとんどが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0027.mp3')">▶</button></p>
+<p class="ro romaji">Yaku 250 setai hodo ga kurasu myanmā no chiisana mura na n desu ka nōka san no hotondo ga</p>
+<p class="vi">...một ngôi làng nhỏ ở Myanmar với khoảng 250 hộ gia đình, nhưng hầu hết nông dân...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 28 · cue 28</span>
+<p class="ja jp"><ruby>葉巻<rt>はまき</rt></ruby>たばこの<ruby>栽培<rt>さいばい</rt></ruby>をしてます<ruby>葉巻<rt>はまき</rt></ruby>こういう<ruby>葉巻<rt>はまき</rt></ruby>たばこですねで<ruby>葉巻<rt>はまき</rt></ruby>たばこは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0028.mp3')">▶</button></p>
+<p class="ro romaji">Hamaki tabako no saibai o shite masu hamaki kō iu hamaki tabako desu ne de hamaki tabako wa</p>
+<p class="vi">...trồng thuốc lá xì gà. Xì gà, kiểu thuốc lá xì gà này. Và thuốc lá xì gà...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 29 · cue 29</span>
+<p class="ja jp"><ruby>葉<rt>は</rt></ruby>っぱに<ruby>穴<rt>あな</rt></ruby>が<ruby>空<rt>あ</rt></ruby>いちゃうと<ruby>商品<rt>しょうひん</rt></ruby><ruby>価値<rt>かち</rt></ruby>が<ruby>落<rt>お</rt></ruby>ちちゃうので<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0029.mp3')">▶</button></p>
+<p class="ro romaji">Happa ni ana ga ai chau to shōhin kachi ga ochi chau no de</p>
+<p class="vi">...nếu lá bị thủng thì giá trị hàng hóa sẽ giảm...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 30 · cue 30</span>
+<p class="ja jp">みんな<ruby>虫<rt>むし</rt></ruby>が<ruby>付<rt>つ</rt></ruby>かないように<ruby>大量<rt>たいりょう</rt></ruby>の<ruby>農薬<rt>のうやく</rt></ruby>をまくんですね<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0030.mp3')">▶</button></p>
+<p class="ro romaji">Minna mushi ga tsukanai yō ni tairyō no nōyaku o maku n desu ne</p>
+<p class="vi">...nên mọi người phun rất nhiều thuốc trừ sâu để tránh côn trùng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 31 · cue 31</span>
+<p class="ja jp">だから<ruby>農薬<rt>のうやく</rt></ruby>による<ruby>健康<rt>けんこう</rt></ruby><ruby>被害<rt>ひがい</rt></ruby>もたくさん<ruby>起<rt>お</rt></ruby>きています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0031.mp3')">▶</button></p>
+<p class="ro romaji">Dakara nōyaku ni yoru kenkō higai mo takusan okite imasu</p>
+<p class="vi">Vì vậy cũng có rất nhiều thiệt hại sức khỏe do thuốc trừ sâu.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 32 · cue 32</span>
+<p class="ja jp"><ruby>農薬<rt>のうやく</rt></ruby>や<ruby>肥料<rt>ひりょう</rt></ruby>といった<ruby>栽培<rt>さいばい</rt></ruby>コストはどんどん<ruby>上<rt>あ</rt></ruby>がっていくのに<ruby>買<rt>か</rt></ruby>い<ruby>取<rt>と</rt></ruby>り<ruby>金額<rt>きんがく</rt></ruby>は<ruby>下<rt>さ</rt></ruby>がる<ruby>一方<rt>いっぽう</rt></ruby>なんです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0032.mp3')">▶</button></p>
+<p class="ro romaji">Nōyaku ya hiryō to itta saibai kosuto wa dondon agatte iku no ni kaitori kingaku wa sagaru ippō na n desu</p>
+<p class="vi">Chi phí canh tác như thuốc trừ sâu và phân bón ngày càng tăng, nhưng giá thu mua lại đang giảm liên tục.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 33 · cue 33</span>
+<p class="ja jp"><ruby>仲買<rt>なかがい</rt></ruby><ruby>人<rt>にん</rt></ruby>からの<ruby>借金<rt>しゃっきん</rt></ruby>はかさむ<ruby>一方<rt>いっぽう</rt></ruby>で<ruby>生活<rt>せいかつ</rt></ruby>は<ruby>苦<rt>くる</rt></ruby>しく<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0033.mp3')">▶</button></p>
+<p class="ro romaji">Nakagai nin kara no shakkin wa kasanu ippō de seikatsu wa kurushiku</p>
+<p class="vi">Nợ từ người buôn bán trung gian ngày càng chồng chất, cuộc sống khổ cực...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 34 · cue 34</span>
+<p class="ja jp">タイに<ruby>出稼<rt>でかせ</rt></ruby>ぎに<ruby>行<rt>い</rt></ruby>った15<ruby>才<rt>さい</rt></ruby>の<ruby>息子<rt>むすこ</rt></ruby>とは<ruby>連絡<rt>れんらく</rt></ruby>が<ruby>取<rt>と</rt></ruby>れないそんな<ruby>人<rt>ひと</rt></ruby>たちもたくさんいました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0034.mp3')">▶</button></p>
+<p class="ro romaji">Tai ni dekasegi ni itta 15 sai no musuko to wa renraku ga torenai sonna hitotachi mo takusan imashita</p>
+<p class="vi">...có rất nhiều người không thể liên lạc được với con trai 15 tuổi đã đi làm thuê ở Thái Lan.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 35 · cue 35</span>
+<p class="ja jp"><ruby>村長<rt>そんちょう</rt></ruby>をはじめ<ruby>村<rt>むら</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>たちはみんなどうにかこの<ruby>状況<rt>じょうきょう</rt></ruby>から<ruby>抜<rt>ぬ</rt></ruby>け<ruby>出<rt>だ</rt></ruby>したいと<ruby>強<rt>つよ</rt></ruby>く<ruby>願<rt>ねが</rt></ruby>っていました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0035.mp3')">▶</button></p>
+<p class="ro romaji">Sonchō o hajime mura no hitotachi wa minna dō ni ka kono jōkyō kara nukedashitai to tsuyoku negatte imashita</p>
+<p class="vi">Bắt đầu từ trưởng làng, mọi người trong làng đều mong muốn mạnh mẽ thoát khỏi tình trạng này bằng cách nào đó.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 36 · cue 36</span>
+<p class="ja jp">でもどうしたらいいか<ruby>分<rt>わ</rt></ruby>からないとさてみなさんならどうしますか？<ruby>僕<rt>ぼく</rt></ruby><ruby>達<rt>たち</rt></ruby>は<ruby>葉巻<rt>はまき</rt></ruby>たばこの<ruby>代<rt>かわ</rt></ruby>わりに<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0036.mp3')">▶</button></p>
+<p class="ro romaji">Demo dō shi tara ii ka wakara nai to sate minasan nara dōshimasu ka? bokutachi wa hamaki tabako no kawari ni</p>
+<p class="vi">Nhưng không biết phải làm sao. Vậy các bạn sẽ làm gì? Chúng tôi đã đề xuất thay vì thuốc lá xì gà...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 37 · cue 37</span>
+<p class="ja jp">ハーブのオーガニック<ruby>栽培<rt>さいばい</rt></ruby>を<ruby>提案<rt>ていあん</rt></ruby>しました<ruby>仲買<rt>なかがい</rt></ruby><ruby>人<rt>にん</rt></ruby>たちとも<ruby>話<rt>はなし</rt></ruby>をして<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0037.mp3')">▶</button></p>
+<p class="ro romaji">Hābu no ōganikku saibai o teian shimashita nakagai nin tachi to mo hanashi o shite</p>
+<p class="vi">...trồng thảo mộc hữu cơ. Nói chuyện với cả những người buôn bán trung gian...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 38 · cue 38</span>
+<p class="ja jp"><ruby>僕<rt>ぼく</rt></ruby>らが<ruby>借金<rt>しゃっきん</rt></ruby>の<ruby>立<rt>た</rt></ruby>て<ruby>替<rt>か</rt></ruby>え<ruby>払<rt>はら</rt></ruby>いをする<ruby>代<rt>かわ</rt></ruby>わりにこの<ruby>村<rt>むら</rt></ruby>から<ruby>手<rt>て</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>いてもらいました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0038.mp3')">▶</button></p>
+<p class="ro romaji">Boku ra ga shakkin no tatekae harai o suru kawari ni kono mura kara te o hii te morai mashita</p>
+<p class="vi">...thay vì chúng tôi trả nợ thay, họ đã rút khỏi làng này.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 39 · cue 39</span>
+<p class="ja jp"><ruby>村<rt>むら</rt></ruby>の<ruby>一角<rt>いっかく</rt></ruby>に<ruby>土地<rt>とち</rt></ruby>を<ruby>借<rt>か</rt></ruby>りてハーブのテスト<ruby>栽培<rt>さいばい</rt></ruby>をして<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0039.mp3')">▶</button></p>
+<p class="ro romaji">Mura no ikkaku ni tochi o kari te hābu no tesuto saibai o shite</p>
+<p class="vi">Thuê một góc đất trong làng và trồng thử thảo mộc...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 40 · cue 40</span>
+<p class="ja jp">どんな<ruby>品種<rt>ひんしゅ</rt></ruby>のハーブがどのくらい<ruby>収穫<rt>しゅうかく</rt></ruby>できるか<ruby>確認<rt>かくにん</rt></ruby>しました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0040.mp3')">▶</button></p>
+<p class="ro romaji">Donna hinshu no hābu ga dono kurai shūkaku dekiru ka kakunin shimashita</p>
+<p class="vi">...xác nhận giống thảo mộc nào thu hoạch được bao nhiêu.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 41 · cue 41</span>
+<p class="ja jp">そして<ruby>有機<rt>ゆうき</rt></ruby><ruby>農法<rt>のうほう</rt></ruby>の<ruby>専門<rt>せんもん</rt></ruby><ruby>家<rt>か</rt></ruby>を<ruby>採用<rt>さいよう</rt></ruby>して<ruby>村<rt>むら</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>たちに<ruby>一<rt>いち</rt></ruby>からオーガニック<ruby>栽培<rt>さいばい</rt></ruby>のやり<ruby>方<rt>かた</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えてきました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0041.mp3')">▶</button></p>
+<p class="ro romaji">Soshite yūki nōhō no senmon ka o saiyō shite mura no hitotachi ni ichi kara ōganikku saibai no yari kata o oshie te ki mashita</p>
+<p class="vi">Và thuê chuyên gia nông pháp hữu cơ, dạy cách trồng hữu cơ từ đầu cho người dân làng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 42 · cue 42</span>
+<p class="ja jp">ほかにも<ruby>井戸<rt>いど</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ったり<ruby>収穫<rt>しゅうかく</rt></ruby>したハーブをドライしてカットしたりする<ruby>工場<rt>こうじょう</rt></ruby>も<ruby>作<rt>つく</rt></ruby>りました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0042.mp3')">▶</button></p>
+<p class="ro romaji">Hoka ni mo ido o tsukuttari shūkaku shita hābu o dorai shite katto shi tari suru kōjō mo tsukuri mashita</p>
+<p class="vi">Ngoài ra còn xây giếng, và xây nhà máy sấy và cắt thảo mộc đã thu hoạch.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 43 · cue 43</span>
+<p class="ja jp">でも<ruby>問題<rt>もんだい</rt></ruby>はここからです<ruby>農家<rt>のうか</rt></ruby>さんたちが<ruby>作<rt>つく</rt></ruby>ってくれたハーブの<ruby>買取<rt>かいとり</rt></ruby><ruby>保証<rt>ほしょう</rt></ruby>をするのですが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0043.mp3')">▶</button></p>
+<p class="ro romaji">Demo mondai wa koko kara desu nōka san tachi ga tsukutte kure ta hābu no kaitori hoshō o suru no desu ga</p>
+<p class="vi">Nhưng vấn đề là từ đây. Chúng tôi đảm bảo thu mua thảo mộc mà nông dân đã làm ra...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 44 · cue 44</span>
+<p class="ja jp">それをどうやって<ruby>売<rt>う</rt></ruby>るか<ruby>安売<rt>やすう</rt></ruby>りはできません<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0044.mp3')">▶</button></p>
+<p class="ro romaji">Sore o dō yatte uru ka yasūri wa dekimasen</p>
+<p class="vi">...nhưng bán nó bằng cách nào? Không thể bán rẻ được.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 45 · cue 45</span>
+<p class="ja jp"><ruby>彼<rt>かれ</rt></ruby>らからの<ruby>買<rt>か</rt></ruby>い<ruby>取<rt>と</rt></ruby>り<ruby>金額<rt>きんがく</rt></ruby>が<ruby>安<rt>やす</rt></ruby>くなっちゃ<ruby>意味<rt>いみ</rt></ruby>がないですからでもそんなことより<ruby>一番<rt>いちばん</rt></ruby><ruby>問題<rt>もんだい</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0045.mp3')">▶</button></p>
+<p class="ro romaji">Karera kara no kaitori kingaku ga yasuku naccha imi ga nai desu kara de mo sonna koto yori ichiban mondai wa</p>
+<p class="vi">Vì nếu giá thu mua từ họ rẻ thì vô nghĩa. Nhưng hơn cả thế, vấn đề lớn nhất là...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 46 · cue 46</span>
+<p class="ja jp"><ruby>日本<rt>にっぽん</rt></ruby><ruby>人<rt>じん</rt></ruby>はハーブティーなんか<ruby>誰<rt>だれ</rt></ruby>も<ruby>飲<rt>の</rt></ruby>んじゃいないってことですみなさんだって<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0046.mp3')">▶</button></p>
+<p class="ro romaji">Nipponjin wa hābu tī nanka dare mo non ja i nai tte koto desu minasan datte</p>
+<p class="vi">...người Nhật chẳng ai uống trà thảo mộc cả. Các bạn cũng vậy...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 47 · cue 47</span>
+<p class="ja jp">コーヒーやお<ruby>茶<rt>ちゃ</rt></ruby>は<ruby>毎日<rt>まいにち</rt></ruby><ruby>飲<rt>の</rt></ruby>んでると<ruby>思<rt>おも</rt></ruby>うんですけどハーブティーなんか<ruby>誰<rt>だれ</rt></ruby>も<ruby>飲<rt>の</rt></ruby>まないですよね<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0047.mp3')">▶</button></p>
+<p class="ro romaji">Kōhī ya ocha wa mainichi non deru to omō n desu kedo hābu tī nanka dare mo noma nai desu yo ne</p>
+<p class="vi">...tôi nghĩ mọi người uống cà phê hay trà mỗi ngày, nhưng chẳng ai uống trà thảo mộc nhỉ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 48 · cue 48</span>
+<p class="ja jp"><ruby>簡単<rt>かんたん</rt></ruby>に<ruby>言<rt>い</rt></ruby>うとマーケットが<ruby>無<rt>な</rt></ruby>いさて<ruby>困<rt>こま</rt></ruby>ったぞと<ruby>結論<rt>けつろん</rt></ruby>から<ruby>言<rt>い</rt></ruby>うと<ruby>僕<rt>ぼく</rt></ruby>らのこのハーブ<ruby>事業<rt>じぎょう</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0048.mp3')">▶</button></p>
+<p class="ro romaji">Kantan ni iu to māketto ga nai sate komatta zo to ketsuron kara iu to bokura no kono hābu jigyō wa</p>
+<p class="vi">Nói đơn giản là không có thị trường. Khó rồi đây. Nói kết luận thì kinh doanh thảo mộc này của chúng tôi...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 49 · cue 49</span>
+<p class="ja jp">2014<ruby>年<rt>ねん</rt></ruby><ruby>年商<rt>ねんしょう</rt></ruby>8.4<ruby>億<rt>おく</rt></ruby><ruby>円<rt>えん</rt></ruby>になりましたこの5<ruby>年間<rt>ねんかん</rt></ruby>で88<ruby>万<rt>まん</rt></ruby><ruby>人<rt>にん</rt></ruby>のお<ruby>客<rt>きゃく</rt></ruby>さんに<ruby>使<rt>つか</rt></ruby>ってもらい<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0049.mp3')">▶</button></p>
+<p class="ro romaji">2014 nen nenshō 8.4 oku en ni narimashita kono 5 nenkan de 88 man nin no okyaku san ni tsukatte morai</p>
+<p class="vi">...năm 2014 đã đạt doanh thu 840 triệu yên. Trong 5 năm này được 880.000 khách hàng sử dụng...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 50 · cue 50</span>
+<p class="ja jp"><ruby>今<rt>いま</rt></ruby>までは<ruby>年間<rt>ねんかん</rt></ruby>30トンリンレイ<ruby>村<rt>むら</rt></ruby><ruby>約<rt>やく</rt></ruby>160<ruby>世帯<rt>せたい</rt></ruby><ruby>分<rt>ぶん</rt></ruby><ruby>相当<rt>そうとう</rt></ruby>のハーブを<ruby>輸入<rt>ゆにゅう</rt></ruby>するようになりました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0050.mp3')">▶</button></p>
+<p class="ro romaji">Ima made wa nenkan 30 ton rinrei mura yaku 160 setai bun sōtō no hābu o yunyū suru yō ni narimashita</p>
+<p class="vi">...giờ đã nhập khẩu 30 tấn mỗi năm, tương đương khoảng 160 hộ gia đình làng Linlei.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 51 · cue 51</span>
+<p class="ja jp">さてどうやってやったのか<ruby>僕<rt>ぼく</rt></ruby>らは<ruby>妊娠<rt>にんしん</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>と<ruby>授乳<rt>じゅにゅう</rt></ruby><ruby>中<rt>ちゅう</rt></ruby><ruby>専用<rt>せんよう</rt></ruby>のハーブティーを<ruby>作<rt>つく</rt></ruby>りましたこの２<ruby>年間<rt>ねんかん</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0051.mp3')">▶</button></p>
+<p class="ro romaji">Sate dō yatte yatta no ka bokura wa ninshin chū to junyū chū senyō no hābu tī o tsukuri mashita kono 2 nenkan wa</p>
+<p class="vi">Vậy đã làm bằng cách nào? Chúng tôi đã làm trà thảo mộc chuyên cho phụ nữ mang thai và cho con bú. Trong 2 năm này...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 52 · cue 52</span>
+<p class="ja jp">カフェインを<ruby>控<rt>ひか</rt></ruby>えるのでお<ruby>茶<rt>ちゃ</rt></ruby>とかコーヒーは<ruby>飲<rt>の</rt></ruby>まなくなるんですね<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0052.mp3')">▶</button></p>
+<p class="ro romaji">Kafein o hikaeru no de ocha to ka kōhī wa noma naku naru n desu ne</p>
+<p class="vi">...vì kiêng caffeine nên không uống trà hay cà phê nữa.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 53 · cue 53</span>
+<p class="ja jp">そして<ruby>母乳<rt>ぼにゅう</rt></ruby><ruby>不足<rt>ふそく</rt></ruby>といったこの<ruby>時期<rt>じき</rt></ruby>ならではの<ruby>悩<rt>なや</rt></ruby>みもありましただから<ruby>僕<rt>ぼく</rt></ruby>たちは<ruby>日本<rt>にっぽん</rt></ruby>の<ruby>助産<rt>じょさん</rt></ruby><ruby>師<rt>し</rt></ruby>さんと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0053.mp3')">▶</button></p>
+<p class="ro romaji">Soshite bonyū fusoku to itta kono jiki nara de wa no nayami mo ari mashita dakara bokutachi wa nippon no josan shi san to</p>
+<p class="vi">Và cũng có những nỗi lo đặc thù của giai đoạn này như thiếu sữa mẹ. Vì vậy chúng tôi đã cùng nữ hộ sinh Nhật Bản...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 54 · cue 54</span>
+<p class="ja jp">イギリスのメディカルハーバリストに<ruby>協力<rt>きょうりょく</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いして<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0054.mp3')">▶</button></p>
+<p class="ro romaji">Igirisu no medikaru hābarisuto ni kyōryoku o onegai shite</p>
+<p class="vi">...và chuyên gia thảo mộc y học Anh hợp tác...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 55 · cue 55</span>
+<p class="ja jp">そんなママ<ruby>達<rt>たち</rt></ruby>のためのハーブティを<ruby>共同<rt>きょうどう</rt></ruby><ruby>開発<rt>かいはつ</rt></ruby>しましたこうやってできたハーブティーは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0055.mp3')">▶</button></p>
+<p class="ro romaji">Sonna mamatachi no tame no hābu tī o kyōdō kaihatsu shimashita kō yatte dekita hābu tī wa</p>
+<p class="vi">...cùng phát triển trà thảo mộc cho các bà mẹ như vậy. Trà thảo mộc được tạo ra như thế này...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 56 · cue 56</span>
+<p class="ja jp"><ruby>妊婦<rt>にんぷ</rt></ruby>さんや<ruby>産後<rt>さんご</rt></ruby>ママの<ruby>間<rt>あいだ</rt></ruby>で<ruby>口<rt>くち</rt></ruby>コミでどんどん<ruby>広<rt>ひろ</rt></ruby>がっていって<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0056.mp3')">▶</button></p>
+<p class="ro romaji">Ninpu san ya sango mama no aida de kuchikomi de dondon hirogatte itte</p>
+<p class="vi">...đã lan truyền qua truyền miệng giữa các bà bầu và mẹ sau sinh...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 57 · cue 57</span>
+<p class="ja jp"><ruby>今<rt>いま</rt></ruby>では<ruby>日本<rt>にっぽん</rt></ruby><ruby>全国<rt>ぜんこく</rt></ruby>の<ruby>産<rt>さん</rt></ruby><ruby>婦人<rt>ふじん</rt></ruby><ruby>科<rt>か</rt></ruby><ruby>病院<rt>びょういん</rt></ruby>の15%で<ruby>配<rt>くば</rt></ruby>られるようになりました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0057.mp3')">▶</button></p>
+<p class="ro romaji">Ima de wa nippon zenkoku no san fujin ka byōin no 15% de kubara reru yō ni narimashita</p>
+<p class="vi">...giờ đã được phân phát ở 15% bệnh viện phụ sản trên toàn Nhật Bản.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 58 · cue 58</span>
+<p class="ja jp"><ruby>昨年<rt>さくねん</rt></ruby>は<ruby>楽天<rt>らくてん</rt></ruby>のショップオブザイヤーにも<ruby>選<rt>えら</rt></ruby>ばれましたさて<ruby>最後<rt>さいご</rt></ruby>の<ruby>問題<rt>もんだい</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0058.mp3')">▶</button></p>
+<p class="ro romaji">Sakunen wa rakuten no shoppu obu za iyā ni mo eraba re mashita sate saigo no mondai desu</p>
+<p class="vi">Năm ngoái còn được chọn là Shop of the Year của Rakuten. Giờ là vấn đề cuối cùng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 59 · cue 59</span>
+<p class="ja jp">アジア<ruby>最貧<rt>さいひん</rt></ruby><ruby>国<rt>こく</rt></ruby>の１つと<ruby>呼<rt>よ</rt></ruby>ばれるバングラデシュ<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>貧<rt>まず</rt></ruby>しい<ruby>人<rt>ひと</rt></ruby>がたくさんいます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0059.mp3')">▶</button></p>
+<p class="ro romaji">Ajia saihin koku no hitotsu to yoba reru banguradesu hontō ni mazushii hito ga takusan imasu</p>
+<p class="vi">Bangladesh, được gọi là một trong những quốc gia nghèo nhất châu Á, có rất nhiều người thực sự nghèo.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 60 · cue 60</span>
+<p class="ja jp"><ruby>彼<rt>かれ</rt></ruby>らの<ruby>力<rt>ちから</rt></ruby>になりたいでも<ruby>日本<rt>にっぽん</rt></ruby>の<ruby>約<rt>やく</rt></ruby>４<ruby>割<rt>わり</rt></ruby>ほどの<ruby>面積<rt>めんせき</rt></ruby>に1<ruby>億<rt>おく</rt></ruby>5000<ruby>万<rt>まん</rt></ruby><ruby>人<rt>にん</rt></ruby>が<ruby>暮<rt>く</rt></ruby>らすこの<ruby>国<rt>くに</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0060.mp3')">▶</button></p>
+<p class="ro romaji">Karera no chikara ni nari tai de mo nippon no yaku 4 wari hodo no menseki ni 1 oku 5000 man nin ga kurasu kono kuni wa</p>
+<p class="vi">Muốn giúp họ. Nhưng đất nước này, với diện tích khoảng 40% Nhật Bản mà 150 triệu người đang sống...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 61 · cue 61</span>
+<p class="ja jp"><ruby>先<rt>さき</rt></ruby>ほどのミャンマーとは<ruby>違<rt>ちが</rt></ruby>い<ruby>十分<rt>じゅうぶん</rt></ruby>な<ruby>土地<rt>とち</rt></ruby>はありませんあらゆるところでお<ruby>米<rt>こめ</rt></ruby>が<ruby>作<rt>つく</rt></ruby>られていて<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0061.mp3')">▶</button></p>
+<p class="ro romaji">Sakihodo no myanmā to wa chigai jūbun na tochi wa arimasen arayuru tokoro de okome ga tsukura re te ite</p>
+<p class="vi">...không có đủ đất như Myanmar vừa rồi. Lúa được trồng ở khắp mọi nơi...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 62 · cue 62</span>
+<p class="ja jp"><ruby>米<rt>べい</rt></ruby>の<ruby>生産<rt>せいさん</rt></ruby><ruby>量<rt>りょう</rt></ruby>は<ruby>世界<rt>せかい</rt></ruby>４<ruby>位<rt>い</rt></ruby>ですそれでもお<ruby>米<rt>こめ</rt></ruby>が<ruby>足<rt>た</rt></ruby>りなくて<ruby>輸入<rt>ゆにゅう</rt></ruby>している<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0062.mp3')">▶</button></p>
+<p class="ro romaji">Bei no seisan ryō wa sekai 4 i desu sore de mo okome ga tari naku te yunyū shite iru</p>
+<p class="vi">...sản lượng gạo đứng thứ 4 thế giới. Vậy mà vẫn thiếu gạo nên phải nhập khẩu.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 63 · cue 63</span>
+<p class="ja jp">そんな<ruby>中<rt>ちゅう</rt></ruby><ruby>水田<rt>すいでん</rt></ruby>を<ruby>潰<rt>つぶ</rt></ruby>してハーブを<ruby>作<rt>つく</rt></ruby>りましょうとは<ruby>言<rt>い</rt></ruby>えませんよね<ruby>今度<rt>こんど</rt></ruby>は<ruby>土地<rt>とち</rt></ruby>がない<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0063.mp3')">▶</button></p>
+<p class="ro romaji">Sonna chū suiden o tsubushite hābu o tsukurimashō to wa iemasen yo ne kondo wa tochi ga nai</p>
+<p class="vi">Trong hoàn cảnh đó, không thể nói 'hãy phá ruộng để trồng thảo mộc' được nhỉ. Lần này không có đất.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 64 · cue 64</span>
+<p class="ja jp">さてみなさんならどうしますか？<ruby>僕<rt>ぼく</rt></ruby>らが<ruby>注目<rt>ちゅうもく</rt></ruby>したのは<ruby>牛<rt>うし</rt></ruby>です<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0064.mp3')">▶</button></p>
+<p class="ro romaji">Sate minasan nara dōshimasu ka? bokura ga chūmoku shita no wa ushi desu</p>
+<p class="vi">Vậy các bạn sẽ làm gì? Chúng tôi đã chú ý đến con bò.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 65 · cue 65</span>
+<p class="ja jp">イスラム<ruby>教<rt>きょう</rt></ruby>では<ruby>年<rt>ねん</rt></ruby>に２<ruby>回<rt>かい</rt></ruby>イードと<ruby>呼<rt>よ</rt></ruby>ばれる<ruby>儀<rt>ぎ</rt></ruby><ruby>牛<rt>ぎゅう</rt></ruby><ruby>祭<rt>さい</rt></ruby>があって<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0065.mp3')">▶</button></p>
+<p class="ro romaji">Isuramu kyō de wa nen ni 2 kai īdo to yoba reru gi gyū sai ga atte</p>
+<p class="vi">Trong Hồi giáo có lễ hiến bò gọi là Eid hai lần mỗi năm...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 66 · cue 66</span>
+<p class="ja jp"><ruby>裕福<rt>ゆうふく</rt></ruby>な<ruby>家庭<rt>かてい</rt></ruby>では<ruby>一家<rt>いっか</rt></ruby>に<ruby>一<rt>いち</rt></ruby><ruby>頭<rt>とう</rt></ruby><ruby>牛<rt>うし</rt></ruby>を<ruby>捧<rt>ささ</rt></ruby>げるんですね<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0066.mp3')">▶</button></p>
+<p class="ro romaji">Yūfuku na katei de wa ikka ni ichi tō ushi o sasageru n desu ne</p>
+<p class="vi">...ở các gia đình khá giả, mỗi nhà hiến một con bò.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 67 · cue 67</span>
+<p class="ja jp">そして<ruby>日頃<rt>ひごろ</rt></ruby><ruby>肉<rt>にく</rt></ruby>を<ruby>食<rt>た</rt></ruby>べられないような<ruby>貧<rt>まず</rt></ruby>しい<ruby>人<rt>ひと</rt></ruby>たちにも<ruby>分<rt>わ</rt></ruby>け<ruby>与<rt>あた</rt></ruby>えるという<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0067.mp3')">▶</button></p>
+<p class="ro romaji">Soshite higoro niku o tabe rare nai yō na mazushii hitotachi ni mo wakeataeru to iu</p>
+<p class="vi">Và chia cho cả những người nghèo bình thường không được ăn thịt...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 68 · cue 68</span>
+<p class="ja jp">そんな<ruby>事<rt>こと</rt></ruby>をやるんですけれども１<ruby>億<rt>おく</rt></ruby>５<ruby>千<rt>ごせん</rt></ruby><ruby>万<rt>まん</rt></ruby><ruby>人<rt>にん</rt></ruby>いる<ruby>国民<rt>こくみん</rt></ruby>の<ruby>約<rt>やく</rt></ruby>９<ruby>割<rt>わり</rt></ruby>がイスラム<ruby>教<rt>きょう</rt></ruby><ruby>徒<rt>と</rt></ruby>のバングラデシュでは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0068.mp3')">▶</button></p>
+<p class="ro romaji">Sonna koto o yaru n desu keredo mo 1 oku gosen man nin iru kokumin no yaku kyūwari ga isuramu kyō to no banguradesu de wa</p>
+<p class="vi">...làm như vậy nhưng ở Bangladesh với 150 triệu dân mà khoảng 90% là người Hồi giáo...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 69 · cue 69</span>
+<p class="ja jp"><ruby>大勢<rt>おおぜい</rt></ruby>の<ruby>牛<rt>うし</rt></ruby>が<ruby>捧<rt>ささ</rt></ruby>げられますもちろん<ruby>食<rt>しょく</rt></ruby>されるわけですけれどもそのあとに<ruby>残<rt>のこ</rt></ruby>る<ruby>大量<rt>たいりょう</rt></ruby>の<ruby>牛皮<rt>ぎゅうひ</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0069.mp3')">▶</button></p>
+<p class="ro romaji">Ōzei no ushi ga sasage rare masu mochiron shokusa reru wake desu keredo mo sono ato ni nokoru tairyō no gyūhi</p>
+<p class="vi">...rất nhiều bò được hiến. Dĩ nhiên được ăn, nhưng sau đó còn lại rất nhiều da bò.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 70 · cue 70</span>
+<p class="ja jp"><ruby>僕<rt>ぼく</rt></ruby>らはそこに<ruby>注目<rt>ちゅうもく</rt></ruby>しましたこのバングラデシュにある<ruby>資源<rt>しげん</rt></ruby><ruby>牛皮<rt>ぎゅうひ</rt></ruby>を<ruby>使<rt>つか</rt></ruby>った<ruby>製品<rt>せいひん</rt></ruby><ruby>工場<rt>こうじょう</rt></ruby>を<ruby>作<rt>つく</rt></ruby>って<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0070.mp3')">▶</button></p>
+<p class="ro romaji">Boku ra wa soko ni chūmoku shimashita kono banguradesu ni aru shigen gyūhi o tsukatta seihin kōjō o tsukutte</p>
+<p class="vi">Chúng tôi đã chú ý vào đó. Tạo nhà máy sản phẩm dùng tài nguyên có ở Bangladesh này — da bò...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 71 · cue 71</span>
+<p class="ja jp"><ruby>貧<rt>まず</rt></ruby>しい<ruby>人<rt>ひと</rt></ruby>たちの<ruby>雇用<rt>こよう</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ろうと<ruby>思<rt>おも</rt></ruby>いました<ruby>日本<rt>にっぽん</rt></ruby>の<ruby>革職<rt>かくしょく</rt></ruby><ruby>人<rt>にん</rt></ruby>さんに<ruby>技術<rt>ぎじゅつ</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えてもらって<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0071.mp3')">▶</button></p>
+<p class="ro romaji">Mazushii hitotachi no koyō o tsukurō to omoi mashita nippon no kakushoku nin san ni gijutsu o oshie te moratte</p>
+<p class="vi">...muốn tạo việc làm cho người nghèo. Nhờ thợ thuộc da Nhật dạy kỹ thuật...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 72 · cue 72</span>
+<p class="ja jp"><ruby>始<rt>はじ</rt></ruby>めた<ruby>自社<rt>じしゃ</rt></ruby><ruby>工場<rt>こうじょう</rt></ruby>は2<ruby>年間<rt>ねんかん</rt></ruby>で300<ruby>名<rt>めい</rt></ruby>を<ruby>超<rt>こ</rt></ruby>える<ruby>人<rt>ひと</rt></ruby>たちを<ruby>雇用<rt>こよう</rt></ruby>できるようになりました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0072.mp3')">▶</button></p>
+<p class="ro romaji">Hajime ta jisha kōjō wa 2 nenkan de 300 mei o koeru hitotachi o koyō dekiru yō ni narimashita</p>
+<p class="vi">...nhà máy riêng bắt đầu đã có thể thuê hơn 300 người trong 2 năm.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 73 · cue 73</span>
+<p class="ja jp"><ruby>今<rt>こん</rt></ruby>ご<ruby>紹介<rt>しょうかい</rt></ruby>したものはすべて<ruby>僕<rt>ぼく</rt></ruby>らの<ruby>会社<rt>かいしゃ</rt></ruby>でやっている<ruby>事業<rt>じぎょう</rt></ruby>の<ruby>一部<rt>いちぶ</rt></ruby>です<ruby>日本<rt>にっぽん</rt></ruby>、<ruby>韓国<rt>かんこく</rt></ruby>、<ruby>台湾<rt>たいわん</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0073.mp3')">▶</button></p>
+<p class="ro romaji">Kon go shōkai shita mono wa subete bokura no kaisha de yatte iru jigyō no ichibu desu nippon, kankoku, taiwan</p>
+<p class="vi">Những gì tôi vừa giới thiệu đều là một phần kinh doanh của công ty chúng tôi. Nhật, Hàn, Đài Loan...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 74 · cue 74</span>
+<p class="ja jp">ミャンマー、バングラデシュ<ruby>世界<rt>せかい</rt></ruby>５カ<ruby>国<rt>こく</rt></ruby>７<ruby>拠点<rt>きょてん</rt></ruby>で<ruby>約<rt>やく</rt></ruby>500<ruby>人<rt>にん</rt></ruby>が<ruby>働<rt>はたら</rt></ruby>いています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0074.mp3')">▶</button></p>
+<p class="ro romaji">Myanmā, banguradesu sekai 5 kakoku 7 kyoten de yaku 500 nin ga hataraite imasu</p>
+<p class="vi">...Myanmar, Bangladesh, khoảng 500 người đang làm việc tại 7 cơ sở ở 5 quốc gia trên thế giới.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 75 · cue 75</span>
+<p class="ja jp">ボランティアではありませんみんな<ruby>仕事<rt>しごと</rt></ruby>としてこの<ruby>社会<rt>しゃかい</rt></ruby><ruby>問題<rt>もんだい</rt></ruby>に<ruby>取<rt>と</rt></ruby>り<ruby>組<rt>く</rt></ruby>んでいますだから<ruby>稼<rt>かせ</rt></ruby>ぐことと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0075.mp3')">▶</button></p>
+<p class="ro romaji">Boranteia de wa arimasen minna shigoto to shite kono shakai mondai ni torikunde imasu dakara kasegu koto to</p>
+<p class="vi">Không phải tình nguyện. Mọi người đều giải quyết vấn đề xã hội này như một công việc. Vì vậy kiếm tiền và...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 76 · cue 76</span>
+<p class="ja jp"><ruby>社会<rt>しゃかい</rt></ruby><ruby>貢献<rt>こうけん</rt></ruby>は<ruby>両立<rt>りょうりつ</rt></ruby>できるそう<ruby>僕<rt>ぼく</rt></ruby>は<ruby>思<rt>おも</rt></ruby>っています<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0076.mp3')">▶</button></p>
+<p class="ro romaji">Shakai kōken wa ryōritsu dekiru sō boku wa omotte imasu</p>
+<p class="vi">...cống hiến xã hội có thể song hành. Tôi nghĩ vậy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 77 · cue 77</span>
+<p class="ja jp">そして<ruby>今<rt>いま</rt></ruby>みなさんに<ruby>聴<rt>き</rt></ruby>いていただいて<ruby>分<rt>わ</rt></ruby>かってもらったように<ruby>特別<rt>とくべつ</rt></ruby>なことは<ruby>何<rt>なん</rt></ruby>もしていません<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0077.mp3')">▶</button></p>
+<p class="ro romaji">Soshite ima minasan ni kiite itadai te wakatte moratta yō ni tokubetsu na koto wa nan mo shite i masen</p>
+<p class="vi">Và như mọi người đã hiểu qua việc nghe tôi hôm nay, tôi không làm gì đặc biệt cả.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 78 · cue 78</span>
+<p class="ja jp"><ruby>問題<rt>もんだい</rt></ruby>を<ruby>見<rt>み</rt></ruby>つけて<ruby>解決<rt>かいけつ</rt></ruby>するというどのマーケッターも<ruby>当<rt>あ</rt></ruby>たり<ruby>前<rt>まえ</rt></ruby>にやっていることを<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0078.mp3')">▶</button></p>
+<p class="ro romaji">Mondai o mitsuke te kaiketsu suru to iu dono mākettā mo atarimae ni yatte iru koto o</p>
+<p class="vi">...tìm vấn đề và giải quyết — điều mà marketer nào cũng làm đương nhiên...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 79 · cue 79</span>
+<p class="ja jp"><ruby>僕<rt>ぼく</rt></ruby>らは<ruby>社会<rt>しゃかい</rt></ruby><ruby>問題<rt>もんだい</rt></ruby>に<ruby>対<rt>たい</rt></ruby>してやっているだけなんですだから<ruby>正直<rt>しょうじき</rt></ruby>に言います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0079.mp3')">▶</button></p>
+<p class="ro romaji">Boku ra wa shakai mondai ni taishi te yatte iru dake na n desu dakara shōjiki ni ii masu</p>
+<p class="vi">...chúng tôi chỉ làm với vấn đề xã hội thôi. Vì vậy tôi nói thẳng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 80 · cue 80</span>
+<p class="ja jp">このTEDxの<ruby>登壇<rt>とうだん</rt></ruby><ruby>僕<rt>ぼく</rt></ruby>はずっと<ruby>断<rt>ことわ</rt></ruby>っていたんです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0080.mp3')">▶</button></p>
+<p class="ro romaji">Kono TEDx no tōdan boku wa zutto kotowatte i ta n desu</p>
+<p class="vi">Việc lên diễn đàn TEDx này, tôi đã từ chối mãi.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 81 · cue 81</span>
+<p class="ja jp"><ruby>人前<rt>ひとまえ</rt></ruby>で<ruby>話<rt>はなし</rt></ruby>をするような<ruby>特別<rt>とくべつ</rt></ruby>なことは<ruby>何<rt>なん</rt></ruby>もしていないしまだ<ruby>何<rt>なん</rt></ruby>も<ruby>成<rt>な</rt></ruby>し<ruby>遂<rt>と</rt></ruby>げてない<ruby>分際<rt>ぶんざい</rt></ruby>で<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0081.mp3')">▶</button></p>
+<p class="ro romaji">Hitomae de hanashi o suru yō na tokubetsu na koto wa nan mo shite i nai shi mada nan mo nashitoge te nai bunzai de</p>
+<p class="vi">Không làm gì đặc biệt để nói trước công chúng, mà chưa thành tựu gì mà...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 82 · cue 82</span>
+<p class="ja jp"><ruby>人前<rt>ひとまえ</rt></ruby>に<ruby>出<rt>で</rt></ruby>て<ruby>偉<rt>えら</rt></ruby>そうに<ruby>話<rt>はなし</rt></ruby>をするなんてなんか<ruby>恥<rt>は</rt></ruby>ずかしいじゃないですかそんな<ruby>恥<rt>はじ</rt></ruby>さらし<ruby>嫌<rt>いや</rt></ruby>だと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0082.mp3')">▶</button></p>
+<p class="ro romaji">Hitomae ni dete era sō ni hanashi o suru nante nanka hazukashii ja nai desu ka sonna hajisarashi iya da to</p>
+<p class="vi">...ra trước công chúng nói chuyện tự đắc thì xấu hổ lắm nhỉ. Ghét chuyện mất mặt như vậy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 83 · cue 83</span>
+<p class="ja jp">でもスタッフの<ruby>方<rt>ほう</rt></ruby>がどうしても<ruby>出<rt>で</rt></ruby>ろと<ruby>言<rt>い</rt></ruby>うんです<ruby>困<rt>こま</rt></ruby>ったもんですしつこいんです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0083.mp3')">▶</button></p>
+<p class="ro romaji">Demo sutaffu no hō ga dō shite mo dero to iu n desu komatta mon desu shitsukoi n desu</p>
+<p class="vi">Nhưng nhân viên cứ bảo nhất định phải lên. Khó xử thật. Cứ dai dẳng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 84 · cue 84</span>
+<p class="ja jp">みんな<ruby>何<rt>なん</rt></ruby>のために<ruby>働<rt>はたら</rt></ruby>くのかすごくモヤモヤしているからあんたの<ruby>話<rt>はなし</rt></ruby>を<ruby>聞<rt>き</rt></ruby>かせたいと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0084.mp3')">▶</button></p>
+<p class="ro romaji">Minna nan no tame ni hataraku no ka sugoku moyamoya shite iru kara anta no hanashi o kikasetai to</p>
+<p class="vi">'Mọi người đang rất bâng khuâng về việc làm vì điều gì, nên muốn cho họ nghe câu chuyện của anh'.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 85 · cue 85</span>
+<p class="ja jp">でもそんなこと<ruby>言<rt>い</rt></ruby>ったら<ruby>僕<rt>ぼく</rt></ruby>だってずっとモヤモヤしてるんですねでもモヤモヤしてるってことは<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0085.mp3')">▶</button></p>
+<p class="ro romaji">Demo sonna koto ittara boku datte zutto moyamoya shiteru n desu ne de mo moyamoya shiteru tte koto wa</p>
+<p class="vi">Nhưng nói vậy thì chính tôi cũng bâng khuâng mãi. Nhưng việc bâng khuâng đó...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 86 · cue 86</span>
+<p class="ja jp">そこから<ruby>抜<rt>ぬ</rt></ruby>け<ruby>出<rt>だ</rt></ruby>したいっていう<ruby>証拠<rt>しょうこ</rt></ruby>じゃないですか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0086.mp3')">▶</button></p>
+<p class="ro romaji">Soko kara nukedashitai tte iu shōko ja nai desu ka</p>
+<p class="vi">...chẳng phải là bằng chứng muốn thoát ra khỏi đó sao?</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 87 · cue 87</span>
+<p class="ja jp"><ruby>何<rt>なん</rt></ruby>かやりたいことがあるっていうことだと<ruby>思<rt>おも</rt></ruby>うんですすごくいいこと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0087.mp3')">▶</button></p>
+<p class="ro romaji">Nan ka yaritai koto ga aru tte iu koto da to omō n desu sugoku ii koto</p>
+<p class="vi">Tôi nghĩ đó là có điều muốn làm. Rất tốt.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 88 · cue 88</span>
+<p class="ja jp">だからそのモヤモヤをもっと<ruby>大切<rt>たいせつ</rt></ruby>にしないといけない<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0088.mp3')">▶</button></p>
+<p class="ro romaji">Dakara sono moyamoya o motto taisetsu ni shi nai to ikenai</p>
+<p class="vi">Vì vậy phải trân trọng cảm giác bâng khuâng đó hơn nữa.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 89 · cue 89</span>
+<p class="ja jp">そしてそのモヤモヤに<ruby>向<rt>む</rt></ruby>かって<ruby>一歩<rt>いっぽ</rt></ruby>を<ruby>踏<rt>ふ</rt></ruby>み<ruby>出<rt>だ</rt></ruby>さないといけないでもそうした<ruby>瞬間<rt>しゅんかん</rt></ruby><ruby>多<rt>おお</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>がガチッと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0089.mp3')">▶</button></p>
+<p class="ro romaji">Soshite sono moyamoya ni mukatte ippo o fumidasa nai to ikenai de mo sō shita shunkan ōku no hito ga gachitto</p>
+<p class="vi">Và phải bước một bước về phía cảm giác đó. Nhưng ngay khoảnh khắc đó, nhiều người cứng đờ...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 90 · cue 90</span>
+<p class="ja jp"><ruby>固<rt>かた</rt></ruby>まっちゃうんですお<ruby>金<rt>かね</rt></ruby>を<ruby>取<rt>と</rt></ruby>るか<ruby>社会<rt>しゃかい</rt></ruby><ruby>貢献<rt>こうけん</rt></ruby>を<ruby>取<rt>と</rt></ruby>るかやりたいことを<ruby>取<rt>と</rt></ruby>るか<ruby>家族<rt>かぞく</rt></ruby>を<ruby>取<rt>と</rt></ruby>るか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0090.mp3')">▶</button></p>
+<p class="ro romaji">Katamacchau n desu okane o toru ka shakai kōken o toru ka yaritai koto o toru ka kazoku o toru ka</p>
+<p class="vi">...đông cứng lại. Lấy tiền hay cống hiến xã hội? Lấy điều muốn làm hay gia đình?</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 91 · cue 91</span>
+<p class="ja jp"><ruby>何<rt>なん</rt></ruby>を<ruby>選択<rt>せんたく</rt></ruby>するかで<ruby>悩<rt>なや</rt></ruby>みだすそして<ruby>何<rt>なん</rt></ruby>も<ruby>選択<rt>せんたく</rt></ruby>せずに<ruby>終<rt>お</rt></ruby>わるそんな<ruby>人<rt>ひと</rt></ruby>をたくさん<ruby>見<rt>み</rt></ruby>ました<ruby>見<rt>み</rt></ruby>てきました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0091.mp3')">▶</button></p>
+<p class="ro romaji">Nan o sentaku suru ka de nayamidasu soshite nan mo sentaku sezuni owaru sonna hito o takusan mimashita mite kimashita</p>
+<p class="vi">Bắt đầu lo lắng về việc chọn gì, rồi kết thúc mà không chọn gì. Tôi đã thấy rất nhiều người như vậy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 92 · cue 92</span>
+<p class="ja jp">でも<ruby>全部<rt>ぜんぶ</rt></ruby>やったらいいじゃないですか「<ruby>何<rt>なん</rt></ruby>かを<ruby>選<rt>えら</rt></ruby>んで<ruby>何<rt>なん</rt></ruby>かをあきらめなければいけない」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0092.mp3')">▶</button></p>
+<p class="ro romaji">Demo zenbu yattara ii ja nai desu ka (nan ka o eran de nan ka o akirame nakere ba ikenai)</p>
+<p class="vi">Nhưng làm hết tất cả thì có sao? 'Phải chọn gì đó và từ bỏ gì đó'...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 93 · cue 93</span>
+<p class="ja jp">そんなこと<ruby>誰<rt>だれ</rt></ruby>が<ruby>言<rt>い</rt></ruby>ったんですか<ruby>僕<rt>ぼく</rt></ruby>は<ruby>全部<rt>ぜんぶ</rt></ruby>できると<ruby>思<rt>おも</rt></ruby>っていますだって<ruby>全部<rt>ぜんぶ</rt></ruby>やりたいじゃないですか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0093.mp3')">▶</button></p>
+<p class="ro romaji">Sonna koto dare ga itta n desu ka boku wa zenbu dekiru to omotte imasu datte zenbu yaritai ja nai desu ka</p>
+<p class="vi">Ai nói điều đó vậy? Tôi nghĩ có thể làm hết tất cả. Vì muốn làm hết tất cả mà.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 94 · cue 94</span>
+<p class="ja jp">こんなこと<ruby>言<rt>い</rt></ruby>うと<ruby>精神<rt>せいしん</rt></ruby><ruby>論<rt>ろん</rt></ruby>みたいですがこれは<ruby>精神<rt>せいしん</rt></ruby><ruby>論<rt>ろん</rt></ruby>ではなくて<ruby>事実<rt>じじつ</rt></ruby>なんです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0094.mp3')">▶</button></p>
+<p class="ro romaji">Konna koto iu to seishin ron mitai desu ga kore wa seishin ron de wa nakute jijitsu na n desu</p>
+<p class="vi">Nói vậy nghe như tinh thần luận, nhưng đây không phải tinh thần luận mà là sự thật.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 95 · cue 95</span>
+<p class="ja jp"><ruby>全部<rt>ぜんぶ</rt></ruby>やりたいという<ruby>自分<rt>じぶん</rt></ruby>の<ruby>事実<rt>じじつ</rt></ruby>ここから<ruby>目<rt>め</rt></ruby>をそむけちゃいけない<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0095.mp3')">▶</button></p>
+<p class="ro romaji">Zenbu yaritai to iu jibun no jijitsu koko kara me o somuke cha ikenai</p>
+<p class="vi">Sự thật của bản thân là muốn làm tất cả. Không được quay mặt đi khỏi điều đó.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 96 · cue 96</span>
+<p class="ja jp">あとはどうやったらできるかだけを<ruby>考<rt>かんが</rt></ruby>えるんですすぐに「<ruby>難<rt>むずか</rt></ruby>しい」と<ruby>言<rt>い</rt></ruby>うのは<ruby>無<rt>な</rt></ruby>しにしましょう<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0096.mp3')">▶</button></p>
+<p class="ro romaji">Ato wa dō yattara dekiru ka dake o kangaeru n desu sugu ni (muzukashii) to iu no wa nashi ni shi mashō</p>
+<p class="vi">Sau đó chỉ nghĩ cách làm được thôi. Bỏ ngay việc nói 'khó' ngay lập tức.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 97 · cue 97</span>
+<p class="ja jp">「<ruby>一般<rt>いっぱん</rt></ruby><ruby>的<rt>てき</rt></ruby>には」とか「<ruby>普通<rt>ふつう</rt></ruby>は」とか<ruby>言<rt>い</rt></ruby>うのもやめましょう<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0097.mp3')">▶</button></p>
+<p class="ro romaji">(ippan teki ni wa) to ka (futsū wa) to ka iu no mo yame mashō</p>
+<p class="vi">Cũng bỏ luôn việc nói 'thông thường thì' hay 'bình thường thì'.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 98 · cue 98</span>
+<p class="ja jp">それらは<ruby>全部<rt>ぜんぶ</rt></ruby>やらないための言い<ruby>訳<rt>いわけ</rt></ruby><ruby>探<rt>さが</rt></ruby>しにすぎないからです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0098.mp3')">▶</button></p>
+<p class="ro romaji">Sore ra wa zenbu yaranai tame no iiwake sagashi ni sugi nai kara desu</p>
+<p class="vi">Vì đó chỉ là tìm lý do để không làm.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 99 · cue 99</span>
+<p class="ja jp"><ruby>変<rt>へん</rt></ruby>な<ruby>枠<rt>わく</rt></ruby>に<ruby>当<rt>あ</rt></ruby>てはめて<ruby>考<rt>かんが</rt></ruby>えるのもやめましょう「ビジネスは<ruby>利潤<rt>りじゅん</rt></ruby>を<ruby>追求<rt>ついきゅう</rt></ruby>するものだ」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0099.mp3')">▶</button></p>
+<p class="ro romaji">Hen na waku ni atehame te kangaeru no mo yame mashō (bijinesu wa rijun o tsuikyū suru mono da)</p>
+<p class="vi">Cũng bỏ việc áp vào khung kỳ lạ để suy nghĩ. 'Kinh doanh là theo đuổi lợi nhuận'...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 100 · cue 100</span>
+<p class="ja jp">「<ruby>社会<rt>しゃかい</rt></ruby><ruby>貢献<rt>こうけん</rt></ruby>は<ruby>儲<rt>もう</rt></ruby>からない」「<ruby>家族<rt>かぞく</rt></ruby>を<ruby>取<rt>と</rt></ruby>るか<ruby>仕事<rt>しごと</rt></ruby>を<ruby>取<rt>と</rt></ruby>るか」でもそれって<ruby>本当<rt>ほんとう</rt></ruby>ですか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0100.mp3')">▶</button></p>
+<p class="ro romaji">(shakai kōken wa mōkara nai) (kazoku o toru ka shigoto o toru ka) de mo sore tte hontō desu ka</p>
+<p class="vi">'Cống hiến xã hội không sinh lời', 'Lấy gia đình hay lấy công việc' — nhưng điều đó có thật không?</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 101 · cue 101</span>
+<p class="ja jp"><ruby>今<rt>いま</rt></ruby><ruby>話<rt>はなし</rt></ruby>をしたようにビジネスと<ruby>社会<rt>しゃかい</rt></ruby><ruby>貢献<rt>こうけん</rt></ruby>の<ruby>両立<rt>りょうりつ</rt></ruby>だってできるんです<ruby>僕<rt>ぼく</rt></ruby>バリバリ<ruby>働<rt>はたら</rt></ruby>いていますけども<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0101.mp3')">▶</button></p>
+<p class="ro romaji">Ima hanashi o shita yō ni bijinesu to shakai kōken no ryōritsu datte dekiru n desu boku baribari hataraite imasu kedo mo</p>
+<p class="vi">Như tôi vừa nói, kinh doanh và cống hiến xã hội có thể song hành. Tôi làm việc hăng say nhưng...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 102 · cue 102</span>
+<p class="ja jp"><ruby>朝<rt>あさ</rt></ruby>も<ruby>夜<rt>よる</rt></ruby>も<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>家族<rt>かぞく</rt></ruby>とご<ruby>飯<rt>はん</rt></ruby><ruby>食<rt>た</rt></ruby>べますよ<ruby>家族<rt>かぞく</rt></ruby><ruby>第<rt>だい</rt></ruby><ruby>一<rt>いち</rt></ruby>ですけど<ruby>仕事<rt>しごと</rt></ruby>も<ruby>第<rt>だい</rt></ruby><ruby>一<rt>いち</rt></ruby>です<ruby>自分<rt>じぶん</rt></ruby>の<ruby>人生<rt>じんせい</rt></ruby>なんですから<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0102.mp3')">▶</button></p>
+<p class="ro romaji">Asa mo yoru mo issho ni kazoku to gohan tabe masu yo kazoku dai ichi desu kedo shigoto mo dai ichi desu jibun no jinsei na n desu kara</p>
+<p class="vi">...sáng và tối đều ăn cơm cùng gia đình. Gia đình là số một nhưng công việc cũng là số một. Vì đây là cuộc đời mình.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 103 · cue 103</span>
+<p class="ja jp">どっかの<ruby>評論<rt>ひょうろん</rt></ruby><ruby>家<rt>か</rt></ruby>みたいにつまんない<ruby>枠<rt>わく</rt></ruby>に<ruby>当<rt>あ</rt></ruby>てはめて<ruby>話<rt>はなし</rt></ruby>をそらすのはもうやめましょう<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0103.mp3')">▶</button></p>
+<p class="ro romaji">Dokka no hyōron ka mitai ni tsuman nai waku ni atehame te hanashi o sorasu no wa mō yame mashō</p>
+<p class="vi">Bỏ luôn việc áp vào khung nhàm chán như nhà phê bình nào đó mà lái câu chuyện đi.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 104 · cue 104</span>
+<p class="ja jp"><ruby>自分<rt>じぶん</rt></ruby>が<ruby>本当<rt>ほんとう</rt></ruby>にやりたいところに<ruby>向<rt>む</rt></ruby>かって<ruby>進<rt>すす</rt></ruby>んでいきましょうでもそんなこと<ruby>言<rt>い</rt></ruby>うと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0104.mp3')">▶</button></p>
+<p class="ro romaji">Jibun ga hontō ni yaritai tokoro ni mukatte susunde ikimashō de mo sonna koto iu to</p>
+<p class="vi">Hãy tiến về phía mình thực sự muốn làm. Nhưng nói vậy thì...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 105 · cue 105</span>
+<p class="ja jp">「そんな<ruby>現実<rt>げんじつ</rt></ruby><ruby>甘<rt>あま</rt></ruby>くないって」と<ruby>思<rt>おも</rt></ruby>うかもしれませんそれあんたはできるかもしれんけど<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0105.mp3')">▶</button></p>
+<p class="ro romaji">(sonna genjitsu amaku nai tte) to omō ka mo shiremasen sore anta wa dekiru ka mo shiren kedo</p>
+<p class="vi">...có thể nghĩ 'thực tế không ngọt vậy đâu'. 'Có thể anh làm được nhưng...' </p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 106 · cue 106</span>
+<p class="ja jp">やっぱり<ruby>理想<rt>りそう</rt></ruby><ruby>論<rt>ろん</rt></ruby>やねと<ruby>確<rt>たし</rt></ruby>かに<ruby>簡単<rt>かんたん</rt></ruby>なことではないのかもしれません<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0106.mp3')">▶</button></p>
+<p class="ro romaji">Yappari risō ron ya ne to tashika ni kantan na koto de wa nai no ka mo shiremasen</p>
+<p class="vi">...'rốt cuộc cũng là lý tưởng thôi'. Đúng là có thể không dễ dàng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 107 · cue 107</span>
+<p class="ja jp">でもここにいる<ruby>誰<rt>だれ</rt></ruby>も<ruby>否定<rt>ひてい</rt></ruby>できない<ruby>事実<rt>じじつ</rt></ruby>が１つだけありますそれは<ruby>僕<rt>ぼく</rt></ruby>らは<ruby>毎日<rt>まいにち</rt></ruby><ruby>刻<rt>こく</rt></ruby><ruby>一刻<rt>いっこく</rt></ruby>と<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0107.mp3')">▶</button></p>
+<p class="ro romaji">Demo koko ni iru dare mo hitei deki nai jijitsu ga 1 tsu dake ari masu sore wa bokura wa mainichi koku ikkoku to</p>
+<p class="vi">Nhưng có một sự thật mà không ai ở đây có thể phủ nhận. Đó là chúng ta mỗi ngày, từng giây...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 108 · cue 108</span>
+<p class="ja jp"><ruby>死<rt>し</rt></ruby>に<ruby>向<rt>む</rt></ruby>かって<ruby>近<rt>ちか</rt></ruby>づいて<ruby>行<rt>い</rt></ruby>っているという<ruby>事実<rt>じじつ</rt></ruby>です<ruby>僕<rt>ぼく</rt></ruby>が<ruby>今<rt>いま</rt></ruby>ここで<ruby>話<rt>はな</rt></ruby>している10<ruby>分<rt>ふん</rt></ruby>という<ruby>時間<rt>じかん</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0108.mp3')">▶</button></p>
+<p class="ro romaji">Shi ni mukatte chikazui te itte iru to iu jijitsu desu boku ga ima koko de hanashi te iru 10 fun to iu jikan wa</p>
+<p class="vi">...đang tiến gần đến cái chết. 10 phút tôi đang nói ở đây...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 109 · cue 109</span>
+<p class="ja jp"><ruby>間違<rt>まちが</rt></ruby>いなく<ruby>死<rt>し</rt></ruby>に<ruby>向<rt>む</rt></ruby>かって<ruby>近付<rt>ちかづ</rt></ruby>いた10<ruby>分<rt>ふん</rt></ruby>なんですだから<ruby>僕<rt>ぼく</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0109.mp3')">▶</button></p>
+<p class="ro romaji">Machigai naku shi ni mukatte chikazui ta 10 fun na n desu dakara boku wa</p>
+<p class="vi">...chắc chắn là 10 phút đã tiến gần đến cái chết. Vì vậy tôi...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 110 · cue 110</span>
+<p class="ja jp"><ruby>心<rt>こころ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>のモヤモヤをもっと<ruby>大切<rt>たいせつ</rt></ruby>にした<ruby>方<rt>ほう</rt></ruby>がいいと<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>思<rt>おも</rt></ruby>うんですだってモヤモヤを<ruby>残<rt>のこ</rt></ruby>したまま<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0110.mp3')">▶</button></p>
+<p class="ro romaji">Kokoro no naka no moyamoya o motto taisetsu ni shita hō ga ii to hontō ni omō n desu datte moyamoya o nokoshi ta mama</p>
+<p class="vi">...thực sự nghĩ nên trân trọng cảm giác bâng khuâng trong lòng hơn. Vì để lại cảm giác bâng khuâng...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 111 · cue 111</span>
+<p class="ja jp"><ruby>後悔<rt>こうかい</rt></ruby>しながら<ruby>死<rt>し</rt></ruby>ぬのは<ruby>嫌<rt>いや</rt></ruby>じゃないですか<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0111.mp3')">▶</button></p>
+<p class="ro romaji">Kōkai shi nagara shinu no wa iya ja nai desu ka</p>
+<p class="vi">...mà chết trong hối tiếc thì không muốn nhỉ?</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 112 · cue 112</span>
+<p class="ja jp"><ruby>僕<rt>ぼく</rt></ruby>は「<ruby>田口<rt>たぐち</rt></ruby>が<ruby>生<rt>う</rt></ruby>まれてきたからこの<ruby>世<rt>よ</rt></ruby>の<ruby>中<rt>なか</rt></ruby><ruby>少<rt>すこ</rt></ruby>し<ruby>良<rt>よ</rt></ruby>くなったね」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0112.mp3')">▶</button></p>
+<p class="ro romaji">Boku wa (taguchi ga umare te ki ta kara kono yononaka sukoshi yoku natta ne)</p>
+<p class="vi">Tôi muốn... 'Vì Taguchi sinh ra nên thế giới này đã tốt hơn một chút'...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 113 · cue 113</span>
+<p class="ja jp">って<ruby>言<rt>い</rt></ruby>われて<ruby>死<rt>し</rt></ruby>にたいと<ruby>思<rt>おも</rt></ruby>っていますだからこんなもんじゃ<ruby>終<rt>お</rt></ruby>われない<ruby>多<rt>おお</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>を<ruby>助<rt>たす</rt></ruby>けたいと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0113.mp3')">▶</button></p>
+<p class="ro romaji">Tte iwarete shini tai to omotte imasu dakara konna mon ja oware nai ōku no hito o tasuketai to</p>
+<p class="vi">...được nói vậy rồi muốn chết. Vì vậy không thể kết thúc kiểu này được. Muốn giúp nhiều người...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 114 · cue 114</span>
+<p class="ja jp"><ruby>多<rt>おお</rt></ruby>くの<ruby>社会<rt>しゃかい</rt></ruby><ruby>問題<rt>もんだい</rt></ruby>に<ruby>貢献<rt>こうけん</rt></ruby>したいと<ruby>思<rt>おも</rt></ruby>っていますだからチマチマやってちゃいけない<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0114.mp3')">▶</button></p>
+<p class="ro romaji">Ōku no shakai mondai ni kōken shi tai to omotte imasu dakara chimachima yatte cha ikenai</p>
+<p class="vi">...muốn cống hiến cho nhiều vấn đề xã hội. Vì vậy không thể làm nhỏ lẻ được.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 115 · cue 115</span>
+<p class="ja jp"><ruby>最低<rt>さいてい</rt></ruby>でも１<ruby>兆<rt>ちょう</rt></ruby><ruby>円<rt>えん</rt></ruby>ぐらいの<ruby>規模<rt>きぼ</rt></ruby>でやらないといけないと<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>思<rt>おも</rt></ruby>ってます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0115.mp3')">▶</button></p>
+<p class="ro romaji">Saitei de mo 1 chō en gurai no kibo de yaranai to ikenai to hontō ni omotte masu</p>
+<p class="vi">Tôi thực sự nghĩ phải làm ở quy mô ít nhất 1 nghìn tỷ yên.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 116 · cue 116</span>
+<p class="ja jp">だからどうしたらそれができるかすごくモヤモヤしてます<ruby>僕<rt>ぼく</rt></ruby>という<ruby>枠組<rt>わくぐ</rt></ruby>みを<ruby>超<rt>こ</rt></ruby>えないとダメだと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0116.mp3')">▶</button></p>
+<p class="ro romaji">Dakara dō shi tara sore ga dekiru ka sugoku moyamoya shite masu boku to iu wakugumi o koe nai to dame da to</p>
+<p class="vi">Vì vậy đang rất bâng khuâng làm sao làm được điều đó. Phải vượt qua khung 'tôi' mới được.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 117 · cue 117</span>
+<p class="ja jp">このままのスピードじゃダメだと<ruby>思<rt>おも</rt></ruby>いましただから<ruby>会社<rt>かいしゃ</rt></ruby>のあり<ruby>方<rt>かた</rt></ruby>も<ruby>変<rt>か</rt></ruby>えました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0117.mp3')">▶</button></p>
+<p class="ro romaji">Kono mama no supīdo ja dame da to omoi mashita dakara kaisha no ari kata mo kaemashita</p>
+<p class="vi">Nghĩ tốc độ như thế này không được, nên đã thay đổi cả cách tồn tại của công ty.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 118 · cue 118</span>
+<p class="ja jp"><ruby>今<rt>いま</rt></ruby>ではこの<ruby>会社<rt>かいしゃ</rt></ruby>にはたくさんの<ruby>社長<rt>しゃちょう</rt></ruby>たちがいますみんな「<ruby>自分<rt>じぶん</rt></ruby>はこんな<ruby>社会<rt>しゃかい</rt></ruby><ruby>問題<rt>もんだい</rt></ruby>を<ruby>解決<rt>かいけつ</rt></ruby>したい」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0118.mp3')">▶</button></p>
+<p class="ro romaji">Ima de wa kono kaisha ni wa takusan no shachōtachi ga imasu minna (jibun wa konna shakai mondai o kaiketsu shitai)</p>
+<p class="vi">Giờ công ty này có rất nhiều chủ tịch. Mọi người đều 'mình muốn giải quyết vấn đề xã hội như thế này'...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 119 · cue 119</span>
+<p class="ja jp">という<ruby>夢<rt>ゆめ</rt></ruby>を<ruby>持<rt>も</rt></ruby>ってきてこの<ruby>会社<rt>かいしゃ</rt></ruby>を<ruby>利用<rt>りよう</rt></ruby>してその<ruby>夢<rt>ゆめ</rt></ruby>を<ruby>実現<rt>じつげん</rt></ruby>する<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0119.mp3')">▶</button></p>
+<p class="ro romaji">To iu yume o motte kite kono kaisha o riyō shite sono yume o jitsugen suru</p>
+<p class="vi">...mang giấc mơ đó đến, sử dụng công ty này để hiện thực hóa giấc mơ đó.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 120 · cue 120</span>
+<p class="ja jp">そんな<ruby>社会<rt>しゃかい</rt></ruby><ruby>起業<rt>きぎょう</rt></ruby><ruby>家<rt>か</rt></ruby>のプラットフォームのような<ruby>会社<rt>かいしゃ</rt></ruby>に<ruby>変<rt>か</rt></ruby>えました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0120.mp3')">▶</button></p>
+<p class="ro romaji">Sonna shakai kigyōka no purattofōmu no yō na kaisha ni kaemashita</p>
+<p class="vi">Đã thay đổi công ty thành kiểu nền tảng cho những doanh nhân xã hội như vậy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 121 · cue 121</span>
+<p class="ja jp">だから<ruby>僕<rt>ぼく</rt></ruby>はたくさんいる<ruby>社長<rt>しゃちょう</rt></ruby>の<ruby>一人<rt>ひとり</rt></ruby>になりました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0121.mp3')">▶</button></p>
+<p class="ro romaji">Dakara boku wa takusan iru shachō no hitori ni narimashita</p>
+<p class="vi">Vì vậy tôi đã trở thành một trong rất nhiều chủ tịch.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 122 · cue 122</span>
+<p class="ja jp">そうやって<ruby>僕<rt>ぼく</rt></ruby>たちは<ruby>今<rt>いま</rt></ruby><ruby>少<rt>すこ</rt></ruby>しずつ<ruby>大<rt>おお</rt></ruby>きなインパクトを<ruby>生<rt>う</rt></ruby>み<ruby>始<rt>はじ</rt></ruby>めました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0122.mp3')">▶</button></p>
+<p class="ro romaji">Sō yatte bokutachi wa ima sukoshi zutsu ōkina inpakuto o umi hajime mashita</p>
+<p class="vi">Và như vậy, chúng tôi giờ đang bắt đầu tạo ra tác động lớn từng chút một.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 123 · cue 123</span>
+<p class="ja jp"><ruby>世界<rt>せかい</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>たちを<ruby>助<rt>たす</rt></ruby>けたいという<ruby>僕<rt>ぼく</rt></ruby>のビジョンは<ruby>僕<rt>ぼく</rt></ruby>という<ruby>枠組<rt>わくぐ</rt></ruby>みを<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0123.mp3')">▶</button></p>
+<p class="ro romaji">Sekai no hitotachi o tasuketai to iu boku no bijon wa boku to iu wakugumi o</p>
+<p class="vi">Tầm nhìn muốn giúp mọi người trên thế giới của tôi, khi vượt qua khung 'tôi'...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 124 · cue 124</span>
+<p class="ja jp"><ruby>取<rt>と</rt></ruby>り<ruby>払<rt>はら</rt></ruby>った<ruby>瞬間<rt>しゅんかん</rt></ruby><ruby>一気<rt>いっき</rt></ruby>に<ruby>現実<rt>げんじつ</rt></ruby><ruby>味<rt>み</rt></ruby>を<ruby>帯<rt>お</rt></ruby>び<ruby>始<rt>はじ</rt></ruby>めましただから<ruby>形<rt>かたち</rt></ruby>なんてどうだっていいんです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0124.mp3')">▶</button></p>
+<p class="ro romaji">Toriharatta shunkan ikki ni genjitsu mi o obi hajime mashita dakara katachi nante dō datte ii n desu</p>
+<p class="vi">...ngay khoảnh khắc gỡ bỏ, đã bắt đầu mang tính hiện thực một cách mạnh mẽ. Vì vậy hình thức không quan trọng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 125 · cue 125</span>
+<p class="ja jp"><ruby>皆<rt>みな</rt></ruby>さんも<ruby>変<rt>へん</rt></ruby>な<ruby>枠組<rt>わくぐ</rt></ruby>みに<ruby>当<rt>あ</rt></ruby>てはめてやらない言い<ruby>訳<rt>いわけ</rt></ruby>をするのはやめましょう<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0125.mp3')">▶</button></p>
+<p class="ro romaji">Minasan mo hen na wakugumi ni atehame te yaranai iiwake o suru no wa yame mashō</p>
+<p class="vi">Mọi người cũng bỏ việc áp vào khung kỳ lạ để làm lý do không làm đi.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 126 · cue 126</span>
+<p class="ja jp">「<ruby>難<rt>むずか</rt></ruby>しい」と「できない」は<ruby>違<rt>ちが</rt></ruby>うんです<ruby>難<rt>むずか</rt></ruby>しくてもできなくはないんです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0126.mp3')">▶</button></p>
+<p class="ro romaji">(muzukashii) to (deki nai) wa chigau n desu muzukashiku te mo deki naku wa nai n desu</p>
+<p class="vi">'Khó' và 'không thể' khác nhau. Dù khó nhưng không phải là không làm được.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 127 · cue 127</span>
+<p class="ja jp">だから<ruby>心<rt>こころ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>のモヤモヤに<ruby>向<rt>む</rt></ruby>かって<ruby>一歩<rt>いっぽ</rt></ruby><ruby>踏<rt>ふ</rt></ruby>み<ruby>出<rt>だ</rt></ruby>していきましょうそしてもし<ruby>選択<rt>せんたく</rt></ruby>に<ruby>迷<rt>まよ</rt></ruby>ったら<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0127.mp3')">▶</button></p>
+<p class="ro romaji">Dakara kokoro no naka no moyamoya ni mukatte ippo fumidashi te ikimashō soshite moshi sentaku ni mayottara</p>
+<p class="vi">Vì vậy hãy bước một bước về phía cảm giác bâng khuâng trong lòng. Và nếu phân vân lựa chọn...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 128 · cue 128</span>
+<p class="ja jp">よかったらこの<ruby>言葉<rt>ことば</rt></ruby>を<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>だ</rt></ruby>して<ruby>下<rt>くだ</rt></ruby>さい「<ruby>人生<rt>じんせい</rt></ruby>の<ruby>価値<rt>かち</rt></ruby>は<ruby>何<rt>なん</rt></ruby>を<ruby>得<rt>う</rt></ruby>るかではなく<ruby>何<rt>なん</rt></ruby>を<ruby>残<rt>のこ</rt></ruby>すかにある」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0128.mp3')">▶</button></p>
+<p class="ro romaji">Yokattara kono kotoba o omoidashite kudasai (jinsei no kachi wa nan o eru ka de wa naku nan o nokosu ka ni aru)</p>
+<p class="vi">...nếu được thì hãy nhớ lời này: 'Giá trị cuộc đời không nằm ở đạt được gì, mà ở để lại gì'.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 129 · cue 129</span>
+<p class="ja jp">これは<ruby>僕<rt>ぼく</rt></ruby>のモットーです<ruby>何<rt>なん</rt></ruby>でもかんでも<ruby>得<rt>え</rt></ruby>ようとするから<ruby>選択<rt>せんたく</rt></ruby>がややこしくなるんだと<ruby>思<rt>おも</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0129.mp3')">▶</button></p>
+<p class="ro romaji">Kore wa boku no mottō desu nan de mo kan de mo eyō to suru kara sentaku ga yayakoshiku naru n da to omoi masu</p>
+<p class="vi">Đây là motto của tôi. Tôi nghĩ vì cố đạt được mọi thứ nên lựa chọn mới phức tạp.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 130 · cue 130</span>
+<p class="ja jp">でも<ruby>人生<rt>じんせい</rt></ruby>は<ruby>何<rt>なん</rt></ruby>を<ruby>得<rt>う</rt></ruby>るかではないと<ruby>思<rt>おも</rt></ruby>いますどうせ<ruby>死<rt>し</rt></ruby>んだら<ruby>何<rt>なん</rt></ruby>も<ruby>持<rt>も</rt></ruby>っていけないんです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0130.mp3')">▶</button></p>
+<p class="ro romaji">Demo jinsei wa nan o eru ka de wa nai to omoi masu dōse shin dara nan mo motte ikenai n desu</p>
+<p class="vi">Nhưng tôi nghĩ cuộc đời không phải là đạt được gì. Dù sao chết rồi cũng không mang theo được gì.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 131 · cue 131</span>
+<p class="ja jp">でも<ruby>残<rt>のこ</rt></ruby>してはいけるだから<ruby>何<rt>なん</rt></ruby>を<ruby>残<rt>のこ</rt></ruby>すかが<ruby>人生<rt>じんせい</rt></ruby>の<ruby>本当<rt>ほんとう</rt></ruby>の<ruby>価値<rt>かち</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>うんですこうやって<ruby>考<rt>かんが</rt></ruby>えると<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0131.mp3')">▶</button></p>
+<p class="ro romaji">Demo nokoshite wa ikeru dakara nan o nokosu ka ga jinsei no hontō no kachi da to omō n desu kō yatte kangaeru to</p>
+<p class="vi">Nhưng có thể để lại. Vì vậy tôi nghĩ điều để lại mới là giá trị thực sự của cuộc đời. Nghĩ như vậy thì...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 132 · cue 132</span>
+<p class="ja jp">シンプルに<ruby>一歩<rt>いっぽ</rt></ruby><ruby>踏<rt>ふ</rt></ruby>み<ruby>出<rt>だ</rt></ruby>せるんじゃないかなと<ruby>思<rt>おも</rt></ruby>います<ruby>心<rt>こころ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にあるモヤモヤをお<ruby>互<rt>たが</rt></ruby>い<ruby>大切<rt>たいせつ</rt></ruby>に<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0132.mp3')">▶</button></p>
+<p class="ro romaji">Shinpuru ni ippo fumidaseru n ja nai ka na to omoi masu kokoro no naka ni aru moyamoya o otagai taisetsu ni</p>
+<p class="vi">...tôi nghĩ có thể bước một bước đơn giản. Hãy cùng trân trọng cảm giác bâng khuâng trong lòng...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 133 · cue 133</span>
+<p class="ja jp">これからも<ruby>頑張<rt>がんば</rt></ruby>っていきましょう<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0133.mp3')">▶</button></p>
+<p class="ro romaji">Kore kara mo ganbatte ikimashō</p>
+<p class="vi">...và cùng cố gắng từ nay về sau.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 134 · cue 134</span>
+<p class="ja jp">そして<ruby>私<rt>わたくし</rt></ruby>たち一人ひとりが<ruby>素敵<rt>すてき</rt></ruby>な<ruby>何<rt>なん</rt></ruby>かを<ruby>残<rt>のこ</rt></ruby>せるように<ruby>頑張<rt>がんば</rt></ruby>りましょう<ruby>私<rt>わたくし</rt></ruby>たち<ruby>一人一人<rt>ひとりひとり</rt></ruby>が<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0134.mp3')">▶</button></p>
+<p class="ro romaji">Soshite watakushi tachi hitorihitori ga suteki na nan ka o nokoseru yō ni ganbari mashō watakushi tachi hitorihitori ga</p>
+<p class="vi">Và hãy cố gắng để mỗi người chúng ta có thể để lại điều gì đó tuyệt vời. Mỗi người chúng ta...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 135 · cue 135</span>
+<p class="ja jp"><ruby>何<rt>なん</rt></ruby>かを<ruby>一<rt>ひと</rt></ruby>つずつ<ruby>遺<rt>のこ</rt></ruby>していければこの<ruby>社会<rt>しゃかい</rt></ruby>はどんどん<ruby>良<rt>よ</rt></ruby>くなっていきます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0135.mp3')">▶</button></p>
+<p class="ro romaji">Nan ka o hito tsu zutsu nokoshite ikere ba kono shakai wa dondon yoku natte iki masu</p>
+<p class="vi">...nếu có thể để lại từng thứ một, xã hội này sẽ ngày càng tốt đẹp hơn.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 136 · cue 136</span>
+<p class="ja jp">みんなでそんな<ruby>素敵<rt>すてき</rt></ruby>な<ruby>社会<rt>しゃかい</rt></ruby>を<ruby>作<rt>つく</rt></ruby>っていきましょうありがとうございました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0136.mp3')">▶</button></p>
+<p class="ro romaji">Minna de sonna suteki na shakai o tsukutte ikimashō arigatō gozaimashita</p>
+<p class="vi">Hãy cùng nhau tạo ra xã hội tuyệt vời như vậy. Cảm ơn mọi người.</p>
+</div>
+</section>
+
+<!-- ============================================================
+     03 — TỪ VỰNG
+     ============================================================ -->
+<section class="card" id="s3">
+<h2><span class="num">03</span> 3. Từ vựng — Vocabulary (12 từ)</h2>
+<p class="small">12 từ rút ra từ 136 câu của bài TEDx. Cột cuối ghi câu/cue xuất hiện.</p>
+
+<table class="data">
+<thead>
+<tr><th style="width:16%">漢字 / Từ</th><th style="width:14%">Kana</th><th style="width:14%">Romaji</th><th style="width:18%">Hán Việt</th><th style="width:38%">Nghĩa VI &amp; trong bài</th></tr>
+</thead>
+<tbody>
+<tr><td class="jp">働く</td><td class="kana">はたらく</td><td class="romaji">hataraku</td><td class="hv">Động</td><td>Làm việc — <span class="jp">何のために働いていますか</span> (cue 1)</td></tr>
+<tr><td class="jp">自立</td><td class="kana">じりつ</td><td class="romaji">jiritsu</td><td class="hv">Tự - Lập</td><td>Tự lập — <span class="jp">これからは自立しなきゃ</span> (cue 2)</td></tr>
+<tr><td class="jp">貢献</td><td class="kana">こうけん</td><td class="romaji">kōken</td><td class="hv">Cống - Hiến</td><td>Cống hiến — <span class="jp">社会に貢献できていると実感できる</span> (cue 7)</td></tr>
+<tr><td class="jp">現実</td><td class="kana">げんじつ</td><td class="romaji">genjitsu</td><td class="hv">Hiện - Thực</td><td>Hiện thực — <span class="jp">現実問題、生活は大切</span> (cue 8)</td></tr>
+<tr><td class="jp">外国人</td><td class="kana">がいこくじん</td><td class="romaji">gaikokujin</td><td class="hv">Ngoại - Quốc - Nhân</td><td>Người nước ngoài — <span class="jp">日本に来た外国人が部屋を貸してもらえない</span> (cue 12)</td></tr>
+<tr><td class="jp">入居拒否</td><td class="kana">にゅうきょきょひ</td><td class="romaji">nyūkyo kyohi</td><td class="hv">Nhập - Cư - Cự - Phủ</td><td>Từ chối cho thuê — <span class="jp">外国人の入居拒否が起こっていました</span> (cue 14)</td></tr>
+<tr><td class="jp">シェアハウス</td><td class="kana">しえあはうす</td><td class="romaji">shea hausu</td><td class="hv">—</td><td>Share house (ở chung) — <span class="jp">シェアハウスを作ることにしました</span> (cue 21)</td></tr>
+<tr><td class="jp">農薬</td><td class="kana">のうやく</td><td class="romaji">nōyaku</td><td class="hv">Nông - Dược</td><td>Thuốc trừ sâu — <span class="jp">大量の農薬をまく</span> (cue 30)</td></tr>
+<tr><td class="jp">起業家</td><td class="kana">きぎょうか</td><td class="romaji">kigyōka</td><td class="hv">Khởi - Nghiệp - Gia</td><td>Doanh nhân khởi nghiệp — <span class="jp">社会起業家のプラットフォーム</span> (cue 120)</td></tr>
+<tr><td class="jp">社会問題</td><td class="kana">しゃかいもんだい</td><td class="romaji">shakai mondai</td><td class="hv">Xã - Hội - Vấn - Đề</td><td>Vấn đề xã hội — <span class="jp">この社会問題に取り組んでいます</span> (cue 75)</td></tr>
+<tr><td class="jp">選択</td><td class="kana">せんたく</td><td class="romaji">sentaku</td><td class="hv">Tuyển - Trạch</td><td>Lựa chọn — <span class="jp">何を選択するかで悩みだす</span> (cue 91)</td></tr>
+<tr><td class="jp">価値</td><td class="kana">かち</td><td class="romaji">kachi</td><td class="hv">Giá - Trị</td><td>Giá trị — <span class="jp">人生の価値は何を得るかではなく</span> (cue 128)</td></tr>
+</tbody>
+</table>
+
+<div class="grammar-note" style="margin-top:12px">
+<strong>Hán Việt (漢越) — đọc theo Hán ngữ, tra từng chữ để nhớ gốc Hán:</strong><br>
+<span class="jp">働</span> = Động — <em>làm việc (働く)</em> · <span class="jp">自</span> = Tự — <em>tự mình (自立)</em> · <span class="jp">立</span> = Lập — <em>đứng, dựng (立つ)</em> · <span class="jp">貢</span> = Cống — <em>đóng góp (貢献)</em> · <span class="jp">献</span> = Hiến — <em>dâng (献げる)</em><br>
+<span class="jp">現</span> = Hiện — <em>hiện tại (現実)</em> · <span class="jp">実</span> = Thực — <em>thật (実る)</em> · <span class="jp">外国</span> = Ngoại Quốc — <em>nước ngoài</em> · <span class="jp">人</span> = Nhân — <em>người</em><br>
+<span class="jp">入居</span> = Nhập Cư — <em>dọn vào ở</em> · <span class="jp">拒否</span> = Cự Phủ — <em>từ chối</em> · <span class="jp">農</span> = Nông — <em>nông nghiệp (農薬)</em> · <span class="jp">薬</span> = Dược — <em>thuốc</em><br>
+<span class="jp">起業</span> = Khởi Nghiệp — <em>khởi nghiệp</em> · <span class="jp">家</span> = Gia — <em>người chuyên (起業家)</em> · <span class="jp">社会</span> = Xã Hội — <em>xã hội</em> · <span class="jp">問題</span> = Vấn Đề — <em>vấn đề</em><br>
+<span class="jp">選択</span> = Tuyển Trạch — <em>lựa chọn</em> · <span class="jp">価値</span> = Giá Trị — <em>giá trị</em> · <span class="jp">意味</span> = Ý Vị — <em>ý nghĩa</em> · <span class="jp">努力</span> = Nỗ Lực — <em>nỗ lực</em><br>
+<span class="jp">保証</span> = Bảo Chứng — <em>bảo lãnh</em> · <span class="jp">大家</span> = Đại Gia — <em>chủ nhà</em> · <span class="jp">留学</span> = Lưu Học — <em>du học</em> · <span class="jp">有機</span> = Hữu Cơ — <em>hữu cơ (オーガニック)</em><br>
+<span class="jp">栽培</span> = Tài Bồi — <em>trồng trọt</em> · <span class="jp">収穫</span> = Thu Hoạch — <em>thu hoạch</em> · <span class="jp">工場</span> = Công Xưởng — <em>nhà máy</em> · <span class="jp">輸入</span> = Thâu Nhập — <em>nhập khẩu</em><br>
+<span class="jp">妊娠</span> = Nhâm Thần — <em>mang thai</em> · <span class="jp">授乳</span> = Thụ Nhũ — <em>cho con bú</em> · <span class="jp">病院</span> = Bệnh Viện — <em>bệnh viện</em> · <span class="jp">牛皮</span> = Ngưu Bì — <em>da bò</em><br>
+<span class="jp">雇用</span> = Cố Dụng — <em>thuê dụng</em> · <span class="jp">技術</span> = Kỹ Thuật — <em>kỹ thuật</em> · <span class="jp">革命</span> = Cách Mạng — <em>cách mạng</em> · <span class="jp">志</span> = Chí — <em>chí hướng</em>
+</div>
+</section>
+
+<!-- ============================================================
+     03b — NGỮ PHÁP
+     ============================================================ -->
+<section class="card" id="s3b">
+<h2><span class="num">03b</span> 3b. Ngữ pháp — Grammar notes (3 mẫu)</h2>
+
+<div class="grammar-note">
+<strong>Mẫu 1: 〜一方だ (〜ippō da) — đang tiếp tục (xu hướng, thường xấu)</strong>
+<span class="pattern">買い取り金額は下がる一方なんです / 借金はかさむ一方で</span>
+Động từ thể <span class="jp">ます</span> (bỏ ます) + <span class="jp">一方だ</span> = "đang tiếp tục tăng/giảm theo một hướng". Cue 32: <span class="jp">買い取り金額は下がる一方なんです</span> — "giá thu mua đang giảm liên tục"; cue 33: <span class="jp">借金はかさむ一方で</span> — "nợ ngày càng chồng chất". Hán Việt: <span style="color:var(--purple,#5b4bbd);font-weight:600">一方 — Hán Việt: Nhất Phương</span> — <em>một phía, một hướng</em>.   <span style="color:var(--purple,#5b4bbd);font-weight:600">買 — Hán Việt: Mãi</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">取 — Hán Việt: Thủ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">金 — Hán Việt: Kim</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">額 — Hán Việt: Ngạch</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">下 — Hán Việt: Hạ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">借 — Hán Việt: Tá</span>
+</div>
+
+<div class="grammar-note">
+<strong>Mẫu 2: 〜にすぎない (〜ni suginai) — chỉ là, không hơn gì</strong>
+<span class="pattern">言い訳探しにすぎないからです</span>
+Danh từ / câu + <span class="jp">にすぎない</span> = "chỉ là…, không hơn gì" (hạ thấp mức độ). Cue 98: <span class="jp">それらは全部やらないための言い訳探しにすぎないからです</span> — "vì đó chỉ là tìm lý do để không làm". Hán Việt: <span class="jp">過ぎ</span> = Quá — <em>vượt quá (すぎ)</em>, <span style="color:var(--purple,#5b4bbd);font-weight:600">訳 — Hán Việt: Dịch</span> / Giải — <em>lý do (言い訳 = lời nói đỡ)</em>.   <span style="color:var(--purple,#5b4bbd);font-weight:600">言 — Hán Việt: Ngôn</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">探 — Hán Việt: Thám</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">全 — Hán Việt: Toàn</span>
+</div>
+
+<div class="grammar-note">
+<strong>Mẫu 3: 〜じゃないですか (〜ja nai desu ka) — chẳng phải là sao? (tu từ)</strong>
+<span class="pattern">そこから抜け出したいっていう証拠じゃないですか / 全部やったらいいじゃないですか</span>
+Câu thường + <span class="jp">じゃないですか</span> = câu hỏi tu từ "chẳng phải là… sao?", mong người nghe đồng ý. Cue 86: <span class="jp">そこから抜け出したいっていう証拠じゃないですか</span> — "chẳng phải là bằng chứng muốn thoát ra sao?"; cue 92: <span class="jp">全部やったらいいじゃないですか</span> — "làm hết tất cả thì có sao đâu?". Hán Việt: <span style="color:var(--purple,#5b4bbd);font-weight:600">証拠 — Hán Việt: Chứng Cứ</span> — <em>bằng chứng</em> · <span style="color:var(--purple,#5b4bbd);font-weight:600">抜 — Hán Việt: Bạt</span> — <em>rút ra (抜け出す)</em>.   <span style="color:var(--purple,#5b4bbd);font-weight:600">全 — Hán Việt: Toàn</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">部 — Hán Việt: Bộ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">出 — Hán Việt: Xuất</span>
+</div>
+</section>
+
+<!-- ============================================================
+     04 — BÀI TẬP
+     ============================================================ -->
+<section class="card" id="s4">
+<h2><span class="num">04</span> 4. Bài tập — Exercises (5 câu)</h2>
+<p class="small">Làm hết rồi mới bấm <em>Xem đáp án</em>. Các dạng: điền kana (2 câu), chọn nghĩa (2 câu), romaji → JA (1 câu).</p>
+
+<!-- EX 1 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B1</span> <strong>Điền kana:</strong> 買い取り金額は下がる〈 <span class="blank">&nbsp;</span> 〉なんです。（いっぽう — một hướng, liên tục）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">いっぽう</span></li>
+<li><span class="opt">B.</span> <span class="jp">いっぱん</span></li>
+<li><span class="opt">C.</span> <span class="jp">いっぽ</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — いっぽう (ippō)</p>
+<p>Cue 32 nguyên văn: <span class="jp">買い取り金額は下がる一方なんです</span> — <span class="jp">一方</span> đọc <span class="kana">いっぽう</span> (促音 + う) = "một phía, một hướng". Mẫu <strong>〜一方だ</strong> = đang tiếp tục theo một hướng. B <span class="kana">いっぱん</span> = 一般 (phổ thông); C <span class="kana">いっぽ</span> thiếu う dài.</p>
+</div></details>
+</div>
+
+<!-- EX 2 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B2</span> <strong>Điền kana:</strong> それは言い訳〈 <span class="blank">&nbsp;</span> 〉にすぎないからです。（さが — tìm）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">さが</span></li>
+<li><span class="opt">B.</span> <span class="jp">さか</span></li>
+<li><span class="opt">C.</span> <span class="jp">さき</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — さが (saga)</p>
+<p>Cue 98 nguyên văn: <span class="jp">言い訳探しにすぎない</span> — <span class="jp">探し</span> đọc <span class="kana">さがし</span> (さが + し). Ở đây danh từ hóa <span class="jp">探し</span> = "việc tìm". B <span class="kana">さか</span> = 坂 (dốc); C <span class="kana">さき</span> = 先 (trước). Mẫu <strong>〜にすぎない</strong> = chỉ là.</p>
+</div></details>
+</div>
+
+<!-- EX 3 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B3</span> <strong>Chọn nghĩa đúng:</strong> 借金はかさむ一方で生活は苦しく。</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Nợ giảm dần nên cuộc sống dễ chịu hơn.</li>
+<li><span class="opt">B.</span> Nợ ngày càng chồng chất và cuộc sống khổ cực.</li>
+<li><span class="opt">C.</span> Nợ chỉ tăng một lần rồi dừng.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p>Cue 33 nguyên văn: <span class="jp">借金はかさむ一方で生活は苦しく</span> — <span class="jp">かさむ一方</span> = "chồng chất liên tục" (mẫu 〜一方だ). A đảo nghĩa (かさむ ≠ giảm); C sai vì 〜一方だ diễn tả xu hướng tiếp diễn, không phải "một lần rồi dừng".</p>
+</div></details>
+</div>
+
+<!-- EX 4 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B4</span> <strong>Chọn nghĩa đúng:</strong> 全部やったらいいじゃないですか。</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Không thể làm hết tất cả được đâu.</li>
+<li><span class="opt">B.</span> Làm hết tất cả thì có sao đâu? (chẳng phải được sao?)</li>
+<li><span class="opt">C.</span> Phải chọn một trong tất cả.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p>Cue 92 nguyên văn: <span class="jp">全部やったらいいじゃないですか</span> — <span class="jp">〜じゃないですか</span> là câu hỏi tu từ "chẳng phải là… sao?". <span class="jp">全部やったらいい</span> = "làm hết thì tốt" → "làm hết thì có sao đâu?". A phủ định (trái nghĩa); C thêm "phải chọn" không có trong câu.</p>
+</div></details>
+</div>
+
+<!-- EX 5 -->
+<div class="question">
+<div class="q-text"><span class="q-no">B5</span> <strong>Chọn JA đúng từ romaji:</strong> <em>"Kokoro no naka no moyamoya o motto taisetsu ni shinai to ikenai."</em></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">心の中のモヤモヤをもっと大切にしないといけない。</span></li>
+<li><span class="opt">B.</span> <span class="jp">心の中のモヤモヤを忘れてはいけない。</span></li>
+<li><span class="opt">C.</span> <span class="jp">心の中のモヤモヤをなくさないといけない。</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — 心の中のモヤモヤをもっと大切にしないといけない。</p>
+<p>Cue 88 nguyên văn. <span class="jp">大切にする</span> = trân trọng (taisetsu ni suru); <span class="jp">〜ないといけない</span> = phải. B dùng <span class="jp">忘れる</span> = quên (wasureru, không phải taisetsu); C dùng <span class="jp">なくす</span> = làm mất (nakusu, không phải taisetsu).</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>5/5 bài tập → viết bài tóm tắt 150 chữ theo lesson angle · làm sai 1–2 câu → đọc lại câu tương ứng ở mục 02 rồi làm lại · sai ≥3 → ôn lại 12 từ vựng (mục 03).</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     05 — ĐOÁN HIỂU
+     ============================================================ -->
+<section class="card" id="s5">
+<h2><span class="num">05</span> 5. Đoán hiểu — Comprehension (2 câu)</h2>
+<p class="small">Trả lời theo nội dung 136 câu ở mục 02. Bấm mở đáp án để đối chiếu.</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H1</span> Theo khảo sát được nhắc đến ở cue 5–6, bao nhiêu % người từng đánh mất ý nghĩa làm việc?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> 50%</li>
+<li><span class="opt">B.</span> 72%</li>
+<li><span class="opt">C.</span> 90%</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B — 72%</p>
+<p>Cue 5–6 nguyên văn: <span class="jp">ある調査によると72%の人が働く意味を見失ったっていう経験があるそうです</span> — "theo một khảo sát, 72% người có trải nghiệm đánh mất ý nghĩa làm việc".</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H2</span> Theo diễn giả, giá trị cuộc đời nằm ở đâu (cue 128)?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Ở việc đạt được nhiều thứ (何を得るか)</li>
+<li><span class="opt">B.</span> Ở việc để lại điều gì đó (何を残すか)</li>
+<li><span class="opt">C.</span> Ở việc kiếm được nhiều tiền (いくら稼ぐか)</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B — Ở việc để lại điều gì đó</p>
+<p>Cue 128 nguyên văn: <span class="jp">人生の価値は何を得るかではなく何を残すかにある</span> — "giá trị cuộc đời không nằm ở đạt được gì, mà ở để lại gì". Cue 130–131 giải thích thêm: <span class="jp">どうせ死んだら何も持っていけない。でも残してはいける</span> — chết rồi không mang theo được gì, nhưng có thể để lại.</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>2/2 hiểu → viết bài tóm tắt 150 chữ theo lesson angle · sai 1 câu → nghe lại cue tương ứng rồi trả lời lại · sai cả 2 → đọc lại toàn bộ 136 khối (mục 02) trước khi qua bài mới.</p>
+</div></div>
+</section>
+
+<nav class="pager">
+<a class="home" href="https://nguyenluunhatminh02.github.io/japanese-vlog-lessons/"><span class="dir">📚 Về trang tổng quan</span><span class="ttl">Danh sách bài — Japanese TEDx Lessons</span></a>
+</nav>
+
+<footer class="end">Japanese TEDx · Bài 64 / cues 1–136 — 人生の価値は、何を得るかではなく、何を残すかにある。 · Notion-ready HTML</footer>
+
+</div>
+<script>
+var _au=null;
+function playSeg(btn,id){
+  if(_au){_au.pause();document.querySelectorAll(".play-btn.playing").forEach(function(b){b.classList.remove("playing");b.textContent="▶";});}
+  if(btn.classList.contains("playing")){_au=null;return;}
+  _au=new Audio("audio/"+id);
+  _au.onended=function(){btn.classList.remove("playing");btn.textContent="▶";};
+  btn.classList.add("playing");btn.textContent="⏸";
+  _au.play();
+}
+</script>
+</body>
+</html>
+
+
+
+
+
+

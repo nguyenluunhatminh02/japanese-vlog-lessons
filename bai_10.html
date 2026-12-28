@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 10 — Starbucks, SUP &amp; ăn trưa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --hl: #fff4c8;
+  --hl-line: #e8c65a;
+  --code-bg: #111a26;
+  --code-fg: #e6edf5;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --jp-serif: "Noto Serif JP", "Hiragino Mincho", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --hl: #4a4216;
+    --hl-line: #a58b2e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 22px 80px;
+}
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.hero .badge-level {
+  display: inline-block;
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+h3 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+h4 { font-family: "Space Grotesk", sans-serif; font-size: 15px; margin: 18px 0 6px; }
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+.callout.tip { border-left-color: var(--purple); background: var(--purple-soft); }
+table.data { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.2px; background: var(--paper); }
+table.data th { text-align: left; background: var(--paper-2); border-bottom: 2px solid var(--line); padding: 8px 10px; font-size: 13px; letter-spacing: .01em; }
+table.data td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data td.hv { color: var(--purple, #5b4bbd); font-weight: 600; white-space: nowrap; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.badge.good { background: var(--green-soft); color: var(--green); }
+.badge.warn { background: var(--amber-soft); color: var(--amber); }
+.badge.soft { background: var(--accent-soft); color: var(--accent); }
+.badge.muted { background: var(--paper-2); color: var(--muted); }
+.badge.level { background: var(--purple-soft); color: var(--purple); }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+/* ===== Japanese-specific ===== */
+.jp { font-family: var(--jp); }
+.jp-serif { font-family: var(--jp-serif); }
+ruby { ruby-align: center; }
+rt {
+  font-family: var(--jp);
+  font-size: .55em;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+.kana { font-family: var(--jp); }
+/* Romaji: italic + muted + letter-spacing */
+.romaji {
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: .9em;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+.jp-sent {
+  font-family: var(--jp);
+  font-size: 1.12em;
+  line-height: 2.0;
+  margin: 4px 0;
+}
+/* New vocab highlight */
+.vocab-hl {
+  background: var(--hl);
+  border-bottom: 2px solid var(--hl-line);
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+/* ===== Lesson sentence block ===== */
+.line-block {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+.line-block .line-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.line-block .ja {
+  font-family: var(--jp);
+  font-size: 1.18em;
+  line-height: 2.05;
+  margin: 6px 0 2px;
+}
+.line-block .ro { margin: 2px 0; }
+.line-block .vi {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.seg-title {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin: 20px 0 6px;
+  color: var(--accent);
+}
+
+/* ===== Hiragana grid ===== */
+.kana-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+.kana-cell {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 10px 12px;
+  text-align: center;
+  transition: border-color .15s, transform .15s;
+}
+.kana-cell:hover { border-color: var(--accent); transform: translateY(-2px); }
+.kana-cell .glyph {
+  font-family: var(--jp);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.15;
+  display: block;
+}
+.kana-cell .ro {
+  display: block;
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: .08em;
+  margin-top: 4px;
+}
+.kana-cell .ex {
+  display: block;
+  font-family: var(--jp);
+  font-size: 13.5px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--line);
+}
+.kana-cell .ex small {
+  display: block;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* Grammar cards */
+.grammar-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  padding: 18px 20px;
+  margin: 14px 0;
+}
+.grammar-card .pattern {
+  font-family: var(--jp);
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+}
+.grammar-card .example {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0;
+}
+.grammar-card .example .ja {
+  font-family: var(--jp);
+  font-size: 1.08em;
+  line-height: 1.9;
+}
+.grammar-card .example .vi { font-size: 13.5px; color: var(--muted); }
+
+/* Question blocks */
+.question {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+.question .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.question .q-text { font-weight: 600; margin-bottom: 8px; }
+.question .q-text .jp-sent { font-weight: 500; }
+.choices { list-style: none; margin: 8px 0 0; padding: 0; }
+.choices li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.choices li .opt {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.choices li .jp { font-size: 1.02em; }
+.blank {
+  display: inline-block;
+  min-width: 90px;
+  border-bottom: 2px dashed var(--accent);
+  text-align: center;
+  font-family: var(--jp);
+  padding: 0 6px;
+}
+/* Answer reveal (details) */
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+details.answer .body ul { margin: 6px 0; }
+details.answer .body ul li { margin: 3px 0; }
+
+/* Prev / next navigation */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.pager a {
+  flex: 1 1 220px;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pager a .dir { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a .ttl { font-weight: 600; color: var(--accent); display: block; margin-top: 2px; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; flex: 1 1 100%; }
+
+/* ===== Audio play button ===== */
+.play-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:8px; border:none; border-radius:50%; background:var(--accent,#c94b3f); color:#fff; font-size:13px; cursor:pointer; vertical-align:middle; transition:transform .1s; }
+.play-btn:hover{transform:scale(1.15)}
+.play-btn.playing{background:#1f6a43}
+
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 26px; }
+  .card { padding: 20px 16px; }
+  .kana-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  .kana-cell .glyph { font-size: 36px; }
+  .choices li { flex-wrap: wrap; }
+}
+
+
+/* .sent sentence block rules (from lesson_005) */
+.sent {
+  border-left: 3px solid var(--accent);
+  background: var(--paper-2);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin: 12px 0;
+}
+.sent .jp-sent { margin: 0 0 2px; }
+.sent .romaji-line { margin: 0 0 2px; }
+.sent .vi-line { margin: 0; font-size: 14px; color: var(--muted); }
+
+/* Grammar notes */
+.grammar-note {
+  margin: 8px 0 0 0;
+  padding: 10px 14px;
+  background: #fff8e1;
+  border-left: 3px solid #ffa726;
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.grammar-note strong {
+  color: #e65100;
+  font-weight: 600;
+}
+.grammar-note .pattern {
+  font-family: var(--jp);
+  font-size: 14px;
+  color: #bf360c;
+  margin: 2px 0;
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  .grammar-note {
+    background: #2a2520;
+    border-left-color: #ff9800;
+  }
+  .grammar-note strong { color: #ffb74d; }
+  .grammar-note .pattern { color: #ffcc80; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<header class="hero">
+<div class="eyebrow">Japanese Vlog Lesson · Bài 010 / 016 · Guam Travel Vlog</div>
+<span class="badge-level">🎯 Bài ngắn — 17 cue</span>
+<h1>Bài 10 — Starbucks, SUP &amp; ăn trưa</h1>
+<p class="lead">スターバックスとSUP — Ghé Starbucks <em>trong khách sạn</em> mua đồ uống &amp; macaron, ra biển chơi <span class="jp">SUP</span> (khách ở hotel được giảm 10% ở quán cho thuê), nghỉ chút rồi tới <span class="jp">マイクロネシアモール</span> ăn trưa. Đọc đúng thứ tự: JA → romaji → tiếng Việt, bấm ▶ để nghe audio thật.</p>
+<div class="chips">
+<span class="chip">Cue <strong>161–177</strong> (17 câu)</span>
+<span class="chip">⏱ Thời lượng: <strong>00:46</strong></span>
+<span class="chip">🔊 Audio thật từ video (s161–s177.mp3)</span>
+<span class="chip">📖 Đọc theo thứ tự: JA → romaji → tiếng Việt</span>
+</div>
+</header>
+
+<!-- ============================================================
+     01 — MỤC TIÊU
+     ============================================================ -->
+<section class="card" id="s1">
+<h2><span class="num">01</span> 1. Mục tiêu bài học</h2>
+<ul class="checklist">
+<li>Đọc hiểu trọn đoạn <span class="jp">スターバックス → SUP → お昼ご飯</span> (cue 161–177, ~00:46) — <strong>17 câu</strong>, mỗi câu có nút ▶ nghe audio thật.</li>
+<li>Ghi nhớ <strong>10 từ vựng</strong> quanh cảnh mua đồ &amp; biển: <span class="jp">飲み物・暑い・買いすぎ・レンタル屋・宿泊者・利用・感覚・魚・休憩・地元</span>.</li>
+<li>Nắm 4 điểm ngôn ngữ hay gặp: <span class="jp">〜ので</span> (nguyên nhân), <span class="jp">〜そうです</span> (nghe nói), <span class="jp">〜たり〜たり</span> (liệt kê) và <span class="jp">〜にします</span> (chọn lựa) — rồi tự trả lời 2 câu hỏi hiểu nội dung.</li>
+</ul>
+<div class="callout note"><div class="ct">Cách dùng file này</div><div class="cb">
+<p>Đọc từng khối <strong>Bài học</strong> theo thứ tự cue 161→177: nhìn JA (có furigana) → đọc romaji → đối chiếu tiếng Việt → bấm ▶ nghe phát âm thật. Lưu ý: nhiều câu trong vlog bị chia thành 2–3 cue khi nói — file này tách mỗi cue thành một khối riêng nên có cue chỉ là <em>một nửa câu</em>. Sau đó tra <strong>Từ vựng</strong>, làm <strong>Bài tập</strong> và <strong>Đoạn hiểu</strong>, tự chấm bằng nút <em>Xem đáp án</em>.</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     02 — BÀI HỌC
+     ============================================================ -->
+<section class="card" id="s2">
+<h2><span class="num">02</span> 2. Bài học — Nghe đọc vlog (17 câu · cue 161–177)</h2>
+<p class="small">Đoạn Starbucks → SUP → ăn trưa (cue 161–177, ~00:46). Từng câu có <strong>furigana</strong>, <em>romaji</em>, nghĩa tiếng Việt và nút ▶ — bấm để nghe đúng phân đoạn audio của video.</p>
+
+<div class="seg-title">A. Starbucks trong khách sạn (cue 161–164)</div>
+<div class="sent">
+<p class="jp-sent">ホテルに<ruby>入<rt>はい</rt></ruby>っているスターバックスで</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s161.mp3')">▶</button>
+<p class="romaji romaji-line">hoteru ni haitteiru sutābakkusu de</p>
+<p class="vi-line">Ở Starbucks trong khách sạn,</p>
+<div class="grammar-note"><span class="pattern">NにVている</span><strong>入っている (haitteiru)</strong> = đang ở trong — <span class="jp">入る</span> + ている chỉ <em>trạng thái</em> (sau khi vào thì ở trong đó).<br><strong>Trợ từ:</strong> に (ni) = nơi chốn (khách sạn); で (de) = ở (nơi chốn) — "Ở Starbucks trong khách sạn".<br><span style="color:var(--purple,#5b4bbd);font-weight:600">入 — Hán Việt: Nhập</span></div>
+</div>
+<div class="sent">
+<p class="jp-sent"><span class="vocab-hl"><ruby>飲み物<rt>のみもの</rt></ruby></span>とマカロンを<span class="vocab-hl"><ruby>買<rt>か</rt></ruby>ってきました</span></p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s162.mp3')">▶</button>
+<p class="romaji romaji-line">nomimono to makaron o katte kimashita</p>
+<p class="vi-line">mua đồ uống và macaron.</p>
+<div class="grammar-note"><span class="pattern">〜てくる</span><strong>買ってきました (katte kimashita)</strong> = mua (rồi mang về phía mình) — thể て + 来る chỉ "làm việc gì đó rồi quay về/kéo về phía mình"; dạng quá khứ lịch sự.<br><strong>Trợ từ:</strong> を (o) = tân ngữ (<span class="jp">飲み物とマカロンを</span>); と (to) = và (liệt kê đồ uống và macaron).<br><span style="color:var(--purple,#5b4bbd);font-weight:600">買 — Hán Việt: Mại</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">来 — Hán Việt: Lai</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">飲 — Hán Việt: Ẩm</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">物 — Hán Việt: Vật</span></div>
+</div>
+<div class="sent">
+<p class="jp-sent"><span class="vocab-hl"><ruby>暑<rt>あつ</rt></ruby>かった</span>ので、</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s163.mp3')">▶</button>
+<p class="romaji romaji-line">atsukatta node,</p>
+<p class="vi-line">Vì nóng quá nên</p>
+<div class="grammar-note"><span class="pattern">〜ので</span><strong>暑かったので (atsukatta node)</strong> = vì (trời) nóng quá nên… — tính từ い <span class="jp">暑い</span> → quá khứ <span class="jp">暑かった</span> (bỏ い, thêm かった); <strong>ので</strong> = nguyên nhân, lịch sự hơn 〜から. Câu nối tiếp sang cue 164.<br><span style="color:var(--purple,#5b4bbd);font-weight:600">暑 — Hán Việt: Thử</span></div>
+</div>
+<div class="sent">
+<p class="jp-sent">ちょっと<span class="vocab-hl"><ruby>買<rt>か</rt></ruby>いすぎちゃいました</span></p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s164.mp3')">▶</button>
+<p class="romaji romaji-line">chotto kaisugi chaimashita</p>
+<p class="vi-line">mua hơi nhiều mất rồi.</p>
+<div class="grammar-note"><span class="pattern">〜すぎる / 〜てしまう → 〜ちゃう</span><strong>買いすぎちゃいました (kaisugi chaimashita)</strong> = mua quá nhiều mất rồi — <span class="jp">買いすぎ</span> = <span class="jp">買う</span> + <span class="jp">すぎ</span> (quá mức); <strong>〜ちゃう</strong> là giọng nói thường của 〜てしまう, hàm ý việc xảy ra <em>ngoài ý muốn / tiếc nuối</em>.<br><strong>Từ:</strong> ちょっと (chotto) = một chút, làm nhẹ câu.<br><span style="color:var(--purple,#5b4bbd);font-weight:600">買 — Hán Việt: Mại</span></div>
+</div>
+
+<div class="seg-title">B. Biển, cho thuê đồ &amp; SUP (cue 165–170)</div>
+<div class="sent">
+<p class="jp-sent"><span class="vocab-hl"><ruby>海<rt>うみ</rt></ruby></span>には<span class="vocab-hl">レンタル</span><span class="vocab-hl"><ruby>屋<rt>や</rt></ruby></span>さんもあります</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s165.mp3')">▶</button>
+<p class="romaji romaji-line">umi ni wa rentaru-ya-san mo arimasu</p>
+<p class="vi-line">Ở biển cũng có quán cho thuê đồ.</p>
+<div class="grammar-note"><span class="pattern">〜には…も</span><strong>海にはレンタル屋さんもあります (umi ni wa rentaru-ya-san mo arimasu)</strong> = ở biển cũng có quán cho thuê đồ.<br><strong>Trợ từ:</strong> に (ni) = nơi chốn; は (wa) = chủ đề; も (mo) = "cũng". Động từ ある → <span class="jp">あります</span> (có — dùng cho đồ vật, cơ sở). <strong>Kính ngữ:</strong> 〜さん sau屋 (quán).<br><span style="color:var(--purple,#5b4bbd);font-weight:600">海 — Hán Việt: Hải</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">屋 — Hán Việt: Ốc</span></div>
+</div>
+<div class="sent">
+<p class="jp-sent">ホテル<span class="vocab-hl"><ruby>宿泊者<rt>しゅくはくしゃ</rt></ruby></span>は10%オフで<span class="vocab-hl"><ruby>利用<rt>りよう</rt></ruby></span>できるそうです</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s166.mp3')">▶</button>
+<p class="romaji romaji-line">hoteru shukuhakusha wa jū pāsento ofu de riyō dekiru sō desu</p>
+<p class="vi-line">Nghe nói khách ở hotel được giảm 10% khi dùng dịch vụ.</p>
+<div class="grammar-note"><span class="pattern">〜そうです</span><strong>利用できるそうです (riyō dekiru sō desu)</strong> = nghe nói là (khách) có thể dùng được — <strong>そうです</strong> ở đây = <em>truyền tin (nghe nói)</em>, không phải "trông như"; áp cho động từ ở thể dictionary.<br><strong>Trợ từ:</strong> は (wa) = chủ ngữ (ホテル宿泊者は); で (de) = cách thức (bằng cách giảm 10%). <span class="jp">できる</span> = có thể.<br><span style="color:var(--purple,#5b4bbd);font-weight:600">利 — Hán Việt: Lợi</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">用 — Hán Việt: Dụng</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">宿 — Hán Việt: Túc</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">泊 — Hán Việt: Bạc</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">者 — Hán Việt: Giả</span></div>
+</div>
+<div class="sent">
+<p class="jp-sent">わたしはSUPを</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s167.mp3')">▶</button>
+<p class="romaji romaji-line">watashi wa SUP o</p>
+<p class="vi-line">Mình thì chơi SUP (ván chèo đứng)…</p>
+<div class="grammar-note"><span class="pattern">Nは Nを…</span>Cue này bị ngắt giữa câu: <strong>わたしは SUPを</strong> — chủ ngữ + tân ngữ, động từ nằm ở cue 168–170 (kết thúc bằng ことができました).<br><strong>Trợ từ:</strong> は (wa) = chủ đề ("còn mình thì"); を (o) = tân ngữ của động từ 楽しむ / 追いかける ở câu sau.<br><span style="color:var(--purple,#5b4bbd);font-weight:600">楽 — Hán Việt: Lạc</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">追 — Hán Việt: Truy</span></div>
+</div>
+<div class="sent">
+<p class="jp-sent"><span class="vocab-hl"><ruby>海の上<rt>うみのうえ</rt></ruby></span>をスイスイ<ruby>行<rt>い</rt></ruby>く<span class="vocab-hl"><ruby>感覚<rt>かんかく</rt></ruby></span>を<span class="vocab-hl"><ruby>楽<rt>たの</rt></ruby>しんだり</span>、</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s168.mp3')">▶</button>
+<p class="romaji romaji-line">umi no ue o suisui iku kankaku o tanoshindari,</p>
+<p class="vi-line">Vừa thích cảm giác lướt êm trên biển, vừa</p>
+<div class="grammar-note"><span class="pattern">〜たり〜たり（する）</span><strong>楽しんだり (tanoshindari)</strong> = vừa thưởng thức… — <span class="jp">楽しむ</span> → て-form <span class="jp">楽しんで</span> + <strong>たり</strong> bắt đầu cấu trúc <em>liệt kê</em> "nào là… nào là…" (nối cue 169, kết thúc ở cue 170).<br><strong>Trợ từ:</strong> の (no) = sở hữu (海の上 = trên biển); を (o) = phương hướng (海の上を行く) và tân ngữ (感覚を楽しむ). <strong>Từ:</strong> スイスイ = trạng từ mô tả "lướt êm, thoải mái".<br><span style="color:var(--purple,#5b4bbd);font-weight:600">楽 — Hán Việt: Lạc</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">海 — Hán Việt: Hải</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">上 — Hán Việt: Thượng</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">行 — Hán Việt: Hành</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">感 — Hán Việt: Cảm</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">覚 — Hán Việt: Giác</span></div>
+</div>
+<div class="sent">
+<p class="jp-sent"><span class="vocab-hl"><ruby>魚<rt>さかな</rt></ruby></span>を<span class="vocab-hl"><ruby>追<rt>お</rt></ruby>いかけたり</span>、</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s169.mp3')">▶</button>
+<p class="romaji romaji-line">sakana o oikaketari,</p>
+<p class="vi-line">đuổi cá,</p>
+<div class="grammar-note"><span class="pattern">〜たり</span><strong>追いかけたり (oikaketari)</strong> = (và) đuổi theo… — <span class="jp">追いかける</span> → <span class="jp">追いかけ</span> (stem) + <strong>たり</strong>; tiếp chuỗi 〜たり〜たり với cue 168, danh sách kết thúc ở cue 170.<br><strong>Trợ từ:</strong> を (o) = tân ngữ (魚を = con cá). Dấu phẩy cuối = chưa hết ý.<br><span style="color:var(--purple,#5b4bbd);font-weight:600">追 — Hán Việt: Truy</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">魚 — Hán Việt: Ngư</span></div>
+</div>
+<div class="sent">
+<p class="jp-sent">かなり<span class="vocab-hl"><ruby>楽<rt>たの</rt></ruby>しむことができました</span></p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s170.mp3')">▶</button>
+<p class="romaji romaji-line">kanari tanoshimu koto ga dekimashita</p>
+<p class="vi-line">vui lắm.</p>
+<div class="grammar-note"><span class="pattern">〜ことができる</span><strong>楽しむことができました (tanoshimu koto ga dekimashita)</strong> = đã có thể thưởng thức — <span class="jp">楽しむ</span> (nguyên dạng) + <strong>ことができる</strong> = "có thể làm được", ở quá khứ lịch sự しました; đây là điểm kết thúc chuỗi 〜たり〜たり (cue 168–170).<br><strong>Trợ từ:</strong> が (ga) = chủ ngữ của できる. <strong>Từ:</strong> かなり (kanari) = khá là, rất.<br><span style="color:var(--purple,#5b4bbd);font-weight:600">楽 — Hán Việt: Lạc</span></div>
+</div>
+
+<div class="seg-title">C. Micronesia Mall &amp; ăn trưa (cue 171–177)</div>
+<div class="sent">
+<p class="jp-sent"><ruby>少<rt>すこ</rt></ruby>しお<span class="vocab-hl"><ruby>部屋<rt>へや</rt></ruby></span>で<span class="vocab-hl"><ruby>休憩<rt>きゅうけい</rt></ruby></span>して、</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s171.mp3')">▶</button>
+<p class="romaji romaji-line">sukoshi o-heya de kyūkei shite,</p>
+<p class="vi-line">Nghỉ chút ở phòng rồi</p>
+<div class="grammar-note"><span class="pattern">〜て、…</span><strong>休憩して (kyūkei shite)</strong> = nghỉ ngơi rồi… — <span class="jp">休憩する</span> → thể て <span class="jp">休憩して</span> nối tiếp với câu sau (dấu phẩy).<br><strong>Trợ từ:</strong> で (de) = nơi làm hành động (nghỉ <em>tại</em> phòng). <strong>Kính ngữ:</strong> tiền tố <strong>お〜</strong>: <span class="jp">お部屋</span> (o-heya) = phòng. <strong>Từ:</strong> 少し (sukoshi) = một chút.<br><span style="color:var(--purple,#5b4bbd);font-weight:600">休 — Hán Việt: Hưu</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">憩 — Hán Việt: Hệ</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">部 — Hán Việt: Bộ</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">少 — Hán Việt: Thiểu</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">屋 — Hán Việt: Ốc</span></div>
+</div>
+<div class="sent">
+<p class="jp-sent"><span class="vocab-hl"><ruby>大型<rt>おおがた</rt></ruby></span>ショッピングセンターの</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s172.mp3')">▶</button>
+<p class="romaji romaji-line">ōgata shoppingu sentā no</p>
+<p class="vi-line">tới trung tâm mua sắm lớn</p>
+<div class="grammar-note"><span class="pattern">NのN</span>Cue này chỉ là <em>một nửa câu</em>: <strong>大型ショッピングセンターの</strong> — <strong>の</strong> ở cuối chờ nối với cue 173 (…センターのマイクロネシアモールに来ました).<br><strong>Trợ từ:</strong> の (no) = chỉ định "của" — "trung tâm mua sắm lớn <em>đó chính là</em> Micronesia Mall". <strong>Từ:</strong> 大型 (ōgata) = quy mô lớn.<br><span style="color:var(--purple,#5b4bbd);font-weight:600">大 — Hán Việt: Đại</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">型 — Hán Việt: Hình</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">来 — Hán Việt: Lai</span></div>
+</div>
+<div class="sent">
+<p class="jp-sent">マイクロネシアモールに<span class="vocab-hl"><ruby>来<rt>き</rt></ruby>ました</span></p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s173.mp3')">▶</button>
+<p class="romaji romaji-line">maikuronesia mōru ni kimashita</p>
+<p class="vi-line">Micronesia Mall.</p>
+<div class="grammar-note"><span class="pattern">Nに来ます</span><strong>マイクロネシアモールに来ました (Maikuronesia Mōru ni kimashita)</strong> = (đã) tới Micronesia Mall — ghép cue 172–173 thành: "tới trung tâm mua sắm lớn Micronesia Mall".<br><strong>Trợ từ:</strong> に (ni) = nơi đích ("tới…"). Động từ <span class="jp">来る → 来ました</span> (quá khứ lịch sự).<br><span style="color:var(--purple,#5b4bbd);font-weight:600">来 — Hán Việt: Lai</span></div>
+</div>
+<div class="sent">
+<p class="jp-sent">ここで<span class="vocab-hl">お<ruby>昼<rt>ひる</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby></span>です</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s174.mp3')">▶</button>
+<p class="romaji romaji-line">koko de ohiru gohan desu</p>
+<p class="vi-line">Ăn trưa ở đây.</p>
+<div class="grammar-note"><span class="pattern">Nで Nです</span><strong>ここでお昼ご飯です (koko de ohiru gohan desu)</strong> = (sẽ) ăn trưa ở đây — <strong>です</strong> ở đây định danh "đây là bữa trưa", đọc tự nhiên theo ngữ cảnh = "ăn trưa tại đây".<br><strong>Trợ từ:</strong> で (de) = nơi chốn. <strong>Kính ngữ:</strong> <span class="jp">お昼ご飯</span> (o-hiru gohan) = bữa trưa (tiền tố お〜).<br><span style="color:var(--purple,#5b4bbd);font-weight:600">昼 — Hán Việt: Trú</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">飯 — Hán Việt: Phạn</span></div>
+</div>
+<div class="sent">
+<p class="jp-sent"><ruby>多分<rt>たぶん</rt></ruby><span class="vocab-hl"><ruby>地元<rt>じもと</rt></ruby></span>の<ruby>学生<rt>がくせい</rt></ruby>であろう<span class="vocab-hl"><ruby>子<rt>こ</rt></ruby>ども</span>たちが</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s175.mp3')">▶</button>
+<p class="romaji romaji-line">tabun jimoto no gakusei de arō kodomotachi ga</p>
+<p class="vi-line">Lũ trẻ — chắc là học sinh địa phương</p>
+<div class="grammar-note"><span class="pattern">であろう</span><strong>地元の学生であろう (jimoto no gakusei de arō)</strong> = chắc là (là) học sinh địa phương — <strong>であろう</strong> là hình thức viết/nghiêm túc của 〜だろう (suy đoán), từ <span class="jp">ある</span> + だろう; <span class="jp">多分</span> (tabun) = "chắc là".<br><strong>Trợ từ:</strong> の (no) = sở hữu (地元の学生 = học sinh <em>của</em> địa phương); が (ga) = chủ ngữ của câu sau (子どもたちが…).<br><span style="color:var(--purple,#5b4bbd);font-weight:600">地 — Hán Việt: Địa</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">元 — Hán Việt: Nguyên</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">学 — Hán Việt: Học</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">生 — Hán Việt: Sinh</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">多 — Hán Việt: Đa</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">分 — Hán Việt: Phần</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">子 — Hán Việt: Tử</span></div>
+</div>
+<div class="sent">
+<p class="jp-sent">たくさん<span class="vocab-hl"><ruby>並<rt>なら</rt></ruby>んで</span>いたので、</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s176.mp3')">▶</button>
+<p class="romaji romaji-line">takusan narande ita node,</p>
+<p class="vi-line">xếp hàng đông quá, nên</p>
+<div class="grammar-note"><span class="pattern">〜ていた</span><strong>並んでいたので (narande ita node)</strong> = vì (mọi người) đang xếp hàng (nên…) — <span class="jp">並んで</span> là thể て của <span class="jp">並んでいる</span> (đang xếp hàng), + いた = quá khứ tiếp diễn; <strong>ので</strong> = nguyên nhân, nối sang cue 177.<br><strong>Từ:</strong> たくさん (takusan) = đông, nhiều (trạng từ).<br><span style="color:var(--purple,#5b4bbd);font-weight:600">並 — Hán Việt: Bình</span></div>
+</div>
+<div class="sent">
+<p class="jp-sent">こちらのお<span class="vocab-hl"><ruby>店<rt>みせ</rt></ruby></span>にします</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s177.mp3')">▶</button>
+<p class="romaji romaji-line">kochira no omise ni shimasu</p>
+<p class="vi-line">mình ghé quán này.</p>
+<div class="grammar-note"><span class="pattern">〜にします</span><strong>こちらのお店にします (kochira no omise ni shimasu)</strong> = mình chọn (quyết định) ghé quán này — <strong>Nにします</strong> = "chọn, quyết định làm N" (từ にする), đây là thể lịch sự của にする.<br><strong>Trợ từ:</strong> に (ni) = hướng của sự lựa chọn. <strong>Kính ngữ:</strong> こちら (kochira) = "này" (kính hơn これ); <span class="jp">お店</span> = cửa hàng (tiền tố お〜).<br><span style="color:var(--purple,#5b4bbd);font-weight:600">店 — Hán Việt: Điếm</span></div>
+</div>
+</section>
+
+<!-- ============================================================
+     03 — TỪ VỰNG
+     ============================================================ -->
+<section class="card" id="s3">
+<h2><span class="num">03</span> 3. Từ vựng — Vocabulary (10 từ)</h2>
+<p class="small">10 từ lấy đúng từ 17 câu của đoạn (cue 161–177).</p>
+
+<table class="data">
+<thead>
+<tr><th style="width:22%">漢字 / Từ</th><th style="width:17%">Kana</th><th style="width:17%">Romaji</th><th style="width:16%">Hán Việt</th><th style="width:28%">Nghĩa VI</th></tr>
+</thead>
+<tbody>
+<tr><td class="jp"><ruby>飲み物<rt>のみもの</rt></ruby></td><td class="kana">のみもの</td><td class="romaji">nomimono</td><td class="hv">Ẩm Vật</td><td>đồ uống</td></tr>
+<tr><td class="jp"><ruby>暑<rt>あつ</rt></ruby>い</td><td class="kana">あつい</td><td class="romaji">atsui</td><td class="hv">Thử</td><td>nóng (thời tiết)</td></tr>
+<tr><td class="jp"><ruby>買<rt>か</rt></ruby>いすぎ</td><td class="kana">かいすぎ</td><td class="romaji">kaisugi</td><td class="hv">Mại</td><td>mua quá nhiều (買う＋すぎ)</td></tr>
+<tr><td class="jp"><ruby>レンタル屋<rt>れんたるや</rt></ruby></td><td class="kana">れんたるや</td><td class="romaji">rentaru-ya</td><td class="hv">Ốc</td><td>quán cho thuê đồ</td></tr>
+<tr><td class="jp"><ruby>宿泊者<rt>しゅくはくしゃ</rt></ruby></td><td class="kana">しゅくはくしゃ</td><td class="romaji">shukuhakusha</td><td class="hv">Túc Bạc Giả</td><td>khách lưu trú (khách ở hotel)</td></tr>
+<tr><td class="jp"><ruby>利用<rt>りよう</rt></ruby></td><td class="kana">りよう</td><td class="romaji">riyō</td><td class="hv">Lợi Dụng</td><td>sử dụng, dùng (dịch vụ)</td></tr>
+<tr><td class="jp"><ruby>感覚<rt>かんかく</rt></ruby></td><td class="kana">かんかく</td><td class="romaji">kankaku</td><td class="hv">Cảm Giác</td><td>cảm giác</td></tr>
+<tr><td class="jp"><ruby>魚<rt>さかな</rt></ruby></td><td class="kana">さかな</td><td class="romaji">sakana</td><td class="hv">Ngư</td><td>cá</td></tr>
+<tr><td class="jp"><ruby>休憩<rt>きゅうけい</rt></ruby></td><td class="kana">きゅうけい</td><td class="romaji">kyūkei</td><td class="hv">Hưu Hệ</td><td>nghỉ ngơi</td></tr>
+<tr><td class="jp"><ruby>地元<rt>じもと</rt></ruby></td><td class="kana">じもと</td><td class="romaji">jimoto</td><td class="hv">Địa Nguyên</td><td>địa phương</td></tr>
+</tbody>
+</table>
+<div class="grammar-note" style="margin-top:12px">
+<strong>Hán Việt (漢越) — đọc theo Hán ngữ, tra từng chữ để nhớ gốc Hán:</strong><br>
+<span class="jp">飲み物</span> = Ẩm Vật — <em>đồ uống</em> · <span class="jp">買</span> = Mại — <em>mua (đồ uống và macaron)</em> · <span class="jp">暑かった</span> = Thử — <em>(trời) nóng quá</em> · <span class="jp">買いすぎちゃいました</span> = Mại — <em>mua quá nhiều mất rồi</em> · <span class="jp">海</span> = Hải — <em>biển</em> · <span class="jp">屋</span> = Ốc — <em>quán, tiệm (quán cho thuê đồ)</em><br>
+<span class="jp">宿泊者</span> = Túc Bạc Giả — <em>khách lưu trú</em> · <span class="jp">利用</span> = Lợi Dụng — <em>sử dụng, dùng (dịch vụ)</em> · <span class="jp">海の上</span> = Hải Thượng — <em>trên biển</em> · <span class="jp">感覚</span> = Cảm Giác — <em>cảm giác</em> · <span class="jp">楽しんだり</span> = Lạc — <em>vừa thưởng thức, vui vẻ</em> · <span class="jp">魚</span> = Ngư — <em>cá</em><br>
+<span class="jp">追いかけたり</span> = Truy — <em>đuổi theo</em> · <span class="jp">楽しむことができました</span> = Lạc — <em>đã có thể thưởng thức, vui chơi</em> · <span class="jp">部屋</span> = Bộ Ốc — <em>phòng</em> · <span class="jp">休憩</span> = Hưu Hệ — <em>nghỉ ngơi</em> · <span class="jp">大型</span> = Đại Hình — <em>quy mô lớn, lớn</em> · <span class="jp">来ました</span> = Lai — <em>đã tới, đến</em><br>
+<span class="jp">お昼ご飯</span> = Trú Phạn — <em>bữa trưa</em> · <span class="jp">多分</span> = Đa Phần — <em>chắc là</em> · <span class="jp">地元</span> = Địa Nguyên — <em>địa phương</em> · <span class="jp">学生</span> = Học Sinh — <em>học sinh, sinh viên</em> · <span class="jp">子ども</span> = Tử — <em>trẻ em</em> · <span class="jp">並んで</span> = Bình — <em>xếp hàng</em> · <span class="jp">店</span> = Điếm — <em>cửa hàng, quán</em>
+</div>
+</section>
+
+<!-- ============================================================
+     04 — BÀI TẬP
+     ============================================================ -->
+<section class="card" id="s4">
+<h2><span class="num">04</span> 4. Bài tập — Exercises</h2>
+<p class="small">5 câu: điền kana, chọn nghĩa, xếp thứ tự. Tự làm trước, rồi bấm “Xem đáp án”.</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Câu 1</span> Điền kana còn thiếu (viết bằng hiragana): <span class="jp">感覚</span> (kankaku — cảm giác) → かん<span class="blank">　</span>く</div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p><span class="correct">Đáp án: か → かんかく</span></p>
+<p><span class="kana">かんかく</span> (kankaku) gồm: か・ん・<strong>か</strong>・く → chữ thiếu là <span class="kana">か</span>. Câu trong bài (cue 168): <span class="jp">海の上をスイスイ行く感覚を楽しんだり</span> — thích cảm giác lướt êm trên biển.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Câu 2</span> Chọn nghĩa đúng của từ được highlight: <span class="jp"><ruby>宿泊者<rt>しゅくはくしゃ</rt></ruby></span> (shukuhakusha)</div>
+<ul class="choices">
+<li><span class="opt">A.</span> chủ khách sạn</li>
+<li><span class="opt">B.</span> khách lưu trú (khách đang ở hotel)</li>
+<li><span class="opt">C.</span> nhân viên lễ tân</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p><span class="jp">宿泊</span> (しゅくはく) = việc lưu trú ở lại + <span class="jp">者</span> = người → <strong>người lưu trú</strong>. Câu trong bài (cue 166): <span class="jp">ホテル宿泊者は10%オフで利用できるそうです</span> — khách ở hotel được giảm 10% khi dùng dịch vụ.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Câu 3</span> Chọn nghĩa đúng: <span class="jp"><ruby>レンタル屋<rt>れんたるや</rt></ruby>さん</span> (rentaru-ya-san)</div>
+<ul class="choices">
+<li><span class="opt">A.</span> quán cho thuê đồ</li>
+<li><span class="opt">B.</span> quán ăn</li>
+<li><span class="opt">C.</span> tiệm tiện lợi</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="jp">レンタル</span> (rentaru) = thuê mượn + <span class="jp">屋</span> (や) = cửa hàng, tiệm → <strong>quán cho thuê đồ</strong>. Câu trong bài (cue 165): <span class="jp">海にはレンタル屋さんもあります</span> — ở biển cũng có quán cho thuê đồ (ván SUP, áo phao…).</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Câu 4</span> Sắp xếp các cụm từ thành câu đúng theo thứ tự vlog (cue 166 — các cụm: ホテル宿泊者は / 10%オフで / 利用できるそうです):</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">10%オフでホテル宿泊者は利用できるそうです</span></li>
+<li><span class="opt">B.</span> <span class="jp">ホテル宿泊者は10%オフで利用できるそうです</span></li>
+<li><span class="opt">C.</span> <span class="jp">利用できるそうですホテル宿泊者は10%オフで</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p>Đúng nguyên văn cue 166: <span class="jp">ホテル宿泊者は10%オフで利用できるそうです。</span> — “Nghe nói khách ở hotel được giảm 10% khi dùng (dịch vụ)”. Thứ tự: chủ ngữ <span class="jp">〜は</span> → cách thức <span class="jp">〜で</span> → động từ + <span class="jp">そうです</span> (nghe nói).</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">Câu 5</span> Điền kana còn thiếu: <span class="jp">休憩</span> (kyūkei — nghỉ ngơi) → きゅうけ<span class="blank">　</span></div>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p><span class="correct">Đáp án: い → きゅうけい</span></p>
+<p><span class="kana">きゅうけい</span> (kyūkei) gồm: きゅ・う・け・<strong>い</strong> → chữ thiếu là <span class="kana">い</span>. Câu trong bài (cue 171): <span class="jp">少しお部屋で休憩して</span> — nghỉ chút ở phòng rồi (tới trung tâm mua sắm).</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>5/5 bài tập → đọc lại mục 02 lần nữa và chuyển sang <a href="bai_11.html">Bài 11</a> · làm sai 1–2 câu → đọc lại câu tương ứng ở mục 02 rồi làm lại · sai ≥3 → ôn mục 03 (từ vựng) và 4 điểm ngôn ngữ được nhắc tới ở mục 01.</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     05 — ĐOẠN HIỂU
+     ============================================================ -->
+<section class="card" id="s5">
+<h2><span class="num">05</span> 5. Đoạn hiểu — Comprehension</h2>
+<p class="small">2 câu hỏi nội dung — trả lời theo đúng 17 câu đã đọc, rồi bấm “Xem đáp án”.</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H1</span> Ở Starbucks cô mua gì, và vì sao cô nói “mua hơi nhiều”?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Chỉ mua nước; vì quên mang ví.</li>
+<li><span class="opt">B.</span> Mua đồ uống và macaron; vì trời nóng quá nên mua hơi nhiều mất rồi.</li>
+<li><span class="opt">C.</span> Mua quần áo; vì đang có khuyến mãi.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p>Câu 1–2 (cue 161–162): <span class="jp">ホテルに入っているスターバックスで飲み物とマカロンを買ってきました</span> — mua <strong>đồ uống và macaron</strong> ở Starbucks trong khách sạn. Câu 3–4 (cue 163–164): <span class="jp">暑かったので、ちょっと買いすぎちゃいました</span> — <strong>vì trời nóng quá</strong> nên “mua hơi nhiều mất rồi” (<span class="jp">〜ちゃう</span> = việc xảy ra ngoài ý muốn).</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H2</span> Ở quán cho thuê đồ biển, ai được ưu đãi gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Ai cũng được giảm 50%.</li>
+<li><span class="opt">B.</span> Khách ở hotel được giảm 10% khi dùng dịch vụ.</li>
+<li><span class="opt">C.</span> Chỉ khách Nhật được miễn phí.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p>Câu 6 (cue 166): <span class="jp">ホテル宿泊者は10%オフで利用できるそうです</span> — “<strong>Nghe nói</strong> khách ở hotel được <strong>giảm 10%</strong> khi dùng (dịch vụ)”. <span class="jp">〜そうです</span> ở đây = truyền tin (nghe nói), không phải “trông như”. Không có mức 50% hay miễn phí nào được nhắc tới.</p>
+</div></details>
+</div>
+
+<div class="callout tip"><div class="ct">Gợi ý ôn tập</div><div class="cb">
+<p>Nghe lại trọn đoạn 17 câu (00:46) bằng cách bấm ▶ từng câu theo thứ tự: 161 → 162 → … → 177. Chú ý 5 cụm câu bị chia nhỏ khi nói thật (161–162, 163–164, 168–170, 171–173 và 175–177) — ghép các cue liên tiếp lại sẽ thành một ý hoàn chỉnh.</p>
+</div></div>
+</section>
+
+<!-- ============================================================
+     FOOTER — prev / next
+     ============================================================ -->
+<nav class="pager">
+<a class="prev" href="bai_09.html"><span class="dir">← Bài trước</span><span class="ttl">Bài 09 — Buổi sáng &amp; hồ bơi vô cực</span></a>
+<a class="next" href="bai_11.html"><span class="dir">Bài tiếp theo →</span><span class="ttl">Bài 11 — Hành trình tiếp theo</span></a>
+<a class="home" href="index.html"><span class="dir">📚 Về trang tổng quan</span><span class="ttl">Danh sách 16 bài — Guam Travel Vlog</span></a>
+</nav>
+
+<footer class="end">Japanese Vlog Lesson · Bài 010 / 016 — Starbucks, SUP &amp; ăn trưa · Notion-ready HTML</footer>
+
+</div>
+<script>
+var _au=null;
+function playSeg(btn,id){
+  if(_au){_au.pause();document.querySelectorAll(".play-btn.playing").forEach(function(b){b.classList.remove("playing");b.textContent="▶";});}
+  if(btn.classList.contains("playing")){_au=null;return;}
+  _au=new Audio("audio/"+id);
+  _au.onended=function(){btn.classList.remove("playing");btn.textContent="▶";};
+  btn.classList.add("playing");btn.textContent="⏸";
+  _au.play();
+}
+</script>
+</body>
+</html>

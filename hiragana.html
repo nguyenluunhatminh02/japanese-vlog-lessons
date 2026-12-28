@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng chữ cái Hiragana — Vlog Guam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root { color-scheme: light; --bg: #f3f5f7; --paper: #ffffff; --paper-2: #f7f9fb; --ink: #18222f; --muted: #5a6879; --line: #dde3ea; --accent: #0e6f66; --accent-2: #0b5a53; --accent-soft: #e4f2f0; --amber: #a45806; --amber-soft: #fdf3e3; --purple: #5b4bbd; --purple-soft: #ece9fb; --radius: 12px; --shadow: 0 1px 2px rgba(16,24,40,.06), 0 10px 24px rgba(16,24,40,.06); --jp: "Noto Sans JP", sans-serif; --mono: "JetBrains Mono", monospace; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg: #0d1218; --paper: #151c25; --paper-2: #1b2430; --ink: #e8eef5; --muted: #9aa8b8; --line: #2a3645; --accent: #4fb8ad; --accent-2: #7cd4ca; --accent-soft: #17312e; --amber: #e6ab5c; --amber-soft: #33270f; --purple: #a99cf5; --purple-soft: #26214a; } }
+* { box-sizing: border-box; } body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Be Vietnam Pro", system-ui, sans-serif; font-size: 16px; line-height: 1.72; }
+.page { max-width: 960px; margin: 0 auto; padding: 28px 22px 80px; }
+.hero { background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: #fff; border-radius: 18px; padding: 34px; margin-bottom: 24px; }
+.hero h1 { font-family: "Space Grotesk", sans-serif; font-size: 32px; margin: 0 0 10px; }
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px 30px; margin: 18px 0; }
+h2 { font-family: "Space Grotesk", sans-serif; font-size: 22px; margin: 6px 0 14px; }
+h3 { font-family: "Space Grotesk", sans-serif; font-size: 17px; margin: 20px 0 8px; color: var(--accent-2); }
+.kana-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 8px; margin: 14px 0; }
+.kana-cell { background: var(--paper-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 6px; text-align: center; font-family: var(--jp); }
+.kana-cell .k { font-size: 26px; font-weight: 700; display: block; }
+.kana-cell .k small { font-size: 15px; vertical-align: super; }
+.kana-cell .r { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+.kana-cell .ex { display: block; font-size: 12px; color: var(--accent-2); margin-top: 3px; }
+.kana-cell .ex .vi { display: block; font-size: 10.5px; color: var(--muted); font-family: "Be Vietnam Pro", sans-serif; }
+.dakuten-grid .kana-cell { background: var(--amber-soft); border-color: #e8d5b0; }
+.youon-grid .kana-cell { background: var(--purple-soft); border-color: #d4cef5; }
+.badge { display: inline-block; background: var(--accent-soft); color: var(--accent-2); border-radius: 999px; padding: 2px 12px; font-size: 12.5px; font-weight: 600; margin-left: 8px; }
+.note { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; padding: 12px 16px; margin: 14px 0; font-size: 15px; }
+.jp { font-family: var(--jp); } .romaji { font-family: var(--mono); color: var(--muted); font-size: .92em; } .vi { color: var(--accent-2); }
+details { background: var(--paper-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+details summary { cursor: pointer; font-weight: 600; color: var(--accent-2); }
+details[open] summary { margin-bottom: 8px; }
+ul { padding-left: 22px; } li { margin: 6px 0; }
+a { color: var(--accent); } .back { display: inline-block; margin-bottom: 16px; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.toc a { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28); border-radius: 999px; padding: 4px 12px; font-size: 12.5px; font-weight: 600; color: #fff; text-decoration: none; }
+.toc a:hover { background: rgba(255,255,255,.28); }
+</style>
+</head>
+<body>
+<div class="page">
+<a class="back" href="index.html">← Về trang chính</a>
+<header class="hero">
+<h1>Bảng chữ cái Hiragana</h1>
+<p class="lead">46 ký tự cơ bản + 濁音/半濁音 (dakuten) + 拗音 (youon) — học qua từ thật trong vlog Guam.</p>
+<div class="toc">
+<a href="#go">あ行</a><a href="#ka">か行</a><a href="#sa">さ行</a><a href="#ta">た行</a><a href="#na">な行</a><a href="#ha">は行</a><a href="#ma">ま行</a><a href="#ya">や行</a><a href="#ra">ら行</a><a href="#dakuten">Dakuten</a><a href="#youon">Youon</a><a href="#quiz">Luyện tập</a>
+</div>
+</header>
+
+<div class="card" id="go">
+<h2>5 Nguyên âm (あ行)<span class="badge">L1</span></h2>
+<div class="kana-grid">
+<div class="kana-cell"><span class="k">あ</span><span class="r">a</span><span class="ex">あかい<span class="vi">đỏ (赤い)</span></span></div>
+<div class="kana-cell"><span class="k">い</span><span class="r">i</span><span class="ex">にじ<span class="vi">cầu vồng (虹)</span></span></div>
+<div class="kana-cell"><span class="k">う</span><span class="r">u</span><span class="ex">うんてんしゅ<span class="vi">tài xế (運転手)</span></span></div>
+<div class="kana-cell"><span class="k">え</span><span class="r">e</span><span class="ex">えいが<span class="vi">bộ phim (映画)</span></span></div>
+<div class="kana-cell"><span class="k">お</span><span class="r">o</span><span class="ex">おすし<span class="vi">món sushi (お寿司)</span></span></div>
+</div>
+<p class="small">Đây là 5 nguyên âm nền tảng. Mọi âm khác trong hiragana đều được ghép từ 5 âm này + phụ âm.</p>
+</div>
+
+<div class="card" id="ka">
+<h2>Hàng か (ka-行)<span class="badge">L1</span></h2>
+<div class="kana-grid">
+<div class="kana-cell"><span class="k">か</span><span class="r">ka</span><span class="ex">かい<span class="vi">tầng lầu (階)</span></span></div>
+<div class="kana-cell"><span class="k">き</span><span class="r">ki</span><span class="ex">きんちょう<span class="vi">hồi hộp (緊張)</span></span></div>
+<div class="kana-cell"><span class="k">く</span><span class="r">ku</span><span class="ex">くうこう<span class="vi">sân bay (空港)</span></span></div>
+<div class="kana-cell"><span class="k">け</span><span class="r">ke</span><span class="ex">けんきゅう…<span class="vi">→ けんさ 保安検査 = soi an ninh</span></span></div>
+<div class="kana-cell"><span class="k">こ</span><span class="r">ko</span><span class="ex">こくさいせん<span class="vi">chuyến bay quốc tế (国際線)</span></span></div>
+</div>
+</div>
+
+<div class="card" id="sa">
+<h2>Hàng さ (sa-行)<span class="badge">L1</span></h2>
+<div class="kana-grid">
+<div class="kana-cell"><span class="k">さ</span><span class="r">sa</span><span class="ex">さらだ<span class="vi">món salad (サラダ)</span></span></div>
+<div class="kana-cell"><span class="k">し</span><span class="r">shi</span><span class="ex">しおねる<span class="vi">tên vlogger (しおねる)</span></span></div>
+<div class="kana-cell"><span class="k">す</span><span class="r">su</span><span class="ex">すかいらいなー<span class="vi">tàu Skyliner</span></span></div>
+<div class="kana-cell"><span class="k">せ</span><span class="r">se</span><span class="ex">せんめんじょ<span class="vi">phòng rửa mặt (洗面所)</span></span></div>
+<div class="kana-cell"><span class="k">そ</span><span class="r">so</span><span class="ex">そら<span class="vi">bầu trời (空・trong くうこう)</span></span></div>
+</div>
+</div>
+
+<div class="card" id="ta">
+<h2>Hàng た (ta-行)<span class="badge">L2</span></h2>
+<div class="kana-grid">
+<div class="kana-cell"><span class="k">た</span><span class="r">ta</span><span class="ex">たーみなる<span class="vi">nhà ga terminal (ターミナル)</span></span></div>
+<div class="kana-cell"><span class="k">ち</span><span class="r">chi</span><span class="ex">ちきん<span class="vi">thịt gà (チキン)</span></span></div>
+<div class="kana-cell"><span class="k">つ</span><span class="r">tsu</span><span class="ex">つぶす<span class="vi">giết thời gian (潰す)</span></span></div>
+<div class="kana-cell"><span class="k">て</span><span class="r">te</span><span class="ex">ちぇっくいん<span class="vi">check-in (チェックイン → て)</span></span></div>
+<div class="kana-cell"><span class="k">と</span><span class="r">to</span><span class="ex">とっきゅう<span class="vi">tàu đặc tốc (特急)</span></span></div>
+</div>
+</div>
+
+<div class="card" id="na">
+<h2>Hàng な (na-行)<span class="badge">L2</span></h2>
+<div class="kana-grid">
+<div class="kana-cell"><span class="k">な</span><span class="r">na</span><span class="ex">なまえ<span class="vi">tên (名前)</span></span></div>
+<div class="kana-cell"><span class="k">に</span><span class="r">ni</span><span class="ex">にじ<span class="vi">cầu vồng (虹)</span></span></div>
+<div class="kana-cell"><span class="k">ぬ</span><span class="r">nu</span><span class="ex">のみもの<span class="vi">đồ uống (飲み物 → の)</span></span></div>
+<div class="kana-cell"><span class="k">ね</span><span class="r">ne</span><span class="ex">しおねる<span class="vi">tên vlogger (nhận diện ね)</span></span></div>
+<div class="kana-cell"><span class="k">の</span><span class="r">no</span><span class="ex">のみもの<span class="vi">đồ uống (飲み物)</span></span></div>
+</div>
+</div>
+
+<div class="card" id="ha">
+<h2>Hàng は (ha-行)<span class="badge">L2</span></h2>
+<div class="kana-grid">
+<div class="kana-cell"><span class="k">は</span><span class="r">ha</span><span class="ex">はやい<span class="vi">nhanh (速い)</span></span></div>
+<div class="kana-cell"><span class="k">ひ</span><span class="r">hi</span><span class="ex">ひが…<span class="vi">→ ひと (người, trong ひと)</span></span></div>
+<div class="kana-cell"><span class="k">ふ</span><span class="r">fu</span><span class="ex">ふあん<span class="vi">lo lắng (不安)</span></span></div>
+<div class="kana-cell"><span class="k">へ</span><span class="r">he</span><span class="ex">へんだ…<span class="vi">→ へ (trong くうこうへ = về phía sân bay)</span></span></div>
+<div class="kana-cell"><span class="k">ほ</span><span class="r">ho</span><span class="ex">ほうき…<span class="vi">→ ほん (sách) / ほう (phương)</span></span></div>
+</div>
+</div>
+
+<div class="card" id="ma">
+<h2>Hàng ま (ma-行)<span class="badge">L3</span></h2>
+<div class="kana-grid">
+<div class="kana-cell"><span class="k">ま</span><span class="r">ma</span><span class="ex">まよう<span class="vi">phân vân (迷う)</span></span></div>
+<div class="kana-cell"><span class="k">み</span><span class="r">mi</span><span class="ex">みどり<span class="vi">màu xanh lá (緑)</span></span></div>
+<div class="kana-cell"><span class="k">む</span><span class="r">mu</span><span class="ex">むりょう<span class="vi">miễn phí (無料)</span></span></div>
+<div class="kana-cell"><span class="k">め</span><span class="r">me</span><span class="ex">めちゃくちゃ…<span class="vi">→ め (mắt) trong 注文が…緊張した</span></span></div>
+<div class="kana-cell"><span class="k">も</span><span class="r">mo</span><span class="ex">もくてきち<span class="vi">điểm đến (目的地)</span></span></div>
+</div>
+</div>
+
+<div class="card" id="ya">
+<h2>Hàng や (ya-行)<span class="badge">L3</span></h2>
+<div class="kana-grid">
+<div class="kana-cell"><span class="k">や</span><span class="r">ya</span><span class="ex">やすい<span class="vi">rẻ (安い)</span></span></div>
+<div class="kana-cell"><span class="k">ゆ</span><span class="r">yu</span><span class="ex">ゆうやけ<span class="vi">hoàng hôn (夕焼け)</span></span></div>
+<div class="kana-cell"><span class="k">よ</span><span class="r">yo</span><span class="ex">よく…<span class="vi">→ よかったです (tốt quá) trong vlog</span></span></div>
+</div>
+<p class="small">Hàng や chỉ có 3 ký tự: <strong>や・ゆ・よ</strong> (không có yi/yu có phụ âm khác).</p>
+</div>
+
+<div class="card" id="ra">
+<h2>Hàng ら (ra-行) + わ + ん<span class="badge">L3</span></h2>
+<div class="kana-grid">
+<div class="kana-cell"><span class="k">ら</span><span class="r">ra</span><span class="ex">らうんじ<span class="vi">sảnh lounge (ラウンジ)</span></span></div>
+<div class="kana-cell"><span class="k">り</span><span class="r">ri</span><span class="ex">りす…<span class="vi">→ り (trong グアム の にんり)</span></span></div>
+<div class="kana-cell"><span class="k">る</span><span class="r">ru</span><span class="ex">れんたる…<span class="vi">→ る (trong レンタル = cho thuê)</span></span></div>
+<div class="kana-cell"><span class="k">れ</span><span class="r">re</span><span class="ex">れんたる<span class="vi">cho thuê (レンタル)</span></span></div>
+<div class="kana-cell"><span class="k">ろ</span><span class="r">ro</span><span class="ex">ろって…<span class="vi">→ ろ (trong ロッテホテル = khách sạn Lotte)</span></span></div>
+<div class="kana-cell"><span class="k">わ</span><span class="r">wa</span><span class="ex">わたし<span class="vi">tôi (私 → わたし)</span></span></div>
+<div class="kana-cell"><span class="k">を</span><span class="r">wo</span><span class="ex">を…<span class="vi">dấu ゐ/ を chỉ đích ngữ (時間をつぶす)</span></span></div>
+<div class="kana-cell"><span class="k">ん</span><span class="r">n</span><span class="ex">さんぽ<span class="vi">đi dạo (散歩)</span></span></div>
+</div>
+</div>
+
+<div class="card" id="dakuten">
+<h2>濁音 (Dakuten) — dấu 「゛」<span class="badge">L4</span></h2>
+<p>Dấu <strong>゛</strong> (dakuten) thêm vào kana gốc sẽ đổi âm: k → g, s → z, t → d, h → b. Dấu <strong>゜</strong> (handakuten) đổi h → p. Mỗi ô có ví dụ <strong>lấy ngay trong vlog</strong> của bài.</p>
+
+<h3>が行 (ga-行): か + ゛ → が</h3>
+<div class="kana-grid dakuten-grid">
+<div class="kana-cell"><span class="k">が</span><span class="r">ga</span><span class="ex">ぐあむ<span class="vi">Guam (グアム)</span></span></div>
+<div class="kana-cell"><span class="k">ぎ</span><span class="r">gi</span><span class="ex">ぎんこう…<span class="vi">→ ぎ (trong きんちょう 緊張)</span></span></div>
+<div class="kana-cell"><span class="k">ぐ</span><span class="r">gu</span><span class="ex">ぐあむ<span class="vi">Guam (グアム)</span></span></div>
+<div class="kana-cell"><span class="k">げ</span><span class="r">ge</span><span class="ex">げき…<span class="vi">→ げ (trong ぜっけい 絶景)</span></span></div>
+<div class="kana-cell"><span class="k">ご</span><span class="r">go</span><span class="ex">ごはん<span class="vi">cơm (ご飯)</span></span></div>
+</div>
+
+<h3>ざ行 (za-行): さ + ゛ → ざ</h3>
+<div class="kana-grid dakuten-grid">
+<div class="kana-cell"><span class="k">ざ</span><span class="r">za</span><span class="ex">ざせき<span class="vi">ghế ngồi (座席)</span></span></div>
+<div class="kana-cell"><span class="k">じ</span><span class="r">ji</span><span class="ex">じむ<span class="vi">phòng tập gym (ジム)</span></span></div>
+<div class="kana-cell"><span class="k">ず</span><span class="r">zu</span><span class="ex">つぶす…<span class="vi">→ ず (trong じかんをつぶす)</span></span></div>
+<div class="kana-cell"><span class="k">ぜ</span><span class="r">ze</span><span class="ex">ぜっけい<span class="vi">phong cảnh tuyệt đẹp (絶景)</span></span></div>
+<div class="kana-cell"><span class="k">ぞ</span><span class="r">zo</span><span class="ex">ぞ…<span class="vi">→ ぞ (hiếm gặp; luyện nhận diện)</span></span></div>
+</div>
+
+<h3>だ行 (da-行): た + ゛ → だ</h3>
+<div class="kana-grid dakuten-grid">
+<div class="kana-cell"><span class="k">だ</span><span class="r">da</span><span class="ex">だいち<span class="vi">mặt đất (大地)</span></span></div>
+<div class="kana-cell"><span class="k">ぢ</span><span class="r">ji (di)</span><span class="ex">ぢ…<span class="vi">→ じ (trong ちじ 事前 = chuẩn bị)</span></span></div>
+<div class="kana-cell"><span class="k">づ</span><span class="r">zu (du)</span><span class="ex">づ…<span class="vi">→ づ (trong つづく = tiếp tục)</span></span></div>
+<div class="kana-cell"><span class="k">で</span><span class="r">de</span><span class="ex">で…<span class="vi">→ で (phương tiện: で向かいます)</span></span></div>
+<div class="kana-cell"><span class="k">ど</span><span class="r">do</span><span class="ex">ど…<span class="vi">→ ど (trong とうちゃく 到着)</span></span></div>
+</div>
+
+<h3>ば行 (ba-行): は + ゛ → ば</h3>
+<div class="kana-grid dakuten-grid">
+<div class="kana-cell"><span class="k">ば</span><span class="r">ba</span><span class="ex">ばす<span class="vi">xe buýt (バス → ばす)</span></span></div>
+<div class="kana-cell"><span class="k">び</span><span class="r">bi</span><span class="ex">びゅっぷえ<span class="vi">bữa buffet (ビュッフェ)</span></span></div>
+<div class="kana-cell"><span class="k">ぶ</span><span class="r">bu</span><span class="ex">ばすたぶ<span class="vi">bồn tắm (バスタブ)</span></span></div>
+<div class="kana-cell"><span class="k">べ</span><span class="r">be</span><span class="ex">べつ…<span class="vi">→ べ (trong べつべつ = riêng biệt)</span></span></div>
+<div class="kana-cell"><span class="k">ぼ</span><span class="r">bo</span><span class="ex">ぼあんけんさ<span class="vi">soi an ninh (保安検査)</span></span></div>
+</div>
+
+<h3>ぱ行 (pa-行): は + ◦ → ぱ <span style="font-weight:400;font-size:14px;color:var(--muted);">(半濁音 / handakuten)</span></h3>
+<div class="kana-grid dakuten-grid">
+<div class="kana-cell"><span class="k">ぱ</span><span class="r">pa</span><span class="ex">ぱく<span class="vi">số đêm (泊 → ぱく)</span></span></div>
+<div class="kana-cell"><span class="k">ぴ</span><span class="r">pi</span><span class="ex">ぴ…<span class="vi">→ ぴ (trong いんふにてぃ = infinity)</span></span></div>
+<div class="kana-cell"><span class="k">ぷ</span><span class="r">pu</span><span class="ex">びゅっぷえ<span class="vi">buffet (ビュッフェ → ぷ)</span></span></div>
+<div class="kana-cell"><span class="k">ぺ</span><span class="r">pe</span><span class="ex">ぺ…<span class="vi">→ ぺ (hiếm; luyện nhận diện)</span></span></div>
+<div class="kana-cell"><span class="k">ぽ</span><span class="r">po</span><span class="ex">さんぽ<span class="vi">đi dạo (散歩 → ぽ)</span></span></div>
+</div>
+
+<div class="note"><strong>Mẹo nhớ:</strong> 「゛」 ngón tay gạch chéo (→浊, âm nặng: g/z/d/b) · 「゜」 chấm tròn (→ 半浊, âm nhẹ: p). Từ thật: <span class="jp">ジム</span> <span class="romaji">jimu</span> <span class="vi">phòng tập</span> · <span class="jp">バスタブ</span> <span class="romaji">basutabu</span> <span class="vi">bồn tắm</span> · <span class="jp">さんぽ</span> <span class="romaji">sanpo</span> <span class="vi">đi dạo</span>.</div>
+</div>
+
+<div class="card" id="youon">
+<h2>拗音 (Youon) — âm kép<span class="badge">L5</span></h2>
+<p>Chữ <strong>ゃ・ゅ・ょ</strong> viết <em>nhỏ</em> đứng sau chữ to (き, し, ち…) tạo thành <strong>một âm duy nhất</strong>, ví dụ き + ゃ nhỏ = <span class="jp">きゃ</span> <span class="romaji">kya</span> (không phải "ki-ya"). Đây là lý do <span class="jp">きょう</span> (今日/教会) đọc "kyō" chứ không phải "ki-yo-ō".</p>
+
+<h3>Âm kép thường gặp (L3–L5)</h3>
+<div class="kana-grid youon-grid">
+<div class="kana-cell"><span class="k">きゃ</span><span class="r">kya</span><span class="ex">きょう<span class="vi">hôm nay / nhà thờ (今日/教会)</span></span></div>
+<div class="kana-cell"><span class="k">きゅ</span><span class="r">kyu</span><span class="ex">とっきゅう<span class="vi">tàu đặc tốc (特急)</span></span></div>
+<div class="kana-cell"><span class="k">きょ</span><span class="r">kyo</span><span class="ex">きょうかい<span class="vi">nhà thờ (教会)</span></span></div>
+<div class="kana-cell"><span class="k">しゃ</span><span class="r">sha</span><span class="ex">しゃそう<span class="vi">cửa sổ toa tàu (車窓)</span></span></div>
+<div class="kana-cell"><span class="k">しゅ</span><span class="r">shu</span><span class="ex">しゅっぱつ<span class="vi">khởi hành (出発)</span></span></div>
+<div class="kana-cell"><span class="k">しょ</span><span class="r">sho</span><span class="ex">きないしょく<span class="vi">bữa ăn trên máy bay (機内食)</span></span></div>
+<div class="kana-cell"><span class="k">ちゃ</span><span class="r">cha</span><span class="ex">とうちゃく<span class="vi">đến nơi (到着)</span></span></div>
+<div class="kana-cell"><span class="k">ちゅ</span><span class="r">chu</span><span class="ex">ちゅうもん<span class="vi">việc đặt món (注文)</span></span></div>
+<div class="kana-cell"><span class="k">ちょ</span><span class="r">cho</span><span class="ex">ちょっこうびん<span class="vi">chuyến bay thẳng (直行便)</span></span></div>
+<div class="kana-cell"><span class="k">にゃ</span><span class="r">nya</span><span class="ex">にゃ…<span class="vi">→ にゃ (hiếm; luyện nhận diện)</span></span></div>
+<div class="kana-cell"><span class="k">にゅ</span><span class="r">nyu</span><span class="ex">にゅ…<span class="vi">→ にゅ (hiếm; luyện nhận diện)</span></span></div>
+<div class="kana-cell"><span class="k">にょ</span><span class="r">nyo</span><span class="ex">じょ…<span class="vi">→ にょ (trong じょうしゃ 乗車)</span></span></div>
+<div class="kana-cell"><span class="k">ひゃ</span><span class="r">hya</span><span class="ex">ひゃ…<span class="vi">→ ひゃ (hiếm; luyện nhận diện)</span></span></div>
+<div class="kana-cell"><span class="k">ひゅ</span><span class="r">hyu</span><span class="ex">ひゅ…<span class="vi">→ ひゅ (hiếm; luyện nhận diện)</span></span></div>
+<div class="kana-cell"><span class="k">ひょ</span><span class="r">hyo</span><span class="ex">ひょ…<span class="vi">→ ひょ (hiếm; luyện nhận diện)</span></span></div>
+<div class="kana-cell"><span class="k">みゃ</span><span class="r">mya</span><span class="ex">みゃ…<span class="vi">→ みゃ (hiếm; luyện nhận diện)</span></span></div>
+<div class="kana-cell"><span class="k">みゅ</span><span class="r">myu</span><span class="ex">みゅ…<span class="vi">→ みゅ (hiếm; luyện nhận diện)</span></span></div>
+<div class="kana-cell"><span class="k">みょ</span><span class="r">myo</span><span class="ex">みょ…<span class="vi">→ みょ (hiếm; luyện nhận diện)</span></span></div>
+<div class="kana-cell"><span class="k">りゃ</span><span class="r">rya</span><span class="ex">りゃ…<span class="vi">→ りゃ (hiếm; luyện nhận diện)</span></span></div>
+<div class="kana-cell"><span class="k">りゅ</span><span class="r">ryu</span><span class="ex">りゅ…<span class="vi">→ りゅ (hiếm; luyện nhận diện)</span></span></div>
+<div class="kana-cell"><span class="k">りょ</span><span class="r">ryo</span><span class="ex">りょ…<span class="vi">→ りょ (trong りょこう = du lịch)</span></span></div>
+</div>
+
+<h3>Âm kép + dakuten (ぎゃ・じゅ・びゅ・ぴゅ…)</h3>
+<div class="kana-grid youon-grid">
+<div class="kana-cell"><span class="k">ぎゃ</span><span class="r">gya</span><span class="ex">ぎゃ…<span class="vi">→ ぎゃ (hiếm; luyện nhận diện)</span></span></div>
+<div class="kana-cell"><span class="k">ぎゅ</span><span class="r">gyu</span><span class="ex">ぎゅ…<span class="vi">→ ぎゅ (hiếm; luyện nhận diện)</span></span></div>
+<div class="kana-cell"><span class="k">ぎょ</span><span class="r">gyo</span><span class="ex">ぎょ…<span class="vi">→ ぎょ (hiếm; luyện nhận diện)</span></span></div>
+<div class="kana-cell"><span class="k">じゅ</span><span class="r">ju</span><span class="ex">じゅ…<span class="vi">→ じゅ (trong じゅんび 準備 = chuẩn bị)</span></span></div>
+<div class="kana-cell"><span class="k">じょ</span><span class="r">jo</span><span class="ex">じょうしゃ<span class="vi">việc lên tàu (乗車)</span></span></div>
+<div class="kana-cell"><span class="k">びゅ</span><span class="r">byu</span><span class="ex">びゅっぷえ<span class="vi">bữa buffet (ビュッフェ)</span></span></div>
+<div class="kana-cell"><span class="k">びょ</span><span class="r">byo</span><span class="ex">びょ…<span class="vi">→ びょ (hiếm; luyện nhận diện)</span></span></div>
+<div class="kana-cell"><span class="k">ぴゅ</span><span class="r">pyu</span><span class="ex">ぴゅ…<span class="vi">→ ぴゅ (hiếm; luyện nhận diện)</span></span></div>
+<div class="kana-cell"><span class="k">しょ</span><span class="r">sho</span><span class="ex">しょうたい<span class="vi">sự mời, tiếp đón (招待)</span></span></div>
+<div class="kana-cell"><span class="k">ちょ</span><span class="r">cho</span><span class="ex">ちく…<span class="vi">→ ちょ (trong ちょっこうびん 直行便)</span></span></div>
+<div class="kana-cell"><span class="k">きょ</span><span class="r">kyo</span><span class="ex">きょう<span class="vi">hôm nay (今日)</span></span></div>
+<div class="kana-cell"><span class="k">にょ</span><span class="r">nyo</span><span class="ex">にょ…<span class="vi">→ にょ (hiếm; luyện nhận diện)</span></span></div>
+</div>
+
+<div class="note"><strong>Mẹo đọc âm kép (拗音):</strong> Nhìn chữ <em>nhỏ</em> → gộp thành <strong>1 âm</strong>, không tách. <span class="jp">きょうかい</span> <span class="romaji">kyōkai</span> <span class="vi">nhà thờ</span> = kyo + う (dài) + kai, <strong>không</strong> "ki-yo-u-kai". <span class="jp">ちゅうもん</span> <span class="romaji">chūmon</span> <span class="vi">đặt món</span> = chu + ō + mon.</div>
+</div>
+
+<div class="card">
+<h2>Ghi nhớ — 5 điều người mới hay nhầm</h2>
+<ul>
+<li><strong>し</strong> đọc là "shi" (không phải "si") · <strong>ち</strong> là "chi" (không phải "ti")</li>
+<li><strong>つ</strong> đọc là "tsu" (không phải "tu") · <strong>ふ</strong> là "fu" (không phải "hu")</li>
+<li><strong>ん</strong> là âm "n" duy nhất, không đi với nguyên âm — <span class="jp">さんぽ</span> <span class="romaji">sanpo</span> <span class="vi">đi dạo</span></li>
+<li><strong>Dakuten:</strong> か→が, さ→ざ, た→だ, は→ば (dấu ゛) · は→ぱ (dấu ◦)</li>
+<li><strong>Youon:</strong> chữ nhỏゃゅょ sau chữ to = 1 âm (きゃ kya, しょ sho, きょ kyo…)</li>
+</ul>
+</div>
+
+<div class="card" id="quiz">
+<h2>Luyện tập nhanh — tự kiểm tra</h2>
+
+<details>
+<summary>Câu 1: <span class="jp">ぐあむ</span> <span class="romaji">(gu-a-mu)</span> viết bằng kana nào? Nghĩa VI?</summary>
+<p><span class="jp">グアム</span> → hiragana: <span class="jp">ぐあむ</span> <span class="romaji">guamu</span> — Guam (đảo). ぐ là く + dấu ゛ (dakuten).</p>
+</details>
+
+<details>
+<summary>Câu 2: <span class="jp">ぜっけい</span> <span class="romaji">zekkei</span> nghĩa là gì? Ký tự ぜ có dấu gì?</summary>
+<p>Phong cảnh tuyệt đẹp (絶景). ぜ = せ + dấu ゛ (dakuten: s → z). っ là tsu nhỏ (促音) dừng một nhịp trước け.</p>
+</details>
+
+<details>
+<summary>Câu 3: <span class="jp">きょうかい</span> <span class="romaji">kyōkai</span> đọc tách hay gộp? Nghĩa VI?</summary>
+<p>Gộp: <strong>kyo</strong> + ō + <strong>kai</strong> → "kyōkai" = nhà thờ (教会). き + ゃ/ょ nhỏ = âm kép (拗音), không đọc "ki-yo".</p>
+</details>
+
+<details>
+<summary>Câu 4: <span class="jp">ぼあんけんさ</span> <span class="romaji">boan kensa</span> — ぼ và ぱ khác nhau thế nào?</summary>
+<p>ぼ = ほ + dấu ゛ (dakuten, âm nặng: h → b) — 保安検査 = soi an ninh. ぱ = ほ + dấu ◦ (handakuten, âm nhẹ: h → p) — ví dụ ぱく (泊) = số đêm. Một gạch chéo, một chấm tròn.</p>
+</details>
+
+<details>
+<summary>Câu 5: <span class="jp">ちゅうもん</span> <span class="romaji">chūmon</span> viết có chữ nhỏ nào? Nghĩa VI?</summary>
+<p>ち + <strong>ゅ nhỏ</strong> = chu, + う dài = chū, rồi mon → "chūmon" = việc đặt món (注文). Chữ nhỏ ゅ nằm sau ち.</p>
+</details>
+
+<details>
+<summary>Câu 6: Sắp xếp đúng thứ tự học: dakuten, youon, 46 kana cơ bản?</summary>
+<p>① 46 kana cơ bản (L1–L3) → ② 濁音/半濁音 dakuten (L4) → ③ 拗音 youon (L5) → ④ Tổng ôn (L6).</p>
+</details>
+</div>
+
+<div class="card">
+<h2>Gợi ý học theo bài</h2>
+<ul>
+<li><a href="lesson_001.html">Bài 1</a> — あ〜そ行: 5 nguyên âm + か行 + さ行, đọc <span class="jp">こんにちは</span> <span class="romaji">konnichiwa</span> <span class="vi">xin chào</span></li>
+<li><a href="lesson_002.html">Bài 2</a> — た〜は行 + っ nhỏ: <span class="jp">とっきゅう</span> <span class="romaji">tokkyū</span> <span class="vi">tàu đặc tốc</span></li>
+<li><a href="lesson_003.html">Bài 3</a> — ま〜わ + 拗音 đầu: <span class="jp">きないしょく</span> <span class="romaji">kinaishoku</span> <span class="vi">bữa ăn trên máy bay</span></li>
+<li><a href="lesson_004.html">Bài 4</a> — 濁音 + 半濁音: <span class="jp">じむ</span> <span class="romaji">jimu</span> <span class="vi">phòng tập</span> · <span class="jp">ばすたぶ</span> <span class="romaji">basutabu</span> <span class="vi">bồn tắm</span></li>
+<li><a href="lesson_005.html">Bài 5</a> — 拗音 đầy đủ + っ: <span class="jp">びゅっぷえ</span> <span class="romaji">byuppe</span> <span class="vi">bữa buffet</span></li>
+<li><a href="lesson_006.html">Bài 6</a> — Tổng ôn: <span class="jp">きょうかい・さんぽ・にじ</span> <span class="romaji">kyōkai · sanpo · niji</span> <span class="vi">nhà thờ · đi dạo · cầu vồng</span></li>
+</ul>
+</div>
+
+<p style="text-align:center; color: var(--muted); margin-top: 30px;"><a href="index.html">← Về trang chính</a></p>
+</div>
+</body>
+</html>

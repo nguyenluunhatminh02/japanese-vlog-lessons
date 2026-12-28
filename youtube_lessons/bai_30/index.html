@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 30 — NHK NEWS WEB EASY　ハロウィーンについてのニュース</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --hl: #fff4c8;
+  --hl-line: #e8c65a;
+  --code-bg: #111a26;
+  --code-fg: #e6edf5;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --jp-serif: "Noto Serif JP", "Hiragino Mincho", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --hl: #4a4216;
+    --hl-line: #a58b2e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 22px 80px;
+}
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.hero .badge-level {
+  display: inline-block;
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+h3 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+h4 { font-family: "Space Grotesk", sans-serif; font-size: 15px; margin: 18px 0 6px; }
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+.callout.tip { border-left-color: var(--purple); background: var(--purple-soft); }
+table.data { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.2px; background: var(--paper); }
+table.data th { text-align: left; background: var(--paper-2); border-bottom: 2px solid var(--line); padding: 8px 10px; font-size: 13px; letter-spacing: .01em; }
+table.data td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data td.hv { color: var(--purple, #5b4bbd); font-weight: 600; white-space: nowrap; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.badge.good { background: var(--green-soft); color: var(--green); }
+.badge.warn { background: var(--amber-soft); color: var(--amber); }
+.badge.soft { background: var(--accent-soft); color: var(--accent); }
+.badge.muted { background: var(--paper-2); color: var(--muted); }
+.badge.level { background: var(--purple-soft); color: var(--purple); }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+/* ===== Japanese-specific ===== */
+.jp { font-family: var(--jp); }
+.jp-serif { font-family: var(--jp-serif); }
+ruby { ruby-align: center; }
+rt {
+  font-family: var(--jp);
+  font-size: .55em;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+.kana { font-family: var(--jp); }
+/* Romaji: italic + muted + letter-spacing */
+.romaji {
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: .9em;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+.jp-sent {
+  font-family: var(--jp);
+  font-size: 1.12em;
+  line-height: 2.0;
+  margin: 4px 0;
+}
+/* New vocab highlight */
+.vocab-hl {
+  background: var(--hl);
+  border-bottom: 2px solid var(--hl-line);
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+/* ===== Lesson sentence block ===== */
+.line-block {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+.line-block .line-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.line-block .ja {
+  font-family: var(--jp);
+  font-size: 1.18em;
+  line-height: 2.05;
+  margin: 6px 0 2px;
+}
+.line-block .ro { margin: 2px 0; }
+.line-block .vi {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.seg-title {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin: 20px 0 6px;
+  color: var(--accent);
+}
+
+/* Grammar cards */
+.grammar-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  padding: 18px 20px;
+  margin: 14px 0;
+}
+.grammar-card .pattern {
+  font-family: var(--jp);
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+}
+.grammar-card .example {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0;
+}
+.grammar-card .example .ja {
+  font-family: var(--jp);
+  font-size: 1.08em;
+  line-height: 1.9;
+}
+.grammar-card .example .vi { font-size: 13.5px; color: var(--muted); }
+
+/* Question blocks */
+.question {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+.question .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.question .q-text { font-weight: 600; margin-bottom: 8px; }
+.question .q-text .jp-sent { font-weight: 500; }
+.choices { list-style: none; margin: 8px 0 0; padding: 0; }
+.choices li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.choices li .opt {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.choices li .jp { font-size: 1.02em; }
+.blank {
+  display: inline-block;
+  min-width: 90px;
+  border-bottom: 2px dashed var(--accent);
+  text-align: center;
+  font-family: var(--jp);
+  padding: 0 6px;
+}
+/* Answer reveal (details) */
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+details.answer .body ul { margin: 6px 0; }
+details.answer .body ul li { margin: 3px 0; }
+
+/* Prev / next navigation */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.pager a {
+  flex: 1 1 220px;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pager a .dir { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a .ttl { font-weight: 600; color: var(--accent); display: block; margin-top: 2px; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; flex: 1 1 100%; }
+
+/* ===== Audio play button ===== */
+.play-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:8px; border:none; border-radius:50%; background:var(--accent,#c94b3f); color:#fff; font-size:13px; cursor:pointer; vertical-align:middle; transition:transform .1s; }
+.play-btn:hover{transform:scale(1.15)}
+.play-btn.playing{background:#1f6a43}
+
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 26px; }
+  .card { padding: 20px 16px; }
+  .choices li { flex-wrap: wrap; }
+}
+
+
+/* Grammar notes */
+.grammar-note {
+  margin: 8px 0 0 0;
+  padding: 10px 14px;
+  background: #fff8e1;
+  border-left: 3px solid #ffa726;
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.grammar-note strong {
+  color: #e65100;
+  font-weight: 600;
+}
+.grammar-note .pattern {
+  font-family: var(--jp);
+  font-size: 14px;
+  color: #bf360c;
+  margin: 2px 0;
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  .grammar-note {
+    background: #2a2520;
+    border-left-color: #ff9800;
+  }
+  .grammar-note strong { color: #ffb74d; }
+  .grammar-note .pattern { color: #ffcc80; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero">
+<div class="eyebrow">NHK NEWS WEB EASY · Bài 30 · Cues 1–40 · Tin tức Halloween</div>
+<span class="badge-level">🎓 N3 — 40 khối · 40 câu</span>
+<h1>Bài 30 — NHK NEWS WEB EASY　ハロウィーンについてのニュース</h1>
+<p class="lead">Bài đọc tin tức <span class="jp">NHK NEWS WEB EASY</span> về lệnh cấm uống rượu ngoài đường dịp <span class="jp">ハロウィーン</span> ở <span class="jp">新宿区歌舞伎町</span> — ôn từ vựng xã hội &amp; pháp luật nhẹ và mẫu <span class="jp">〜ことを禁止する / 〜たり〜たりする / 〜ことによって</span> ngay trong câu thật.</p>
+<div class="chips">
+<span class="chip">Cue range: <strong>1–40</strong> (40 câu)</span>
+<span class="chip">Chủ đề: <strong>An toàn đô thị &amp; Halloween</strong></span>
+<span class="chip">🔊 Audio s0001–s0040 — mỗi khối 1 nút ▶</span>
+<span class="chip">📖 Thứ tự đọc: JA (có furigana) → romaji → nghĩa VI</span>
+</div>
+</header>
+
+<section class="card" id="s1">
+<h2><span class="num">01</span> 1. Mục tiêu bài học</h2>
+<ul class="checklist">
+<li>Nghe–đọc được <strong>40 câu (40 khối)</strong> của bản tin NHK NEWS WEB EASY về Halloween ở Shinjuku: tin chính, mục ことばの説明, phần hỏi–đáp và lời nhận xét của người đọc — nghe audio thật rồi tự đọc lại theo romaji.</li>
+<li>Ghi nhớ <strong>12 từ vựng</strong> quanh chủ đề cấm đoán &amp; an toàn: <span class="jp">禁止・規則・一部・全部・問題・歌舞伎町・騒ぐ・捨てる・仮装・前夜祭・場所・安全</span></li>
+<li>Nắm <strong>3 mẫu câu</strong> xuất hiện thật trong đoạn này: <span class="jp">〜ことを禁止する</span> (cấm…), <span class="jp">〜たり〜たりする</span> (liệt kê hành động) và <span class="jp">〜ことによって</span> (nhờ có…).</li>
+</ul>
+</section>
+
+<!-- ============================================================
+     02 — BÀI HỌC (cues 1–40)
+     ============================================================ -->
+<section class="card" id="s2">
+<h2><span class="num">02</span> 2. Bài học — Transcript (40 câu)</h2>
+
+<div class="line-block">
+<span class="line-tag">Câu 1 · cue 1</span>
+<p class="ja jp">こんにちは。まめちゃんです。<ruby>今日<rt>きょう</rt></ruby>もNHKのEASYニュースを<ruby>読<rt>よ</rt></ruby>んでいきたいと<ruby>思<rt>おも</rt></ruby>います。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0001.mp3')">▶</button></p>
+<p class="ro romaji">Konnichiwa. Mame-chan desu. Kyō mo NHK no EASY nyūsu o yonde ikitai to omoimasu.</p>
+<p class="vi">Xin chào, mình là Mame-chan. Hôm nay mình lại muốn đọc tin tức Easy của NHK.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 2 · cue 2</span>
+<p class="ja jp"><ruby>新宿<rt>しんじゅく</rt></ruby><ruby>区<rt>く</rt></ruby>の<ruby>歌舞伎町<rt>かぶきちょう</rt></ruby>ハロウィーンに<ruby>外<rt>そと</rt></ruby>で<ruby>酒<rt>さけ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>むことを<ruby>禁止<rt>きんし</rt></ruby>ハロウィーンのとき、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0002.mp3')">▶</button></p>
+<p class="ro romaji">Shinjuku-ku no Kabukichō Halloween ni soto de sake o nomu koto o kinshi Halloween no toki,</p>
+<p class="vi">Quận Shinjuku, phố Kabukichō — Halloween: cấm uống rượu ngoài đường... vào dịp Halloween,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 3 · cue 3</span>
+<p class="ja jp"><ruby>多<rt>おお</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>が<ruby>外<rt>そと</rt></ruby>で<ruby>酒<rt>さけ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>んで<ruby>騒<rt>さわ</rt></ruby>いだりごみを<ruby>捨<rt>す</rt></ruby>てたりすることが<ruby>問題<rt>もんだい</rt></ruby>になっています。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0003.mp3')">▶</button></p>
+<p class="ro romaji">Ōku no hito ga soto de sake o nonde sawaidari gomi o suteritari suru koto ga mondai ni natte imasu.</p>
+<p class="vi">Nhiều người uống rượu ngoài đường, làm ồn hay vứt rác — đang thành vấn đề.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 4 · cue 4</span>
+<p class="ja jp"><ruby>東京<rt>とうきょう</rt></ruby>の<ruby>渋谷<rt>しぶや</rt></ruby><ruby>区<rt>く</rt></ruby>は<ruby>去年<rt>きょねん</rt></ruby>、<ruby>外<rt>そと</rt></ruby>で<ruby>酒<rt>さけ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>むことを<ruby>禁止<rt>きんし</rt></ruby>しました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0004.mp3')">▶</button></p>
+<p class="ro romaji">Tōkyō no Shibuya-ku wa kyonen, soto de sake o nomu koto o kinshi shimashita.</p>
+<p class="vi">Năm ngoái, quận Shibuya ở Tokyo đã cấm uống rượu ngoài đường.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 5 · cue 5</span>
+<p class="ja jp">このため、<ruby>多<rt>おお</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>が<ruby>新宿<rt>しんじゅく</rt></ruby>の<ruby>歌舞伎町<rt>かぶきちょう</rt></ruby>に<ruby>集<rt>あつ</rt></ruby>まって、<ruby>問題<rt>もんだい</rt></ruby>になりました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0005.mp3')">▶</button></p>
+<p class="ro romaji">Kono tame, ōku no hito ga Shinjuku no Kabukichō ni atsumatte, mondai ni narimashita.</p>
+<p class="vi">Vì thế, nhiều người đổ về Kabukichō (Shinjuku) và trở thành vấn đề.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 6 · cue 6</span>
+<p class="ja jp"><ruby>新宿<rt>しんじゅく</rt></ruby><ruby>区<rt>く</rt></ruby>は<ruby>今年<rt>ことし</rt></ruby>6<ruby>月<rt>がつ</rt></ruby>、<ruby>渋谷<rt>しぶや</rt></ruby><ruby>区<rt>く</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じように、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0006.mp3')">▶</button></p>
+<p class="ro romaji">Shinjuku-ku wa kotoshi roku-gatsu, Shibuya-ku to onaji yō ni,</p>
+<p class="vi">Tháng 6 năm nay, quận Shinjuku, cũng giống như quận Shibuya...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 7 · cue 7</span>
+<p class="ja jp">ハロウィーンのときに<ruby>外<rt>そと</rt></ruby>で<ruby>酒<rt>さけ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>むことを<ruby>禁止<rt>きんし</rt></ruby>するルールを<ruby>作<rt>つく</rt></ruby>りました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0007.mp3')">▶</button></p>
+<p class="ro romaji">Halloween no toki ni soto de sake o nomu koto o kinshi suru rūru o tsukurimashita.</p>
+<p class="vi">...đã làm ra quy tắc cấm uống rượu ngoài đường vào dịp Halloween.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 8 · cue 8</span>
+<p class="ja jp"><ruby>新宿<rt>しんじゅく</rt></ruby><ruby>三<rt>さん</rt></ruby><ruby>丁目<rt>ちょうめ</rt></ruby>と<ruby>歌舞伎町<rt>かぶきちょう</rt></ruby><ruby>一<rt>いち</rt></ruby><ruby>丁目<rt>ちょうめ</rt></ruby>の<ruby>一部<rt>いちぶ</rt></ruby>では、10<ruby>月<rt>がつ</rt></ruby>31<ruby>日<rt>にち</rt></ruby>の<ruby>午後<rt>ごご</rt></ruby>5<ruby>時<rt>じ</rt></ruby>から11<ruby>月<rt>がつ</rt></ruby>1<ruby>日<rt>にち</rt></ruby>の<ruby>午前<rt>ごぜん</rt></ruby>5<ruby>時<rt>じ</rt></ruby>まで、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0008.mp3')">▶</button></p>
+<p class="ro romaji">Shinjuku Sanchōme to Kabukichō Itchōme no ichibu de wa, jū-gatsu sanjūichi-nichi no gogo go-ji kara jūichi-gatsu ichinichi no gozen go-ji made,</p>
+<p class="vi">Ở một phần của Shinjuku Sanchōme và Kabukichō 1-chōme, từ 17h ngày 31/10 đến 5h sáng ngày 1/11,</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 9 · cue 9</span>
+<p class="ja jp"><ruby>外<rt>そと</rt></ruby>で<ruby>酒<rt>さけ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>むことができません。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0009.mp3')">▶</button></p>
+<p class="ro romaji">Soto de sake o nomu koto ga dekimasen.</p>
+<p class="vi">...không được uống rượu ngoài đường.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 10 · cue 10</span>
+<p class="ja jp">この<ruby>場所<rt>ばしょ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にあるコンビニなどには、<ruby>酒<rt>さけ</rt></ruby>を<ruby>売<rt>う</rt></ruby>らないように<ruby>頼<rt>たの</rt></ruby>みます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0010.mp3')">▶</button></p>
+<p class="ro romaji">Kono basho no naka ni aru konbini nado ni wa, sake o uranai yō ni tanomimasu.</p>
+<p class="vi">Họ nhờ các cửa hàng tiện lợi trong khu vực đó không bán rượu.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 11 · cue 11</span>
+<p class="ja jp"><ruby>新宿<rt>しんじゅく</rt></ruby><ruby>区<rt>く</rt></ruby>の<ruby>吉住<rt>よしずみ</rt></ruby><ruby>区長<rt>くちょう</rt></ruby>は、「<ruby>店<rt>みせ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>でハロウィーンを<ruby>楽<rt>たの</rt></ruby>しむことは<ruby>問題<rt>もんだい</rt></ruby>ありません。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0011.mp3')">▶</button></p>
+<p class="ro romaji">Shinjuku-ku no Yoshizumi kuchō wa, “mise no naka de Halloween o tanoshimu koto wa mondai arimasen.</p>
+<p class="vi">Quận trưởng Yoshizumi của Shinjuku nói: “Trong cửa hàng vui Halloween thì không vấn đề gì.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 12 · cue 12</span>
+<p class="ja jp">しかし、<ruby>外<rt>そと</rt></ruby>で<ruby>騒<rt>さわ</rt></ruby>いだり、ごみを<ruby>捨<rt>す</rt></ruby>てたりしないでください」と<ruby>話<rt>はな</rt></ruby>しています。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0012.mp3')">▶</button></p>
+<p class="ro romaji">Shikashi, soto de sawaidari, gomi o suteritari shinaide kudasai” to hanashite imasu.</p>
+<p class="vi">...Nhưng ở ngoài đường, xin đừng làm ồn hay vứt rác” — ông cho biết.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 13 · cue 13</span>
+<p class="ja jp">では<ruby>次<rt>つぎ</rt></ruby>に、この<ruby>記事<rt>きじ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>出<rt>で</rt></ruby>てくる<ruby>言葉<rt>ことば</rt></ruby>を<ruby>学<rt>まな</rt></ruby>びます。ハロウィーン<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0013.mp3')">▶</button></p>
+<p class="ro romaji">De wa tsugi ni, kono kiji no naka ni dete kuru kotoba o manabimasu. Halloween</p>
+<p class="vi">Giờ sang phần sau, mình học các từ xuất hiện trong bài viết này. Halloween...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 14 · cue 14</span>
+<p class="ja jp"><ruby>聖人<rt>せいじん</rt></ruby>を<ruby>記念<rt>きねん</rt></ruby>するキリスト<ruby>教<rt>きょう</rt></ruby>の<ruby>行事<rt>ぎょうじ</rt></ruby>（11<ruby>月<rt>がつ</rt></ruby>1<ruby>日<rt>にち</rt></ruby>）の<ruby>前夜<rt>ぜんや</rt></ruby><ruby>祭<rt>まつり</rt></ruby>。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0014.mp3')">▶</button></p>
+<p class="ro romaji">Seijin o kinen suru kirisutokyō no gyōji (jūichi-gatsu ichinichi) no zenyasai.</p>
+<p class="vi">Đêm trước (1/11) của lễ kỷ niệm các thánh — dịp lễ của Ki-tô giáo.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 15 · cue 15</span>
+<p class="ja jp">アメリカなどではカボチャをくりぬいてかざったり、<ruby>子<rt>こ</rt></ruby>どもたちが<ruby>仮装<rt>かそう</rt></ruby>して<ruby>家々<rt>いえいえ</rt></ruby>を<ruby>回<rt>まわ</rt></ruby>ったりする。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0015.mp3')">▶</button></p>
+<p class="ro romaji">Amerika nado de wa kabocha o kurinuite kazattari, kodomo-tachi ga kasō shite ieie o mawattari suru.</p>
+<p class="vi">Ở Mỹ v.v., người ta khắc bí ngô để trang trí, trẻ em hóa trang rồi đi gõ cửa từng nhà.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 16 · cue 16</span>
+<p class="ja jp">ハロウィーン、ハロウィンのことです。<ruby>禁止<rt>きんし</rt></ruby>してはいけないと<ruby>止<rt>と</rt></ruby>めること。<ruby>禁止<rt>きんし</rt></ruby>（きんし）<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0016.mp3')">▶</button></p>
+<p class="ro romaji">Halloween, Halloween no koto desu. Kinshi shite wa ikenai to tomeru koto. Kinshi (kinshi)</p>
+<p class="vi">Halloween — tức là Harowin. <span class="jp">禁止</span> là cấm, không được làm. <span class="jp">禁止</span> (kinshi)...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 17 · cue 17</span>
+<p class="ja jp">ダメということです。ルール<ruby>規則<rt>きそく</rt></ruby>、<ruby>決<rt>き</rt></ruby>まりのことです。ルール＝きそく、きまりのことです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0017.mp3')">▶</button></p>
+<p class="ro romaji">Dame to iu koto desu. Rūru kisoku, kimari no koto desu. Rūru = kisoku, kimari no koto desu.</p>
+<p class=”vi”>Dame nghĩa là “không được”. <span class=”jp”>ルール</span> — <span class=”jp”>規則</span>, tức là điều quy định. <span class=”jp”>ルール</span>＝<span class=”jp”>きそく</span>, <span class=”jp”>きまり</span>.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 18 · cue 18</span>
+<p class="ja jp"><ruby>前回<rt>ぜんかい</rt></ruby>の<ruby>記事<rt>きじ</rt></ruby>にも<ruby>出<rt>で</rt></ruby>てきました。<ruby>一部<rt>いちぶ</rt></ruby>１）<ruby>全体<rt>ぜんたい</rt></ruby>の<ruby>中<rt>なか</rt></ruby>の、ある<ruby>部分<rt>ぶぶん</rt></ruby>。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0018.mp3')">▶</button></p>
+<p class="ro romaji">Zenkai no kiji ni mo dete kimashita. Ichibu 1) zentai no naka no, aru bubun.</p>
+<p class="vi">Bài trước cũng đã xuất hiện. <span class="jp">一部</span> (ichibu) 1) một phần nào đó trong toàn thể.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 19 · cue 19</span>
+<p class="ja jp">２）<ruby>新聞<rt>しんぶん</rt></ruby>や<ruby>雑誌<rt>ざっし</rt></ruby>などを<ruby>数<rt>かぞ</rt></ruby>えるときの、1つ。<ruby>今回<rt>こんかい</rt></ruby>は、１）の<ruby>意味<rt>いみ</rt></ruby>になります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0019.mp3')">▶</button></p>
+<p class="ro romaji">2) shinbun ya zasshi nado o kazoeru toki no, hitotsu. Konkai wa, 1) no imi ni narimasu.</p>
+<p class="vi">2) khi đếm báo, tạp chí v.v. — dùng cho “một cái”. Lần này là nghĩa 1).</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 20 · cue 20</span>
+<p class="ja jp">１）<ruby>全体<rt>ぜんたい</rt></ruby>の<ruby>中<rt>なか</rt></ruby>の、ある<ruby>部分<rt>ぶぶん</rt></ruby>です。<ruby>一部<rt>いちぶ</rt></ruby><ruby>一部<rt>いちぶ</rt></ruby>の<ruby>反対<rt>はんたい</rt></ruby>は、<ruby>全部<rt>ぜんぶ</rt></ruby>です。コンビニ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0020.mp3')">▶</button></p>
+<p class="ro romaji">1) zentai no naka no, aru bubun desu. Ichibu ichibu no hantai wa, zenbu desu. Konbini</p>
+<p class="vi">1) một phần trong toàn thể. Nghĩa đối lập của <span class="jp">一部</span> là <span class="jp">全部</span> (hết). <span class="jp">コンビニ</span>...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 21 · cue 21</span>
+<p class="ja jp"><ruby>食料<rt>しょくりょう</rt></ruby><ruby>品<rt>ひん</rt></ruby>や<ruby>日用<rt>にちよう</rt></ruby><ruby>品<rt>ひん</rt></ruby>が、<ruby>手軽<rt>てがる</rt></ruby>にいつでも<ruby>買<rt>か</rt></ruby>えるように<ruby>開<rt>ひら</rt></ruby>いている、<ruby>小型<rt>こがた</rt></ruby>のスーパー。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0021.mp3')">▶</button></p>
+<p class="ro romaji">Shokuryōhin ya nichiyōhin ga, tegaru ni itsudemo kaeru yō ni hiraite iru, ko-gata no sūpā.</p>
+<p class="vi">Siêu thị nhỏ, mở cửa để mua thực phẩm, đồ dùng hàng ngày dễ dàng bất cứ lúc nào.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 22 · cue 22</span>
+<p class="ja jp">コンビニ＝コンビニエンスストアのことです。これから<ruby>質問<rt>しつもん</rt></ruby>をします。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0022.mp3')">▶</button></p>
+<p class="ro romaji">Konbini = konbiniensu sutoa no koto desu. Kore kara shitsumon o shimasu.</p>
+<p class="vi"><span class="jp">コンビニ</span> = cửa hàng tiện lợi. Giờ mình sẽ hỏi.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 23 · cue 23</span>
+<p class="ja jp"><ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>考<rt>かんが</rt></ruby>えて、<ruby>答<rt>こた</rt></ruby>えてみてね！しつもん１<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0023.mp3')">▶</button></p>
+<p class="ro romaji">Issho ni kangaete, kotaete mite ne! Shitsumon 1</p>
+<p class="vi">Cùng suy nghĩ và trả lời thử nhé! Câu hỏi 1.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 24 · cue 24</span>
+<p class="ja jp"><ruby>東京<rt>とうきょう</rt></ruby>の<ruby>渋谷<rt>しぶや</rt></ruby><ruby>区<rt>く</rt></ruby>は<ruby>去年<rt>きょねん</rt></ruby>、ハロウィーンの<ruby>時<rt>とき</rt></ruby>に、<ruby>外<rt>そと</rt></ruby>で<ruby>酒<rt>さけ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>むことを<ruby>禁止<rt>きんし</rt></ruby>しましたか？はい。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0024.mp3')">▶</button></p>
+<p class="ro romaji">Tōkyō no Shibuya-ku wa kyonen, Halloween no toki ni, soto de sake o nomu koto o kinshi shimashita ka? Hai.</p>
+<p class="vi">Năm ngoái, quận Shibuya ở Tokyo có cấm uống rượu ngoài đường vào dịp Halloween không? Có.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 25 · cue 25</span>
+<p class="ja jp">ハロウィーンのとき、<ruby>東京<rt>とうきょう</rt></ruby>の<ruby>渋谷<rt>しぶや</rt></ruby><ruby>区<rt>く</rt></ruby>は<ruby>去年<rt>きょねん</rt></ruby>、<ruby>外<rt>そと</rt></ruby>で<ruby>酒<rt>さけ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>むことを<ruby>禁止<rt>きんし</rt></ruby>しました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0025.mp3')">▶</button></p>
+<p class="ro romaji">Halloween no toki, Tōkyō no Shibuya-ku wa kyonen, soto de sake o nomu koto o kinshi shimashita.</p>
+<p class="vi">Vào Halloween, năm ngoái, quận Shibuya ở Tokyo đã cấm uống rượu ngoài đường.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 26 · cue 26</span>
+<p class="ja jp"><ruby>記事<rt>きじ</rt></ruby>にこのように<ruby>書<rt>か</rt></ruby>いてあります。そのため、<ruby>答<rt>こた</rt></ruby>えは、はいですね。しつもん２<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0026.mp3')">▶</button></p>
+<p class="ro romaji">Kiji ni kono yō ni kaite arimasu. Sono tame, kotae wa, hai desu ne. Shitsumon 2</p>
+<p class="vi">Bài viết ghi như vậy. Vì thế đáp án là “có” nhé. Câu hỏi 2.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 27 · cue 27</span>
+<p class="ja jp">しつもん１の<ruby>渋谷<rt>しぶや</rt></ruby><ruby>区<rt>く</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じルールを<ruby>今年<rt>ことし</rt></ruby><ruby>作<rt>つく</rt></ruby>ったのは、<ruby>何<rt>なん</rt></ruby><ruby>区<rt>く</rt></ruby>ですか？こたえ、<ruby>新宿<rt>しんじゅく</rt></ruby><ruby>区<rt>く</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0027.mp3')">▶</button></p>
+<p class="ro romaji">Shitsumon 1 no Shibuya-ku to onaji rūru o kotoshi tsukutta no wa, nan-ku desu ka? Kotae, Shinjuku-ku desu.</p>
+<p class="vi">Quận nào năm nay tạo cùng quy tắc với Shibuya ở câu hỏi 1? Đáp án: quận Shinjuku.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 28 · cue 28</span>
+<p class="ja jp"><ruby>新宿<rt>しんじゅく</rt></ruby><ruby>区<rt>く</rt></ruby>は<ruby>今年<rt>ことし</rt></ruby>6<ruby>月<rt>がつ</rt></ruby>、<ruby>渋谷<rt>しぶや</rt></ruby><ruby>区<rt>く</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じように、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0028.mp3')">▶</button></p>
+<p class="ro romaji">Shinjuku-ku wa kotoshi roku-gatsu, Shibuya-ku to onaji yō ni,</p>
+<p class="vi">Tháng 6 năm nay, quận Shinjuku cũng giống như quận Shibuya...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 29 · cue 29</span>
+<p class="ja jp">ハロウィーンのときに<ruby>外<rt>そと</rt></ruby>で<ruby>酒<rt>さけ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>むことを<ruby>禁止<rt>きんし</rt></ruby>するルールを<ruby>作<rt>つく</rt></ruby>りました。と<ruby>書<rt>か</rt></ruby>いてあります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0029.mp3')">▶</button></p>
+<p class="ro romaji">Halloween no toki ni soto de sake o nomu koto o kinshi suru rūru o tsukurimashita. to kaite arimasu.</p>
+<p class="vi">...“đã làm ra quy tắc cấm uống rượu ngoài đường vào Halloween” — bài viết ghi vậy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 30 · cue 30</span>
+<p class="ja jp">これから、<ruby>私<rt>わたし</rt></ruby>の<ruby>思<rt>おも</rt></ruby>ったことを<ruby>言<rt>い</rt></ruby>いたいと<ruby>思<rt>おも</rt></ruby>います。<ruby>毎年<rt>まいとし</rt></ruby>、このハロウィーンの<ruby>時期<rt>じき</rt></ruby>になると、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0030.mp3')">▶</button></p>
+<p class="ro romaji">Kore kara, watashi no omotta koto o iitai to omoimasu. Maitoshi, kono Halloween no jiki ni naru to,</p>
+<p class="vi">Giờ mình muốn nói suy nghĩ của mình. Mỗi năm, khi tới mùa Halloween...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 31 · cue 31</span>
+<p class="ja jp"><ruby>渋谷<rt>しぶや</rt></ruby>や<ruby>新宿<rt>しんじゅく</rt></ruby>に<ruby>人<rt>ひと</rt></ruby>がたくさん<ruby>集<rt>あつ</rt></ruby>まって、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0031.mp3')">▶</button></p>
+<p class="ro romaji">Shibuya ya Shinjuku ni hito ga takusan atsumatte,</p>
+<p class="vi">Nhiều người tụ tập ở Shibuya và Shinjuku...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 32 · cue 32</span>
+<p class="ja jp">お<ruby>酒<rt>さけ</rt></ruby>を<ruby>道路<rt>どうろ</rt></ruby>で<ruby>飲<rt>の</rt></ruby>んで、<ruby>車<rt>くるま</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に<ruby>登<rt>のぼ</rt></ruby>ったり、<ruby>暴<rt>あば</rt></ruby>れている<ruby>人<rt>ひと</rt></ruby>をニュースでよく<ruby>見<rt>み</rt></ruby>ました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0032.mp3')">▶</button></p>
+<p class="ro romaji">O-sake o dōro de nonde, kuruma no ue ni nobottari, abarete iru hito o nyūsu de yoku mimashita.</p>
+<p class="vi">Uống rượu trên đường, leo lên nóc xe, rồi thường thấy tin tức về người gây rối.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 33 · cue 33</span>
+<p class="ja jp"><ruby>警察<rt>けいさつ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>たちが<ruby>大変<rt>たいへん</rt></ruby>な<ruby>思<rt>おも</rt></ruby>いをしているような<ruby>報道<rt>ほうどう</rt></ruby>がされていました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0033.mp3')">▶</button></p>
+<p class="ro romaji">Keisatsu no hito-tachi ga taihen na omoi o shite iru yō na hōdō ga sarete imashita.</p>
+<p class="vi">Có vẻ tin tức nói cảnh sát vất vả biết bao.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 34 · cue 34</span>
+<p class="ja jp"><ruby>毎年<rt>まいとし</rt></ruby>のことなので、<ruby>大変<rt>たいへん</rt></ruby>だな、<ruby>危<rt>あぶ</rt></ruby>ないなと<ruby>思<rt>おも</rt></ruby>っていました。このルールができることによって、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0034.mp3')">▶</button></p>
+<p class="ro romaji">Maitoshi no koto na node, taihen da na, abunai na to omotte imashita. Kono rūru ga dekiru koto ni yotte,</p>
+<p class="vi">Vì chuyện xảy ra mỗi năm, mình từng nghĩ “vất vả thật, nguy hiểm thật”. Nhờ có quy tắc này...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 35 · cue 35</span>
+<p class="ja jp">その<ruby>地域<rt>ちいき</rt></ruby>に<ruby>住<rt>す</rt></ruby>んでいる<ruby>人<rt>ひと</rt></ruby>たちの<ruby>安全<rt>あんぜん</rt></ruby>が<ruby>守<rt>まも</rt></ruby>られればいいなと<ruby>思<rt>おも</rt></ruby>います。<ruby>皆<rt>みな</rt></ruby>さんはどう<ruby>思<rt>おも</rt></ruby>いましたか？<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0035.mp3')">▶</button></p>
+<p class="ro romaji">Sono chiiki ni sunde iru hito-tachi no anzen ga mamorareba ii na to omoimasu. Minasan wa dō omimashita ka?</p>
+<p class="vi">Mong an toàn cho người dân sống ở khu vực đó. Còn các bạn nghĩ sao?</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 36 · cue 36</span>
+<p class="ja jp"><ruby>今<rt>いま</rt></ruby>まで<ruby>通<rt>どお</rt></ruby>り、お<ruby>店<rt>みせ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>では<ruby>美味<rt>おい</rt></ruby>しい<ruby>食<rt>た</rt></ruby>べ<ruby>物<rt>もの</rt></ruby>を<ruby>食<rt>た</rt></ruby>べながらお<ruby>酒<rt>さけ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>むことができるので、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0036.mp3')">▶</button></p>
+<p class="ro romaji">Ima made dōri, o-mise no naka de wa oishii tabemono o tabenagara o-sake o nomu koto ga dekiru node,</p>
+<p class="vi">Vẫn như trước, trong cửa hàng vừa ăn ngon vừa uống rượu được nên...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 37 · cue 37</span>
+<p class="ja jp">お<ruby>店<rt>みせ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で、<ruby>今<rt>いま</rt></ruby>まで<ruby>通<rt>どお</rt></ruby>り、ハロウィーンパーティーを<ruby>楽<rt>たの</rt></ruby>しんでもらえたらなと<ruby>思<rt>おも</rt></ruby>います。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0037.mp3')">▶</button></p>
+<p class="ro romaji">O-mise no naka de, ima made dōri, Halloween pātī o tanoshinde moraetara na to omoimasu.</p>
+<p class="vi">Mong mọi người vẫn tận hưởng tiệc Halloween trong cửa hàng như trước.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 38 · cue 38</span>
+<p class="ja jp">ハロウィーン、ハロウィンのことです。<ruby>禁止<rt>きんし</rt></ruby>（きんし）ダメということです。ルール<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0038.mp3')">▶</button></p>
+<p class="ro romaji">Halloween, Halloween no koto desu. Kinshi (kinshi) dame to iu koto desu. Rūru</p>
+<p class="vi">Halloween — tức là Harowin. <span class="jp">禁止</span> (kinshi) nghĩa là không được. <span class="jp">ルール</span>...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 39 · cue 39</span>
+<p class="ja jp">きそく、きまりのことです。<ruby>一部<rt>いちぶ</rt></ruby>（いちぶ）<ruby>一部<rt>いちぶ</rt></ruby>の<ruby>反対<rt>はんたい</rt></ruby>は、<ruby>全部<rt>ぜんぶ</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0039.mp3')">▶</button></p>
+<p class="ro romaji">Kisoku, kimari no koto desu. Ichibu (ichibu) ichibu no hantai wa, zenbu desu.</p>
+<p class="vi"><span class="jp">きそく</span> = quy tắc, <span class="jp">きまり</span> = điều quy định. <span class="jp">一部</span> (ichibu) — nghĩa đối lập là <span class="jp">全部</span>.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 40 · cue 40</span>
+<p class="ja jp">コンビニ＝コンビニエンスストアのことです。では<ruby>今日<rt>きょう</rt></ruby>はこの<ruby>辺<rt>へん</rt></ruby>で。またね！<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0040.mp3')">▶</button></p>
+<p class="ro romaji">Konbini = konbiniensu sutoa no koto desu. De wa kyō wa kono hen de. Mata ne!</p>
+<p class="vi"><span class="jp">コンビニ</span> = cửa hàng tiện lợi. Vậy hôm nay dừng ở đây. Hẹn gặp lại!</p>
+</div>
+
+<h3>📝 Ngữ pháp trong bài — 3 mẫu xuất hiện thật</h3>
+
+<div class="grammar-note">
+<strong>① <span class="pattern">〜ことを禁止する／〜こと（を）禁止しました</span> — “cấm làm X”</strong>
+<span class="pattern">ハロウィーンのときに外で酒を飲むことを禁止するルールを作りました。(cue 7)</span>
+<span class="pattern">東京の渋谷区は去年、外で酒を飲むことを禁止しました。(cue 4)</span>
+<p>Cấu trúc: danh từ / <span class="jp">〜こと</span> + を + <span style="color:var(--purple,#5b4bbd);font-weight:600">禁止 = Cấm Chỉ</span> (<span class="jp">禁</span> = <em>cấm</em>, <span class="jp">止</span> = <em>dừng</em>). Đây là cách viết trong <strong>tin tức và văn bản luật</strong>; đời thường nói <span class="jp">〜てはいけない</span> / <span class="jp">〜だめ</span> (cue 16: <span class="jp">ダメということです</span>).</p>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">外 — Hán Việt: Ngoại</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">酒 — Hán Việt: Tửu</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">飲 — Hán Việt: Ẩm</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">作 — Hán Việt: Tác</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">東 — Hán Việt: Đông</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">京 — Hán Việt: Kinh</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">渋 — Hán Việt: Trọc</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">谷 — Hán Việt: Cốc</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">区 — Hán Việt: Khu</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">去 — Hán Việt: Khứ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">年 — Hán Việt: Niên</span>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">止 — Hán Việt: Chỉ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">禁 — Hán Việt: Cấm</span>
+</div>
+
+<div class="grammar-note">
+<strong>② <span class="pattern">〜たり〜たりする</span> — “làm X rồi làm Y, v.v.” (liệt kê hành động)</strong>
+<span class="pattern">外で騒いだり、ごみを捨てたりすることが問題になっています。(cue 3)</span>
+<span class="pattern">お酒を道路で飲んで、車の上に登ったり、暴れている人をニュースでよく見ました。(cue 32)</span>
+<p>Liệt kê từ hai hành động trở lên cùng loại; câu thường kết thúc bằng <span class="jp">する</span> hoặc một nhận xét. Hán Việt: <span style="color:var(--purple,#5b4bbd);font-weight:600">騒 = Táo</span> (<em>làm ồn</em>), <span style="color:var(--purple,#5b4bbd);font-weight:600">捨 = Xá</span> (<em>vứt bỏ</em>), <span style="color:var(--purple,#5b4bbd);font-weight:600">登 = Đăng</span> (<em>leo lên</em>).</p>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">外 — Hán Việt: Ngoại</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">問 — Hán Việt: Vấn</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">題 — Hán Việt: Đề</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">酒 — Hán Việt: Tửu</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">道 — Hán Việt: Đạo</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">路 — Hán Việt: Lộ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">飲 — Hán Việt: Ẩm</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">車 — Hán Việt: Xa</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">上 — Hán Việt: Thượng</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">暴 — Hán Việt: Bạo</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">人 — Hán Việt: Nhân</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">見 — Hán Việt: Kiến</span>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">捨 — Hán Việt: Xá</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">登 — Hán Việt: Đăng</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">騒 — Hán Việt: Táo</span>
+</div>
+
+<div class="grammar-note">
+<strong>③ <span class="pattern">〜ことによって</span> — “nhờ/vì có việc X”</strong>
+<span class="pattern">このルールができることによって、その地域に住んでいる人たちの安全が守られればいいなと思います。(cue 34–35)</span>
+<p><span class="jp">〜こと</span> nominalize một sự việc, <span class="jp">によって</span> chỉ <strong>nguyên nhân / phương tiện</strong> (thường là điều xảy ra ngoài ý muốn). Hán Việt: <span style="color:var(--purple,#5b4bbd);font-weight:600">地域 = Địa Vực</span> (<em>khu vực</em>), <span style="color:var(--purple,#5b4bbd);font-weight:600">安全 = An Toàn</span>, <span style="color:var(--purple,#5b4bbd);font-weight:600">守 = Thủ</span> (<em>giữ, bảo vệ</em>).</p>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">住 — Hán Việt: Trú</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">人 — Hán Việt: Nhân</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">思 — Hán Việt: Tư</span>
+<span style="color:var(--purple,#5b4bbd);font-weight:600">全 — Hán Việt: Toàn</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">地 — Hán Việt: Địa</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">域 — Hán Việt: Vực</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">守 — Hán Việt: Thủ</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">安 — Hán Việt: An</span>
+</div>
+</section>
+
+<!-- ============================================================
+     03 — TỪ VỰNG
+     ============================================================ -->
+<section class="card" id="s3">
+<h2><span class="num">03</span> 3. Từ vựng — Vocabulary (12 từ)</h2>
+<p class="small">12 từ rút ra từ 40 câu của bài. Cột cuối ghi cue xuất hiện.</p>
+
+<table class="data">
+<thead>
+<tr><th style="width:16%">漢字 / Từ</th><th style="width:14%">Kana</th><th style="width:14%">Romaji</th><th style="width:18%">Hán Việt</th><th style="width:38%">Nghĩa VI &amp; trong bài</th></tr>
+</thead>
+<tbody>
+<tr><td class="jp">禁止</td><td class="kana">きんし</td><td class="romaji">kinshi</td><td class="hv">Cấm Chỉ</td><td>Cấm, sự cấm — <span class="jp">外で酒を飲むことを禁止するルール</span> (cue 7, 16)</td></tr>
+<tr><td class="jp">規則</td><td class="kana">きそく</td><td class="romaji">kisoku</td><td class="hv">Quy Tắc</td><td>Quy tắc (= ルール) — <span class="jp">ルール規則、決まりのことです</span> (cue 17)</td></tr>
+<tr><td class="jp">一部</td><td class="kana">いちぶ</td><td class="romaji">ichibu</td><td class="hv">Nhất Bộ</td><td>Một phần — <span class="jp">全体の中の、ある部分</span> (cue 18–20)</td></tr>
+<tr><td class="jp">全部</td><td class="kana">ぜんぶ</td><td class="romaji">zenbu</td><td class="hv">Toàn Bộ</td><td>Tất cả, hết — <span class="jp">一部の反対は、全部です</span> (cue 20, 39)</td></tr>
+<tr><td class="jp">問題</td><td class="kana">もんだい</td><td class="romaji">mondai</td><td class="hv">Vấn Đề</td><td>Vấn đề — <span class="jp">することが問題になっています</span> (cue 3, 5, 11)</td></tr>
+<tr><td class="jp">歌舞伎町</td><td class="kana">かぶきちょう</td><td class="romaji">Kabukichō</td><td class="hv">Ca Vũ Kỹ Đình</td><td>Phố Kabukichō (Shinjuku) — <span class="jp">新宿の歌舞伎町に集まって</span> (cue 2, 5)</td></tr>
+<tr><td class="jp">騒ぐ</td><td class="kana">さわぐ</td><td class="romaji">sawagu</td><td class="hv">Táo (噪)</td><td>Làm ồn, ồn ào — <span class="jp">外で騒いだり、ごみを捨てたり</span> (cue 3, 12)</td></tr>
+<tr><td class="jp">捨てる</td><td class="kana">すてる</td><td class="romaji">suteru</td><td class="hv">Xá (捨)</td><td>Vứt, bỏ — <span class="jp">ごみを捨てたりしないでください</span> (cue 3, 12)</td></tr>
+<tr><td class="jp">仮装</td><td class="kana">かそう</td><td class="romaji">kasō</td><td class="hv">Giả Trang</td><td>Hóa trang — <span class="jp">子どもたちが仮装して</span> (cue 15)</td></tr>
+<tr><td class="jp">前夜祭</td><td class="kana">ぜんやさい</td><td class="romaji">zenyasai</td><td class="hv">Tiền Dạ Tế</td><td>Đêm trước lễ (1/11) — <span class="jp">キリスト教の行事（11月1日）の前夜祭</span> (cue 14)</td></tr>
+<tr><td class="jp">場所</td><td class="kana">ばしょ</td><td class="romaji">basho</td><td class="hv">Trường Sở</td><td>Nơi, chỗ — <span class="jp">この場所の中にあるコンビニ</span> (cue 10)</td></tr>
+<tr><td class="jp">安全</td><td class="kana">あんぜん</td><td class="romaji">anzen</td><td class="hv">An Toàn</td><td>An toàn — <span class="jp">住んでいる人たちの安全が守られれば</span> (cue 35)</td></tr>
+
+</tbody>
+</table>
+
+<div class="grammar-note" style="margin-top:12px">
+<strong>Hán Việt (漢越) — đọc theo Hán ngữ, tra từng chữ để nhớ gốc Hán:</strong><br>
+<span class="jp">禁</span> = Cấm — <em>không được (禁止 = cấm chỉ)</em> · <span class="jp">止</span> = Chỉ — <em>dừng, chặn</em> · <span class="jp">規則</span> = Quy Tắc — <em>quy tắc (ルール)</em> · <span class="jp">一部</span> = Nhất Bộ — <em>một phần</em> · <span class="jp">全部</span> = Toàn Bộ — <em>tất cả, hết</em><br>
+<span class="jp">問題</span> = Vấn Đề — <em>vấn đề</em> · <span class="jp">新宿</span> = Tân Túc — <em>quận Shinjuku (Tokyo)</em> · <span class="jp">渋谷</span> = Trọc Cốc — <em>quận Shibuya</em> · <span class="jp">歌舞伎</span> = Ca Vũ Kỹ — <em>múa hát truyền thống</em> · <span class="jp">町</span> = Đình — <em>phố, khu phố</em><br>
+<span class="jp">騒</span> = Táo (噪) — <em>làm ồn (騒ぐ)</em> · <span class="jp">捨</span> = Xá — <em>vứt bỏ (捨てる)</em> · <span class="jp">仮装</span> = Giả Trang — <em>hóa trang</em> · <span class="jp">前夜祭</span> = Tiền Dạ Tế — <em>đêm trước lễ</em> · <span class="jp">聖人</span> = Thánh Nhân — <em>vị thánh</em><br>
+<span class="jp">記念</span> = Kỷ Niệm — <em>kỷ niệm</em> · <span class="jp">行事</span> = Hành Sự — <em>sự kiện, lễ</em> · <span class="jp">記事</span> = Ký Sự — <em>bài viết, bản tin</em> · <span class="jp">場所</span> = Trường Sở — <em>nơi chốn</em> · <span class="jp">地域</span> = Địa Vực — <em>khu vực</em><br>
+<span class="jp">安全</span> = An Toàn — <em>an toàn</em> · <span class="jp">守</span> = Thủ — <em>giữ, bảo vệ (守られる)</em> · <span class="jp">警察</span> = Cảnh Sát — <em>cảnh sát</em> · <span class="jp">区長</span> = Khu Trưởng — <em>quận trưởng</em> · <span class="jp">反対</span> = Phản Đối — <em>trái ngược, đối lập</em><br>
+<span class="jp">報道</span> = Báo Đạo — <em>tin tức, phóng sự</em> · <span class="jp">食料品</span> = Thực Liệu Phẩm — <em>thực phẩm</em> · <span class="jp">日用品</span> = Nhật Dụng Phẩm — <em>đồ dùng hằng ngày</em> · <span class="jp">手軽</span> = Thủ Khinh — <em>dễ dùng, tiện lợi</em> · <span class="jp">小型</span> = Tiểu Hình — <em>kích cỡ nhỏ</em><br>
+<span class="jp">今年</span> = Kim Niên — <em>năm nay</em> · <span class="jp">去年</span> = Khứ Niên — <em>năm ngoái</em> · <span class="jp">毎年</span> = Mãi Niên — <em>mỗi năm</em> · <span class="jp">時期</span> = Thời Kỳ — <em>thời kỳ, mùa</em> · <span class="jp">新聞</span> = Tân Văn — <em>báo</em> · <span class="jp">雑誌</span> = Tạp Chí — <em>tạp chí</em><br>
+<span class="jp">多</span> = Đa — <em>nhiều (多く)</em> · <span class="jp">外</span> = Ngoại — <em>ngoài (外で)</em> · <span class="jp">酒</span> = Tửu — <em>rượu</em> · <span class="jp">飲</span> = Âm — <em>uống (飲む)</em> · <span class="jp">集</span> = Tập — <em>tụ tập (集まる)</em> · <span class="jp">問題</span> = Vấn Đề — <em>vấn đề</em>
+</div>
+</section>
+
+<section class="card" id="s4">
+<h2><span class="num">04</span> 4. Bài tập — Exercises (5 câu)</h2>
+<p class="small">Làm hết rồi mới bấm <em>Xem đáp án</em>. Các dạng: điền kana (2 câu), chọn nghĩa (2 câu), romaji → JA (1 câu).</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B1</span> <strong>Điền kana:</strong> この〈 <span class="blank">&nbsp;</span> 〉の中にあるコンビニなどには、酒を売らないように頼みます。（場所 — nơi, chỗ）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">ばしょ</span></li>
+<li><span class="opt">B.</span> <span class="jp">ばしょう</span></li>
+<li><span class="opt">C.</span> <span class="jp">はしょ</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — ばしょ (basho)</p>
+<p><span class="jp">場所</span> đọc <span class="kana">ばしょ</span> (ば + しょ), nghĩa là “nơi, chỗ”. Chữ B <span class="kana">ばしょう</span> kéo dài う sai; chữ C mất dấu濁 ば. Hán Việt: 場 = Trường, 所 = Sở.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B2</span> <strong>Điền kana:</strong> 外で酒を飲むことを〈 <span class="blank">&nbsp;</span> 〉するルールを作りました。（禁止 — cấm）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">きんし</span></li>
+<li><span class="opt">B.</span> <span class="jp">きんせい</span></li>
+<li><span class="opt">C.</span> <span class="jp">きんち</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — きんし (kinshi)</p>
+<p><span class="jp">禁止</span> âm Hán: <span class="kana">きん</span> + <span class="kana">し</span> (止 = chỉ). Chữ B đọc như “cấm chế” sai âm; chữ C viết し thành ち (kinshi → kinchi). Cấu trúc: <span class="jp">〜ことを禁止する</span> = cấm làm X (cue 7).</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B3</span> <strong>Chọn nghĩa đúng:</strong> 聖人を記念するキリスト教の行事（11月1日）の<b>前夜祭</b>。<span class="small">(cue 14)</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> Đêm trước ngày lễ kỷ niệm (1/11)</li>
+<li><span class="opt">B.</span> Lễ chính long trọng nhất</li>
+<li><span class="opt">C.</span> Bữa tiệc sau khi lễ kết thúc</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p><span class="jp">前夜祭</span> = 前夜 (đêm trước) + 祭 (lễ) → “lễ đêm trước”, tức đêm 31/10 trước ngày 1/11. Chữ B nhầm với lễ chính; chữ C đảo nghĩa “sau lễ”.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B4</span> <strong>Chọn nghĩa đúng:</strong> 一部の反対は、全部です。<span class="small">(cue 20, 39)</span></div>
+<ul class="choices">
+<li><span class="opt">A.</span> 一部 = “một phần”; nghĩa đối lập của nó là 全部 = “tất cả”.</li>
+<li><span class="opt">B.</span> 一部 = “bản tin”; nghĩa đối lập là 新聞 = “báo”.</li>
+<li><span class="opt">C.</span> 一部 = “một người”; nghĩa đối lập là 全員 = “hết mọi người”.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A</p>
+<p>Bài giảng giải (cue 18–20): <span class="jp">一部</span> (いちぶ) = một phần trong toàn thể, và <span class="jp">一部の反対は、全部です</span> — đối lập của 一部 là 全部 (ぜんぶ, tất cả). 新聞/全員 là từ khác, không nằm trong cặp này.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B5</span> <strong>Chọn JA đúng từ romaji:</strong> <em>"Soto de sake o nomu koto o kinshi shimashita."</em></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">外で酒を飲むことを禁止しました。</span></li>
+<li><span class="opt">B.</span> <span class="jp">外で酒を飲むことを許しました。</span></li>
+<li><span class="opt">C.</span> <span class="jp">外で酒を飲むことを始めました。</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — 外で酒を飲むことを禁止しました。</p>
+<p><span class="jp">禁止しました</span> = kinshi shimashita (cấm). Chữ B 許しました =許した = cho phép (ngược nghĩa); chữ C 始めました = bắt đầu — cả hai đều không khớp romaji <em>kinshi</em>.</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>5/5 bài tập → đọc lại mục 02 rồi chuyển bài tiếp theo qua <a href="https://nguyenluunhatminh02.github.io/japanese-vlog-lessons/">trang tổng quan</a> · làm sai 1–2 câu → đọc lại câu tương ứng · sai ≥3 → ôn lại 12 từ vựng (mục 03).</p>
+</div></div>
+</section>
+
+<section class="card" id="s5">
+<h2><span class="num">05</span> 5. Đoán hiểu — Comprehension (2 câu)</h2>
+<p class="small">Trả lời theo nội dung 40 câu ở mục 02. Bấm mở đáp án để đối chiếu.</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H1</span> 新宿区 cấm uống rượu ngoài đường ở khu vực nào?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Toàn bộ quận Shibuya</li>
+<li><span class="opt">B.</span> Một phần Shinjuku Sanchōme và Kabukichō 1-chōme</li>
+<li><span class="opt">C.</span> Trước cửa ga Shibuya</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p>Cue 8 nguyên văn: <span class="jp">新宿三丁目と歌舞伎町一丁目の一部では…</span> — “Ở <strong>một phần</strong> của Shinjuku Sanchōme và Kabukichō 1-chōme…”. A nhầm quận (Shibuya là nơi đi trước, cue 4); C bịa địa danh.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H2</span> 新宿区 đã làm quy tắc giống quận nào?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> 渋谷区</li>
+<li><span class="opt">B.</span> 豊島区</li>
+<li><span class="opt">C.</span> 港区</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — 渋谷区</p>
+<p>Cue 6 và 27–28: <span class="jp">渋谷区と同じように</span> / <span class="jp">渋谷区と同じルールを今年作ったのは、何区ですか？…新宿区です。</span> — Shinjuku làm cùng quy tắc với Shibuya (vì năm ngoái Shibuya cấm trước, cue 4–5). 豊島区 và 港区 không xuất hiện trong bài.</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>2/2 hiểu → đọc lại mục 02 rồi chuyển bài tiếp theo qua <a href="https://nguyenluunhatminh02.github.io/japanese-vlog-lessons/">trang tổng quan</a> · sai 1 câu → nghe lại cue tương ứng rồi trả lời lại · sai cả 2 → đọc lại toàn bộ 40 khối trước khi qua bài mới.</p>
+</div></div>
+</section>
+
+<nav class="pager">
+<a class="home" href="https://nguyenluunhatminh02.github.io/japanese-vlog-lessons/"><span class="dir">📚 Về trang tổng quan</span><span class="ttl">Danh sách bài — Japanese Vlog Lessons</span></a>
+</nav>
+
+<footer class="end">NHK NEWS WEB EASY · Bài 30 / cues 1–40 — ハロウィーンについてのニュース · Notion-ready HTML</footer>
+
+</div>
+<script>
+var _au=null;
+function playSeg(btn,id){
+  if(_au){_au.pause();document.querySelectorAll(".play-btn.playing").forEach(function(b){b.classList.remove("playing");b.textContent="▶";});}
+  if(btn.classList.contains("playing")){_au=null;return;}
+  _au=new Audio("audio/"+id);
+  _au.onended=function(){btn.classList.remove("playing");btn.textContent="▶";};
+  btn.classList.add("playing");btn.textContent="⏸";
+  _au.play();
+}
+</script>
+</body>
+</html>

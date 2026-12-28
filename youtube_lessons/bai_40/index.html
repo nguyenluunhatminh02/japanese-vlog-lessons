@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 40 — 【3日間の夕飯献立】胃腸に優しい和食レシピ！食べ過ぎリセットやダイエットにも使えるヘルシーな晩ごはん</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --hl: #fff4c8;
+  --hl-line: #e8c65a;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --jp-serif: "Noto Serif JP", "Hiragino Mincho", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --hl: #4a4216;
+    --hl-line: #a58b2e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 22px 80px;
+}
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.hero .badge-level {
+  display: inline-block;
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+.callout.tip { border-left-color: var(--purple); background: var(--purple-soft); }
+table.data { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.2px; background: var(--paper); }
+table.data th { text-align: left; background: var(--paper-2); border-bottom: 2px solid var(--line); padding: 8px 10px; font-size: 13px; letter-spacing: .01em; }
+table.data td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data td.hv { color: var(--purple, #5b4bbd); font-weight: 600; white-space: nowrap; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+.jp { font-family: var(--jp); }
+.jp-serif { font-family: var(--jp-serif); }
+ruby { ruby-align: center; }
+rt {
+  font-family: var(--jp);
+  font-size: .55em;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+.kana { font-family: var(--jp); }
+.romaji {
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: .9em;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+.jp-sent {
+  font-family: var(--jp);
+  font-size: 1.12em;
+  line-height: 2.0;
+  margin: 4px 0;
+}
+.vocab-hl {
+  background: var(--hl);
+  border-bottom: 2px solid var(--hl-line);
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+.line-block {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+.line-block .line-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.line-block .ja {
+  font-family: var(--jp);
+  font-size: 1.18em;
+  line-height: 2.05;
+  margin: 6px 0 2px;
+}
+.line-block .ro { margin: 2px 0; }
+.line-block .vi {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.seg-title {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin: 20px 0 6px;
+  color: var(--accent);
+}
+
+.grammar-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  padding: 18px 20px;
+  margin: 14px 0;
+}
+.grammar-card .pattern {
+  font-family: var(--jp);
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+}
+
+.question {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+.question .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.question .q-text { font-weight: 600; margin-bottom: 8px; }
+.question .q-text .jp-sent { font-weight: 500; }
+.choices { list-style: none; margin: 8px 0 0; padding: 0; }
+.choices li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.choices li .opt {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.choices li .jp { font-size: 1.02em; }
+.blank {
+  display: inline-block;
+  min-width: 90px;
+  border-bottom: 2px dashed var(--accent);
+  text-align: center;
+  font-family: var(--jp);
+  padding: 0 6px;
+}
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+details.answer .body ul { margin: 6px 0; }
+details.answer .body ul li { margin: 3px 0; }
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.pager a {
+  flex: 1 1 220px;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pager a .dir { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a .ttl { font-weight: 600; color: var(--accent); display: block; margin-top: 2px; }
+.pager a.home { text-align: center; flex: 1 1 100%; }
+
+.play-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:8px; border:none; border-radius:50%; background:var(--accent,#c94b3f); color:#fff; font-size:13px; cursor:pointer; vertical-align:middle; transition:transform .1s; }
+.play-btn:hover{transform:scale(1.15)}
+.play-btn.playing{background:#1f6a43}
+
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 26px; }
+  .card { padding: 20px 16px; }
+  .choices li { flex-wrap: wrap; }
+}
+
+.grammar-note {
+  margin: 8px 0 0 0;
+  padding: 10px 14px;
+  background: #fff8e1;
+  border-left: 3px solid #ffa726;
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.grammar-note strong {
+  color: #e65100;
+  font-weight: 600;
+}
+.grammar-note .pattern {
+  font-family: var(--jp);
+  font-size: 14px;
+  color: #bf360c;
+  margin: 2px 0;
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  .grammar-note {
+    background: #2a2520;
+    border-left-color: #ff9800;
+  }
+  .grammar-note strong { color: #ffb74d; }
+  .grammar-note .pattern { color: #ffcc80; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero">
+<div class="eyebrow">Japanese YouTube · Bài 40 · Cues 1–50 · 3日間の夕飯献立</div>
+<span class="badge-level">🎓 N3 — 50 khối · 50 câu</span>
+<h1>Bài 40 — 【3日間の夕飯献立】胃腸に優しい和食レシピ！食べ過ぎリセットやダイエットにも使えるヘルシーな晩ごはん</h1>
+<p class="lead">Video hướng dẫn thực đơn <span class="jp">3日間</span> cơm tối kiểu Nhật tốt cho dạ dày: ngày 1 với <span class="jp">豆腐と小松菜の和風あん</span>, ngày 2 với <span class="jp">豆腐入り鶏のハンバーグ</span>, ngày 3 với <span class="jp">鮭のおろし煮</span> — học từ vựng ẩm thực Nhật cùng mẫu <span class="jp">〜に優しい / 〜たら / 〜ながら</span> ngay trong câu thật. (<a href="https://www.youtube.com/watch?v=Iy1q1nx59q0">video gốc trên YouTube</a>)</p>
+<div class="chips">
+<span class="chip">Cue range: <strong>1–50</strong> (50 câu)</span>
+<span class="chip">Thời lượng: <strong>14:38</strong> (0:02 → 14:38)</span>
+<span class="chip">🔊 Audio s0001–s0050 — mỗi khối 1 nút ▶</span>
+<span class="chip">📖 Thứ tự đọc: JA (có furigana) → romaji → nghĩa VI</span>
+</div>
+</header>
+
+<section class="card" id="s1">
+<h2><span class="num">01</span> 1. Mục tiêu bài học</h2>
+<ul class="checklist">
+<li>Nghe–đọc được <strong>50 câu (50 khối)</strong> về 3 ngày cơm tối kiểu Nhật tốt cho dạ dày — nghe audio thật rồi tự đọc lại theo romaji.</li>
+<li>Ghi nhớ <strong>12 từ vựng</strong> quanh ẩm thực &amp; bếp Nhật: <span class="jp">献立・胃腸・消化・副菜・白だし・大根おろし・汁物・片栗粉・調味料・作り置き・薄切り・保存容器</span></li>
+<li>Nắm <strong>3 mẫu câu</strong> xuất hiện thật trong đoạn này: <span class="jp">〜に優しい</span> (tốt cho…), <span class="jp">〜たら</span> (sau khi…) và <span class="jp">〜ながら</span> (vừa… vừa…).</li>
+<li>Kể lại được <strong>nội dung video</strong>: 3 ngày nấu những món gì, vì sao tốt cho <span class="jp">胃腸</span>, và các bước chế biến chính.</li>
+</ul>
+</section>
+
+<section class="card" id="s2">
+<h2><span class="num">02</span> 2. Bài học — 50 câu</h2>
+<div class="seg-title">🎬 Mở đầu — Giới thiệu video</div>
+<div class="line-block">
+<span class="line-tag">Câu 1 · cue 1</span>
+<p class="ja jp">ご<ruby>視聴<rt>しちょう</rt></ruby>ありがとうございます<ruby>今回<rt>こんかい</rt></ruby>のテーマは「<ruby>消化<rt>しょうか</rt></ruby>の<ruby>良<rt>よ</rt></ruby>い<ruby>優<rt>や</rt></ruby>しい<ruby>和食<rt>わしょく</rt></ruby>」<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0001.mp3')">▶</button></p>
+<p class="ro romaji">Goshichō arigatō gozaimasu. konkai no tēma wa shōka no yoi yasashii washoku.</p>
+<p class="vi">Cảm ơn mọi người đã xem. Chủ đề lần này là "món Nhật dễ tiêu hóa, nhẹ nhàng".</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 2 · cue 2</span>
+<p class="ja jp">レシピの<ruby>分量<rt>ぶんりょう</rt></ruby>は<ruby>概要欄<rt>がいようらん</rt></ruby>を<ruby>御<rt>ご</rt></ruby><ruby>覧<rt>らん</rt></ruby>ください<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0002.mp3')">▶</button></p>
+<p class="ro romaji">Reshipi no bunryō wa gaiyōran o goran kudasai.</p>
+<p class="vi">Phần định lượng công thức hãy xem ở mục mô tả nhé.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 3 · cue 3</span>
+<p class="ja jp"><ruby>1日目<rt>いちにちめ</rt></ruby>：<ruby>豆腐<rt>とうふ</rt></ruby>と<ruby>小松菜<rt>こまつな</rt></ruby>の<ruby>和風<rt>わふう</rt></ruby>あん、キャベツの<ruby>白<rt>しろ</rt></ruby>だし<ruby>和<rt>わ</rt></ruby>え、<ruby>大根<rt>だいこん</rt></ruby>おろし、じゃがいもの<ruby>味噌汁<rt>みそしる</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0003.mp3')">▶</button></p>
+<p class="ro romaji">Ichinichime: tōfu to komatsuna no wafū an, kyabetsu no shiro-dashi ae, daikon oroshi, jagaimo no misoshiru.</p>
+<p class="vi">Ngày 1: đậu phụ và rau komatsuna sốt kiểu Nhật, bắp cải trộn dashi trắng, củ cải mài, súp miso khoai tây.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 4 · cue 4</span>
+<p class="ja jp"><ruby>消化<rt>しょうか</rt></ruby>の<ruby>良<rt>よ</rt></ruby>いキャベツを<ruby>使<rt>つか</rt></ruby>った<ruby>副菜<rt>ふくさい</rt></ruby>ざく<ruby>切<rt>き</rt></ruby>りしたキャベツをレンジで<ruby>2分<rt>にふん</rt></ruby><ruby>加熱<rt>かねつ</rt></ruby>します<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0004.mp3')">▶</button></p>
+<p class="ro romaji">Shōka no yoi kyabetsu o tsukatta fukusai. Zakukiri shita kyabetsu o renji de nifun kanetsu shimasu.</p>
+<p class="vi">Món phụ dùng bắp cải dễ tiêu hóa. Bắp cải cắt thô đem quay lò vi sóng 2 phút.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 5 · cue 5</span>
+<p class="ja jp"><ruby>良<rt>よ</rt></ruby>く<ruby>混<rt>ま</rt></ruby>ぜたら<ruby>冷水<rt>れいすい</rt></ruby>で<ruby>洗<rt>あら</rt></ruby>って<ruby>水気<rt>みずけ</rt></ruby>を<ruby>絞<rt>しぼ</rt></ruby>ります<ruby>味<rt>あじ</rt></ruby><ruby>付<rt>つ</rt></ruby>けは<ruby>白<rt>しろ</rt></ruby>だしで<ruby>簡単<rt>かんたん</rt></ruby>に<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0005.mp3')">▶</button></p>
+<p class="ro romaji">Yoku mazetara reisui de aratte, mizuke o shiborimasu. Ajitsuke wa shiro-dashi de kantan ni.</p>
+<p class="vi">Trộn đều rồi rửa nước lạnh, vắt ráo nước. Nêm đơn giản với dashi trắng.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 6 · cue 6</span>
+<p class="ja jp"><ruby>白<rt>しろ</rt></ruby>だしの<ruby>種類<rt>しゅるい</rt></ruby>で<ruby>味<rt>あじ</rt></ruby>が<ruby>違<rt>ちが</rt></ruby>うので<ruby>少<rt>すく</rt></ruby>なめからスタートして<ruby>調整<rt>ちょうせい</rt></ruby>してください<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0006.mp3')">▶</button></p>
+<p class="ro romaji">Shiro-dashi no shurui de aji ga chigau node, sukuname kara sutāto shite chōsei shite kudasai.</p>
+<p class="vi">Tùy loại dashi trắng mà vị khác nhau, nên bắt đầu với lượng ít rồi điều chỉnh.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 7 · cue 7</span>
+<p class="ja jp">かつお<ruby>節<rt>ぶし</rt></ruby>をふりかけて<ruby>和<rt>わ</rt></ruby>えたら<ruby>完成<rt>かんせい</rt></ruby><ruby>浅<rt>あさ</rt></ruby><ruby>漬<rt>づ</rt></ruby>けのようで<ruby>作<rt>つく</rt></ruby>り<ruby>置<rt>お</rt></ruby>きにもおすすめ<ruby>主菜<rt>しゅさい</rt></ruby>は<ruby>体<rt>からだ</rt></ruby>に<ruby>優<rt>や</rt></ruby>しい<ruby>和食<rt>わしょく</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0007.mp3')">▶</button></p>
+<p class="ro romaji">Katsuobushi o furikakete aetara kansei. Asazuke no yō de tsukurioki ni mo osusume. Shusai wa karada ni yasashii washoku.</p>
+<p class="vi">Rắc cá bào vào trộn là hoàn thành. Giống như dưa muối nhẹ, cũng thích hợp để làm sẵn. Món chính là món Nhật tốt cho cơ thể.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 8 · cue 8</span>
+<p class="ja jp">ほうれん<ruby>草<rt>そう</rt></ruby>より<ruby>小松菜<rt>こまつな</rt></ruby>で<ruby>作<rt>つく</rt></ruby>ると<ruby>簡単<rt>かんたん</rt></ruby><ruby>東京<rt>とうきょう</rt></ruby>のかっぱ<ruby>橋<rt>はし</rt></ruby><ruby>道具街<rt>どうぐがい</rt></ruby>で<ruby>買<rt>か</rt></ruby>ったおろし<ruby>器<rt>き</rt></ruby><ruby>噂<rt>うわさ</rt></ruby><ruby>通<rt>どお</rt></ruby>りの<ruby>使<rt>つか</rt></ruby>い<ruby>心地<rt>ごこち</rt></ruby>！<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0008.mp3')">▶</button></p>
+<p class="ro romaji">Hōrensō yori komatsuna de tsukuru to kantan. Tōkyō no Kappabashi-dōgugai de katta oroshiki uwasadōri no tsukaigokochi!</p>
+<p class="vi">Làm với rau komatsuna dễ hơn rau chân vịt. Đồ mài mua ở phố đồ dùng Kappabashi Tokyo dùng đúng như lời đồn, rất thích!</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 9 · cue 9</span>
+<p class="ja jp">コンパクトで<ruby>気<rt>き</rt></ruby><ruby>持<rt>も</rt></ruby>ちよくおろせます<ruby>少<rt>すく</rt></ruby>し<ruby>高<rt>こう</rt></ruby><ruby>価<rt>か</rt></ruby>ですが<ruby>気<rt>き</rt></ruby><ruby>分<rt>ぶん</rt></ruby>が<ruby>上<rt>うえ</rt></ruby>がるので<ruby>奮発<rt>ふんぱつ</rt></ruby>♪<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0009.mp3')">▶</button></p>
+<p class="ro romaji">Konpakuto de kimochiyoku oremasu. Sukoshi kōka desu ga kibun ga agaru node funpatsu♪</p>
+<p class="vi">Nhỏ gọn mà mài rất sướng. Tuy hơi đắt nhưng thấy vui vui nên đành chi mạnh tay♪</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 10 · cue 10</span>
+<p class="ja jp"><ruby>大事<rt>だいじ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>いたいと<ruby>思<rt>おも</rt></ruby>います！<ruby>小松菜<rt>こまつな</rt></ruby><ruby>以外<rt>いがい</rt></ruby>はツナと<ruby>豆腐<rt>とうふ</rt></ruby>ごま<ruby>油<rt>ゆ</rt></ruby>を<ruby>熱<rt>ねっ</rt></ruby>したフライパンで<ruby>小松菜<rt>こまつな</rt></ruby>を<ruby>炒<rt>い</rt></ruby>めます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0010.mp3')">▶</button></p>
+<p class="ro romaji">Daiji ni tsukaitai to omoimasu! Komatsuna igai wa tsuna to tōfu, gomayu o netsushita furaipan de komatsuna o itamemasu.</p>
+<p class="vi">Mình muốn giữ cẩn thận! Ngoài rau komatsuna ra, cho cá ngừ và đậu phụ, đun nóng dầu mè trong chảo rồi xào komatsuna.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 11 · cue 11</span>
+<p class="ja jp"><ruby>少<rt>すく</rt></ruby>ししんなりしたらツナをオイルごと<ruby>投入<rt>とうにゅう</rt></ruby>ヘルシーにしたいならノンオイルツナも◎<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0011.mp3')">▶</button></p>
+<p class="ro romaji">Sukoshi shinnari shitara tsuna o oiru-goto tōnyū. Herushī ni shitai nara non-oiru tsuna mo◎</p>
+<p class="vi">Hơi héo thì cho cá ngừ cả dầu vào. Muốn healthy hơn thì dùng cá ngừ không dầu cũng được◎</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 12 · cue 12</span>
+<p class="ja jp"><ruby>調味料<rt>ちょうみりょう</rt></ruby>としょうがを<ruby>入<rt>い</rt></ruby>れて<ruby>少<rt>すこ</rt></ruby>し<ruby>煮<rt>に</rt></ruby>たら<ruby>絹豆腐<rt>きぬどうふ</rt></ruby>をおたまで<ruby>救<rt>すく</rt></ruby>いながら<ruby>投入<rt>とうにゅう</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0012.mp3')">▶</button></p>
+<p class="ro romaji">Chōmiryō to shōga o irete sukoshi nitara, kinutōfu o otama de sukui nagara tōnyū.</p>
+<p class="vi">Cho gia vị và gừng vào, đun một chút rồi vừa múc đậu phụ lụa bằng muôi vừa cho vào.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 13 · cue 13</span>
+<p class="ja jp"><ruby>混<rt>ま</rt></ruby>ぜているうちに<ruby>形<rt>かたち</rt></ruby>が<ruby>崩<rt>く</rt></ruby>れるので<ruby>切<rt>き</rt></ruby>らなくてOK<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0013.mp3')">▶</button></p>
+<p class="ro romaji">Mazete iru uchi ni katachi ga kuzureru node, kiranakute OK.</p>
+<p class="vi">Trong khi trộn nó sẽ tự vỡ ra nên không cần cắt cũng OK.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 14 · cue 14</span>
+<p class="ja jp"><ruby>潰<rt>つ</rt></ruby>しすぎると<ruby>見<rt>み</rt></ruby>た目が<ruby>悪<rt>わる</rt></ruby>くなるので<ruby>大<rt>おお</rt></ruby>きな<ruby>塊<rt>かたまり</rt></ruby>だけ<ruby>崩<rt>く</rt></ruby>します３<ruby>分<rt>ぷん</rt></ruby>ほど<ruby>煮<rt>に</rt></ruby>たら<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0014.mp3')">▶</button></p>
+<p class="ro romaji">Tsubushi sugiru to mitame ga waruku naru node, ōkina katamari dake kuzushimasu. Sanfun hodo nitara.</p>
+<p class="vi">Nát quá thì nhìn không đẹp nên chỉ làm vỡ những cục to. Đun khoảng 3 phút thì...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 15 · cue 15</span>
+<p class="ja jp"><ruby>水<rt>みず</rt></ruby><ruby>溶<rt>と</rt></ruby>き<ruby>片栗粉<rt>かたくりこ</rt></ruby>を<ruby>入<rt>い</rt></ruby>れて<ruby>良<rt>よ</rt></ruby>く<ruby>混<rt>ま</rt></ruby>ぜますとろりとした<ruby>胃腸<rt>いちょう</rt></ruby>に<ruby>優<rt>や</rt></ruby>しいおかずが<ruby>完成<rt>かんせい</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0015.mp3')">▶</button></p>
+<p class="ro romaji">Mizutoki katakuriko o irete yoku mazemasu. Torori to shita ichō ni yasashii okazu ga kansei.</p>
+<p class="vi">Cho bột năng hòa nước vào, khuấy đều. Hoàn thành món sánh mịn tốt cho dạ dày.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 16 · cue 16</span>
+<p class="ja jp">じゃがいもも<ruby>消化<rt>しょうか</rt></ruby>の<ruby>良<rt>よ</rt></ruby>い<ruby>野菜<rt>やさい</rt></ruby>のひとつ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0016.mp3')">▶</button></p>
+<p class="ro romaji">Jagaimo mo shōka no yoi yasai no hitotsu.</p>
+<p class="vi">Khoai tây cũng là một loại rau dễ tiêu hóa.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 17 · cue 17</span>
+<p class="ja jp">フライヤ<ruby>炒<rt>いた</rt></ruby>め<ruby>物<rt>もの</rt></ruby>も<ruby>良<rt>よ</rt></ruby>いですが<ruby>胃腸<rt>いちょう</rt></ruby>を<ruby>休<rt>やす</rt></ruby>めるにはスープに<ruby>入<rt>い</rt></ruby>れて<ruby>柔<rt>やわ</rt></ruby>らかくして<ruby>食<rt>た</rt></ruby>べるのがおすすめ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0017.mp3')">▶</button></p>
+<p class="ro romaji">Furaiya itamemono mo yoi desu ga, ichō o yasumeru ni wa sūpu ni irete yawarakaku shite taberu no ga osusume.</p>
+<p class="vi">Chiên xào cũng tốt nhưng để nghỉ dạ dày thì cho vào súp nấu mềm rồi ăn sẽ tốt hơn.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 18 · cue 18</span>
+<p class="ja jp">たまねぎもじゃがいもも<ruby>薄<rt>うす</rt></ruby><ruby>切<rt>き</rt></ruby>にします<ruby>根菜<rt>こんさい</rt></ruby>なので<ruby>水<rt>みず</rt></ruby>から<ruby>茹<rt>ゆ</rt></ruby>でて<ruby>柔<rt>やわ</rt></ruby>らかくします<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0018.mp3')">▶</button></p>
+<p class="ro romaji">Tamanegi mo jagaimo mo usugiri ni shimasu. Konsai na node mizu kara yudete yawarakaku shimasu.</p>
+<p class="vi">Thái mỏng cả hành tây và khoai tây. Vì là rau củ nên luộc từ nước lạnh cho mềm.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 19 · cue 19</span>
+<p class="ja jp"><ruby>普段<rt>ふだん</rt></ruby>ならわかめをいれますが<ruby>今回<rt>こんかい</rt></ruby>は<ruby>根菜<rt>こんさい</rt></ruby>だけいろいろ<ruby>紹介<rt>しょうかい</rt></ruby>したいと<ruby>思<rt>おも</rt></ruby>ったら<ruby>品数<rt>しなかず</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0019.mp3')">▶</button></p>
+<p class="ro romaji">Fudan nara wakame o iremasu ga, konkai wa konsai dake. Iroiro shōkai shitai to omottara shinakazu ga fuemashita.</p>
+<p class="vi">Bình thường mình cho rong biển nhưng lần này chỉ rau củ. Muốn giới thiệu nhiều thứ nên số món tăng lên.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 20 · cue 20</span>
+<p class="ja jp"><ruby>大根<rt>だいこん</rt></ruby>おろしも<ruby>胃腸<rt>いちょう</rt></ruby>に<ruby>優<rt>や</rt></ruby>しいおかずしらすをトッピングして<ruby>完成<rt>かんせい</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0020.mp3')">▶</button></p>
+<p class="ro romaji">Daikon oroshi mo ichō ni yasashii okazu. Shirasu o toppingu shite kansei.</p>
+<p class="vi">Củ cải mài cũng là món tốt cho dạ dày. Thêm cá con lên trên là hoàn thành.</p>
+</div>
+<div class="seg-title">🍽️ Ngày 2 — Hamburger gà &amp; coleslaw</div>
+<div class="line-block">
+<span class="line-tag">Câu 21 · cue 21</span>
+<p class="ja jp"><ruby>２日目<rt>ににちめ</rt></ruby>：ふんわり<ruby>鶏<rt>とり</rt></ruby>ハンバーグ、<ruby>和風<rt>わふう</rt></ruby>コールスローサラダ、<ruby>小松菜<rt>こまつな</rt></ruby>の<ruby>味噌汁<rt>みそしる</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0021.mp3')">▶</button></p>
+<p class="ro romaji">Ninichime: funwari tori hanbāgu, wafū kōrusurow sarada, komatsuna no misoshiru.</p>
+<p class="vi">Ngày 2: hamburger gà xốp, salad coleslaw kiểu Nhật, súp miso rau komatsuna.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 22 · cue 22</span>
+<p class="ja jp"><ruby>２日目<rt>ににちめ</rt></ruby>はダイエットにも<ruby>使<rt>つか</rt></ruby>える<ruby>豆腐<rt>とうふ</rt></ruby><ruby>入<rt>い</rt></ruby>り<ruby>鶏<rt>とり</rt></ruby>のハンバーグたまねぎはみじん<ruby>切<rt>き</rt></ruby>りします<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0022.mp3')">▶</button></p>
+<p class="ro romaji">Ninichime wa daietto ni mo tsukaeru tōfu-iri tori no hanbāgu. Tamanegi wa mijinkiri shimasu.</p>
+<p class="vi">Ngày 2 làm hamburger gà có đậu phụ, cũng dùng để giảm cân được. Băm nhỏ hành tây.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 23 · cue 23</span>
+<p class="ja jp"><ruby>絹豆腐<rt>きぬどうふ</rt></ruby>は<ruby>水<rt>みず</rt></ruby><ruby>切<rt>き</rt></ruby>りせずにちぎって<ruby>投入<rt>とうにゅう</rt></ruby><ruby>水<rt>みず</rt></ruby><ruby>切<rt>き</rt></ruby>りしているので<ruby>柔<rt>やわ</rt></ruby>らかい<ruby>生地<rt>きじ</rt></ruby>に<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0023.mp3')">▶</button></p>
+<p class="ro romaji">Kinutōfu wa mizukiri sezu ni chigitte tōnyū. Mizukiri shite iru node yawaraka na kiji ni.</p>
+<p class="vi">Xé đậu phụ lụa không cần vắt nước rồi cho vào. Vì đã vắt nước nên bột mềm mịn.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 24 · cue 24</span>
+<p class="ja jp"><ruby>豆腐<rt>とうふ</rt></ruby>が<ruby>綺麗<rt>きれい</rt></ruby>に<ruby>潰<rt>つ</rt></ruby>れるまでしっかり<ruby>混<rt>ま</rt></ruby>ぜます<ruby>柔<rt>やわ</rt></ruby>らかいので<ruby>扱<rt>あつか</rt></ruby>いにくいですが<ruby>頑張<rt>がんば</rt></ruby>って<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0024.mp3')">▶</button></p>
+<p class="ro romaji">Tōfu ga kirei ni tsubureru made shikkari mazemasu. Yawarakai node atsukainikui desu ga ganbatte.</p>
+<p class="vi">Trộn đều đến khi đậu phụ nát mịn. Vì mềm nên khó xử lý nhưng cố gắng nhé.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 25 · cue 25</span>
+<p class="ja jp"><ruby>形<rt>かたち</rt></ruby>は<ruby>気<rt>き</rt></ruby>にせずなんとなく６<ruby>等分<rt>とうぶん</rt></ruby>になればOK<ruby>照<rt>て</rt></ruby>り<ruby>焼<rt>や</rt></ruby>き<ruby>味<rt>あじ</rt></ruby>のタレを<ruby>混<rt>ま</rt></ruby>ぜておきます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0025.mp3')">▶</button></p>
+<p class="ro romaji">Katachi wa ki ni sezu nantonaku roku-tōbun ni nareba OK. Teriyaki-aji no tare o mazete okimasu.</p>
+<p class="vi">Không cần để ý hình dáng, chia rough 6 phần là OK. Trộn sẵn sốt vị teriyaki.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 26 · cue 26</span>
+<p class="ja jp">ヘラを<ruby>使<rt>つか</rt></ruby>いながらフライパンに<ruby>並<rt>なら</rt></ruby>べます<ruby>入<rt>い</rt></ruby>れてからここでなんとなく<ruby>形<rt>かたち</rt></ruby>を<ruby>整<rt>ととの</rt></ruby>えます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0026.mp3')">▶</button></p>
+<p class="ro romaji">Hera o tsukai nagara furaipan ni narabemasu. Irete kara koko de nantonaku katachi o totonoemasu.</p>
+<p class="vi">Vừa dùng spatula vừa xếp vào chảo. Cho vào rồi chỉnh hình dáng ở đây.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 27 · cue 27</span>
+<p class="ja jp"><ruby>焼<rt>や</rt></ruby>き<ruby>目<rt>め</rt></ruby>がついたら<ruby>裏返<rt>うらがえ</rt></ruby>して<ruby>酒<rt>さけ</rt></ruby>を<ruby>回<rt>まわ</rt></ruby>しかけて<ruby>３分<rt>さんぷん</rt></ruby><ruby>蒸<rt>む</rt></ruby>し<ruby>焼<rt>や</rt></ruby>きに<ruby>油<rt>あぶら</rt></ruby>が<ruby>少<rt>すく</rt></ruby>なくてとてもヘルシー<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0027.mp3')">▶</button></p>
+<p class="ro romaji">Yakime ga tsuitara uragaeshite sake o mawashikakete sanfun mushiyaki ni. Abura ga sukunakute totemo herushī.</p>
+<p class="vi">Khi có vân nướng thì lật lại, rưới rượu vào rồi đậy vung nướng 3 phút. Rất ít dầu nên healthy.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 28 · cue 28</span>
+<p class="ja jp"><ruby>火<rt>ひ</rt></ruby>を<ruby>止<rt>と</rt></ruby>めてタレをかけ<ruby>再<rt>さい</rt></ruby>び<ruby>点火<rt>てんか</rt></ruby>してタレを<ruby>絡<rt>から</rt></ruby>めたら<ruby>完成<rt>かんせい</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0028.mp3')">▶</button></p>
+<p class="ro romaji">Hi o tomete tare o kake saibi tenka shite tare o karametara kansei.</p>
+<p class="vi">Tắt bếp, rưới sốt, bật lại lửa rồi đảo cho sốt bám đều là hoàn thành.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 29 · cue 29</span>
+<p class="ja jp">さっぱりながら<ruby>食<rt>た</rt></ruby>べごたえのある<ruby>鶏<rt>とり</rt></ruby>バーグが<ruby>完成<rt>かんせい</rt></ruby><ruby>生キャベツ<rt>なまきゃべつ</rt></ruby>を<ruby>食<rt>た</rt></ruby>べるコールスロー<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0029.mp3')">▶</button></p>
+<p class="ro romaji">Sappari nagara tabegatae no aru tori bāgu ga kansei. Nama kyabetsu o taberu kōrusurow.</p>
+<p class="vi">Hoàn thành hamburger gà thanh mà chắc bụng. Coleslaw ăn kèm bắp cải sống.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 30 · cue 30</span>
+<p class="ja jp">やや<ruby>太<rt>ふと</rt></ruby>めの<ruby>千<rt>せん</rt></ruby><ruby>切<rt>き</rt></ruby>にしますにんじんは<ruby>細<rt>ほそ</rt></ruby><ruby>切<rt>き</rt></ruby>に<ruby>塩<rt>しお</rt></ruby>をふりかけてよくもみそのまま<ruby>１５分<rt>じゅうごふん</rt></ruby><ruby>置<rt>お</rt></ruby>きます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0030.mp3')">▶</button></p>
+<p class="ro romaji">Yaya futome no sengiri ni shimasu. Ninjin wa hosogiri ni. Shio o furikakete yoku momi sono mama jūgo-fun okimasu.</p>
+<p class="vi">Thái sợi hơi to. Cà rốt thái sợi nhỏ. Rắc muối, bóp đều rồi để nguyên 15 phút.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 31 · cue 31</span>
+<p class="ja jp">きゅうりやコーンをいれても<ruby>彩<rt>いろど</rt></ruby>りが<ruby>良<rt>よ</rt></ruby>くなりますが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0031.mp3')">▶</button></p>
+<p class="ro romaji">Kyūri ya kōn o irete mo irodori ga yoku narimasu ga.</p>
+<p class="vi">Cho dưa chuột hay ngô vào thì màu sắc đẹp hơn nhưng...</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 32 · cue 32</span>
+<p class="ja jp"><ruby>今回<rt>こんかい</rt></ruby>はキャベツとにんじんだけで<ruby>胃腸<rt>いちょう</rt></ruby>に<ruby>優<rt>や</rt></ruby>しいシンプルな<ruby>組<rt>く</rt></ruby>み合わせに<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0032.mp3')">▶</button></p>
+<p class="ro romaji">Konkai wa kyabetsu to ninjin dake de ichō ni yasashii shinpuru na kumiawase ni.</p>
+<p class="vi">Lần này chỉ dùng bắp cải và cà rốt, kết hợp đơn giản tốt cho dạ dày.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 33 · cue 33</span>
+<p class="ja jp">しんなりして<ruby>柔<rt>やわ</rt></ruby>らかくなったら<ruby>塩<rt>しお</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>い<ruby>流<rt>なが</rt></ruby>して<ruby>水気<rt>みずけ</rt></ruby>を<ruby>絞<rt>しぼ</rt></ruby>ります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0033.mp3')">▶</button></p>
+<p class="ro romaji">Shinnari shite yawarakaku nattara shio o arainagashite mizuke o shiborimasu.</p>
+<p class="vi">Khi héo và mềm thì rửa sạch muối, vắt ráo nước.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 34 · cue 34</span>
+<p class="ja jp">ごま<ruby>油<rt>ゆ</rt></ruby>でコーティングすると<ruby>水<rt>みず</rt></ruby>っぽくなりませんマヨネーズは<ruby>少<rt>すく</rt></ruby>なめ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0034.mp3')">▶</button></p>
+<p class="ro romaji">Gomaabura de kōtingu suru to mizuppoku narimasen. Mayonēzu wa sukuname.</p>
+<p class="vi">Áo dầu mè thì không bị nhão. Mayonnaise cho ít thôi.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 35 · cue 35</span>
+<p class="ja jp">ぽん<ruby>酢<rt>ず</rt></ruby>でさっぱり<ruby>味<rt>あじ</rt></ruby>の<ruby>和風<rt>わふう</rt></ruby>コールスローです<ruby>２日分<rt>ふつかぶん</rt></ruby>のだしをまとめてとります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0035.mp3')">▶</button></p>
+<p class="ro romaji">Ponzu de sappari-aji no wafū kōrusurow desu. Futsukabun no dashi o matomete torimasu.</p>
+<p class="vi">Coleslaw kiểu Nhật vị thanh với ponzu. Nấu gộp nước dùng cho 2 ngày.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 36 · cue 36</span>
+<p class="ja jp"><ruby>煮<rt>に</rt></ruby><ruby>出<rt>だ</rt></ruby>せたら<ruby>半<rt>はん</rt></ruby><ruby>分<rt>ぶん</rt></ruby>は<ruby>保存容器<rt>ほぞんようき</rt></ruby>へ<ruby>味噌汁<rt>みそしる</rt></ruby>の<ruby>具<rt>ぐ</rt></ruby>は<ruby>小松菜<rt>こまつな</rt></ruby>の<ruby>残<rt>のこ</rt></ruby>りと<ruby>冷凍<rt>れいとう</rt></ruby>の<ruby>薄<rt>うす</rt></ruby>揚げ<ruby>少<rt>すこ</rt></ruby>し<ruby>煮<rt>に</rt></ruby>たら<ruby>味<rt>あじ</rt></ruby><ruby>噌<rt>そ</rt></ruby>をといて<ruby>完成<rt>かんせい</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0036.mp3')">▶</button></p>
+<p class="ro romaji">Nidasetara hanbun wa hozon yōki e. Misoshiru no gu wa komatsuna no nokori to reitō no usuage. Sukoshi nitara miso o toite kansei.</p>
+<p class="vi">Nấu xong thì chia nửa vào hộp bảo quản. Nhân súp miso là komatsuna còn lại và aburaage đông lạnh. Đun một chút rồi hòa miso vào là xong.</p>
+</div>
+<div class="seg-title">🍽️ Ngày 3 — Cá hồi &amp; rau hấp</div>
+<div class="line-block">
+<span class="line-tag">Câu 37 · cue 37</span>
+<p class="ja jp"><ruby>３日目<rt>さんにちめ</rt></ruby>：<ruby>鮭<rt>さけ</rt></ruby>のおろし<ruby>煮<rt>に</rt></ruby>、ほうれん<ruby>草<rt>そう</rt></ruby>のおひたし、<ruby>大根<rt>だいこん</rt></ruby>の<ruby>味噌汁<rt>みそしる</rt></ruby><ruby>生鮭<rt>なまざけ</rt></ruby>を<ruby>使<rt>つか</rt></ruby>ったおろし<ruby>煮<rt>に</rt></ruby>を<ruby>作<rt>つ</rt></ruby>くります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0037.mp3')">▶</button></p>
+<p class="ro romaji">Sannichime: sake no oroshi-ni, hōrensō no ohitashi, daikon no misoshiru. Namazake o tsukatta oroshi ni o tsukurimasu.</p>
+<p class="vi">Ngày 3: cá hồi nấu củ cải mài, rau chân vịt ngâm, súp miso củ cải. Làm món cá hồi nấu củ cải với cá hồi tươi.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 38 · cue 38</span>
+<p class="ja jp"><ruby>鶏<rt>とり</rt></ruby>むね<ruby>肉<rt>にく</rt></ruby>バージョンは<ruby>概要欄<rt>がいようらん</rt></ruby>からどうぞ<ruby>鶏<rt>とり</rt></ruby>むね<ruby>肉<rt>にく</rt></ruby>と<ruby>同<rt>どう</rt></ruby>じく<ruby>鮭<rt>さけ</rt></ruby>もあっさりしたおかず<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0038.mp3')">▶</button></p>
+<p class="ro romaji">Tori muneniku bājon wa gaiyōran kara dōzo. Tori muneniku to onajiku sake mo assari shita okazu.</p>
+<p class="vi">Phiên bản ức gà hãy xem ở phần mô tả. Cũng như ức gà, cá hồi cũng là món thanh nhẹ.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 39 · cue 39</span>
+<p class="ja jp"><ruby>塩<rt>しお</rt></ruby>コショウを<ruby>振<rt>ふ</rt></ruby>ってから<ruby>片栗粉<rt>かたくりこ</rt></ruby>を<ruby>塗<rt>ま</rt></ruby>ぶします<ruby>大根<rt>だいこん</rt></ruby>おろしは<ruby>汁<rt>しる</rt></ruby>ごと<ruby>使<rt>つか</rt></ruby>います<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0039.mp3')">▶</button></p>
+<p class="ro romaji">Shio-koshō o futte kara katakuriko o mabushimasu. Daikon oroshi wa shiru-goto tsukaimasu.</p>
+<p class="vi">Rắc muối tiêu rồi áo bột năng. Củ cải mài dùng cả nước.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 40 · cue 40</span>
+<p class="ja jp"><ruby>少<rt>すく</rt></ruby>しだけ<ruby>多<rt>おお</rt></ruby>めの<ruby>油<rt>あぶら</rt></ruby>で<ruby>鮭<rt>さけ</rt></ruby>を<ruby>焼<rt>や</rt></ruby>いていきます<ruby>片面<rt>かためん</rt></ruby><ruby>焼<rt>や</rt></ruby>けたら<ruby>裏返<rt>うらがえ</rt></ruby>して２〜<ruby>３分<rt>さんぷん</rt></ruby><ruby>焼<rt>や</rt></ruby>いて<ruby>調味料<rt>ちょうみりょう</rt></ruby>と<ruby>水<rt>みず</rt></ruby>を<ruby>投入<rt>とうにゅう</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0040.mp3')">▶</button></p>
+<p class="ro romaji">Sukoshi dake ōme no abura de sake o yaite ikimasu. Katamen yaketara uragaeshite ni-sanfun yaite chōmiryō to mizu o tōnyū.</p>
+<p class="vi">Dùng hơi nhiều dầu một chút để nướng cá hồi. Nướng một mặt rồi lật, nướng 2–3 phút nữa rồi cho gia vị và nước vào.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 41 · cue 41</span>
+<p class="ja jp">このまま３<ruby>分<rt>ぷん</rt></ruby>ほど<ruby>煮<rt>に</rt></ruby>ます<ruby>鮭<rt>さけ</rt></ruby>がかたくならいように<ruby>軽<rt>かる</rt></ruby>く<ruby>煮<rt>に</rt></ruby>る<ruby>程度<rt>ていど</rt></ruby>に<ruby>少<rt>すく</rt></ruby>し<ruby>余<rt>あま</rt></ruby>った<ruby>大根<rt>だいこん</rt></ruby>を<ruby>味噌汁<rt>みそしる</rt></ruby>の<ruby>具<rt>ぐ</rt></ruby>に<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0041.mp3')">▶</button></p>
+<p class="ro romaji">Kono mama sanfun hodo nimasu. Sake ga kataku naranai yō ni karuku niru teido ni. Sukoshi amatta daikon o misoshiru no gu ni.</p>
+<p class="vi">Đun vậy khoảng 3 phút. Nướng nhẹ để cá hồi không bị cứng. Củ cải còn dư thì cho vào súp miso.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 42 · cue 42</span>
+<p class="ja jp">こちらもあまりもののたまねぎ<ruby>大根<rt>だいこん</rt></ruby>が<ruby>主菜<rt>しゅさい</rt></ruby>と<ruby>汁<rt>しる</rt></ruby><ruby>物<rt>もの</rt></ruby>で<ruby>重<rt>かさ</rt></ruby>なりましたが<ruby>切<rt>き</rt></ruby>り<ruby>方<rt>かた</rt></ruby>が<ruby>違<rt>ちが</rt></ruby>うので<ruby>気<rt>き</rt></ruby>にならず<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0042.mp3')">▶</button></p>
+<p class="ro romaji">Kochira mo amarimono no tamanegi. Daikon ga shusai to shirumono de kasanarimashita ga kirikata ga chigau node ki ni narazu.</p>
+<p class="vi">Ở đây cũng có hành tây còn dư. Củ cải bị trùng giữa món chính và canh nhưng cách cắt khác nhau nên không sao.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 43 · cue 43</span>
+<p class="ja jp"><ruby>普段<rt>ふだん</rt></ruby>の<ruby>家庭料理<rt>かていりょうり</rt></ruby>なのでそのあたりは<ruby>適当<rt>てきとう</rt></ruby>に<ruby>大根<rt>だいこん</rt></ruby>とたまねぎも<ruby>煮<rt>に</rt></ruby>ると<ruby>甘<rt>あま</rt></ruby>くなります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0043.mp3')">▶</button></p>
+<p class="ro romaji">Fudan no kateiryōri na node sono atari wa tekitō ni. Daikon to tamanegi mo niru to amaku narimasu.</p>
+<p class="vi">Vì là món ăn gia đình bình thường nên phần đó tùy ý. Củ cải và hành tây đun lên cũng ngọt.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 44 · cue 44</span>
+<p class="ja jp"><ruby>優<rt>や</rt></ruby>しい<ruby>味<rt>あじ</rt></ruby>の<ruby>味噌汁<rt>みそしる</rt></ruby>が<ruby>出来<rt>でき</rt></ruby>ました<ruby>副菜<rt>ふくさい</rt></ruby>のほうれん<ruby>草<rt>そう</rt></ruby>のおひたしに<ruby>彩<rt>いろど</rt></ruby>りでにんじんをプラス<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0044.mp3')">▶</button></p>
+<p class="ro romaji">Yasashii aji no misoshiru ga dekimashita. Fukusai no hōrensō no ohitashi ni irodori de ninjin o purasu.</p>
+<p class="vi">Hoàn thành súp miso vị thanh. Thêm cà rốt vào rau chân vịt ngâm để có màu.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 45 · cue 45</span>
+<p class="ja jp">ほうれん<ruby>草<rt>そう</rt></ruby>は<ruby>半<rt>はん</rt></ruby><ruby>分<rt>ぶん</rt></ruby>に<ruby>切<rt>き</rt></ruby>っておきます<ruby>小<rt>ちい</rt></ruby>さな<ruby>鍋<rt>なべ</rt></ruby>でも<ruby>茹<rt>ゆ</rt></ruby>でられるので<ruby>楽<rt>らく</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0045.mp3')">▶</button></p>
+<p class="ro romaji">Hōrensō wa hanbun ni kitte okimasu. Chiisana nabe demo yuderareru no ga raku.</p>
+<p class="vi">Rau chân vịt cắt đôi. Nồi nhỏ cũng luộc được nên tiện.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 46 · cue 46</span>
+<p class="ja jp">にんじんを<ruby>茹<rt>ゆ</rt></ruby>でたら<ruby>網<rt>あみ</rt></ruby>じゃくしで<ruby>取<rt>と</rt></ruby>り出してほうれん<ruby>草<rt>そう</rt></ruby>を<ruby>半<rt>はん</rt></ruby><ruby>分<rt>ぶん</rt></ruby><ruby>入<rt>い</rt></ruby>れて<ruby>茹<rt>ゆ</rt></ruby>でます<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0046.mp3')">▶</button></p>
+<p class="ro romaji">Ninjin o yudetara ami-jakushi de toridashite hōrensō o hanbun irete yudemasu.</p>
+<p class="vi">Luộc cà rốt rồi vớt ra bằng vợt, cho nửa phần rau chân vịt vào luộc.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 47 · cue 47</span>
+<p class="ja jp">18cmの<ruby>鍋<rt>なべ</rt></ruby>ですがはみ<ruby>出<rt>だ</rt></ruby>ず<ruby>茹<rt>ゆ</rt></ruby>でられましたよく<ruby>水<rt>みず</rt></ruby><ruby>気<rt>け</rt></ruby>を<ruby>取<rt>と</rt></ruby>ったほうれん<ruby>草<rt>そう</rt></ruby>とにんじんを<ruby>入<rt>い</rt></ruby>れて<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0047.mp3')">▶</button></p>
+<p class="ro romaji">Jūhachisenchi no nabe desu ga hamidezu yuderaremashita. Yoku mizuke o totta hōrensō to ninjin o irete.</p>
+<p class="vi">Nồi 18cm mà không bị tràn, luộc được. Vắt ráo nước rồi cho rau chân vịt và cà rốt vào.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 48 · cue 48</span>
+<p class="ja jp"><ruby>カツオ節<rt>かつおぶし</rt></ruby>を<ruby>入<rt>い</rt></ruby>れて<ruby>混<rt>ま</rt></ruby>ぜたら<ruby>完成<rt>かんせい</rt></ruby><ruby>消化<rt>しょうか</rt></ruby>が<ruby>良<rt>よ</rt></ruby>くて<ruby>胃腸<rt>いちょう</rt></ruby>に<ruby>優<rt>や</rt></ruby>しい<ruby>晩<rt>ばん</rt></ruby>ごはん<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0048.mp3')">▶</button></p>
+<p class="ro romaji">Katsuobushi o irete mazetara kansei. Shōka ga yokute ichō ni yasashii bangohan.</p>
+<p class="vi">Cho cá bào vào trộn là hoàn thành. Bữa tối dễ tiêu hóa và tốt cho dạ dày.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 49 · cue 49</span>
+<p class="ja jp"><ruby>食<rt>た</rt></ruby>べ過ぎリセットなど<ruby>胃腸<rt>いちょう</rt></ruby>を<ruby>休<rt>やす</rt></ruby>ませたいときの<ruby>参考<rt>さんこう</rt></ruby>になれば<ruby>嬉<rt>うれ</rt></ruby>しいです<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0049.mp3')">▶</button></p>
+<p class="ro romaji">Tabesugi risetto nado ichō o yasumetai toki no sankō ni nareba ureshii desu.</p>
+<p class="vi">Hy vọng sẽ giúp ích khi bạn muốn nghỉ dạ dày sau khi ăn quá nhiều.</p>
+</div>
+<div class="line-block">
+<span class="line-tag">Câu 50 · cue 50</span>
+<p class="ja jp"><ruby>最後<rt>さいご</rt></ruby>までご<ruby>視聴<rt>しちょう</rt></ruby>ありがとうございました<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0050.mp3')">▶</button></p>
+<p class="ro romaji">Saigo made goshichō arigatō gozaimashita.</p>
+<p class="vi">Cảm ơn mọi người đã xem tới hết.</p>
+</div>
+</section>
+
+<section class="card" id="s3">
+<h2><span class="num">03</span> 3. Từ vựng — Vocabulary (12 từ)</h2>
+<p class="small">12 từ rút ra từ 50 câu của đoạn này. Cột cuối ghi nghĩa chính.</p>
+<table class="data">
+<thead>
+<tr><th style="width:16%">漢字 / Từ</th><th style="width:14%">Kana</th><th style="width:14%">Romaji</th><th style="width:18%">Hán Việt</th><th style="width:38%">Nghĩa VI &amp; trong bài</th></tr>
+</thead>
+<tbody>
+<tr><td class="jp">献立</td><td class="kana">こんだて</td><td class="romaji">kondate</td><td class="hv">Hiến - Lập</td><td>Thực đơn — <span class="jp">3日間の献立</span> (cue 47–48)</td></tr>
+<tr><td class="jp">胃腸</td><td class="kana">いちょう</td><td class="romaji">ichō</td><td class="hv">Vị - Tràng</td><td>Dạ dày và ruột — <span class="jp">胃腸に優しい</span> (cue 15, 48)</td></tr>
+<tr><td class="jp">消化</td><td class="kana">しょうか</td><td class="romaji">shōka</td><td class="hv">Tiêu - Hóa</td><td>Tiêu hóa — <span class="jp">消化の良い野菜</span> (cue 4, 16)</td></tr>
+<tr><td class="jp">副菜</td><td class="kana">ふくさい</td><td class="romaji">fukusai</td><td class="hv">Phó - Thái</td><td>Món ăn kèm — <span class="jp">消化の良いキャベツを使った副菜</span> (cue 4)</td></tr>
+<tr><td class="jp">白だし</td><td class="kana">しろだし</td><td class="romaji">shiro-dashi</td><td class="hv">Bạch - Trấp</td><td>Nước dashi trắng — <span class="jp">味付けは白だしで簡単に</span> (cue 5–6)</td></tr>
+<tr><td class="jp">大根おろし</td><td class="kana">だいこんおろし</td><td class="romaji">daikon oroshi</td><td class="hv">Đại - Căn</td><td>Củ cải bào nhuyễn — <span class="jp">大根おろしも胃腸に優しい</span> (cue 20)</td></tr>
+<tr><td class="jp">汁物</td><td class="kana">しるもの</td><td class="romaji">shirumono</td><td class="hv">Chấp - Vật</td><td>Món canh/súp — <span class="jp">主菜と汁物で重なりました</span> (cue 42)</td></tr>
+<tr><td class="jp">片栗粉</td><td class="kana">かたくりこ</td><td class="romaji">katakuriko</td><td class="hv">Phiến - Lật - Phấn</td><td>Bột năng — <span class="jp">水溶き片栗粉を入れて</span> (cue 15, 39)</td></tr>
+<tr><td class="jp">調味料</td><td class="kana">ちょうみりょう</td><td class="romaji">chōmiryō</td><td class="hv">Điều - Vị - Liêu</td><td>Gia vị — <span class="jp">調味料としょうがを入れて</span> (cue 12, 40)</td></tr>
+<tr><td class="jp">作り置き</td><td class="kana">つくりおき</td><td class="romaji">tsukurioki</td><td class="hv">Tác - Trí</td><td>Làm sẵn để tủ lạnh — <span class="jp">作り置きにもおすすめ</span> (cue 7)</td></tr>
+<tr><td class="jp">薄切り</td><td class="kana">うすぎり</td><td class="romaji">usugiri</td><td class="hv">Bạc - Thiết</td><td>Thái mỏng — <span class="jp">たまねぎもじゃがいもも薄切りにします</span> (cue 18)</td></tr>
+<tr><td class="jp">保存容器</td><td class="kana">ほぞんようき</td><td class="romaji">hozon yōki</td><td class="hv">Bảo - Tồn - Dung - Khí</td><td>Hộp bảo quản — <span class="jp">半分は保存容器へ</span> (cue 36)</td></tr>
+</tbody>
+</table>
+
+<div class="grammar-note" style="margin-top:12px">
+<strong>Hán Việt (漢越) — đọc theo Hán ngữ, tra từng chữ để nhớ gốc Hán:</strong><br>
+<span class="jp">献立</span> = Hiến Lập — <em>thực đơn</em> · <span class="jp">胃</span> = Vị — <em>dạ dày</em> · <span class="jp">腸</span> = Tràng — <em>ruột</em> · <span class="jp">消化</span> = Tiêu Hóa — <em>tiêu hóa</em> · <span class="jp">副</span> = Phó — <em>phụ (副菜 = món kèm)</em><br>
+<span class="jp">白</span> = Bạch — <em>trắng</em> · <span class="jp">大根</span> = Đại Căn — <em>củ cải</em> · <span class="jp">汁物</span> = Chấp Vật — <em>món nước, canh</em> · <span class="jp">片栗</span> = Phiến Lật — <em>lá sắn (片栗粉 = bột năng)</em> · <span class="jp">粉</span> = Phấn — <em>bột</em><br>
+<span class="jp">調味</span> = Điều Vị — <em>nêm nếm (調味料 = gia vị)</em> · <span class="jp">料</span> = Liêu — <em>nguyên liệu</em> · <span class="jp">作</span> = Tác — <em>làm (作り置き = làm sẵn)</em> · <span class="jp">薄切</span> = Bạc Thiết — <em>thái mỏng</em> · <span class="jp">保存</span> = Bảo Tồn — <em>bảo quản</em> · <span class="jp">容器</span> = Dung Khí — <em>hũ, hộp</em><br>
+<span class="jp">豆腐</span> = Đậu Phụ — <em>đậu phụ</em> · <span class="jp">味噌</span> = Vị Tăng — <em>miso</em> · <span class="jp">品数</span> = Phẩm Số — <em>số món</em> · <span class="jp">完成</span> = Hoàn Thành — <em>hoàn thành</em> · <span class="jp">調整</span> = Điều Chỉnh — <em>điều chỉnh</em><br>
+<span class="jp">紹介</span> = Thiệu Giới — <em>giới thiệu</em> · <span class="jp">適当</span> = Thích Đang — <em>tùy tiện, vừa phải</em> · <span class="jp">家庭</span> = Gia Đình — <em>gia đình</em> · <span class="jp">料理</span> = Liêu Lý — <em>món ăn</em> · <span class="jp">残</span> = Tàn — <em>còn lại (残り = phần còn lại)</em><br>
+<span class="jp">冷凍</span> = Lãnh Đông — <em>đông lạnh</em> · <span class="jp">参考</span> = Tham Khảo — <em>tham khảo</em> · <span class="jp">最後</span> = Tối Hậu — <em>cuối cùng</em> · <span class="jp">感謝</span> = Cảm Tạ — <em>biết ơn</em> · <span class="jp">食</span> = Thực, <span class="jp">過</span> = Quá — <em>ăn quá độ (食べ過ぎ)</em>
+</div>
+</section>
+
+<section class="card" id="s3b">
+<h2><span class="num">03b</span> 3b. Ngữ pháp — Grammar notes (3 mẫu)</h2>
+
+<div class="grammar-note">
+<strong>Mẫu 1: 〜に優しい (〜ni yasashii) — tốt cho…, dịu nhẹ với…</strong>
+<span class="pattern">体に優しい和食 / 胃腸に優しいおかず</span>
+<span class="jp">に</span> chỉ đối tượng được "đối xử tốt"; <span class="jp">優しい</span> = nhẹ nhàng, tốt bụng. Xuất hiện ở cue 7 (体に), cue 15 &amp; 20 &amp; 32 &amp; 44 (胃腸に), cue 48 (胃腸に). So sánh: <span class="jp">環境に優しい</span> (thân thiện môi trường).   <span style="color:var(--purple,#5b4bbd);font-weight:600">体 — Hán Việt: Thể</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">優 — Hán Việt: Ưu</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">和 — Hán Việt: Hòa</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">食 — Hán Việt: Thực</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">胃 — Hán Việt: Vị</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">腸 — Hán Việt: Tràng</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">環 — Hán Việt: Hoàn</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">境 — Hán Việt: Cảnh</span>
+</div>
+
+<div class="grammar-note">
+<strong>Mẫu 2: 〜たら (〜tara) — sau khi… thì…</strong>
+<span class="pattern">良く混ぜたら冷水で洗って / 潰しすぎると…３分ほど煮たら</span>
+Động từ thể <span class="jp">た</span> + <span class="jp">ら</span>: hành động trước xong rồi đến việc sau. Xuất hiện ở cue 5 (混ぜたら), cue 12 (煮たら), cue 14 (煮たら), cue 33 (柔らかくなったら), cue 46 (茹でたら), cue 48 (混ぜたら).   <span style="color:var(--purple,#5b4bbd);font-weight:600">良 — Hán Việt: Lương</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">混 — Hán Việt: Hỗn</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">冷 — Hán Việt: Lãnh</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">水 — Hán Việt: Thủy</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">洗 — Hán Việt: Tẩy</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">潰 — Hán Việt: Qũy</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">分 — Hán Việt: Phân</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">煮 — Hán Việt: Chử</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">柔 — Hán Việt: Nhu</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">茹 — Hán Việt: Nhu</span>
+</div>
+
+<div class="grammar-note">
+<strong>Mẫu 3: 〜ながら (〜nagara) — vừa… vừa…</strong>
+<span class="pattern">おたまで救いながら投入 / ヘラを使いながら / さっぱりながら</span>
+Bỏ <span class="jp">ます</span> của động từ 1 + <span class="jp">ながら</span> = hai việc làm đồng thời. Xuất hiện ở cue 12 (救いながら), cue 26 (使いながら), cue 29 (さっぱりながら).   <span style="color:var(--purple,#5b4bbd);font-weight:600">救 — Hán Việt: Cứu</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">投 — Hán Việt: Đầu</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">入 — Hán Việt: Nhập</span>   <span style="color:var(--purple,#5b4bbd);font-weight:600">使 — Hán Việt: Sứ</span>
+</div>
+</section>
+
+<section class="card" id="s4">
+<h2><span class="num">04</span> 4. Bài tập — Exercises (5 câu)</h2>
+<p class="small">Làm hết rồi mới bấm <em>Xem đáp án</em>. Các dạng: điền kana (2 câu), chọn nghĩa (2 câu), romaji → JA (1 câu).</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B1</span> <strong>Điền kana:</strong> 体に〈 〉しい和食です。（よい感じで体にいい）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">やさ</span></li>
+<li><span class="opt">B.</span> <span class="jp">むずか</span></li>
+<li><span class="opt">C.</span> <span class="jp">たの</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — やさ (yasashii)</p>
+<p><span class="jp">優しい</span> đọc <span class="kana">やさしい</span> = dịu dàng, tốt cho. Mẫu <span class="jp">〜に優しい</span> = "tốt cho…". B = 難しい (khó), C = 楽しい (vui) — không hợp nghĩa.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B2</span> <strong>Điền kana:</strong> 水〈 〉き片栗粉を入れて…（みず+こと=とく）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">と</span></li>
+<li><span class="opt">B.</span> <span class="jp">ど</span></li>
+<li><span class="opt">C.</span> <span class="jp">け</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — と (to)</p>
+<p><span class="jp">水溶き</span> đọc <span class="kana">みずとき</span> = hòa tan trong nước (溶く = とく). Ghép: 水＋と＋き. Chữ B tạo「みずどき」không tồn tại; chữ C tạo「みずけき」cũng sai.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B3</span> <strong>Chọn nghĩa đúng:</strong> 白だしの種類で味が違うので少なめからスタートして調整してください。</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Loại nào cũng giống nhau nên cho nhiều vào trước.</li>
+<li><span class="opt">B.</span> Tùy loại dashi trắng mà vị khác, nên bắt đầu với lượng ít rồi điều chỉnh.</li>
+<li><span class="opt">C.</span> Dashi trắng luôn nhạt, không cần nêm nếm gì thêm.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p><span class="jp">種類で味が違う</span> = tùy loại mà vị khác; <span class="jp">少なめからスタート</span> = bắt đầu từ lượng ít; <span class="jp">調整</span> = điều chỉnh. A đảo ngược (không nói "giống nhau"), C bịa ra "không cần nêm".</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B4</span> <strong>Chọn nghĩa đúng:</strong> ２日目はダイエットにも使える豆腐入り鶏のハンバーグ</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Hamburger gà không dùng đậu phụ, không hợp ăn kiêng.</li>
+<li><span class="opt">B.</span> Hamburger gà có đậu phụ, cũng dùng được cho việc ăn kiêng.</li>
+<li><span class="opt">C.</span> Hamburger chỉ dành cho người tập thể dục nặng.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p><span class="jp">ダイエットにも使える</span> = cũng dùng được cho ăn kiêng; <span class="jp">豆腐入り</span> = có đậu phụ. A phủ định đúng thứ được nêu, C thêm "tập thể dục nặng" không có trong câu.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B5</span> <strong>Chọn JA đúng từ romaji:</strong> <em>"Ajitsuke wa shiro-dashi de kantan ni."</em></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">味付けは白だしで簡単に。</span></li>
+<li><span class="opt">B.</span> <span class="jp">味噌は白だしで簡単に。</span></li>
+<li><span class="opt">C.</span> <span class="jp">味付けは白だしで簡単です。</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — 味付けは白だしで簡単に。</p>
+<p><span class="jp">味付け</span> = ajitsuke (cách nêm), không phải 味噌 (miso). Câu gốc (cue 5) kết thúc bằng <span class="jp">簡単に</span> (trạng từ, không có です). Hán Việt: 味 = Vị, 付 = Phù, 白 = Bạch.</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>5/5 bài tập → chuyển sang bài tiếp theo trong danh sách · làm sai 1–2 câu → đọc lại câu tương ứng ở mục 02 rồi làm lại · sai ≥3 → ôn lại 12 từ vựng (mục 03).</p>
+</div></div>
+</section>
+
+<section class="card" id="s5">
+<h2><span class="num">05</span> 5. Đoán hiểu — Comprehension (2 câu)</h2>
+<p class="small">Trả lời theo nội dung 50 câu ở mục 02. Bấm mở đáp án để đối chiếu.</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H1</span> Video này lập thực đơn cho mấy ngày?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> 1 ngày</li>
+<li><span class="opt">B.</span> 2 ngày</li>
+<li><span class="opt">C.</span> 3 ngày</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: C — 3 ngày</p>
+<p>Cue 3 <span class="jp">1日目</span>, cue 21 <span class="jp">2日目</span>, cue 37 <span class="jp">3日目</span> — ba ngày liên tiếp, đúng như tiêu đề <span class="jp">3日間の夕飯献立</span>.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H2</span> Tại sao người làm video khuyên cho khoai tây vào súp thay vì chiên?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Vì súp nhanh hơn chiên.</li>
+<li><span class="opt">B.</span> Để nghỉ dạ dày thì cho vào súp nấu mềm rồi ăn là tốt nhất.</li>
+<li><span class="opt">C.</span> Vì chiên làm khoai tây mất chất.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p>Cue 17 nguyên văn: <span class="jp">フライヤ炒め物も良いですが胃腸を休めるにはスープに入れて柔らかくして食べるのがおすすめ</span> — chiên cũng được nhưng để <span class="jp">胃腸を休める</span> thì nấu mềm trong súp là khuyến nghị.</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>2/2 hiểu → sang bài tiếp theo · sai 1 câu → nghe lại cue tương ứng rồi trả lời lại · sai cả 2 → đọc lại toàn bộ 50 khối (mục 02) trước khi qua bài mới.</p>
+</div></div>
+</section>
+
+<nav class="pager">
+<a class="home" href="https://nguyenluunhatminh02.github.io/japanese-vlog-lessons/"><span class="dir">📚 Về trang tổng quan</span><span class="ttl">Danh sách bài — Japanese YouTube Lessons</span></a>
+</nav>
+
+<footer class="end">Japanese YouTube · Bài 40 / cues 1–50 — 【3日間の夕飯献立】胃腸に優しい和食レシピ · Notion-ready HTML</footer>
+
+</div>
+<script>
+var _au=null;
+function playSeg(btn,id){
+  if(_au){_au.pause();document.querySelectorAll(".play-btn.playing").forEach(function(b){b.classList.remove("playing");b.textContent="▶";});}
+  if(btn.classList.contains("playing")){_au=null;return;}
+  _au=new Audio("audio/"+id);
+  _au.onended=function(){btn.classList.remove("playing");btn.textContent="▶";};
+  btn.classList.add("playing");btn.textContent="⏸";
+  _au.play();
+}
+</script>
+</body>
+</html>

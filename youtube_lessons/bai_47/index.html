@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 47 — ニュースがわかる！金融マーケットの基礎用語【Ⅱ】</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --paper: #ffffff;
+  --paper-2: #f7f9fb;
+  --ink: #18222f;
+  --muted: #5a6879;
+  --line: #dde3ea;
+  --accent: #0e6f66;
+  --accent-2: #0b5a53;
+  --accent-soft: #e4f2f0;
+  --amber: #a45806;
+  --amber-soft: #fdf3e3;
+  --red: #a4262c;
+  --red-soft: #fbeceb;
+  --green: #1f6a43;
+  --green-soft: #e7f4ec;
+  --purple: #5b4bbd;
+  --purple-soft: #ece9fb;
+  --hl: #fff4c8;
+  --hl-line: #e8c65a;
+  --code-bg: #111a26;
+  --code-fg: #e6edf5;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 10px 24px rgba(16, 24, 40, .06);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --jp-serif: "Noto Serif JP", "Hiragino Mincho", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1218;
+    --paper: #151c25;
+    --paper-2: #1b2430;
+    --ink: #e8eef5;
+    --muted: #9aa8b8;
+    --line: #2a3645;
+    --accent: #4fb8ad;
+    --accent-2: #7cd4ca;
+    --accent-soft: #17312e;
+    --amber: #e6ab5c;
+    --amber-soft: #33270f;
+    --red: #f08a86;
+    --red-soft: #3a1c1b;
+    --green: #79cc9c;
+    --green-soft: #183124;
+    --purple: #a99cf5;
+    --purple-soft: #26214a;
+    --hl: #4a4216;
+    --hl-line: #a58b2e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 22px 80px;
+}
+.hero {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent) 55%, #2a8f84);
+  color: #fff;
+  border-radius: 18px;
+  padding: 34px 34px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.hero .eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0; font-size: 17px; opacity: .94; max-width: 760px; }
+.hero .badge-level {
+  display: inline-block;
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 30px;
+  margin: 18px 0;
+}
+h2 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 25px;
+  margin: 6px 0 14px;
+  line-height: 1.3;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+h2 .num {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 3px 9px;
+  vertical-align: middle;
+}
+h3 {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+h4 { font-family: "Space Grotesk", sans-serif; font-size: 15px; margin: 18px 0 6px; }
+p { margin: 10px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+ul, ol { margin: 8px 0 12px; padding-left: 24px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.small { font-size: 13.5px; color: var(--muted); }
+.callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 14.5px; }
+.callout .cb p:first-child { margin-top: 0; }
+.callout .cb p:last-child { margin-bottom: 0; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+.callout.good { border-left-color: var(--green); background: var(--green-soft); }
+.callout.tip { border-left-color: var(--purple); background: var(--purple-soft); }
+table.data { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.2px; background: var(--paper); }
+table.data th { text-align: left; background: var(--paper-2); border-bottom: 2px solid var(--line); padding: 8px 10px; font-size: 13px; letter-spacing: .01em; }
+table.data td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data td.hv { color: var(--purple, #5b4bbd); font-weight: 600; white-space: nowrap; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.badge.good { background: var(--green-soft); color: var(--green); }
+.badge.warn { background: var(--amber-soft); color: var(--amber); }
+.badge.soft { background: var(--accent-soft); color: var(--accent); }
+.badge.muted { background: var(--paper-2); color: var(--muted); }
+.badge.level { background: var(--purple-soft); color: var(--purple); }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li::before { content: "☐ "; color: var(--muted); }
+footer.end { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+/* ===== Japanese-specific ===== */
+.jp { font-family: var(--jp); }
+.jp-serif { font-family: var(--jp-serif); }
+ruby { ruby-align: center; }
+rt {
+  font-family: var(--jp);
+  font-size: .55em;
+  color: var(--muted);
+  font-weight: 500;
+  user-select: none;
+}
+.kana { font-family: var(--jp); }
+/* Romaji: italic + muted + letter-spacing */
+.romaji {
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: .9em;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+.jp-sent {
+  font-family: var(--jp);
+  font-size: 1.12em;
+  line-height: 2.0;
+  margin: 4px 0;
+}
+/* New vocab highlight */
+.vocab-hl {
+  background: var(--hl);
+  border-bottom: 2px solid var(--hl-line);
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+/* ===== Lesson sentence block ===== */
+.line-block {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+.line-block .line-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.line-block .ja {
+  font-family: var(--jp);
+  font-size: 1.18em;
+  line-height: 2.05;
+  margin: 6px 0 2px;
+}
+.line-block .ro { margin: 2px 0; }
+.line-block .vi {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.seg-title {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin: 20px 0 6px;
+  color: var(--accent);
+}
+
+/* Grammar cards */
+.grammar-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+  padding: 18px 20px;
+  margin: 14px 0;
+}
+.grammar-card .pattern {
+  font-family: var(--jp);
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+}
+.grammar-card .example {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0;
+}
+.grammar-card .example .ja {
+  font-family: var(--jp);
+  font-size: 1.08em;
+  line-height: 1.9;
+}
+.grammar-card .example .vi { font-size: 13.5px; color: var(--muted); }
+
+/* Question blocks */
+.question {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: var(--paper-2);
+}
+.question .q-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 7px;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.question .q-text { font-weight: 600; margin-bottom: 8px; }
+.question .q-text .jp-sent { font-weight: 500; }
+.choices { list-style: none; margin: 8px 0 0; padding: 0; }
+.choices li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.choices li .opt {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.choices li .jp { font-size: 1.02em; }
+.blank {
+  display: inline-block;
+  min-width: 90px;
+  border-bottom: 2px dashed var(--accent);
+  text-align: center;
+  font-family: var(--jp);
+  padding: 0 6px;
+}
+/* Answer reveal (details) */
+details.answer { margin-top: 8px; }
+details.answer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: inline-block;
+  list-style: none;
+}
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "▸ "; }
+details.answer[open] summary::before { content: "▾ "; }
+details.answer .body {
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+details.answer .body .correct { color: var(--green); font-weight: 700; }
+details.answer .body ul { margin: 6px 0; }
+details.answer .body ul li { margin: 3px 0; }
+
+/* Prev / next navigation */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.pager a {
+  flex: 1 1 220px;
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  color: var(--ink);
+  transition: border-color .15s, transform .15s;
+}
+.pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.pager a .dir { font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pager a .ttl { font-weight: 600; color: var(--accent); display: block; margin-top: 2px; }
+.pager a.next { text-align: right; }
+.pager a.home { text-align: center; flex: 1 1 100%; }
+
+/* ===== Audio play button ===== */
+.play-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-left:8px; border:none; border-radius:50%; background:var(--accent,#c94b3f); color:#fff; font-size:13px; cursor:pointer; vertical-align:middle; transition:transform .1s; }
+.play-btn:hover{transform:scale(1.15)}
+.play-btn.playing{background:#1f6a43}
+
+@media (max-width: 700px) {
+  .page { padding: 20px 14px 60px; }
+  .hero { padding: 24px 20px 20px; }
+  .hero h1 { font-size: 26px; }
+  .card { padding: 20px 16px; }
+  .choices li { flex-wrap: wrap; }
+}
+
+
+/* Grammar notes */
+.grammar-note {
+  margin: 8px 0 0 0;
+  padding: 10px 14px;
+  background: #fff8e1;
+  border-left: 3px solid #ffa726;
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.grammar-note strong {
+  color: #e65100;
+  font-weight: 600;
+}
+.grammar-note .pattern {
+  font-family: var(--jp);
+  font-size: 14px;
+  color: #bf360c;
+  margin: 2px 0;
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  .grammar-note {
+    background: #2a2520;
+    border-left-color: #ff9800;
+  }
+  .grammar-note strong { color: #ffb74d; }
+  .grammar-note .pattern { color: #ffcc80; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero">
+<div class="eyebrow">Japanese YouTube · Bài 47 · Cues 1–158 · Financial Market Terms II</div>
+<span class="badge-level">🎓 N2 — 158 khối · 158 câu</span>
+<h1>Bài 47 — ニュースがわかる！金融マーケットの基礎用語【Ⅱ】</h1>
+<p class="lead">Phần 2 của chuỗi <span class="jp">金融マーケットの基礎用語</span>: <span class="jp">金利</span> (lãi suất), <span class="jp">債券</span> (trái phiếu), <span class="jp">コモディティ</span> (hàng hóa), <span class="jp">暗号資産</span> (tiền mã hóa) — học để <strong>hiểu tin kinh tế TV hằng ngày</strong>, nghe–đọc 158 câu thật.</p>
+<div class="chips">
+<span class="chip">Cue range: <strong>1–158</strong> (158 câu)</span>
+<span class="chip">Thời lượng: <strong>23:03</strong> (0:00 → 23:03)</span>
+<span class="chip">🔊 Audio s0001–s0158 — mỗi khối 1 nút ▶</span>
+<span class="chip">📖 Thứ tự đọc: JA (có furigana) → romaji → nghĩa VI</span>
+</div>
+</header>
+
+<section class="card" id="s1">
+<h2><span class="num">01</span> 1. Mục tiêu bài học</h2>
+<ul class="checklist">
+<li>Nghe–đọc được <strong>158 câu (158 khối)</strong> của bài “基礎用語 Ⅱ”: từ tin tức FRB/利上げ đến 債券・コモディティ・暗号資産 — nghe audio thật rồi tự đọc lại theo romaji.</li>
+<li>Ghi nhớ <strong>12 từ vựng</strong> tài chính cốt lõi: <span class="jp">金利・債券・利回り・短期金利・長期金利・中央銀行・日銀・原油・暗号資産・元本・利子・コモディティ</span></li>
+<li>Nắm <strong>3 mẫu ngữ pháp</strong> xuất hiện thật trong transcript: <span class="jp">〜と言われる</span> (được gọi là), <span class="jp">〜ようになります</span> (trở nên…), <span class="jp">〜について</span> (về…).</li>
+</ul>
+</section>
+
+<section class="card" id="s2">
+<h2><span class="num">02</span> 2. Bài học — 158 câu (cue 1–158)</h2>
+<p class="small">Mỗi khối: JA (furigana) → romaji → nghĩa VI. Bấm ▶ để nghe audio câu tương ứng (<span class="jp">audio/s0001.mp3 … s0158.mp3</span>).</p>
+
+<div class="line-block">
+<span class="line-tag">Câu 1 · cue 1</span>
+<p class="ja jp"><ruby>皆<rt>みな</rt></ruby>さん、こんにちは。リベラルアーツ<ruby>小<rt>しょう</rt></ruby><ruby>学校<rt>がっこう</rt></ruby>。<ruby>今回<rt>こんかい</rt></ruby>は<ruby>金融<rt>きんゆう</rt></ruby>マーケットの<ruby>基礎<rt>きそ</rt></ruby><ruby>用語<rt>ようご</rt></ruby>の<ruby>第<rt>だい</rt></ruby>2<ruby>弾<rt>だん</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0001.mp3')">▶</button></p>
+<p class="ro romaji">Minasan, konnichiwa. riberaruātsu shōgakkō. konkai wa kin'yū māketto no kiso yōgo no dai 2 dan desu.</p>
+<p class="vi">Xin chào mọi người, đây là trường Tiểu học Liberal Arts. Lần này là phần 2 của các thuật ngữ cơ bản về thị trường tài chính.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 2 · cue 2</span>
+<p class="ja jp"><ruby>第<rt>だい</rt></ruby>1<ruby>弾<rt>だん</rt></ruby>はマスターしましたか？<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0002.mp3')">▶</button></p>
+<p class="ro romaji">Dai 1 dan wa masutā shimashita ka?</p>
+<p class="vi">Phần 1 đã nắm vững chưa?</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 3 · cue 3</span>
+<p class="ja jp"><ruby>今回<rt>こんかい</rt></ruby>も<ruby>日<rt>ひび</rt></ruby>々のニュースに<ruby>出<rt>で</rt></ruby>てくる<ruby>経済<rt>けいざい</rt></ruby><ruby>用語<rt>ようご</rt></ruby>を<ruby>分<rt>わ</rt></ruby>かりやすく<ruby>解説<rt>かいせつ</rt></ruby>していきます。それでは<ruby>始<rt>はじ</rt></ruby>めます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0003.mp3')">▶</button></p>
+<p class="ro romaji">Konkai mo hibi no nyūsu ni dete kuru keizai yōgo o wakariyasuku kaisetsu shite ikimasu. sore de wa hajimemasu.</p>
+<p class="vi">Lần này cũng sẽ giải thích dễ hiểu các thuật ngữ kinh tế xuất hiện trong tin tức hằng ngày. Vậy bắt đầu thôi.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 4 · cue 4</span>
+<p class="ja jp"><ruby>放課<rt>ほうか</rt></ruby><ruby>後<rt>ご</rt></ruby><ruby>集合<rt>しゅうごう</rt></ruby>リベラルアーツ<ruby>小<rt>しょう</rt></ruby><ruby>学校<rt>がっこう</rt></ruby><ruby>基礎<rt>きそ</rt></ruby><ruby>用語<rt>ようご</rt></ruby>のⅠでは<ruby>為替<rt>かわせ</rt></ruby>の<ruby>変動<rt>へんどう</rt></ruby>や<ruby>日米<rt>にちべい</rt></ruby>の<ruby>主要<rt>しゅよう</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0004.mp3')">▶</button></p>
+<p class="ro romaji">Hōkago shūgō riberaruātsu shōgakkō kiso yōgo no ichi de wa kawase no hendō ya nichibei no shuyō</p>
+<p class="vi">Ở phần Ⅰ “shūgō sau giờ học – trường Tiểu học Liberal Arts”, về biến động tỷ giá và các chỉ số chính của Nhật–Mỹ…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 5 · cue 5</span>
+<p class="ja jp">な<ruby>株価<rt>かぶか</rt></ruby><ruby>指数<rt>しすう</rt></ruby>それに<ruby>株式<rt>かぶしき</rt></ruby><ruby>市場<rt>しじょう</rt></ruby>が<ruby>投資<rt>とうし</rt></ruby><ruby>家<rt>か</rt></ruby>の<ruby>心理<rt>しんり</rt></ruby>で<ruby>上下<rt>じょうげ</rt></ruby>することについて<ruby>解説<rt>かいせつ</rt></ruby>しました。<ruby>今回<rt>こんかい</rt></ruby>の<ruby>第<rt>だい</rt></ruby>2<ruby>弾<rt>だん</rt></ruby>は<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0005.mp3')">▶</button></p>
+<p class="ro romaji">Na kabuka shisū sore ni kabushiki shijō ga tōshika no shinri de jōge suru koto ni tsuite kaisetsu shimashita. konkai no dai 2 dan wa</p>
+<p class="vi">…chỉ số giá cổ phiếu, cũng như việc thị trường chứng khoán lên xuống theo tâm lý nhà đầu tư đã được giải thích. Phần 2 lần này…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 6 · cue 6</span>
+<p class="ja jp"><ruby>金利<rt>きんり</rt></ruby>・<ruby>債券<rt>さいけん</rt></ruby>・<ruby>主要<rt>しゅよう</rt></ruby>なコモディティそしてデジタルゴールドとも<ruby>言<rt>い</rt></ruby>われる<ruby>暗号<rt>あんごう</rt></ruby><ruby>資産<rt>しさん</rt></ruby>について<ruby>見<rt>み</rt></ruby>ていきま<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0006.mp3')">▶</button></p>
+<p class="ro romaji">Kinri, saiken, shuyō na komoditi soshite dejitarugōrudo to mo iwareru angō shisan ni tsuite mite ikima</p>
+<p class="vi">…sẽ tìm hiểu về lãi suất, trái phiếu, các hàng hóa chính, và tiền mã hóa được gọi là vàng kỹ thuật số.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 7 · cue 7</span>
+<p class="ja jp">す。ⅠとこのⅡをマスターすればほぼ8<ruby>割<rt>わり</rt></ruby>9<ruby>割<rt>わり</rt></ruby>の<ruby>金融<rt>きんゆう</rt></ruby>マーケットの<ruby>基礎<rt>きそ</rt></ruby><ruby>用語<rt>ようご</rt></ruby>はばっちりです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0007.mp3')">▶</button></p>
+<p class="ro romaji">Su. ichi to kono ni o masutā sureba hobo 8 wari 9 wari no kin'yū māketto no kiso yōgo wa batchiri desu.</p>
+<p class="vi">…Nắm vững Ⅰ và Ⅱ này là gần như 80–90% thuật ngữ cơ bản của thị trường tài chính đều ổn hết.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 8 · cue 8</span>
+<p class="ja jp"><ruby>少<rt>すこ</rt></ruby>しややこしく<ruby>難<rt>むずか</rt></ruby>しいですが、<ruby>何<rt>なん</rt></ruby><ruby>度<rt>ど</rt></ruby>も<ruby>見<rt>み</rt></ruby>てぜひ<ruby>身<rt>み</rt></ruby>につけてくださいね。はい。ゴーゴーリべ<ruby>小<rt>しょう</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0008.mp3')">▶</button></p>
+<p class="ro romaji">Sukoshi yayakoshiku muzukashii desu ga, nando mo mite zehi mi ni tsukete kudasai ne. hai. gōgō ribe shō</p>
+<p class="vi">Hơi rắc rối một chút, nhưng hãy xem nhiều lần và nhất định nắm vững nhé. Được — go go Liberal Arts!</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 9 · cue 9</span>
+<p class="ja jp"><ruby>今回<rt>こんかい</rt></ruby>はこんな<ruby>感<rt>かん</rt></ruby>じで<ruby>見<rt>み</rt></ruby>ていきます。たくさんの<ruby>金融<rt>きんゆう</rt></ruby><ruby>用語<rt>ようご</rt></ruby>が<ruby>出<rt>で</rt></ruby>てきますが、<ruby>難<rt>むずか</rt></ruby>しい<ruby>言葉<rt>ことば</rt></ruby>、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0009.mp3')">▶</button></p>
+<p class="ro romaji">Konkai wa konna kanji de mite ikimasu. takusan no kin'yū yōgo ga dete kimasu ga, muzukashii kotoba,</p>
+<p class="vi">Lần này sẽ xem theo kiểu như thế này. Sẽ xuất hiện nhiều thuật ngữ tài chính, nhưng những từ khó…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 10 · cue 10</span>
+<p class="ja jp"><ruby>用語<rt>ようご</rt></ruby>は<ruby>噛<rt>か</rt></ruby>み<ruby>砕<rt>くだ</rt></ruby>いて<ruby>説明<rt>せつめい</rt></ruby>していこうと<ruby>思<rt>おも</rt></ruby>っています。グッド。<ruby>今回<rt>こんかい</rt></ruby>もわかりやすさ<ruby>第<rt>だい</rt></ruby><ruby>一<rt>いち</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0010.mp3')">▶</button></p>
+<p class="ro romaji">Yōgo wa kamikudaite setsumei shite ikō to omoette imasu. guddo. konkai mo wakariyasusa daiichi</p>
+<p class="vi">…thuật ngữ sẽ được nhai nhỏ ra mà giải thích. Good — lần này cũng lấy sự dễ hiểu lên hàng đầu.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 11 · cue 11</span>
+<p class="ja jp">でお<ruby>届<rt>とど</rt></ruby>けします。それでは<ruby>早速<rt>さっそく</rt></ruby>1<ruby>章<rt>しょう</rt></ruby>の<ruby>金融<rt>きんゆう</rt></ruby><ruby>界<rt>かい</rt></ruby>のラスボス、<ruby>金利<rt>きんり</rt></ruby>って<ruby>何<rt>なん</rt></ruby>？から<ruby>見<rt>み</rt></ruby>ていきましょう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0011.mp3')">▶</button></p>
+<p class="ro romaji">De otodokeshimasu. sore de wa sassoku 1 shō no kin'yū kai no rasubosu, kinri tte nan? kara mite ikimashō.</p>
+<p class="vi">…để gửi tới các bạn. Vậy ngay lập tức từ chương 1 — trùm cuối của giới tài chính, “lãi suất là gì?” — cùng xem nào.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 12 · cue 12</span>
+<p class="ja jp">よろしくお<ruby>願<rt>ねが</rt></ruby>いします。テレビをつけるとニュース<ruby>番組<rt>ばんぐみ</rt></ruby>でした。<ruby>続<rt>つづ</rt></ruby>いて<ruby>金融<rt>きんゆう</rt></ruby>マーケットの<ruby>動<rt>うご</rt></ruby>きです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0012.mp3')">▶</button></p>
+<p class="ro romaji">Yoroshiku onegaishimasu. terebi o tsukeru to nyūsu bangumi deshita. tsuzuite kin'yū māketto no ugoki desu.</p>
+<p class="vi">Mời bạn. Bật tivi lên thì đúng là chương trình tin tức. Tiếp theo là biến động thị trường tài chính.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 13 · cue 13</span>
+<p class="ja jp"><ruby>根強<rt>ねづよ</rt></ruby>いインフレでFRBによる<ruby>利上<rt>りあ</rt></ruby>げ<ruby>観測<rt>かんそく</rt></ruby>が<ruby>強<rt>つよ</rt></ruby>まっています。これを<ruby>受<rt>う</rt></ruby>け、<ruby>昨夜<rt>さくや</rt></ruby>の<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0013.mp3')">▶</button></p>
+<p class="ro romaji">Nezuyoi infure de FRB ni yoru riage kansoku ga tsuyomatte imasu. kore o uke, sakuya no</p>
+<p class="vi">Lạm phát dai dẳng khiến kỳ vọng Fed tăng lãi suất mạnh lên. Trước điều này, đêm qua ở…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 14 · cue 14</span>
+<p class="ja jp">ニューヨーク<ruby>債券<rt>さいけん</rt></ruby><ruby>市場<rt>しじょう</rt></ruby>では<ruby>国債<rt>こくさい</rt></ruby>が<ruby>売<rt>う</rt></ruby>られ<ruby>長期<rt>ちょうき</rt></ruby><ruby>金利<rt>きんり</rt></ruby>の<ruby>指標<rt>しひょう</rt></ruby>となる10<ruby>年<rt>ねん</rt></ruby>もの<ruby>国債<rt>こくさい</rt></ruby>の<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0014.mp3')">▶</button></p>
+<p class="ro romaji">Nyūyōku saiken shijō de wa kokusai ga urare chōki kinri no shihyō to naru 10 nen mo no kokusai no</p>
+<p class="vi">…thị trường trái phiếu New York, trái phiếu chính phủ bị bán ra, lợi suất trái phiếu chính phủ kỳ hạn 10 năm — chỉ báo của lãi suất dài hạn…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 15 · cue 15</span>
+<p class="ja jp">利回りが<ruby>大幅<rt>おおはば</rt></ruby>に<ruby>上昇<rt>じょうしょう</rt></ruby>しました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0015.mp3')">▶</button></p>
+<p class="ro romaji">Rimawari ga ōhabani jōshō shimashita.</p>
+<p class="vi">…đã tăng mạnh.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 16 · cue 16</span>
+<p class="ja jp">こういった<ruby>内容<rt>ないよう</rt></ruby>の<ruby>経済<rt>けいざい</rt></ruby>ニュースで、<ruby>何<rt>なん</rt></ruby>を<ruby>言<rt>い</rt></ruby>っているのかイマイチよくわからない<ruby>人<rt>ひと</rt></ruby>も、<ruby>今<rt>いま</rt></ruby>から<ruby>始<rt>はじ</rt></ruby>まる<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0016.mp3')">▶</button></p>
+<p class="ro romaji">Kōitta naiyō no keizai nyūsu de, nan o itte iru no ka imaichi yoku wakaranai hito mo, ima kara hajimaru</p>
+<p class="vi">Những tin kinh tế nội dung như thế này, người không hiểu rõ nó đang nói gì, từ giờ bắt đầu…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 17 · cue 17</span>
+<p class="ja jp">1<ruby>章<rt>しょう</rt></ruby>と2<ruby>章<rt>しょう</rt></ruby>を<ruby>見<rt>み</rt></ruby>ると、<ruby>話<rt>はなし</rt></ruby>が<ruby>分<rt>わ</rt></ruby>かるようになります。おお。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0017.mp3')">▶</button></p>
+<p class="ro romaji">1 shō to 2 shō o miru to, hanashi ga wakaru yō ni narimasu. ō.</p>
+<p class="vi">…xem chương 1 và chương 2 là sẽ hiểu được câu chuyện. Ồ.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 18 · cue 18</span>
+<p class="ja jp"><ruby>金利<rt>きんり</rt></ruby>を<ruby>一言<rt>ひとこと</rt></ruby>でわかりやすく<ruby>言<rt>い</rt></ruby>えば、お<ruby>金<rt>かね</rt></ruby>のレンタル<ruby>料<rt>りょう</rt></ruby>です。<ruby>金利<rt>きんり</rt></ruby>は<ruby>利率<rt>りりつ</rt></ruby>とも言いますね。はい。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0018.mp3')">▶</button></p>
+<p class="ro romaji">Kinri o hitokoto de wakariyasuku ieba, okane no rentaru ryō desu. kinri wa riritsu to mo īmasu ne. hai.</p>
+<p class="vi">Nói ngắn gọn dễ hiểu thì lãi suất chính là tiền thuê của tiền. Lãi suất cũng gọi là tỷ lệ lãi suất nhỉ. Vâng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 19 · cue 19</span>
+<p class="ja jp"><ruby>銀行<rt>ぎんこう</rt></ruby>にお<ruby>金<rt>かね</rt></ruby>を<ruby>預<rt>あず</rt></ruby>けるとお<ruby>金<rt>かね</rt></ruby>を<ruby>預<rt>あず</rt></ruby>けたレンタル<ruby>料<rt>りょう</rt></ruby>として<ruby>利息<rt>りそく</rt></ruby>・<ruby>利子<rt>りし</rt></ruby>がもらえますよね。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0019.mp3')">▶</button></p>
+<p class="ro romaji">Ginkō ni okane o azukeru to okane o azuketa rentaru ryō to shite risoku, rishi ga moraemasu yo ne.</p>
+<p class="vi">Gửi tiền vào ngân hàng thì sẽ nhận được tiền lãi như tiền thuê cho khoản tiền đã gửi, đúng không?</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 20 · cue 20</span>
+<p class="ja jp"><ruby>元<rt>もと</rt></ruby>のお<ruby>金<rt>かね</rt></ruby>、<ruby>元本<rt>がんぽん</rt></ruby>と言いますが、その<ruby>元本<rt>がんぽん</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して<ruby>何<rt>なん</rt></ruby>％<ruby>分<rt>ぶん</rt></ruby>のレンタル<ruby>料<rt>りょう</rt></ruby>が<ruby>金利<rt>きんり</rt></ruby>ということです。おお。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0020.mp3')">▶</button></p>
+<p class="ro romaji">Moto no okane, ganpon to īmasu ga, sono ganpon ni taishite nan pāsento bun no rentaru ryō ga kinri to iu koto desu. ō.</p>
+<p class="vi">Tiền gốc gọi là nguyên bản (ganpon), lãi suất chính là phần trăm tiền thuê tính trên số tiền gốc đó. Ồ.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 21 · cue 21</span>
+<p class="ja jp">ここまで<ruby>言葉<rt>ことば</rt></ruby>の<ruby>基本<rt>きほん</rt></ruby>を<ruby>学<rt>まな</rt></ruby>びましたが、ではなぜその<ruby>金利<rt>きんり</rt></ruby>が<ruby>金融<rt>きんゆう</rt></ruby><ruby>界<rt>かい</rt></ruby>のラスボスと<ruby>言<rt>い</rt></ruby>われるかと<ruby>言<rt>ゆ</rt></ruby>うと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0021.mp3')">▶</button></p>
+<p class="ro romaji">Koko made kotoba no kihon o manabimashita ga, de wa naze sono kinri ga kin'yū kai no rasubosu to iwareru ka to yū to</p>
+<p class="vi">Đến đây đã học xong căn bản về từ ngữ, nhưng tại sao lãi suất được gọi là trùm cuối giới tài chính thì…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 22 · cue 22</span>
+<p class="ja jp">それは<ruby>金利<rt>きんり</rt></ruby>がインフレとデフレを<ruby>調整<rt>ちょうせい</rt></ruby>する<ruby>経済<rt>けいざい</rt></ruby>のアクセルとブレーキの<ruby>役割<rt>やくわり</rt></ruby>をしているからです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0022.mp3')">▶</button></p>
+<p class="ro romaji">Sore wa kinri ga infure to defure o chōsei suru keizai no akuseru to burēki no yakuwari o shite iru kara desu.</p>
+<p class="vi">…là vì lãi suất đảm nhận vai trò ga-phanh của kinh tế, điều chỉnh lạm phát và giảm phát.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 23 · cue 23</span>
+<p class="ja jp">って、また聞き<ruby>慣<rt>な</rt></ruby>れない<ruby>言葉<rt>ことば</rt></ruby>が<ruby>出<rt>で</rt></ruby>てきましたね。はい。まずはインフレとデフレ。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0023.mp3')">▶</button></p>
+<p class="ro romaji">Tte, mata kikinarenai kotoba ga dete kimashita ne. hai. mazu wa infure to defure.</p>
+<p class="vi">Kìa, lại xuất hiện từ lạ tai nữa rồi. Vâng — trước hết là lạm phát và giảm phát.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 24 · cue 24</span>
+<p class="ja jp">この<ruby>言葉<rt>ことば</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>していきましょう。よろしくお<ruby>願<rt>ねが</rt></ruby>いします。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0024.mp3')">▶</button></p>
+<p class="ro romaji">Kono kotoba no imi o kakunin shite ikimashō. yoroshiku onegaishimasu.</p>
+<p class="vi">Cùng kiểm tra ý nghĩa của những từ này nhé. Nhờ bạn.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 25 · cue 25</span>
+<p class="ja jp">インフレは<ruby>物<rt>もの</rt></ruby>の<ruby>値段<rt>ねだん</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がり、お<ruby>金<rt>かね</rt></ruby>の<ruby>価値<rt>かち</rt></ruby>が<ruby>下<rt>さ</rt></ruby>がることです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0025.mp3')">▶</button></p>
+<p class="ro romaji">Infure wa mono no nedan ga agari, okane no kachi ga sagaru koto desu.</p>
+<p class="vi">Lạm phát là giá hàng hóa tăng lên, còn giá trị của tiền thì giảm xuống.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 26 · cue 26</span>
+<p class="ja jp"><ruby>景気<rt>けいき</rt></ruby>が<ruby>良<rt>よ</rt></ruby>すぎたり、また<ruby>材料<rt>ざいりょう</rt></ruby>が<ruby>不足<rt>ふそく</rt></ruby>しているのにみんなが<ruby>物<rt>もの</rt></ruby>を<ruby>欲<rt>ほ</rt></ruby>しがると<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0026.mp3')">▶</button></p>
+<p class="ro romaji">Keiki ga yo sugi tari, mata zairyō ga fusoku shite iru no ni minna ga mono o hoshigaru to</p>
+<p class="vi">Khi kinh tế quá tốt, hoặc vật liệu thiếu hụt mà ai cũng muốn mua đồ…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 27 · cue 27</span>
+<p class="ja jp"><ruby>例<rt>たと</rt></ruby>えば100<ruby>円<rt>えん</rt></ruby>で<ruby>買<rt>か</rt></ruby>えていたパンが150<ruby>円<rt>えん</rt></ruby>、200<ruby>円<rt>えん</rt></ruby>と<ruby>値上<rt>ねあ</rt></ruby>がりしますよね。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0027.mp3')">▶</button></p>
+<p class="ro romaji">Tatoeba 100 en de kaete ita pan ga 150 en, 200 en to neagari shimasu yo ne.</p>
+<p class="vi">…ví dụ cái bánh mì từng mua được bằng 100 yên sẽ tăng giá lên 150, 200 yên, đúng không?</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 28 · cue 28</span>
+<p class="ja jp"><ruby>今<rt>いま</rt></ruby>まで100<ruby>円<rt>えん</rt></ruby>で<ruby>買<rt>か</rt></ruby>えていたものが<ruby>買<rt>か</rt></ruby>えなくなるのでお<ruby>金<rt>かね</rt></ruby>の<ruby>価値<rt>かち</rt></ruby>が<ruby>下<rt>さ</rt></ruby>がったということになります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0028.mp3')">▶</button></p>
+<p class="ro romaji">Ima made 100 en de kaete ita mono ga kaenakunaru no de okane no kachi ga sagatta to iu koto ni narimasu.</p>
+<p class="vi">Đồ từng mua được với 100 yên giờ không mua nổi nữa, tức là giá trị của tiền đã giảm.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 29 · cue 29</span>
+<p class="ja jp"><ruby>逆<rt>ぎゃく</rt></ruby>に<ruby>景気<rt>けいき</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>くなってみんなが<ruby>節約<rt>せつやく</rt></ruby>するようになると<ruby>値下<rt>ねさ</rt></ruby>げしないと<ruby>売<rt>う</rt></ruby>れなくなります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0029.mp3')">▶</button></p>
+<p class="ro romaji">Gyakuni keiki ga waruku natte minna ga setsuyaku suru yō ni naru to nesage shinai to urenakunarimasu.</p>
+<p class="vi">Ngược lại, kinh tế xấu đi, mọi người bắt đầu tiết kiệm thì không giảm giá sẽ không bán được.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 30 · cue 30</span>
+<p class="ja jp">また<ruby>物<rt>もの</rt></ruby>を<ruby>短<rt>みじか</rt></ruby>い<ruby>時間<rt>じかん</rt></ruby>でたくさん<ruby>作<rt>つく</rt></ruby>れるようになる<ruby>効率<rt>こうりつ</rt></ruby><ruby>化<rt>か</rt></ruby>が<ruby>進<rt>すす</rt></ruby>んだりすると<ruby>世<rt>よ</rt></ruby>の<ruby>中<rt>なか</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0030.mp3')">▶</button></p>
+<p class="ro romaji">Mata mono o mijikai jikan de takusan tsukureru yō ni naru kōritsuka ga susundari suru to yononaka</p>
+<p class="vi">Hơn nữa, khi việc sản xuất hiệu quả hơn, làm được nhiều đồ trong thời gian ngắn thì xã hội…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 31 · cue 31</span>
+<p class="ja jp">に<ruby>商品<rt>しょうひん</rt></ruby>がたっぷりとあふれる、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0031.mp3')">▶</button></p>
+<p class="ro romaji">Ni shōhin ga tappuri to afureru,</p>
+<p class="vi">…tràn ngập hàng hóa dồi dào,</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 32 · cue 32</span>
+<p class="ja jp"><ruby>物<rt>もの</rt></ruby>あまりの<ruby>状態<rt>じょうたい</rt></ruby>になり、<ruby>物<rt>もの</rt></ruby>の<ruby>値段<rt>ねだん</rt></ruby>がどんどん<ruby>下<rt>さ</rt></ruby>がっていき、<ruby>相対<rt>そうたい</rt></ruby><ruby>的<rt>てき</rt></ruby>にお<ruby>金<rt>かね</rt></ruby>の<ruby>価値<rt>かち</rt></ruby>は<ruby>上<rt>あ</rt></ruby>がります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0032.mp3')">▶</button></p>
+<p class="ro romaji">Mono amari no jōtai ni nari, mono no nedan ga dondon sagatte iki, sōtaitekini okane no kachi wa agarimasu.</p>
+<p class="vi">…trở thành trạng thái thừa mứa, giá hàng hóa liên tục giảm, tương ứng giá trị của tiền tăng lên.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 33 · cue 33</span>
+<p class="ja jp">200<ruby>円<rt>えん</rt></ruby>だったがパンが100<ruby>円<rt>えん</rt></ruby>になるようなイメージです。おお。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0033.mp3')">▶</button></p>
+<p class="ro romaji">200 en datta ga pan ga 100 en ni naru yō na imēji desu. ō.</p>
+<p class="vi">Có nghĩa là bánh mì từ 200 yên thành 100 yên. Ồ.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 34 · cue 34</span>
+<p class="ja jp">インフレ、デフレどちらが<ruby>良<rt>よ</rt></ruby>くてどちらが<ruby>悪<rt>わる</rt></ruby>いというわけではないのですが、<ruby>行<rt>い</rt></ruby>き<ruby>過<rt>す</rt></ruby>ぎ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0034.mp3')">▶</button></p>
+<p class="ro romaji">Infure, defure dochira ga yokute dochira ga warui to iu wake de wa nai no desu ga, ikisugi</p>
+<p class="vi">Không phải lạm phát hay giảm phát cái nào tốt cái nào xấu, nhưng quá mức…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 35 · cue 35</span>
+<p class="ja jp">たインフレや<ruby>苦<rt>くる</rt></ruby>しいデフレは<ruby>良<rt>よ</rt></ruby>くないのでそれを<ruby>何<rt>なん</rt></ruby>とかするため、ラスボスである<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0035.mp3')">▶</button></p>
+<p class="ro romaji">Ta infure ya kurushii defure wa yoku nai no de sore o nan to ka suru tame, rasubosu de aru</p>
+<p class="vi">…lạm phát quá mức hay giảm phát khổ sở thì không tốt, nên để xử lý, trùm cuối…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 36 · cue 36</span>
+<p class="ja jp"><ruby>金利<rt>きんり</rt></ruby>を<ruby>上<rt>あ</rt></ruby>げたり<ruby>下<rt>さ</rt></ruby>げたり<ruby>操<rt>あやつ</rt></ruby>りながらちょうどいい<ruby>加減<rt>かげん</rt></ruby>に<ruby>調整<rt>ちょうせい</rt></ruby>するのが、<ruby>日本<rt>にっぽん</rt></ruby>では<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0036.mp3')">▶</button></p>
+<p class="ro romaji">Kinri o age tari sage tari ayatsuri nagara chōdo ī kagen ni chōsei suru no ga, nippon de wa</p>
+<p class="vi">…lãi suất được nâng lên hạ xuống vừa phải để điều chỉnh, ở Nhật thì…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 37 · cue 37</span>
+<p class="ja jp"><ruby>日本<rt>にっぽん</rt></ruby><ruby>銀行<rt>ぎんこう</rt></ruby>、<ruby>略<rt>りゃく</rt></ruby>して<ruby>日銀<rt>にちぎん</rt></ruby><ruby>世界<rt>せかい</rt></ruby><ruby>最大<rt>さいだい</rt></ruby>の<ruby>経済<rt>けいざい</rt></ruby><ruby>大国<rt>たいこく</rt></ruby>のアメリカではFRB<ruby>連邦<rt>れんぽう</rt></ruby><ruby>準備<rt>じゅんび</rt></ruby><ruby>制度<rt>せいど</rt></ruby><ruby>理事<rt>りじ</rt></ruby><ruby>会<rt>かい</rt></ruby>にとって<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0037.mp3')">▶</button></p>
+<p class="ro romaji">Nippon ginkō, ryakushite nichigin sekai saidai no keizai taikoku no amerika de wa FRB renpō junbi seido rijikai ni totte</p>
+<p class="vi">…Ngân hàng Nhật Bản, tắt là Nichigin; ở Mỹ — nền kinh tế lớn nhất thế giới — là FRB (Hội đồng Dự trữ Liên bang)…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 38 · cue 38</span>
+<p class="ja jp">1<ruby>番<rt>ばん</rt></ruby>の<ruby>大事<rt>だいじ</rt></ruby>な<ruby>仕事<rt>しごと</rt></ruby>なのです。おお。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0038.mp3')">▶</button></p>
+<p class="ro romaji">1 ban no daiji na shigoto na no desu. ō.</p>
+<p class="vi">…là công việc quan trọng số một. Ồ.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 39 · cue 39</span>
+<p class="ja jp"><ruby>初<rt>はじ</rt></ruby>めのニュースのようにインフレが<ruby>根強<rt>ねづよ</rt></ruby>く、<ruby>物価<rt>ぶっか</rt></ruby>がどんどん<ruby>上<rt>あ</rt></ruby>がっていくとなると<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0039.mp3')">▶</button></p>
+<p class="ro romaji">Hajime no nyūsu no yō ni infure ga nezuyoku, bukka ga dondon agatte iku to naru to</p>
+<p class="vi">Giống tin đầu tiên, lạm phát dai dẳng, giá cả liên tục tăng thì…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 40 · cue 40</span>
+<p class="ja jp"><ruby>日銀<rt>にちぎん</rt></ruby>やFRBは<ruby>金利<rt>きんり</rt></ruby>を<ruby>上<rt>あ</rt></ruby>げます。するとどうなると<ruby>思<rt>おも</rt></ruby>いますか？<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0040.mp3')">▶</button></p>
+<p class="ro romaji">Nichigin ya FRB wa kinri o agemasu. suru to dō naru to omoimasu ka?</p>
+<p class="vi">…Nichigin hay FRB sẽ tăng lãi suất. Theo các bạn điều gì sẽ xảy ra?</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 41 · cue 41</span>
+<p class="ja jp"><ruby>会社<rt>かいしゃ</rt></ruby>は<ruby>金利<rt>きんり</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がり、レンタル<ruby>料<rt>りょう</rt></ruby>が<ruby>高<rt>たか</rt></ruby>くなったので、<ruby>今<rt>いま</rt></ruby>は<ruby>設備<rt>せつび</rt></ruby>や<ruby>工場<rt>こうじょう</rt></ruby>を<ruby>買<rt>か</rt></ruby>うのを<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0041.mp3')">▶</button></p>
+<p class="ro romaji">Kaisha wa kinri ga agari, rentaru ryō ga takaku natte no de, ima wa setsubi ya kōjō o kau no o</p>
+<p class="vi">Doanh nghiệp thấy lãi suất tăng, tiền thuê đắt lên nên giờ không mua thiết bị, nhà máy nữa…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 42 · cue 42</span>
+<p class="ja jp">やめようとなります。<ruby>個人<rt>こじん</rt></ruby>も<ruby>家<rt>いえ</rt></ruby>を<ruby>買<rt>か</rt></ruby>う<ruby>時<rt>とき</rt></ruby>に<ruby>借<rt>か</rt></ruby>りる<ruby>住宅<rt>じゅうたく</rt></ruby>ローンの<ruby>金利<rt>きんり</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がったので、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0042.mp3')">▶</button></p>
+<p class="ro romaji">Yameyō to narimasu. kojin mo ie o kau toki ni kariru jūtaku rōn no kinri ga agatte no de,</p>
+<p class="vi">…sẽ dừng lại. Cá nhân cũng thế, lãi suất khoản vay mua nhà tăng lên nên…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 43 · cue 43</span>
+<p class="ja jp"><ruby>今<rt>いま</rt></ruby>、<ruby>家<rt>いえ</rt></ruby>を<ruby>買<rt>か</rt></ruby>うのはやめようとなります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0043.mp3')">▶</button></p>
+<p class="ro romaji">Ima, ie o kau no wa yameyō to narimasu.</p>
+<p class="vi">…giờ cũng dừng mua nhà.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 44 · cue 44</span>
+<p class="ja jp">また<ruby>預金<rt>よきん</rt></ruby>していると<ruby>利息<rt>りそく</rt></ruby>がたくさんつくのでお<ruby>金<rt>かね</rt></ruby>を<ruby>使<rt>つか</rt></ruby>わずに<ruby>溜<rt>た</rt></ruby>め<ruby>込<rt>こ</rt></ruby>もうと<ruby>思<rt>おも</rt></ruby>うようになります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0044.mp3')">▶</button></p>
+<p class="ro romaji">Mata yokin shite iru to risoku ga takusan tsuku no de okane o tsukawazu ni tamekomō to omō yō ni narimasu.</p>
+<p class="vi">Hơn nữa gửi tiền được nhiều lãi nên sẽ muốn không tiêu mà tích trữ lại.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 45 · cue 45</span>
+<p class="ja jp">こうして<ruby>利上<rt>りあ</rt></ruby>げはインフレを<ruby>抑<rt>おさ</rt></ruby>える、<ruby>止<rt>と</rt></ruby>めるブレーキとなるのです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0045.mp3')">▶</button></p>
+<p class="ro romaji">Kōshite riage wa infure o osaeru, tomeru burēki to naru no desu.</p>
+<p class="vi">Như vậy tăng lãi suất trở thành phanh hãm, kìm lạm phát lại.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 46 · cue 46</span>
+<p class="ja jp"><ruby>逆<rt>ぎゃく</rt></ruby>にデフレや<ruby>不<rt>ふ</rt></ruby><ruby>景気<rt>けいき</rt></ruby>で、みんながお<ruby>金<rt>かね</rt></ruby>を<ruby>使<rt>つか</rt></ruby>わない<ruby>時<rt>とき</rt></ruby>は<ruby>金利<rt>きんり</rt></ruby>を<ruby>下<rt>さ</rt></ruby>げます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0046.mp3')">▶</button></p>
+<p class="ro romaji">Gyakuni defure ya fukeiki de, minna ga okane o tsukawanai toki wa kinri o sagemasu.</p>
+<p class="vi">Ngược lại, khi giảm phát hay suy thoái, mọi người không tiêu tiền thì giảm lãi suất.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 47 · cue 47</span>
+<p class="ja jp"><ruby>会社<rt>かいしゃ</rt></ruby>はレンタル<ruby>料<rt>りょう</rt></ruby>がほぼタダみたいなものだから、<ruby>今<rt>いま</rt></ruby>のうちに<ruby>借金<rt>しゃっきん</rt></ruby>してビジネスを<ruby>広<rt>ひろ</rt></ruby>げよう。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0047.mp3')">▶</button></p>
+<p class="ro romaji">Kaisha wa rentaru ryō ga hobo tada mitai na mono da kara, ima no uchi ni shakkin shite bijinesu o hirogeyō.</p>
+<p class="vi">Với doanh nghiệp, tiền thuê gần như miễn phí nên tranh thủ vay nợ mở rộng kinh doanh.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 48 · cue 48</span>
+<p class="ja jp"><ruby>個人<rt>こじん</rt></ruby>も<ruby>住宅<rt>じゅうたく</rt></ruby>ローン<ruby>金利<rt>きんり</rt></ruby><ruby>低<rt>ひく</rt></ruby>いから<ruby>家<rt>いえ</rt></ruby>を<ruby>買<rt>か</rt></ruby>っちゃおう。<ruby>銀行<rt>ぎんこう</rt></ruby>に<ruby>預<rt>あず</rt></ruby>けても<ruby>利息<rt>りそく</rt></ruby>が<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0048.mp3')">▶</button></p>
+<p class="ro romaji">Kojin mo jūtaku rōn kinri hikui kara ie o katchaō. ginkō ni azukete mo risoku ga</p>
+<p class="vi">Cá nhân cũng thế, lãi suất vay mua nhà thấp nên mua nhà thôi. Gửi ngân hàng cũng chẳng được lãi…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 49 · cue 49</span>
+<p class="ja jp">つかないから<ruby>株<rt>かぶ</rt></ruby>を<ruby>買<rt>か</rt></ruby>ったり<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>ったりしようとなります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0049.mp3')">▶</button></p>
+<p class="ro romaji">Tsukanai kara kabu o kattari ryokō ni ittari shiyō to narimasu.</p>
+<p class="vi">…nên sẽ mua cổ phiếu, đi du lịch v. v.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 50 · cue 50</span>
+<p class="ja jp">こうして<ruby>世<rt>よ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にお<ruby>金<rt>かね</rt></ruby>がぐるぐる<ruby>回<rt>まわ</rt></ruby>り<ruby>始<rt>はじ</rt></ruby>め、<ruby>景気<rt>けいき</rt></ruby>にアクセルがかかるわけです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0050.mp3')">▶</button></p>
+<p class="ro romaji">Kōshite yononaka ni okane ga guruguru mawari hajime, keiki ni akuseru ga kakaru wake desu.</p>
+<p class="vi">Như vậy tiền bắt đầu luân chuyển trong xã hội, kinh tế được nhấn ga.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 51 · cue 51</span>
+<p class="ja jp">このように<ruby>中央<rt>ちゅうおう</rt></ruby><ruby>銀行<rt>ぎんこう</rt></ruby>は<ruby>利上<rt>りあ</rt></ruby>げ・<ruby>利下<rt>りさ</rt></ruby>げをして<ruby>世<rt>よ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>をちょうどいい<ruby>加減<rt>かげん</rt></ruby>に<ruby>調整<rt>ちょうせい</rt></ruby>しているのです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0051.mp3')">▶</button></p>
+<p class="ro romaji">Kono yō ni chūō ginkō wa riage, risage o shite yononaka o chōdo ī kagen ni chōsei shite iru no desu.</p>
+<p class="vi">Như vậy ngân hàng trung ương tăng giảm lãi suất để điều chỉnh xã hội ở mức vừa phải.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 52 · cue 52</span>
+<p class="ja jp">グッド。そして<ruby>見逃<rt>みのが</rt></ruby>してはならないポイントを1<ruby>章<rt>しょう</rt></ruby>の<ruby>最後<rt>さいご</rt></ruby>にお<ruby>伝<rt>つた</rt></ruby>えします。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0052.mp3')">▶</button></p>
+<p class="ro romaji">Guddo. soshite minogashite wa naranai pointo o 1 shō no saigo ni otsutaeshimasu.</p>
+<p class="vi">Good. Và cuối chương 1 tôi sẽ nói điểm không được bỏ lỡ.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 53 · cue 53</span>
+<p class="ja jp"><ruby>実<rt>じつ</rt></ruby>はニュースに<ruby>出<rt>で</rt></ruby>てくる<ruby>金利<rt>きんり</rt></ruby>には<ruby>大<rt>おお</rt></ruby>きく<ruby>分<rt>わ</rt></ruby>けて2つの<ruby>種類<rt>しゅるい</rt></ruby>があります。おお。<ruby>日銀<rt>にちぎん</rt></ruby>やアメリカの<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0053.mp3')">▶</button></p>
+<p class="ro romaji">Jitsu wa nyūsu ni dete kuru kinri ni wa ōkiku wakete 2 tsu no shurui ga arimasu. ō. nichigin ya amerika no</p>
+<p class="vi">Thực ra lãi suất trong tin tức chia lớn thành 2 loại. Ồ. Nichigin hay Mỹ…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 54 · cue 54</span>
+<p class="ja jp">FRBが<ruby>直接<rt>ちょくせつ</rt></ruby>コントロールする<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0054.mp3')">▶</button></p>
+<p class="ro romaji">FRB ga chokusetsu kontorōru suru</p>
+<p class="vi">…FRB kiểm soát trực tiếp…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 55 · cue 55</span>
+<p class="ja jp">1<ruby>年<rt>ねん</rt></ruby><ruby>未満<rt>みまん</rt></ruby>の<ruby>短<rt>みじか</rt></ruby>いお<ruby>金<rt>かね</rt></ruby>のレンタル<ruby>料<rt>りょう</rt></ruby>、<ruby>金利<rt>きんり</rt></ruby>のことを<ruby>短期<rt>たんき</rt></ruby><ruby>金利<rt>きんり</rt></ruby>と言います。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0055.mp3')">▶</button></p>
+<p class="ro romaji">1 nenmiman no mijikai okane no rentaru ryō, kinri no koto o tanki kinri to īmasu.</p>
+<p class="vi">…tiền thuê tiền dưới 1 năm, lãi suất đó gọi là lãi suất ngắn hạn.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 56 · cue 56</span>
+<p class="ja jp">そして<ruby>日銀<rt>にちぎん</rt></ruby>やFRBでなく<ruby>世界<rt>せかい</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>の<ruby>投資<rt>とうし</rt></ruby><ruby>家<rt>か</rt></ruby>たちの<ruby>売買<rt>ばいばい</rt></ruby>によって<ruby>毎日<rt>まいにち</rt></ruby><ruby>決<rt>き</rt></ruby>まる10<ruby>年<rt>ねん</rt></ruby>など<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0056.mp3')">▶</button></p>
+<p class="ro romaji">Soshite nichigin ya FRB de naku sekai chū no tōshikatachi no baibai ni yotte mainichi kimaru 10 nen nado</p>
+<p class="vi">Và không phải Nichigin hay FRB mà do mua bán của nhà đầu tư toàn cầu quyết định mỗi ngày, kỳ hạn 10 năm…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 57 · cue 57</span>
+<p class="ja jp">の<ruby>長<rt>なが</rt></ruby>いお<ruby>金<rt>かね</rt></ruby>のレンタル<ruby>料<rt>りょう</rt></ruby>のことを<ruby>長期<rt>ちょうき</rt></ruby><ruby>金利<rt>きんり</rt></ruby>と言います。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0057.mp3')">▶</button></p>
+<p class="ro romaji">No nagai okane no rentaru ryō no koto o chōki kinri to īmasu.</p>
+<p class="vi">…tiền thuê tiền dài hạn gọi là lãi suất dài hạn.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 58 · cue 58</span>
+<p class="ja jp"><ruby>最初<rt>さいしょ</rt></ruby>のニュースでも<ruby>長期<rt>ちょうき</rt></ruby><ruby>金利<rt>きんり</rt></ruby>の<ruby>指標<rt>しひょう</rt></ruby>となる10<ruby>年<rt>ねん</rt></ruby>もの<ruby>国債<rt>こくさい</rt></ruby>の利回りが<ruby>大幅<rt>おおはば</rt></ruby>に<ruby>上昇<rt>じょうしょう</rt></ruby>しましたと<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0058.mp3')">▶</button></p>
+<p class="ro romaji">Saisho no nyūsu de mo chōki kinri no shihyō to naru 10 nen mo no kokusai no rimawari ga ōhabani jōshō shimashita to</p>
+<p class="vi">Trong tin đầu tiên cũng nói lợi suất trái phiếu chính phủ 10 năm — chỉ báo của lãi suất dài hạn — tăng mạnh…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 59 · cue 59</span>
+<p class="ja jp"><ruby>言<rt>い</rt></ruby>っていましたよね。はい。<ruby>実<rt>じつ</rt></ruby>はこの<ruby>長期<rt>ちょうき</rt></ruby><ruby>金利<rt>きんり</rt></ruby>の<ruby>正体<rt>しょうたい</rt></ruby>こそが<ruby>次<rt>つぎ</rt></ruby>の2<ruby>章<rt>しょう</rt></ruby>でお<ruby>話<rt>はなし</rt></ruby>する<ruby>債券<rt>さいけん</rt></ruby>なんです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0059.mp3')">▶</button></p>
+<p class="ro romaji">Itte imashita yo ne. hai. jitsu wa kono chōki kinri no shōtai koso ga tsugi no 2 shō de ohanashi suru saiken na n desu.</p>
+<p class="vi">…đúng không. Vâng. Thực ra thân phận thật của lãi suất dài hạn chính là trái phiếu mà chương 2 sẽ nói.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 60 · cue 60</span>
+<p class="ja jp">おお。それではラスボスである<ruby>金利<rt>きんり</rt></ruby>のもう1つの<ruby>顔<rt>かお</rt></ruby>である<ruby>第<rt>だい</rt></ruby>2<ruby>章<rt>しょう</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0060.mp3')">▶</button></p>
+<p class="ro romaji">Ō. sore de wa rasubosu de aru kinri no mō 1 tsu no kao de aru dai 2 shō</p>
+<p class="vi">Ồ. Vậy thì bộ mặt khác của lãi suất — trùm cuối — chương 2…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 61 · cue 61</span>
+<p class="ja jp"><ruby>債券<rt>さいけん</rt></ruby>の<ruby>仕組<rt>しく</rt></ruby>みについて<ruby>早速<rt>さっそく</rt></ruby>、<ruby>見<rt>み</rt></ruby>ていきましょう。よろしくお<ruby>願<rt>ねが</rt></ruby>いします。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0061.mp3')">▶</button></p>
+<p class="ro romaji">Saiken no shikumi ni tsuite sassoku, mite ikimashō. yoroshiku onegaishimasu.</p>
+<p class="vi">…cùng tìm hiểu cơ chế của trái phiếu ngay. Nhờ bạn.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 62 · cue 62</span>
+<p class="ja jp"><ruby>債券<rt>さいけん</rt></ruby>をわかりやすく<ruby>言<rt>ゆ</rt></ruby>うと<ruby>国<rt>くに</rt></ruby>や<ruby>大<rt>だい</rt></ruby><ruby>企業<rt>きぎょう</rt></ruby>が<ruby>発行<rt>はっこう</rt></ruby>するお<ruby>礼<rt>れい</rt></ruby><ruby>付<rt>つ</rt></ruby>きのチケットです。<ruby>国<rt>くに</rt></ruby>が<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0062.mp3')">▶</button></p>
+<p class="ro romaji">Saiken o wakariyasuku yū to kuni ya daikigyō ga hakkō suru orei tsuki no chiketto desu. kuni ga</p>
+<p class="vi">Nói dễ hiểu thì trái phiếu là tấm vé có kèm lời cảm ơn do nhà nước hay tập đoàn lớn phát hành. Khi nhà nước…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 63 · cue 63</span>
+<p class="ja jp"><ruby>道路<rt>どうろ</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ったり<ruby>年金<rt>ねんきん</rt></ruby>を<ruby>払<rt>はら</rt></ruby>ったりする<ruby>時<rt>とき</rt></ruby>、<ruby>税金<rt>ぜいきん</rt></ruby>だけではお<ruby>金<rt>かね</rt></ruby>が<ruby>足<rt>た</rt></ruby>りないことがあります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0063.mp3')">▶</button></p>
+<p class="ro romaji">Dōro o tsukuttari nenkin o harattari suru toki, zeikin dake de wa okane ga tarinai koto ga arimasu.</p>
+<p class="vi">…làm đường, trả lương hưu, đôi khi chỉ dựa vào thuế thì không đủ tiền.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 64 · cue 64</span>
+<p class="ja jp">そんな<ruby>時<rt>とき</rt></ruby>、<ruby>国<rt>くに</rt></ruby>は、<ruby>皆<rt>みな</rt></ruby>さん<ruby>少<rt>すこ</rt></ruby>しずつでもお<ruby>金<rt>かね</rt></ruby>を<ruby>貸<rt>か</rt></ruby>してください。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0064.mp3')">▶</button></p>
+<p class="ro romaji">Sonna toki, kuni wa, minasan sukoshi zutsu de mo okane o kashite kudasai.</p>
+<p class="vi">Lúc đó, nhà nước nói: “Mọi người ơi, cho nhà nước vay tiền dù ít thôi.”</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 65 · cue 65</span>
+<p class="ja jp">そのかわり、<ruby>毎年<rt>まいとし</rt></ruby>ちゃんと<ruby>利息<rt>りそく</rt></ruby>を<ruby>払<rt>はら</rt></ruby>います。10<ruby>年<rt>ねん</rt></ruby><ruby>後<rt>ご</rt></ruby>には<ruby>借<rt>か</rt></ruby>りたお<ruby>金<rt>かね</rt></ruby>を<ruby>全額<rt>ぜんがく</rt></ruby><ruby>返<rt>かえ</rt></ruby>しますよ。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0065.mp3')">▶</button></p>
+<p class="ro romaji">Sono kawari, maitoshi chanto risoku o haraimasu. 10 nen go ni wa karita okane o zengaku kaeshimasu yo.</p>
+<p class="vi">Đổi lại, mỗi năm sẽ trả lãi đúng hạn. 10 năm sau sẽ trả toàn bộ số tiền đã vay nhé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 66 · cue 66</span>
+<p class="ja jp">という、お<ruby>礼<rt>れい</rt></ruby><ruby>付<rt>つ</rt></ruby>きのチケットつまり<ruby>債券<rt>さいけん</rt></ruby>を<ruby>発行<rt>はっこう</rt></ruby>します。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0066.mp3')">▶</button></p>
+<p class="ro romaji">To iu, orei tsuki no chiketto tsumari saiken o hakkō shimasu.</p>
+<p class="vi">…tức là phát hành tấm vé kèm lời cảm ơn — tức là trái phiếu.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 67 · cue 67</span>
+<p class="ja jp">これがニュースでよく<ruby>聞<rt>き</rt></ruby>く10<ruby>年<rt>ねん</rt></ruby>もの<ruby>国債<rt>こくさい</rt></ruby>です。おお。そしてこの10<ruby>年<rt>ねん</rt></ruby>もの<ruby>国債<rt>こくさい</rt></ruby>につく利回りこそ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0067.mp3')">▶</button></p>
+<p class="ro romaji">Kore ga nyūsu de yokukiku 10 nen mo no kokusai desu. ō. soshite kono 10 nen mo no kokusai ni tsuku rimawari koso</p>
+<p class="vi">Đây chính là trái phiếu chính phủ kỳ hạn 10 năm hay gặp trong tin. Ồ. Và lợi suất gắn với trái phiếu 10 năm này…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 68 · cue 68</span>
+<p class="ja jp"><ruby>第<rt>だい</rt></ruby>1<ruby>章<rt>しょう</rt></ruby>の<ruby>最後<rt>さいご</rt></ruby>に<ruby>出<rt>で</rt></ruby>てきた<ruby>長期<rt>ちょうき</rt></ruby><ruby>金利<rt>きんり</rt></ruby>の<ruby>正体<rt>しょうたい</rt></ruby>です。ここで<ruby>一<rt>いち</rt></ruby><ruby>章<rt>しょう</rt></ruby>はじめのニュースにあった<ruby>国債<rt>こくさい</rt></ruby>が<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0068.mp3')">▶</button></p>
+<p class="ro romaji">Dai 1 shō no saigo ni dete kita chōki kinri no shōtai desu. koko de ichishō hajime no nyūsu ni atta kokusai ga</p>
+<p class="vi">…chính là thân phận của lãi suất dài hạn xuất hiện cuối chương 1. Tại đây, tin đầu chương 1 có trái phiếu…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 69 · cue 69</span>
+<p class="ja jp"><ruby>売<rt>う</rt></ruby>られ、利回りが<ruby>上昇<rt>じょうしょう</rt></ruby>したというニュースの<ruby>意味<rt>いみ</rt></ruby>、<ruby>大事<rt>だいじ</rt></ruby>なポイントを<ruby>解<rt>と</rt></ruby>き<ruby>明<rt>あ</rt></ruby>かす<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0069.mp3')">▶</button></p>
+<p class="ro romaji">Urare, rimawari ga jōshō shita to iu nyūsu no imi, daiji na pointo o tokiakasu</p>
+<p class="vi">…bị bán, lợi suất tăng — ý nghĩa của tin tức đó, điểm quan trọng sẽ được giải mã…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 70 · cue 70</span>
+<p class="ja jp"><ruby>債券<rt>さいけん</rt></ruby>の「シーソーの<ruby>法則<rt>ほうそく</rt></ruby>」をお<ruby>話<rt>はな</rt></ruby>しします。<ruby>債券<rt>さいけん</rt></ruby>の<ruby>価格<rt>かかく</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がると<ruby>金利<rt>きんり</rt></ruby>は<ruby>下<rt>さ</rt></ruby>がります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0070.mp3')">▶</button></p>
+<p class="ro romaji">Saiken no shiisō no hōsoku o ohanashi shimasu. saiken no kakaku ga agaru to kinri wa sagarimasu.</p>
+<p class="vi">…bằng “luật seesaw” của trái phiếu. Giá trái phiếu lên thì lãi suất xuống.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 71 · cue 71</span>
+<p class="ja jp"><ruby>逆<rt>ぎゃく</rt></ruby>に<ruby>債券<rt>さいけん</rt></ruby>の<ruby>価格<rt>かかく</rt></ruby>が<ruby>下<rt>さ</rt></ruby>がると<ruby>金利<rt>きんり</rt></ruby>は<ruby>上<rt>あ</rt></ruby>がります。なぜこうなるか<ruby>説明<rt>せつめい</rt></ruby>します。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0071.mp3')">▶</button></p>
+<p class="ro romaji">Gyakuni saiken no kakaku ga sagaru to kinri wa agarimasu. naze kō naru ka setsumei shimasu.</p>
+<p class="vi">Ngược lại giá trái phiếu xuống thì lãi suất lên. Tại sao lại thế sẽ giải thích.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 72 · cue 72</span>
+<p class="ja jp"><ruby>先<rt>さき</rt></ruby>ほどのニュースのようにアメリカのFRBが<ruby>利上<rt>りあ</rt></ruby>げしそうだ！<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0072.mp3')">▶</button></p>
+<p class="ro romaji">Sakihodo no nyūsu no yō ni amerika no FRB ga riage shi sō da!</p>
+<p class="vi">Giống tin vừa rồi, FRB Mỹ có vẻ sẽ tăng lãi suất!</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 73 · cue 73</span>
+<p class="ja jp">となると、これから<ruby>世<rt>よ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>の<ruby>金利<rt>きんり</rt></ruby>がどんどん<ruby>高<rt>たか</rt></ruby>くなりますよね。はい。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0073.mp3')">▶</button></p>
+<p class="ro romaji">To naru to, kore kara yononaka no kinri ga dondon takaku narimasu yo ne. hai.</p>
+<p class="vi">Nếu thế thì từ giờ lãi suất trong xã hội sẽ dần cao lên, đúng không. Vâng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 74 · cue 74</span>
+<p class="ja jp">つまり<ruby>新<rt>あたら</rt></ruby>しく<ruby>出<rt>で</rt></ruby>る<ruby>債券<rt>さいけん</rt></ruby>の<ruby>方<rt>ほう</rt></ruby>が<ruby>古<rt>ふる</rt></ruby>い<ruby>債券<rt>さいけん</rt></ruby>よりも<ruby>金利<rt>きんり</rt></ruby>・利回りが<ruby>高<rt>たか</rt></ruby>くなるということです。おお。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0074.mp3')">▶</button></p>
+<p class="ro romaji">Tsumari atarashiku deru saiken no hō ga furui saiken yori mo kinri, rimawari ga takaku naru to iu koto desu. ō.</p>
+<p class="vi">Tức là trái phiếu mới phát hành sẽ có lãi suất/lợi suất cao hơn trái phiếu cũ. Ồ.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 75 · cue 75</span>
+<p class="ja jp"><ruby>例<rt>たと</rt></ruby>えば<ruby>今<rt>いま</rt></ruby>までの<ruby>債券<rt>さいけん</rt></ruby>の<ruby>利率<rt>りりつ</rt></ruby>が1%、<ruby>利上<rt>りあ</rt></ruby>げ<ruby>後<rt>ご</rt></ruby>の<ruby>新<rt>あたら</rt></ruby>しい<ruby>債券<rt>さいけん</rt></ruby>が<ruby>利率<rt>りりつ</rt></ruby>2%となったら<ruby>投資<rt>とうし</rt></ruby><ruby>家<rt>か</rt></ruby>は<ruby>当然<rt>とうぜん</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0075.mp3')">▶</button></p>
+<p class="ro romaji">Tatoeba ima made no saiken no riritsu ga 1%, riage go no atarashii saiken ga riritsu 2% to nattara tōshika wa tōzen</p>
+<p class="vi">Ví dụ trái phiếu cũ lãi 1%, sau khi tăng lãi suất trái phiếu mới lãi 2% thì nhà đầu tư đương nhiên…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 76 · cue 76</span>
+<p class="ja jp">2%がもらえる<ruby>新<rt>あたら</rt></ruby>しい<ruby>債券<rt>さいけん</rt></ruby>が<ruby>欲<rt>ほ</rt></ruby>しくなり、それを<ruby>買<rt>か</rt></ruby>います。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0076.mp3')">▶</button></p>
+<p class="ro romaji">2% ga moraeru atarashii saiken ga hoshiku nari, sore o kaimasu.</p>
+<p class="vi">…sẽ muốn có trái phiếu mới được 2% và mua nó.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 77 · cue 77</span>
+<p class="ja jp">すると1%しかもらえない<ruby>古<rt>ふる</rt></ruby>い<ruby>債券<rt>さいけん</rt></ruby>は<ruby>人気<rt>にんき</rt></ruby>がなくなり<ruby>安<rt>やす</rt></ruby>くしないと<ruby>買<rt>か</rt></ruby>ってもらえない<ruby>状態<rt>じょうたい</rt></ruby>になります<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0077.mp3')">▶</button></p>
+<p class="ro romaji">Suru to 1% shika moraenai furui saiken wa ninki ga nakunari yasuku shinai to katte moraenai jōtai ni narimasu</p>
+<p class="vi">Lúc đó trái phiếu cũ chỉ được 1% sẽ mất người mua, không hạ giá thì không ai mua.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 78 · cue 78</span>
+<p class="ja jp">。<ruby>残念<rt>ざんねん</rt></ruby>でした。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0078.mp3')">▶</button></p>
+<p class="ro romaji">Zannen deshita.</p>
+<p class="vi">…Tiếc thật.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 79 · cue 79</span>
+<p class="ja jp"><ruby>逆<rt>ぎゃく</rt></ruby>に<ruby>中央<rt>ちゅうおう</rt></ruby><ruby>銀行<rt>ぎんこう</rt></ruby>が<ruby>利下<rt>りさ</rt></ruby>げをすると<ruby>金利<rt>きんり</rt></ruby>が<ruby>高<rt>たか</rt></ruby>かった<ruby>時代<rt>じだい</rt></ruby>に<ruby>発行<rt>はっこう</rt></ruby>された<ruby>古<rt>ふる</rt></ruby>い<ruby>債券<rt>さいけん</rt></ruby>が<ruby>人気<rt>にんき</rt></ruby>となり、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0079.mp3')">▶</button></p>
+<p class="ro romaji">Gyakuni chūō ginkō ga risage o suru to kinri ga takakatta jidai ni hakkō sareta furui saiken ga ninki to nari,</p>
+<p class="vi">Ngược lại, khi ngân hàng trung ương giảm lãi suất, trái phiếu cũ phát hành thời lãi suất cao sẽ được ưa chuộng…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 80 · cue 80</span>
+<p class="ja jp">それを<ruby>投資<rt>とうし</rt></ruby><ruby>家<rt>か</rt></ruby>は<ruby>欲<rt>ほ</rt></ruby>しがるので、<ruby>古<rt>ふる</rt></ruby>い<ruby>債券<rt>さいけん</rt></ruby>の<ruby>価格<rt>かかく</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がるということです。おお。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0080.mp3')">▶</button></p>
+<p class="ro romaji">Sore o tōshika wa hoshigaru no de, furui saiken no kakaku ga agaru to iu koto desu. ō.</p>
+<p class="vi">…nhà đầu tư muốn nó nên giá trái phiếu cũ tăng lên. Ồ.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 81 · cue 81</span>
+<p class="ja jp">このシーソーの<ruby>関係<rt>かんけい</rt></ruby>はとても<ruby>大事<rt>だいじ</rt></ruby>なので<ruby>何<rt>なん</rt></ruby><ruby>度<rt>ど</rt></ruby>も<ruby>見<rt>み</rt></ruby>て<ruby>是非<rt>ぜひ</rt></ruby><ruby>覚<rt>おぼ</rt></ruby>えてくださいね。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0081.mp3')">▶</button></p>
+<p class="ro romaji">Kono shiisō no kankei wa totemo daiji na no de nando mo mite zehi oboete kudasai ne.</p>
+<p class="vi">Mối quan hệ seesaw này rất quan trọng, hãy xem nhiều lần và nhất định ghi nhớ nhé.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 82 · cue 82</span>
+<p class="ja jp"><ruby>最後<rt>さいご</rt></ruby>に<ruby>債券<rt>さいけん</rt></ruby>、<ruby>特<rt>とく</rt></ruby>に<ruby>国債<rt>こくさい</rt></ruby>は<ruby>国<rt>くに</rt></ruby>が<ruby>潰<rt>つぶ</rt></ruby>れない<ruby>限<rt>かぎ</rt></ruby>りお<ruby>金<rt>かね</rt></ruby>が<ruby>返<rt>かえ</rt></ruby>ってくるため、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0082.mp3')">▶</button></p>
+<p class="ro romaji">Saigo ni saiken, tokuni kokusai wa kuni ga tsuburenai kagiri okane ga kaette kuru tame,</p>
+<p class="vi">Cuối cùng, trái phiếu — đặc biệt trái phiếu chính phủ — chừng nào nhà nước không sụp đổ thì tiền sẽ được trả lại…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 83 · cue 83</span>
+<p class="ja jp"><ruby>利息<rt>りそく</rt></ruby>がつく<ruby>安全<rt>あんぜん</rt></ruby><ruby>資産<rt>しさん</rt></ruby>の<ruby>代表<rt>だいひょう</rt></ruby><ruby>格<rt>かく</rt></ruby>ということをお<ruby>伝<rt>つた</rt></ruby>えして2<ruby>章<rt>しょう</rt></ruby>を<ruby>終<rt>お</rt></ruby>わります。グッド。ゴーゴーリベ<ruby>小<rt>しょう</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0083.mp3')">▶</button></p>
+<p class="ro romaji">Risoku ga tsuku anzen shisan no daihyōkaku to iu koto o otsutaeshite 2 shō o owarimasu. guddo. gōgō ribe shō</p>
+<p class="vi">…đại diện tiêu biểu của tài sản an toàn có kèm lãi. Kết thúc chương 2 tại đây. Good — go go Liberal Arts!</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 84 · cue 84</span>
+<p class="ja jp">せーのあっち<ruby>向<rt>む</rt></ruby>いてほい<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0084.mp3')">▶</button></p>
+<p class="ro romaji">Sē no atchi muite hoi</p>
+<p class="vi">Nào — nhìn hướng kia — hôi!</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 85 · cue 85</span>
+<p class="ja jp">2<ruby>章<rt>しょう</rt></ruby>の<ruby>最後<rt>さいご</rt></ruby>で<ruby>取<rt>と</rt></ruby>り<ruby>上<rt>あ</rt></ruby>げた<ruby>安全<rt>あんぜん</rt></ruby><ruby>資産<rt>しさん</rt></ruby>といえば<ruby>実<rt>じつ</rt></ruby>は<ruby>世界<rt>せかい</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>の<ruby>投資<rt>とうし</rt></ruby><ruby>家<rt>か</rt></ruby>が<ruby>日<rt>ひび</rt></ruby>々<ruby>注目<rt>ちゅうもく</rt></ruby>している<ruby>安全<rt>あんぜん</rt></ruby><ruby>資産<rt>しさん</rt></ruby>がありま<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0085.mp3')">▶</button></p>
+<p class="ro romaji">2 shō no saigo de toriageta anzen shisan to ieba jitsu wa sekai chū no tōshika ga hibi chūmoku shite iru anzen shisan ga ari ma</p>
+<p class="vi">Nói về tài sản an toàn được nhắc cuối chương 2, thực ra có loại tài sản an toàn mà nhà đầu tư toàn cầu theo dõi mỗi ngày…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 86 · cue 86</span>
+<p class="ja jp">す。それは<ruby>金<rt>きん</rt></ruby>・ゴールドです。<ruby>利息<rt>りそく</rt></ruby>がつかないのにある<ruby>条件<rt>じょうけん</rt></ruby>が<ruby>揃<rt>そろ</rt></ruby>うと<ruby>爆発<rt>ばくはつ</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0086.mp3')">▶</button></p>
+<p class="ro romaji">Su. sore wa kin, gōrudo desu. risoku ga tsukanai no ni aru jōken ga sorō to bakuhatsu</p>
+<p class="vi">…Đó là vàng (gold). Không có lãi nhưng khi đủ điều kiện sẽ bị mua…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 87 · cue 87</span>
+<p class="ja jp"><ruby>的<rt>てき</rt></ruby>に<ruby>買<rt>か</rt></ruby>われるという<ruby>特徴<rt>とくちょう</rt></ruby>があります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0087.mp3')">▶</button></p>
+<p class="ro romaji">Teki ni kawareru to iu tokuchō ga arimasu.</p>
+<p class="vi">…một cách bùng nổ — đó là đặc điểm của nó.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 88 · cue 88</span>
+<p class="ja jp">3<ruby>章<rt>しょう</rt></ruby>ではそんな<ruby>安全<rt>あんぜん</rt></ruby><ruby>資産<rt>しさん</rt></ruby>とも<ruby>言<rt>い</rt></ruby>われるゴールドとその<ruby>他<rt>た</rt></ruby>、<ruby>安全<rt>あんぜん</rt></ruby><ruby>資産<rt>しさん</rt></ruby>とは<ruby>言<rt>い</rt></ruby>われませんが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0088.mp3')">▶</button></p>
+<p class="ro romaji">3 shō de wa sonna anzen shisan to mo iwareru gōrudo to sono ta, anzen shisan to wa iwaremasen ga</p>
+<p class="vi">Chương 3 sẽ xem vàng — được gọi là tài sản an toàn — và hai loại khác tuy không gọi là tài sản an toàn…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 89 · cue 89</span>
+<p class="ja jp">コモディティを2つほど<ruby>見<rt>み</rt></ruby>ていきます。よろしくお<ruby>願<rt>ねが</rt></ruby>いします。またまたニュースです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0089.mp3')">▶</button></p>
+<p class="ro romaji">Komoditi o 2 tsu hodo mite ikimasu. yoroshiku onegaishimasu. matamata nyūsu desu.</p>
+<p class="vi">…hàng hóa (commodity). Mời bạn. Lại tin tức nữa đây.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 90 · cue 90</span>
+<p class="ja jp"><ruby>中東<rt>ちゅうとう</rt></ruby><ruby>勢<rt>ぜい</rt></ruby>の<ruby>緊迫<rt>きんぱく</rt></ruby><ruby>化<rt>か</rt></ruby>を<ruby>受<rt>う</rt></ruby>けニューヨーク<ruby>市場<rt>しじょう</rt></ruby>の<ruby>原油<rt>げんゆ</rt></ruby>は<ruby>大<rt>おお</rt></ruby>きく<ruby>値上<rt>ねあ</rt></ruby>がり、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0090.mp3')">▶</button></p>
+<p class="ro romaji">Chūtō zei no kinpaku ka o uke nyūyōku shijō no gen'yu wa ōkiku neagari,</p>
+<p class="vi">Do tình hình Trung Đông căng thẳng, dầu thô trên thị trường New York tăng mạnh,</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 91 · cue 91</span>
+<p class="ja jp"><ruby>世界<rt>せかい</rt></ruby><ruby>的<rt>てき</rt></ruby>なインフレや<ruby>地政<rt>ちせい</rt></ruby><ruby>学<rt>がく</rt></ruby>リスクで<ruby>安全<rt>あんぜん</rt></ruby><ruby>資産<rt>しさん</rt></ruby>のゴールドも<ruby>小麦<rt>こむぎ</rt></ruby>などの<ruby>穀物<rt>こくもつ</rt></ruby><ruby>相場<rt>そうば</rt></ruby>も<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0091.mp3')">▶</button></p>
+<p class="ro romaji">Sekai teki na infure ya chisei gaku risuku de anzen shisan no gōrudo mo komugi nado no kokumotsu sōba mo</p>
+<p class="vi">Do lạm phát toàn cầu và rủi ro địa chính trị, vàng — tài sản an toàn — cũng như thị trường ngũ cốc như lúa mì…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 92 · cue 92</span>
+<p class="ja jp"><ruby>値<rt>ね</rt></ruby><ruby>上<rt>あ</rt></ruby>がっていると<ruby>言<rt>い</rt></ruby>っています。この<ruby>章<rt>しょう</rt></ruby>ではコモディティの<ruby>代表<rt>だいひょう</rt></ruby><ruby>格<rt>かく</rt></ruby>、ゴールド、<ruby>原油<rt>げんゆ</rt></ruby>、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0092.mp3')">▶</button></p>
+<p class="ro romaji">Ne agatte iru to itte imasu. kono shō de wa komoditi no daihyōkaku, gōrudo, gen'yu,</p>
+<p class="vi">…đều tăng giá. Chương này sẽ xem các đại diện tiêu biểu của hàng hóa: vàng, dầu thô,</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 93 · cue 93</span>
+<p class="ja jp"><ruby>小麦<rt>こむぎ</rt></ruby>のそれぞれがどういう<ruby>特徴<rt>とくちょう</rt></ruby>があるかを<ruby>確認<rt>かくにん</rt></ruby>していきます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0093.mp3')">▶</button></p>
+<p class="ro romaji">Komugi no sorezore ga dōiu tokuchō ga aru ka o kakunin shite ikimasu.</p>
+<p class="vi">…lúa mì — mỗi loại có đặc điểm gì.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 94 · cue 94</span>
+<p class="ja jp">まずはコモディティという<ruby>言葉<rt>ことば</rt></ruby>の<ruby>意味<rt>いみ</rt></ruby>ですが、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0094.mp3')">▶</button></p>
+<p class="ro romaji">Mazu wa komoditi to iu kotoba no imi desu ga,</p>
+<p class="vi">Trước hết về nghĩa của từ commodity,</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 95 · cue 95</span>
+<p class="ja jp"><ruby>地球<rt>ちきゅう</rt></ruby>から<ruby>取<rt>と</rt></ruby>れる<ruby>生活<rt>せいかつ</rt></ruby>に<ruby>欠<rt>か</rt></ruby>かせないリアルなもののことで、<ruby>一言<rt>ひとこと</rt></ruby>で<ruby>言<rt>い</rt></ruby>えば<ruby>商品<rt>しょうひん</rt></ruby>です。おお。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0095.mp3')">▶</button></p>
+<p class="ro romaji">Chikyū kara toreru seikatsu ni kakasenai riaru na mono no koto de, hitokoto de ieba shōhin desu. ō.</p>
+<p class="vi">…là thứ thực tế lấy từ trái đất, không thể thiếu trong đời sống, nói một từ thì là hàng hóa. Ồ.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 96 · cue 96</span>
+<p class="ja jp">コモディティであるゴールドは<ruby>持<rt>も</rt></ruby>っていても<ruby>債券<rt>さいけん</rt></ruby>のように<ruby>利息<rt>りそく</rt></ruby>は1<ruby>円<rt>えん</rt></ruby>もつきません。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0096.mp3')">▶</button></p>
+<p class="ro romaji">Komoditi de aru gōrudo wa motte ite mo saiken no yō ni risoku wa 1 en mo tsukimasen.</p>
+<p class="vi">Vàng — một hàng hóa — dù giữ cũng không sinh lãi như trái phiếu, một yên cũng không.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 97 · cue 97</span>
+<p class="ja jp">なので<ruby>金利<rt>きんり</rt></ruby>が<ruby>高<rt>たか</rt></ruby>い<ruby>時<rt>とき</rt></ruby>はみんな<ruby>利息<rt>りそく</rt></ruby>がつく<ruby>債券<rt>さいけん</rt></ruby>を<ruby>買<rt>か</rt></ruby>うので<ruby>金<rt>かね</rt></ruby>はちょっと<ruby>不<rt>ふ</rt></ruby><ruby>人気<rt>にんき</rt></ruby>になります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0097.mp3')">▶</button></p>
+<p class="ro romaji">Na no de kinri ga takai toki wa minna risoku ga tsuku saiken o kau no de kane wa chotto funinki ni narimasu.</p>
+<p class="vi">Vậy khi lãi suất cao, mọi người mua trái phiếu có lãi nên vàng hơi kém hấp dẫn.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 98 · cue 98</span>
+<p class="ja jp">しかし、これから<ruby>日銀<rt>にちぎん</rt></ruby>やFRBなどの<ruby>中央<rt>ちゅうおう</rt></ruby><ruby>銀行<rt>ぎんこう</rt></ruby>が<ruby>利下<rt>りさ</rt></ruby>げに<ruby>動<rt>うご</rt></ruby>きそうな<ruby>時<rt>とき</rt></ruby>や<ruby>戦争<rt>せんそう</rt></ruby>や<ruby>紛争<rt>ふんそう</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0098.mp3')">▶</button></p>
+<p class="ro romaji">Shikashi, kore kara nichigin ya FRB nado no chūō ginkō ga risage ni ugoki sō na toki ya sensō ya funsō</p>
+<p class="vi">Nhưng khi các ngân hàng trung ương như Nichigin, FRB có vẻ sắp giảm lãi suất, hoặc chiến tranh, xung đột…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 99 · cue 99</span>
+<p class="ja jp">などの<ruby>有事<rt>ゆうじ</rt></ruby>が<ruby>起<rt>お</rt></ruby>きてインフレが<ruby>始<rt>はじ</rt></ruby>まり、お<ruby>金<rt>かね</rt></ruby>の<ruby>価値<rt>かち</rt></ruby>が<ruby>下<rt>さ</rt></ruby>がる<ruby>不<rt>ふ</rt></ruby><ruby>安定<rt>あんてい</rt></ruby>でピンチの<ruby>時<rt>とき</rt></ruby>には<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0099.mp3')">▶</button></p>
+<p class="ro romaji">Nado no yūji ga okite infure ga hajimari, okane no kachi ga sagaru fuantei de pinchi no toki ni wa</p>
+<p class="vi">…xảy ra, lạm phát bắt đầu, giá trị tiền giảm — lúc bất ổn, nguy cấp thì…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 100 · cue 100</span>
+<p class="ja jp"><ruby>国<rt>くに</rt></ruby>がなくなっても<ruby>確<rt>たし</rt></ruby>かに<ruby>存在<rt>そんざい</rt></ruby>する<ruby>実物<rt>じつぶつ</rt></ruby>のリアルな<ruby>資産<rt>しさん</rt></ruby>であるゴールドの<ruby>人気<rt>にんき</rt></ruby>と<ruby>価値<rt>かち</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0100.mp3')">▶</button></p>
+<p class="ro romaji">Kuni ga nakunatte mo tashikani sonzai suru jitsubutsu no riaru na shisan de aru gōrudo no ninki to kachi ga agarimasu.</p>
+<p class="vi">…vàng — tài sản thực tồn tại thật cả khi nhà nước sụp đổ — được ưa chuộng và giá trị tăng lên.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 101 · cue 101</span>
+<p class="ja jp">ゴールドが「<ruby>有事<rt>ゆうじ</rt></ruby>の<ruby>金<rt>きん</rt></ruby>」と<ruby>言<rt>い</rt></ruby>われる<ruby>理由<rt>りゆう</rt></ruby>であり、<ruby>一定<rt>いってい</rt></ruby>の<ruby>条件<rt>じょうけん</rt></ruby>となれば、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0101.mp3')">▶</button></p>
+<p class="ro romaji">Gōrudo ga "yūji no kin" to iwareru riyū de ari, ittei no jōken to nareba,</p>
+<p class="vi">Đó là lý do vàng được gọi là “vàng thời chiến”, và khi đủ điều kiện nhất định…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 102 · cue 102</span>
+<p class="ja jp"><ruby>安全<rt>あんぜん</rt></ruby><ruby>資産<rt>しさん</rt></ruby>とも<ruby>言<rt>い</rt></ruby>われるゴールドの<ruby>特徴<rt>とくちょう</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0102.mp3')">▶</button></p>
+<p class="ro romaji">Anzen shisan to mo iwareru gōrudo no tokuchō desu.</p>
+<p class="vi">…đặc điểm của vàng được gọi là tài sản an toàn.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 103 · cue 103</span>
+<p class="ja jp"><ruby>次<rt>つぎ</rt></ruby>に<ruby>安全<rt>あんぜん</rt></ruby><ruby>資産<rt>しさん</rt></ruby>とは<ruby>呼<rt>よ</rt></ruby>ばれませんが、<ruby>原油<rt>げんゆ</rt></ruby>は<ruby>例<rt>たと</rt></ruby>えると、「<ruby>世界<rt>せかい</rt></ruby><ruby>経済<rt>けいざい</rt></ruby>の<ruby>血液<rt>けつえき</rt></ruby>」です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0103.mp3')">▶</button></p>
+<p class="ro romaji">Tsugi ni anzen shisan to wa yobaremasen ga, gen'yu wa tatoeru to, "sekai keizai no ketsueki" desu.</p>
+<p class="vi">Tiếp theo, tuy không gọi là tài sản an toàn, nhưng dầu thô nếu ví là “máu của kinh tế thế giới”.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 104 · cue 104</span>
+<p class="ja jp"><ruby>車<rt>くるま</rt></ruby>のガソリン、<ruby>電気<rt>でんき</rt></ruby>、プラスチック<ruby>製品<rt>せいひん</rt></ruby>などあらゆるものの<ruby>原料<rt>げんりょう</rt></ruby>です。すごい。すごい。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0104.mp3')">▶</button></p>
+<p class="ro romaji">Kuruma no gasorin, denki, purasuchikku seihin nado arayuru mono no genryō desu. sugoi. sugoi.</p>
+<p class="vi">Là nguyên liệu của xăng ô tô, điện, sản phẩm nhựa — mọi thứ. Tuyệt, tuyệt.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 105 · cue 105</span>
+<p class="ja jp"><ruby>中東<rt>ちゅうとう</rt></ruby>などで<ruby>戦争<rt>せんそう</rt></ruby>が<ruby>起<rt>お</rt></ruby>きたりすると<ruby>価格<rt>かかく</rt></ruby>が<ruby>跳<rt>は</rt></ruby>ね<ruby>上<rt>あ</rt></ruby>がり、<ruby>私<rt>わたくし</rt></ruby>たちのガソリン<ruby>台<rt>だい</rt></ruby>や<ruby>電気<rt>でんき</rt></ruby><ruby>代<rt>だい</rt></ruby>に<ruby>直撃<rt>ちょくげき</rt></ruby>します。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0105.mp3')">▶</button></p>
+<p class="ro romaji">Chūtō nado de sensō ga oki tari suru to kakaku ga haneagari, watakushitachi no gasorin dai ya denki dai ni chokugeki shimasu.</p>
+<p class="vi">Khi chiến tranh xảy ra ở Trung Đông v. v. giá nhảy vọt, giáng thẳng vào tiền xăng và tiền điện của chúng ta.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 106 · cue 106</span>
+<p class="ja jp">まさにここ<ruby>数<rt>すう</rt></ruby><ruby>年<rt>ねん</rt></ruby>の<ruby>状況<rt>じょうきょう</rt></ruby>ですね。はい。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0106.mp3')">▶</button></p>
+<p class="ro romaji">Masani koko sūnen no jōkyō desu ne. hai.</p>
+<p class="vi">Đúng là tình hình vài năm nay. Vâng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 107 · cue 107</span>
+<p class="ja jp"><ruby>小麦<rt>こむぎ</rt></ruby>やトウモロコシはスーパーやドラッグストアの<ruby>値札<rt>ねふだ</rt></ruby>を<ruby>左右<rt>さゆう</rt></ruby>するコモディティでパンや<ruby>麺類<rt>めんるい</rt></ruby>、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0107.mp3')">▶</button></p>
+<p class="ro romaji">Komugi ya tōmorokoshi wa sūpā ya doraggusutoa no nefuda o sayū suru komoditi de pan ya menrui,</p>
+<p class="vi">Lúa mì và ngô là hàng hóa quyết định giá niêm yết ở siêu thị, tiệm thuốc, dùng cho bánh mì, mì,</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 108 · cue 108</span>
+<p class="ja jp">お<ruby>肉<rt>にく</rt></ruby>として<ruby>食<rt>た</rt></ruby>べられる<ruby>家畜<rt>かちく</rt></ruby>の<ruby>餌<rt>えさ</rt></ruby>の<ruby>原料<rt>げんりょう</rt></ruby>です。おお。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0108.mp3')">▶</button></p>
+<p class="ro romaji">Oniku to shite taberareru kachiku no esa no genryō desu. ō.</p>
+<p class="vi">…và là nguyên liệu thức ăn chăn nuôi để lấy thịt. Ồ.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 109 · cue 109</span>
+<p class="ja jp"><ruby>異常<rt>いじょう</rt></ruby><ruby>気象<rt>きしょう</rt></ruby>や<ruby>輸出<rt>ゆしゅつ</rt></ruby><ruby>国<rt>こく</rt></ruby>の<ruby>戦争<rt>せんそう</rt></ruby>で<ruby>価格<rt>かかく</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がると、<ruby>食品<rt>しょくひん</rt></ruby>の<ruby>値上<rt>ねあ</rt></ruby>がりにつながります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0109.mp3')">▶</button></p>
+<p class="ro romaji">Ijō kishō ya yushutsu koku no sensō de kakaku ga agaru to, shokuhin no neagari ni tsunagarimasu.</p>
+<p class="vi">Thời tiết bất thường hoặc chiến tranh ở nước xuất khẩu làm giá lên thì dẫn đến giá thực phẩm tăng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 110 · cue 110</span>
+<p class="ja jp">こういった<ruby>生活<rt>せいかつ</rt></ruby>に<ruby>直結<rt>ちょっけつ</rt></ruby>するコモディティも<ruby>日<rt>ひび</rt></ruby>々それぞれの<ruby>取引<rt>とりひき</rt></ruby><ruby>所<rt>しょ</rt></ruby>で<ruby>取引<rt>とりひき</rt></ruby>され<ruby>価格<rt>かかく</rt></ruby>が<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0110.mp3')">▶</button></p>
+<p class="ro romaji">Kōitta seikatsu ni chokketsu suru komoditi mo hibi sorezore no torihikisho de torihiki sare kakaku ga</p>
+<p class="vi">Những hàng hóa gắn liền với đời sống này cũng giao dịch hằng ngày ở các sở giao dịch riêng, giá…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 111 · cue 111</span>
+<p class="ja jp"><ruby>上下<rt>じょうげ</rt></ruby>に<ruby>動<rt>うご</rt></ruby>いています。では<ruby>章<rt>しょう</rt></ruby>のまとめにコモディティの<ruby>実<rt>じつ</rt></ruby><ruby>生活<rt>せいかつ</rt></ruby>で<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0111.mp3')">▶</button></p>
+<p class="ro romaji">Jōge ni ugoite imasu. de wa shō no matome ni komoditi no jitsuseikatsu de</p>
+<p class="vi">…lên xuống. Vậy tổng kết chương — hàng hóa trong đời sống…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 112 · cue 112</span>
+<p class="ja jp">の<ruby>使<rt>つか</rt></ruby>われ<ruby>方<rt>かた</rt></ruby>と<ruby>特徴<rt>とくちょう</rt></ruby>を<ruby>表<rt>ひょう</rt></ruby>にしてみました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0112.mp3')">▶</button></p>
+<p class="ro romaji">No tsukaware kata to tokuchō o hyō ni shite mimashita.</p>
+<p class="vi">…cách dùng và đặc điểm, tôi làm thành bảng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 113 · cue 113</span>
+<p class="ja jp">ここまでマスターしたらもう<ruby>毎日<rt>まいにち</rt></ruby>の<ruby>経済<rt>けいざい</rt></ruby>ニュースのほとんどが<ruby>分<rt>わ</rt></ruby>かるようになっていることでしょう<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0113.mp3')">▶</button></p>
+<p class="ro romaji">Koko made masutā shitara mō mainichi no keizai nyūsu no hotondo ga wakaru yō ni natte iru koto deshō</p>
+<p class="vi">Nắm đến đây là gần như hiểu được hầu hết tin kinh tế hằng ngày rồi.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 114 · cue 114</span>
+<p class="ja jp">。<ruby>以上<rt>いじょう</rt></ruby>、3<ruby>章<rt>しょう</rt></ruby>のコモディティでした。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0114.mp3')">▶</button></p>
+<p class="ro romaji">Ijō, 3 shō no komoditi deshita.</p>
+<p class="vi">…Trên đây là hàng hóa — chương 3.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 115 · cue 115</span>
+<p class="ja jp"><ruby>最後<rt>さいご</rt></ruby>、4<ruby>章<rt>しょう</rt></ruby>ではデジタルゴールドとも<ruby>言<rt>い</rt></ruby>われる<ruby>暗号<rt>あんごう</rt></ruby><ruby>資産<rt>しさん</rt></ruby>についてです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0115.mp3')">▶</button></p>
+<p class="ro romaji">Saigo, 4 shō de wa dejitarugōrudo to mo iwareru angō shisan ni tsuite desu.</p>
+<p class="vi">Cuối cùng, chương 4 về tiền mã hóa được gọi là vàng kỹ thuật số.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 116 · cue 116</span>
+<p class="ja jp">それでは<ruby>早速<rt>さっそく</rt></ruby><ruby>見<rt>み</rt></ruby>ていきましょう。よろしくお<ruby>願<rt>ねが</rt></ruby>いします。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0116.mp3')">▶</button></p>
+<p class="ro romaji">Sore de wa sassoku mite ikimashō. yoroshiku onegaishimasu.</p>
+<p class="vi">Vậy xem ngay. Nhờ bạn.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 117 · cue 117</span>
+<p class="ja jp"><ruby>暗号<rt>あんごう</rt></ruby><ruby>資産<rt>しさん</rt></ruby>とは<ruby>特定<rt>とくてい</rt></ruby>の<ruby>国<rt>くに</rt></ruby>や<ruby>銀行<rt>ぎんこう</rt></ruby>が<ruby>管理<rt>かんり</rt></ruby>をしていないインターネット<ruby>上<rt>じょう</rt></ruby>のデジタルなお<ruby>金<rt>かね</rt></ruby>のことです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0117.mp3')">▶</button></p>
+<p class="ro romaji">Angō shisan to wa tokutei no kuni ya ginkō ga kanri o shite inai intānetto jō no dejitaru na okane no koto desu.</p>
+<p class="vi">Tiền mã hóa là tiền kỹ thuật số trên Internet do quốc gia hay ngân hàng cụ thể nào không quản lý.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 118 · cue 118</span>
+<p class="ja jp">すごい。すごい。<ruby>円<rt>えん</rt></ruby>やドルなどの<ruby>国<rt>くに</rt></ruby>が<ruby>発行<rt>はっこう</rt></ruby>している<ruby>紙幣<rt>しへい</rt></ruby>は<ruby>日銀<rt>にちぎん</rt></ruby>やFRBが「よし！お<ruby>金<rt>かね</rt></ruby>を<ruby>刷<rt>は</rt></ruby>ろう！<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0118.mp3')">▶</button></p>
+<p class="ro romaji">Sugoi. sugoi. en ya doru nado no kuni ga hakkō shite iru shihei wa nichigin ya FRB ga "yoshi! okane o harō!</p>
+<p class="vi">Tuyệt, tuyệt. Giấy bạc do nhà nước phát hành như yên, đô-la thì Nichigin hay FRB bảo “Được rồi! In tiền đi!”</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 119 · cue 119</span>
+<p class="ja jp">」と<ruby>決<rt>き</rt></ruby>めれば<ruby>量<rt>りょう</rt></ruby>を<ruby>増<rt>ふ</rt></ruby>やせます。<ruby>一方<rt>いっぽう</rt></ruby>で<ruby>暗号<rt>あんごう</rt></ruby><ruby>資産<rt>しさん</rt></ruby>の<ruby>代表<rt>だいひょう</rt></ruby><ruby>格<rt>かく</rt></ruby>であるビットコインは<ruby>最初<rt>さいしょ</rt></ruby>から<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0119.mp3')">▶</button></p>
+<p class="ro romaji">" to kimereba ryō o fuyasemasu. ippō de angō shisan no daihyōkaku de aru bittokoin wa saisho kara</p>
+<p class="vi">…quyết định là tăng được lượng tiền. Ngược lại, Bitcoin — đại diện tiền mã hóa — ngay từ đầu…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 120 · cue 120</span>
+<p class="ja jp">2100<ruby>万<rt>まん</rt></ruby><ruby>枚<rt>まい</rt></ruby>までしか<ruby>発行<rt>はっこう</rt></ruby>はしないとプログラムで<ruby>厳<rt>きび</rt></ruby>しく<ruby>決<rt>き</rt></ruby>められてます。おお。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0120.mp3')">▶</button></p>
+<p class="ro romaji">2100 man mai made shika hakkō wa shinai to puroguramu de kibishiku kimeraretemasu. ō.</p>
+<p class="vi">…chỉ phát hành tối đa 21 triệu đơn vị, được chương trình nghiêm ngặt quyết định. Ồ.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 121 · cue 121</span>
+<p class="ja jp">また<ruby>管理<rt>かんり</rt></ruby>する<ruby>中央<rt>ちゅうおう</rt></ruby><ruby>銀行<rt>ぎんこう</rt></ruby>がないので<ruby>世界<rt>せかい</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>のコンピューターがみんなの<ruby>取引<rt>とりひき</rt></ruby>データに<ruby>嘘<rt>うそ</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0121.mp3')">▶</button></p>
+<p class="ro romaji">Mata kanri suru chūō ginkō ga nai no de sekai chū no konpyūtā ga minna no torihiki dēta ni uso</p>
+<p class="vi">Hơn nữa không có ngân hàng trung ương quản lý nên máy tính toàn cầu kiểm tra dữ liệu giao dịch của mọi người có dối trá…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 122 · cue 122</span>
+<p class="ja jp">や<ruby>改<rt>かい</rt></ruby>ざんがないかを24<ruby>時間<rt>じかん</rt></ruby><ruby>体制<rt>たいせい</rt></ruby>で<ruby>監視<rt>かんし</rt></ruby>し、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0122.mp3')">▶</button></p>
+<p class="ro romaji">Ya kaizan ga nai ka o 24 jikan taisei de kanshi shi,</p>
+<p class="vi">…hay sửa đổi không, giám sát 24/24,</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 123 · cue 123</span>
+<p class="ja jp"><ruby>鎖<rt>くさり</rt></ruby>のようにつなぎ、<ruby>取引<rt>とりひき</rt></ruby>データの<ruby>安全<rt>あんぜん</rt></ruby>をみんなで<ruby>守<rt>まも</rt></ruby>っています。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0123.mp3')">▶</button></p>
+<p class="ro romaji">Kusari no yō ni tsunagi, torihiki dēta no anzen o minna de mamotte imasu.</p>
+<p class="vi">…nối như xích, cùng nhau bảo vệ an toàn cho dữ liệu giao dịch.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 124 · cue 124</span>
+<p class="ja jp">その<ruby>安全<rt>あんぜん</rt></ruby>を<ruby>守<rt>まも</rt></ruby>ってくれたお<ruby>礼<rt>れい</rt></ruby>・<ruby>報酬<rt>ほうしゅう</rt></ruby>として、<ruby>新<rt>あたら</rt></ruby>しいビットコインが<ruby>少<rt>すこ</rt></ruby>しずつ<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0124.mp3')">▶</button></p>
+<p class="ro romaji">Sono anzen o mamotte kureta orei, hōshū to shite, atarashii bittokoin ga sukoshi zutsu</p>
+<p class="vi">Như lời cảm ơn thưởng cho việc giữ an toàn, Bitcoin mới được phát hành dần…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 125 · cue 125</span>
+<p class="ja jp"><ruby>発行<rt>はっこう</rt></ruby>される<ruby>仕組<rt>しく</rt></ruby>みになっています。これが<ruby>暗号<rt>あんごう</rt></ruby><ruby>資産<rt>しさん</rt></ruby>の<ruby>根本<rt>こんぽん</rt></ruby>の<ruby>仕組<rt>しく</rt></ruby>みであるマイニングです。すごい。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0125.mp3')">▶</button></p>
+<p class="ro romaji">Hakkō sareru shikumi ni natte imasu. kore ga angō shisan no konpon no shikumi de aru mainingu desu. sugoi.</p>
+<p class="vi">…đó là cơ chế. Đây chính là mining — cơ chế căn bản của tiền mã hóa. Tuyệt.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 126 · cue 126</span>
+<p class="ja jp">すごい。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0126.mp3')">▶</button></p>
+<p class="ro romaji">Sugoi.</p>
+<p class="vi">Tuyệt.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 127 · cue 127</span>
+<p class="ja jp"><ruby>本物<rt>ほんもの</rt></ruby>のゴールドも<ruby>地球<rt>ちきゅう</rt></ruby>に<ruby>埋<rt>う</rt></ruby>まっている<ruby>量<rt>りょう</rt></ruby>に<ruby>限<rt>かぎ</rt></ruby>りがあって<ruby>鉱山<rt>こうざん</rt></ruby>から<ruby>一生<rt>いっしょう</rt></ruby><ruby>懸命<rt>けんめい</rt></ruby><ruby>掘<rt>ほ</rt></ruby>り<ruby>起<rt>お</rt></ruby>こさないと<ruby>手<rt>て</rt></ruby>に<ruby>入<rt>はい</rt></ruby>り<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0127.mp3')">▶</button></p>
+<p class="ro romaji">Honmono no gōrudo mo chikyū ni umatte iru ryō ni kagiri ga atte kōzan kara isshō kenmei horiokosanai to te ni hairi</p>
+<p class="vi">Vàng thật cũng có hạn lượng nằm trong lòng đất, không khai thác mỏ chăm chỉ thì không có được…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 128 · cue 128</span>
+<p class="ja jp">ませんよね。ビットコインも<ruby>発行<rt>はっこう</rt></ruby><ruby>上限<rt>じょうげん</rt></ruby>が<ruby>決<rt>き</rt></ruby>まっていて、<ruby>世界<rt>せかい</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>の<ruby>労力<rt>ろうりょく</rt></ruby>をかけないと<ruby>新<rt>あたら</rt></ruby>しく<ruby>手<rt>て</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ら<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0128.mp3')">▶</button></p>
+<p class="ro romaji">Masen yo ne. bittokoin mo hakkō jōgen ga kimatte ite, sekai chū no rōryoku o kakenai to atarashiku te ni haira</p>
+<p class="vi">…đúng không. Bitcoin cũng có giới hạn phát hành, không bỏ sức toàn cầu thì không lấy được cái mới…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 129 · cue 129</span>
+<p class="ja jp">ないという<ruby>性質<rt>せいしつ</rt></ruby>が<ruby>本物<rt>ほんもの</rt></ruby>のゴールドにそっくりなため<ruby>世界<rt>せかい</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>の<ruby>投資<rt>とうし</rt></ruby><ruby>家<rt>か</rt></ruby>からデジタルゴールドと<ruby>呼<rt>よ</rt></ruby>ばれて<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0129.mp3')">▶</button></p>
+<p class="ro romaji">Nai to iu seishitsu ga honmono no gōrudo ni sokkuri na tame sekai chū no tōshika kara dejitarugōrudo to yobarete</p>
+<p class="vi">…tính chất này giống hệt vàng thật nên được nhà đầu tư toàn cầu gọi là vàng kỹ thuật số…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 130 · cue 130</span>
+<p class="ja jp">いるのです。おお。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0130.mp3')">▶</button></p>
+<p class="ro romaji">Iru no desu. ō.</p>
+<p class="vi">…đó. Ồ.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 131 · cue 131</span>
+<p class="ja jp">そんな<ruby>暗号<rt>あんごう</rt></ruby><ruby>資産<rt>しさん</rt></ruby>ですが、<ruby>利下<rt>りさ</rt></ruby>げの<ruby>時代<rt>じだい</rt></ruby>になると<ruby>投資<rt>とうし</rt></ruby><ruby>家<rt>か</rt></ruby>たちが<ruby>少<rt>すく</rt></ruby>ない<ruby>利息<rt>りそく</rt></ruby>を<ruby>得<rt>え</rt></ruby>るよりも、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0131.mp3')">▶</button></p>
+<p class="ro romaji">Sonna angō shisan desu ga, risage no jidai ni naru to tōshikatachi ga sukunai risoku o eru yori mo,</p>
+<p class="vi">Tiền mã hóa đó, khi thời đại giảm lãi suất, thay vì nhận ít lãi, nhà đầu tư…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 132 · cue 132</span>
+<p class="ja jp">もっと<ruby>儲<rt>もう</rt></ruby>けたいと<ruby>冒険<rt>ぼうけん</rt></ruby>するようになり、ビットコインが<ruby>買<rt>か</rt></ruby>われやすくなります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0132.mp3')">▶</button></p>
+<p class="ro romaji">Motto mōketai to bōken suru yō ni nari, bittokoin ga kawareyasuku narimasu.</p>
+<p class="vi">…muốn lời nhiều hơn nên liều lĩnh, Bitcoin sẽ dễ được mua hơn.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 133 · cue 133</span>
+<p class="ja jp"><ruby>気<rt>き</rt></ruby>になって<ruby>調<rt>しら</rt></ruby>べてみたマイニングの<ruby>報酬<rt>ほうしゅう</rt></ruby>ですが、なんと1ブロックで3.125ビットコイン。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0133.mp3')">▶</button></p>
+<p class="ro romaji">Ki ni natte shirabete mita mainingu no hōshū desu ga, nan to 1 burokku de 3.125 bittokoin.</p>
+<p class="vi">Thưởng mining tôi tò mò tra thì trời ơi mỗi block 3.125 Bitcoin.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 134 · cue 134</span>
+<p class="ja jp"><ruby>日本<rt>にっぽん</rt></ruby><ruby>円<rt>えん</rt></ruby>にすると<ruby>約<rt>やく</rt></ruby>2800<ruby>万<rt>まん</rt></ruby><ruby>円<rt>えん</rt></ruby>です。すごい。すごい。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0134.mp3')">▶</button></p>
+<p class="ro romaji">Nippon'en ni suru to yaku 2800 man'en desu. sugoi. sugoi.</p>
+<p class="vi">Quy ra khoảng 28 triệu yên. Tuyệt, tuyệt.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 135 · cue 135</span>
+<p class="ja jp"><ruby>超<rt>ちょう</rt></ruby><ruby>高<rt>こう</rt></ruby><ruby>性能<rt>せいのう</rt></ruby>なマイニング<ruby>専用<rt>せんよう</rt></ruby>コンピューターが<ruby>欲<rt>ほ</rt></ruby>しくなりますね。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0135.mp3')">▶</button></p>
+<p class="ro romaji">Chō kōseinō na mainingu sen'yō konpyūtā ga hoshiku narimasu ne.</p>
+<p class="vi">Khiến người ta muốn có máy tính chuyên đào siêu hiệu suất nhỉ.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 136 · cue 136</span>
+<p class="ja jp">そんな<ruby>暗号<rt>あんごう</rt></ruby><ruby>資産<rt>しさん</rt></ruby>ですが、<ruby>今<rt>いま</rt></ruby><ruby>現在<rt>げんざい</rt></ruby>、AIが<ruby>急<rt>きゅう</rt></ruby><ruby>成長<rt>せいちょう</rt></ruby>をしており、<ruby>暗号<rt>あんごう</rt></ruby>の<ruby>鍵<rt>かぎ</rt></ruby>を<ruby>解読<rt>かいどく</rt></ruby>しちゃう<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0136.mp3')">▶</button></p>
+<p class="ro romaji">Sonna angō shisan desu ga, ima genzai, AI ga kyūseichō o shite ori, angō no kagi o kaidoku shichau</p>
+<p class="vi">Tiền mã hóa đó, hiện nay AI tăng trưởng nhanh, sợ rằng sẽ giải mã được khóa mã hóa…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 137 · cue 137</span>
+<p class="ja jp">のではと<ruby>不安<rt>ふあん</rt></ruby><ruby>視<rt>し</rt></ruby>されており、<ruby>暴落<rt>ぼうらく</rt></ruby>しています。とにかく<ruby>値動<rt>ねうご</rt></ruby>きが<ruby>激<rt>はげ</rt></ruby>しいのが<ruby>暗号<rt>あんごう</rt></ruby><ruby>資産<rt>しさん</rt></ruby>です。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0137.mp3')">▶</button></p>
+<p class="ro romaji">No de wa to fuan shi sarete ori, bōraku shite imasu. tonikaku neugoki ga hageshii no ga angō shisan desu.</p>
+<p class="vi">…nên bị lo lắng, và giá sụt giảm. Tóm lại, biến động mạnh là đặc trưng của tiền mã hóa.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 138 · cue 138</span>
+<p class="ja jp">それだけは<ruby>覚<rt>おぼ</rt></ruby>えておきましょう。<ruby>最後<rt>さいご</rt></ruby>、<ruby>暗号<rt>あんごう</rt></ruby><ruby>資産<rt>しさん</rt></ruby>についてまとめておきました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0138.mp3')">▶</button></p>
+<p class="ro romaji">Sore dake wa oboete okimashō. saigo, angō shisan ni tsuite matomete okimashita.</p>
+<p class="vi">Chỉ điều đó nhớ lấy. Cuối cùng, tôi đã tổng kết về tiền mã hóa.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 139 · cue 139</span>
+<p class="ja jp"><ruby>特徴<rt>とくちょう</rt></ruby>をつかんでおくといいですね。はい。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0139.mp3')">▶</button></p>
+<p class="ro romaji">Tokuchō o tsukande oku to ī desu ne. hai.</p>
+<p class="vi">Nắm được đặc điểm thì tốt. Vâng.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 140 · cue 140</span>
+<p class="ja jp">さて、<ruby>今回<rt>こんかい</rt></ruby>と<ruby>前回<rt>ぜんかい</rt></ruby>の<ruby>金融<rt>きんゆう</rt></ruby>マーケットの<ruby>基礎<rt>きそ</rt></ruby><ruby>用語<rt>ようご</rt></ruby>を<ruby>身<rt>み</rt></ruby>につけたら、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0140.mp3')">▶</button></p>
+<p class="ro romaji">Sate, konkai to zenkai no kin'yū māketto no kiso yōgo o mi ni tsuketara,</p>
+<p class="vi">Vậy, khi đã nắm vững thuật ngữ cơ bản thị trường tài chính lần này và lần trước…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 141 · cue 141</span>
+<p class="ja jp"><ruby>日<rt>ひび</rt></ruby>々のテレビやラジオの<ruby>経済<rt>けいざい</rt></ruby>ニュースのこと、かなりわかるようになるでしょう。グッド。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0141.mp3')">▶</button></p>
+<p class="ro romaji">Hibi no terebi ya rajio no keizai nyūsu no koto, kanari wakaru yō ni naru deshō. guddo.</p>
+<p class="vi">…sẽ hiểu khá nhiều về tin kinh tế hằng ngày trên tivi, radio. Good.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 142 · cue 142</span>
+<p class="ja jp"><ruby>以上<rt>いじょう</rt></ruby>、<ruby>金融<rt>きんゆう</rt></ruby>マーケットの<ruby>基礎<rt>きそ</rt></ruby><ruby>用語<rt>ようご</rt></ruby>Ⅱ<ruby>最後<rt>さいご</rt></ruby>までご<ruby>視聴<rt>しちょう</rt></ruby>ありがとうございました。ゴーゴーリベ<ruby>小<rt>しょう</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0142.mp3')">▶</button></p>
+<p class="ro romaji">Ijō, kin'yū māketto no kiso yōgo ni saigo made goshichō arigatō gozaimashita. gōgō ribe shō</p>
+<p class="vi">…Trên đây là “thuật ngữ cơ bản thị trường tài chính Ⅱ”, cảm ơn đã xem hết. Go go Liberal Arts!</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 143 · cue 143</span>
+<p class="ja jp">お<ruby>疲<rt>つか</rt></ruby>れ<ruby>様<rt>さま</rt></ruby>でした。では<ruby>今回<rt>こんかい</rt></ruby>のまとめです。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0143.mp3')">▶</button></p>
+<p class="ro romaji">Otsukaresama deshita. de wa konkai no matome desu.</p>
+<p class="vi">Vất vả rồi. Vậy tổng kết lần này.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 144 · cue 144</span>
+<p class="ja jp">1<ruby>章<rt>しょう</rt></ruby>では<ruby>金利<rt>きんり</rt></ruby>とはお<ruby>金<rt>かね</rt></ruby>のレンタル<ruby>料<rt>りょう</rt></ruby>のことで<ruby>中央<rt>ちゅうおう</rt></ruby><ruby>銀行<rt>ぎんこう</rt></ruby>が<ruby>上<rt>あ</rt></ruby>げ<ruby>下<rt>さ</rt></ruby>げする<ruby>金利<rt>きんり</rt></ruby>を<ruby>短期<rt>たんき</rt></ruby><ruby>金利<rt>きんり</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0144.mp3')">▶</button></p>
+<p class="ro romaji">1 shō de wa kinri to wa okane no rentaru ryō no koto de chūō ginkō ga agesage suru kinri o tanki kinri</p>
+<p class="vi">Chương 1: lãi suất là tiền thuê của tiền, lãi suất ngân hàng trung ương tăng giảm gọi là lãi suất ngắn hạn;</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 145 · cue 145</span>
+<p class="ja jp">2<ruby>章<rt>しょう</rt></ruby>、<ruby>市場<rt>しじょう</rt></ruby>で<ruby>売買<rt>ばいばい</rt></ruby>される<ruby>債券<rt>さいけん</rt></ruby>の10<ruby>年<rt>ねん</rt></ruby>ものの<ruby>金利<rt>きんり</rt></ruby>を<ruby>長期<rt>ちょうき</rt></ruby><ruby>金利<rt>きんり</rt></ruby>と<ruby>呼<rt>よ</rt></ruby>ぶことを<ruby>学<rt>まな</rt></ruby>びました。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0145.mp3')">▶</button></p>
+<p class="ro romaji">2 shō, shijō de baibai sareru saiken no 10 nen mono no kinri o chōki kinri to yobu koto o manabimashita.</p>
+<p class="vi">Chương 2: học rằng lãi suất trái phiếu 10 năm giao dịch trên thị trường gọi là lãi suất dài hạn.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 146 · cue 146</span>
+<p class="ja jp">3<ruby>章<rt>しょう</rt></ruby>では<ruby>主<rt>おも</rt></ruby>なコモディティを<ruby>見<rt>み</rt></ruby>ていきました。<ruby>最後<rt>さいご</rt></ruby>4<ruby>章<rt>しょう</rt></ruby>ではデジタルゴールドと<ruby>呼<rt>よ</rt></ruby>ばれる<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0146.mp3')">▶</button></p>
+<p class="ro romaji">3 shō de wa omona komoditi o mite ikimashita. saigo 4 shō de wa dejitarugōrudo to yobareru</p>
+<p class="vi">Chương 3 đã xem các hàng hóa chính. Cuối cùng chương 4 đã xem tiền mã hóa gọi là vàng kỹ thuật số;</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 147 · cue 147</span>
+<p class="ja jp"><ruby>暗号<rt>あんごう</rt></ruby><ruby>資産<rt>しさん</rt></ruby>を<ruby>見<rt>み</rt></ruby>ていきました。<ruby>今回<rt>こんかい</rt></ruby>の1<ruby>章<rt>しょう</rt></ruby>と2<ruby>章<rt>しょう</rt></ruby>の<ruby>金利<rt>きんり</rt></ruby>はとても<ruby>大切<rt>たいせつ</rt></ruby>な<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0147.mp3')">▶</button></p>
+<p class="ro romaji">Angō shisan o mite ikimashita. konkai no 1 shō to 2 shō no kinri wa totemo taisetsu na</p>
+<p class="vi">…Lãi suất chương 1 và 2 lần này là kiến thức…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 148 · cue 148</span>
+<p class="ja jp"><ruby>知識<rt>ちしき</rt></ruby>になりますので<ruby>繰<rt>く</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>しみて、しっかり<ruby>覚<rt>おぼ</rt></ruby>えたいですね。さあ、やってまいりました。リベラル<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0148.mp3')">▶</button></p>
+<p class="ro romaji">Chishiki ni narimasu no de kurikaeshi mite, shikkari oboetai desu ne. sā, yatte mairimashita. riberaru</p>
+<p class="vi">…rất quan trọng nên xem lại nhiều lần, nhớ cho chắc nhé. Nào, đã tới lúc. Liberal…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 149 · cue 149</span>
+<p class="ja jp">ダーツルーレットのお<ruby>時間<rt>じかん</rt></ruby>です。<ruby>次回<rt>じかい</rt></ruby>はどの<ruby>分野<rt>ぶんや</rt></ruby>になるのでしょうか？<ruby>早速<rt>さっそく</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0149.mp3')">▶</button></p>
+<p class="ro romaji">Dātsurūretto no ojikan desu. jikai wa dono bun'ya ni naru no deshō ka? sassoku</p>
+<p class="vi">…giờ dart roulette. Lần sau thuộc lĩnh vực nào nhỉ? Ngay…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 150 · cue 150</span>
+<p class="ja jp">ダーツを<ruby>投<rt>な</rt></ruby>げてみましょう。<ruby>哲学<rt>てつがく</rt></ruby><ruby>対話<rt>たいわ</rt></ruby>に<ruby>命中<rt>めいちゅう</rt></ruby>しました。ということで<ruby>次回<rt>じかい</rt></ruby>の<ruby>予告<rt>よこく</rt></ruby>ですが、<ruby>究極<rt>きゅうきょく</rt></ruby>の<ruby>選択<rt>せんたく</rt></ruby><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0150.mp3')">▶</button></p>
+<p class="ro romaji">Dātsu o nagete mimashō. tetsugaku taiwa ni meichū shimashita. to iu koto de jikai no yokoku desu ga, kyūkyoku no sentaku</p>
+<p class="vi">…ném dart thôi. Trúng vào “Triết học đối thoại”. Vậy tiếp theo là dự báo: sự lựa chọn tối hậu…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 151 · cue 151</span>
+<p class="ja jp">あなたはどっちを<ruby>選<rt>えら</rt></ruby>ぶです。お<ruby>楽<rt>たの</rt></ruby>しみに。<ruby>偉人<rt>いじん</rt></ruby>の<ruby>名言<rt>めいげん</rt></ruby>、<ruby>古今<rt>ここん</rt></ruby><ruby>東西<rt>とうざい</rt></ruby>の<ruby>偉<rt>えら</rt></ruby>い<ruby>人<rt>ひと</rt></ruby>が<ruby>残<rt>のこ</rt></ruby>したいつの<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0151.mp3')">▶</button></p>
+<p class="ro romaji">Anata wa dotchi o erabu desu. otanoshimi ni. ijin no meigen, kokon tōzai no erai hito ga nokoshita itsu no</p>
+<p class="vi">…“Bạn chọn bên nào”. Đón xem. Danh ngôn vĩ nhân — lời người vĩ nhân Đông Tây cổ kim để lại từ thời…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 152 · cue 152</span>
+<p class="ja jp"><ruby>時代<rt>じだい</rt></ruby>にも<ruby>通<rt>つう</rt></ruby>じる<ruby>人<rt>ひと</rt></ruby>の<ruby>心<rt>こころ</rt></ruby>に<ruby>響<rt>ひび</rt></ruby>く<ruby>言葉<rt>ことば</rt></ruby>じゃ。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0152.mp3')">▶</button></p>
+<p class="ro romaji">Jidai ni mo tsūjiru hito no kokoro ni hibiku kotobaja.</p>
+<p class="vi">…thời nào cũng đúng, lời chạm đến lòng người.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 153 · cue 153</span>
+<p class="ja jp"><ruby>今回<rt>こんかい</rt></ruby>は「<ruby>投資<rt>とうし</rt></ruby>の<ruby>神<rt>かみ</rt></ruby><ruby>様<rt>さま</rt></ruby>」とも<ruby>言<rt>い</rt></ruby>われるウォーレン・バフェットさんの<ruby>言葉<rt>ことば</rt></ruby>。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0153.mp3')">▶</button></p>
+<p class="ro romaji">Konkai wa "tōshi no kamisama" to mo iwareru wōren bafetto-san no kotoba.</p>
+<p class="vi">Lần này là lời của Warren Buffett — được gọi là “thần đầu tư”.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 154 · cue 154</span>
+<p class="ja jp"><ruby>親切<rt>しんせつ</rt></ruby>はタダでできる<ruby>最良<rt>さいりょう</rt></ruby>の<ruby>投資<rt>とうし</rt></ruby>である。<ruby>親切<rt>しんせつ</rt></ruby>はタダでできる<ruby>最良<rt>さいりょう</rt></ruby>の<ruby>投資<rt>とうし</rt></ruby>である。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0154.mp3')">▶</button></p>
+<p class="ro romaji">Shinsetsu wa tada de dekiru sairyō no tōshi de aru. shinsetsu wa tada de dekiru sairyō no tōshi de aru.</p>
+<p class="vi">Lòng tử tế là khoản đầu tư tốt nhất mà không tốn tiền. Lòng tử tế là khoản đầu tư tốt nhất mà không tốn tiền.</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 155 · cue 155</span>
+<p class="ja jp"><ruby>人<rt>ひと</rt></ruby>に<ruby>優<rt>やさ</rt></ruby>しく<ruby>思<rt>おも</rt></ruby>いやりを<ruby>持<rt>も</rt></ruby>って<ruby>接<rt>せっ</rt></ruby>するということに1<ruby>円<rt>えん</rt></ruby>もお<ruby>金<rt>かね</rt></ruby>はかからないが<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0155.mp3')">▶</button></p>
+<p class="ro romaji">Hito ni yasashiku omoiyari o motte sessuru to iu koto ni 1 en mo okane wa kakaranai ga</p>
+<p class="vi">Thương người khác, đối xử với lòng nhân ái thì không tốn một yên nào,</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 156 · cue 156</span>
+<p class="ja jp">その<ruby>日<rt>ひび</rt></ruby>々の1<ruby>人<rt>にん</rt></ruby>の<ruby>思<rt>おも</rt></ruby>いやりはやがて<ruby>大<rt>おお</rt></ruby>きな<ruby>信頼<rt>しんらい</rt></ruby>や<ruby>素晴<rt>すば</rt></ruby>らしい<ruby>人間<rt>にんげん</rt></ruby><ruby>関係<rt>かんけい</rt></ruby>という<ruby>大<rt>おお</rt></ruby>きな<ruby>宝物<rt>たからもの</rt></ruby>と<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0156.mp3')">▶</button></p>
+<p class="ro romaji">Sono hibi no 1 nin no omoiyari wa yagate ōkina shinrai ya subarashii ningen kankei to iu ōkina takaramono to</p>
+<p class="vi">…lòng nhân ái mỗi ngày với mỗi người ấy rồi sẽ thành kho báu lớn là sự tin cậy và quan hệ tốt đẹp…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 157 · cue 157</span>
+<p class="ja jp">なって<ruby>自分<rt>じぶん</rt></ruby>に<ruby>返<rt>かえ</rt></ruby>ってくるという<ruby>意味<rt>いみ</rt></ruby>じゃ。お<ruby>金<rt>かね</rt></ruby>よりも<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>人<rt>ひと</rt></ruby>の<ruby>心<rt>こころ</rt></ruby>の<ruby>豊<rt>ゆた</rt></ruby>かさを<ruby>誰<rt>だれ</rt></ruby>よりも<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0157.mp3')">▶</button></p>
+<p class="ro romaji">Natte jibun ni kaette kuru to iu imi ja. okane yori mo taisetsu na hito no kokoro no yutakasa o dare yori mo</p>
+<p class="vi">…trở lại với mình. Ai cũng hiểu giàu có tâm hồn quan trọng hơn tiền…</p>
+</div>
+
+<div class="line-block">
+<span class="line-tag">Câu 158 · cue 158</span>
+<p class="ja jp"><ruby>深<rt>ふか</rt></ruby>く<ruby>理解<rt>りかい</rt></ruby>していた<ruby>人生<rt>じんせい</rt></ruby>の「<ruby>達人<rt>たつじん</rt></ruby>」いや、「<ruby>賢人<rt>けんじん</rt></ruby>」じゃのう。よろしくお<ruby>願<rt>ねが</rt></ruby>いします。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s0158.mp3')">▶</button></p>
+<p class="ro romaji">Fukaku rikai shite ita jinsei no "tatsujin" iya, "kenjin" ja nō. yoroshiku onegaishimasu.</p>
+<p class="vi">…là “cao thủ” cuộc đời, không, “triết nhân” đấy. Nhờ bạn ủng hộ.</p>
+</div>
+
+<h3>3 mẫu ngữ pháp thấy thật trong transcript</h3>
+
+<div class="grammar-card">
+<span class="pattern">〜と言われる / 〜と言われています</span>
+<p><strong>Nghĩa:</strong> “được gọi là…”, “người ta nói là…” — lối tường thuật bị động, rất hay dùng khi định nghĩa thuật ngữ/hiện tượng.</p>
+<div class="example">
+<p class="ja jp">デジタルゴールドとも<ruby>言<rt>い</rt></ruby>われる<ruby>暗号資産<rt>あんごうしさん</rt></ruby>についてです。(cue 115)</p>
+<p class="vi">Về tiền mã hóa — được gọi là “vàng kỹ thuật số”.</p>
+</div>
+<div class="example">
+<p class="ja jp">ゴールドが「<ruby>有事<rt>ゆうじ</rt></ruby>の<ruby>金<rt>きん</rt></ruby>」と<ruby>言<rt>い</rt></ruby>われる<ruby>理由<rt>りゆう</rt></ruby>であり…(cue 101)</p>
+<p class="vi">Đó là lý do vàng được gọi là “vàng thời chiến”.</p>
+</div>
+<p class="small">Ghi chú Hán Việt: <span class="jp">言</span> = Ngôn — <em>nói (言われる = được gọi là)</em>; <span class="jp">暗</span> = Ám — <em>tối, bí mật</em>; <span class="jp">号</span> = Hào — <em>hiệu, số hiệu</em>; <span class="jp">資</span> = Tư — <em>tài</em>; <span class="jp">産</span> = Sản — <em>sản sinh (暗号資産 = tiền mã hóa)</em>; <span class="jp">有</span> = Hữu — <em>có</em>; <span class="jp">事</span> = Sự — <em>việc, sự việc (有事 = thời chiến)</em>; <span class="jp">金</span> = Kim — <em>vàng, kim (有事の金 = vàng thời chiến)</em>; <span class="jp">理</span> = Lý — <em>lý lẽ</em>; <span class="jp">由</span> = Do — <em>nguyên do (理由 = lý do)</em>.</p>
+</div>
+
+<div class="grammar-card">
+<span class="pattern">〜ようになります</span>
+<p><strong>Nghĩa:</strong> “trở nên (có thể)…”, “kết quả là…” — diễn tả sự thay đổi trạng thái sau một nguyên nhân; xuất hiện khi nói đến kết quả của利上げ/利下げ.</p>
+<div class="example">
+<p class="ja jp">1<ruby>章<rt>しょう</rt></ruby>と2<ruby>章<rt>しょう</rt></ruby>を<ruby>見<rt>み</rt></ruby>ると、<ruby>話<rt>はなし</rt></ruby>が<ruby>分<rt>わか</rt></ruby>るようになります。(cue 17)</p>
+<p class="vi">Xem chương 1 và 2 là sẽ hiểu được câu chuyện.</p>
+</div>
+<div class="example">
+<p class="ja jp">また<ruby>預金<rt>よきん</rt></ruby>していると<ruby>利息<rt>りそく</rt></ruby>がたくさんつくのでお<ruby>金<rt>かね</rt></ruby>を<ruby>使<rt>つか</rt></ruby>わずに<ruby>溜<rt>た</rt></ruby>め<ruby>込<rt>こ</rt></ruby>もうと<ruby>思<rt>おも</rt></ruby>うようになります。(cue 44)</p>
+<p class="vi">Gửi tiền được nhiều lãi nên người ta trở thành không tiêu mà tích trữ lại.</p>
+</div>
+<p class="small">Ghi chú Hán Việt: <span class="jp">章</span> = Chương — <em>chương, mục (1章 = chương 1)</em>; <span class="jp">見</span> = Kiến — <em>xem, nhìn (見る = xem)</em>; <span class="jp">話</span> = Thoại — <em>lời, câu chuyện (話 = câu chuyện)</em>; <span class="jp">分</span> = Phần — <em>chia, hiểu (分かる = hiểu được)</em>; <span class="jp">預</span> = Dự — <em>gửi, cất (預金 = tiền gửi)</em>; <span class="jp">金</span> = Kim — <em>tiền (預金 = gửi tiền)</em>; <span class="jp">利</span> = Lợi — <em>lợi ích (利息 = tiền lãi)</em>; <span class="jp">息</span> = Tức — <em>nghỉ, lãi (利息 = tiền lãi)</em>; <span class="jp">使</span> = Sứ — <em>dùng (使う = dùng)</em>; <span class="jp">溜</span> = Lưu — <em>tích trữ (溜め込む = tích trữ)</em>; <span class="jp">込</span> = Nhập — <em>vào, dồn (溜め込む = tích trữ)</em>; <span class="jp">思</span> = Tư — <em>nhĩ, nghĩ (思う = nghĩ)</em>; <span class="jp">上</span> = Thượng — <em>lên (利上げ = tăng lãi suất)</em>; <span class="jp">下</span> = Hạ — <em>xuống (利下げ = giảm lãi suất)</em>.</p>
+</div>
+
+<div class="grammar-card">
+<span class="pattern">〜について</span>
+<p><strong>Nghĩa:</strong> “về…”, “liên quan đến…” — giới thiệu chủ đề sẽ bàn (thường đi với 見ていきます / 解説します).</p>
+<div class="example">
+<p class="ja jp"><ruby>債券<rt>さいけん</rt></ruby>の<ruby>仕組<rt>しく</rt></ruby>みについて早速、<ruby>見<rt>み</rt></ruby>ていきましょう。(cue 61)</p>
+<p class="vi">Về cơ chế trái phiếu, ngay lập tức cùng tìm hiểu nhé.</p>
+</div>
+<div class="example">
+<p class="ja jp">デジタルゴールドとも<ruby>言<rt>い</rt></ruby>われる<ruby>暗号資産<rt>あんごうしさん</rt></ruby>についてです。(cue 115)</p>
+<p class="vi">Là về tiền mã hóa — được gọi là vàng kỹ thuật số.</p>
+</div>
+<p class="small">Ghi chú Hán Việt: <span class="jp">債</span> = Trái — <em>nợ (債券 = trái phiếu)</em>; <span class="jp">券</span> = Khoán — <em>phiếu, vé (債券 = trái phiếu)</em>; <span class="jp">仕</span> = Sĩ — <em>làm, việc (仕組み = cơ chế)</em>; <span class="jp">組</span> = Tổ — <em>tổ hợp, sắp đặt (仕組み = cơ chế)</em>; <span class="jp">早</span> = Tảo — <em>sớm (早速 = ngay lập tức)</em>; <span class="jp">速</span> = Tốc — <em>nhanh (早速 = ngay lập tức)</em>; <span class="jp">見</span> = Kiến — <em>xem (見ていきましょう = cùng xem nào)</em>; <span class="jp">言</span> = Ngôn — <em>nói (言われる = được gọi là)</em>; <span class="jp">暗</span> = Ám — <em>tối, bí mật (暗号 = mật mã)</em>; <span class="jp">号</span> = Hào — <em>hiệu (暗号 = mật mã)</em>; <span class="jp">資</span> = Tư — <em>tài (資産 = tài sản)</em>; <span class="jp">産</span> = Sản — <em>sản sinh (資産 = tài sản)</em>; <span class="jp">解</span> = Giải — <em>giải (解説します = giải thích)</em>; <span class="jp">説</span> = Thuyết — <em>luận, thuyết (解説 = giải thích)</em>.</p>
+</div>
+</section>
+
+<section class="card" id="s3">
+<h2><span class="num">03</span> 3. Từ vựng — Vocabulary (12 từ)</h2>
+<p class="small">12 từ rút ra từ 158 câu của bài này. Cột cuối ghi cue xuất hiện.</p>
+
+<table class="data">
+<thead>
+<tr><th style="width:16%">漢字 / Từ</th><th style="width:14%">Kana</th><th style="width:14%">Romaji</th><th style="width:18%">Hán Việt</th><th style="width:38%">Nghĩa VI &amp; trong bài</th></tr>
+</thead>
+<tbody>
+<tr><td class="jp">金利</td><td class="kana">きんり</td><td class="romaji">kinri</td><td class="hv">Kim - Lợi</td><td>Lãi suất — <span class="jp">金利はお金のレンタル料です</span> (cue 18)</td></tr>
+<tr><td class="jp">債券</td><td class="kana">さいけん</td><td class="romaji">saiken</td><td class="hv">Trái - Khoán</td><td>Trái phiếu — <span class="jp">国や大企業が発行するお礼付きのチケット</span> (cue 62)</td></tr>
+<tr><td class="jp">利回り</td><td class="kana">りまわり</td><td class="romaji">rimawari</td><td class="hv">Lợi - Hồi</td><td>Lợi suất (của trái phiếu) — <span class="jp">10年もの国債の利回りが大幅に上昇</span> (cue 15, 58)</td></tr>
+<tr><td class="jp">短期金利</td><td class="kana">たんききんり</td><td class="romaji">tanki kinri</td><td class="hv">Đoản - Kỳ - Kim - Lợi</td><td>Lãi suất ngắn hạn (&lt;1 năm, NH trung ương điều khiển) — <span class="jp">短期金利と言います</span> (cue 55)</td></tr>
+<tr><td class="jp">長期金利</td><td class="kana">ちょうききんり</td><td class="romaji">chōki kinri</td><td class="hv">Trường - Kỳ - Kim - Lợi</td><td>Lãi suất dài hạn (VD: lợi suất TPCP 10 năm) — <span class="jp">長期金利の正体…債券</span> (cue 57, 59)</td></tr>
+<tr><td class="jp">中央銀行</td><td class="kana">ちゅうおうぎんこう</td><td class="romaji">chūō ginkō</td><td class="hv">Trung - Ương - Ngân - Hàng</td><td>Ngân hàng trung ương — <span class="jp">中央銀行は利上げ・利下げをして…調整</span> (cue 51)</td></tr>
+<tr><td class="jp">日銀</td><td class="kana">にちぎん</td><td class="romaji">nichigin</td><td class="hv">Nhật - Ngân</td><td>Ngân hàng Nhật Bản (viết tắt của 日本銀行) — <span class="jp">日本銀行、略して日銀</span> (cue 37)</td></tr>
+<tr><td class="jp">原油</td><td class="kana">げんゆ</td><td class="romaji">gen'yu</td><td class="hv">Nguyên - Du</td><td>Dầu thô — <span class="jp">ニューヨーク市場の原油は大きく値上がり</span> (cue 90)</td></tr>
+<tr><td class="jp">暗号資産</td><td class="kana">あんごうしさん</td><td class="romaji">angō shisan</td><td class="hv">Ám - Hào - Tư - Sản</td><td>Tiền mã hóa (crypto) — <span class="jp">暗号資産とは…デジタルなお金</span> (cue 117)</td></tr>
+<tr><td class="jp">元本</td><td class="kana">がんぽん</td><td class="romaji">ganpon</td><td class="hv">Nguyên - Bản</td><td>Vốn gốc (số tiền gửi/vay ban đầu) — <span class="jp">元のお金、元本と言います</span> (cue 20)</td></tr>
+<tr><td class="jp">利子</td><td class="kana">りし</td><td class="romaji">rishi</td><td class="hv">Lợi - Tử</td><td>Tiền lãi (trả cho người gửi) — <span class="jp">利息・利子がもらえますよね</span> (cue 19)</td></tr>
+<tr><td class="jp">コモディティ</td><td class="kana">こもでぃてぃ</td><td class="romaji">komoditi</td><td class="hv">商品 (Thương - Phẩm)</td><td>Hàng hóa nguyên liệu (vàng, dầu, lúa mì…) — <span class="jp">一言で言えば商品です</span> (cue 95)</td></tr>
+</tbody>
+</table>
+
+<div class="grammar-note" style="margin-top:12px">
+<strong>Hán Việt (漢越) — đọc theo Hán ngữ, tra từng chữ để nhớ gốc Hán:</strong><br>
+<span class="jp">金</span> = Kim — <em>kim loại, tiền (金利 = lãi suất)</em> · <span class="jp">利</span> = Lợi — <em>lợi ích, lãi (利子 = tiền lãi)</em> · <span class="jp">債</span> = Trái — <em>nợ (債券 = trái phiếu)</em> · <span class="jp">券</span> = Khoán — <em>phiếu, vé (債券 = trái phiếu)</em> · <span class="jp">回</span> = Hồi — <em>xoay vòng (利回り = lợi suất)</em><br>
+<span class="jp">短</span> = Đoạn — <em>ngắn (短期 = ngắn hạn)</em> · <span class="jp">長</span> = Trường — <em>dài (長期 = dài hạn)</em> · <span class="jp">期</span> = Kỳ — <em>giai kỳ, kỳ hạn</em> · <span class="jp">中</span> = Trung — <em>giữa</em> · <span class="jp">央</span> = Ương — <em>trung tâm (中央銀行 = NH trung ương)</em><br>
+<span class="jp">銀</span> = Ngân — <em>bạc, ngân (銀行 = ngân hàng)</em> · <span class="jp">日</span> = Nhật — <em>ngày, Nhật Bản (日銀)</em> · <span class="jp">原</span> = Nguyên — <em>gốc, nguyên (原油 = dầu thô)</em> · <span class="jp">油</span> = Du — <em>dầu</em> · <span class="jp">元</span> = Nguyên — <em>nguyên sơ (元本 = vốn gốc)</em><br>
+<span class="jp">本</span> = Bản — <em>gốc, quyển sách</em> · <span class="jp">子</span> = Tử — <em>hạt, con (利子 = tiền lãi)</em> · <span class="jp">暗</span> = Ám — <em>tối, bí mật (暗号 = mật mã)</em> · <span class="jp">号</span> = Hào — <em>hiệu, số hiệu</em> · <span class="jp">資</span> = Tư — <em>tài (資産 = tài sản)</em><br>
+<span class="jp">産</span> = Sản — <em>sản sinh (資産)</em> · <span class="jp">商</span> = Thương — <em>buôn bán (商品 = hàng hóa)</em> · <span class="jp">品</span> = Phẩm — <em>phẩm vật, đồ</em> · <span class="jp">経</span> = Kinh — <em>kinh qua (経済 = kinh tế)</em> · <span class="jp">済</span> = Tế — <em>chữa, xong (経済)</em><br>
+<span class="jp">市</span> = Thị — <em>chợ (市場 = thị trường)</em> · <span class="jp">場</span> = Tràng — <em>trường, chỗ (市場)</em> · <span class="jp">投</span> = Đầu — <em>ném, đầu tư (投資)</em> · <span class="jp">家</span> = Gia — <em>nhà, chuyên gia (投資家 = nhà đầu tư)</em> · <span class="jp">上</span> = Thượng — <em>trên, lên (上昇 = tăng)</em><br>
+<span class="jp">昇</span> = Thăng — <em>nâng lên (上昇 = tăng mạnh)</em> · <span class="jp">下</span> = Hạ — <em>dưới, xuống (下落 = giảm)</em> · <span class="jp">落</span> = Lạc — <em>rơi, sa (下落 = sụt)</em> · <span class="jp">変</span> = Biến — <em>biến đổi (変動 = biến động)</em> · <span class="jp">動</span> = Động — <em>chuyển động (変動)</em><br>
+<span class="jp">指</span> = Chỉ — <em>chỉ tay, chỉ số (指標)</em> · <span class="jp">標</span> = Tiêu — <em>tiêu chí (指標 = chỉ báo)</em> · <span class="jp">発</span> = Phát — <em>phát ra (発行 = phát hành)</em> · <span class="jp">行</span> = Hành / Hàng — <em>đi, hành động (発行 = phát hành); ngân hàng (銀行)</em> · <span class="jp">管</span> = Quản — <em>ống, quản lý (管理)</em><br>
+<span class="jp">理</span> = Lý — <em>lý lẽ, quản (管理 = quản lý)</em> · <span class="jp">監</span> = Giám — <em>giám sát (監視)</em> · <span class="jp">視</span> = Thị — <em>nhìn (監視 = giám sát)</em> · <span class="jp">取</span> = Thủ — <em>lấy (取引 = giao dịch)</em> · <span class="jp">引</span> = Dẫn — <em>kéo (取引)</em><br>
+<span class="jp">全</span> = Toàn — <em>toàn bộ (安全 = an toàn)</em> · <span class="jp">安</span> = An — <em>yên ổn, an (安全)</em> · <span class="jp">価</span> = Giá — <em>giá cả (価格)</em> · <span class="jp">格</span> = Cách — <em>cách thức, khuôn (価格 = giá cả)</em> · <span class="jp">値</span> = Trị — <em>giá trị, giá (値上がり = tăng giá)</em><br>
+<span class="jp">上</span> = Thượng — <em>lên (値上がり)</em> · <span class="jp">気</span> = Khí — <em>khí, tâm lý (投資心理)</em> · <span class="jp">心</span> = Tâm — <em>tim, tâm (心理 = tâm lý)</em> · <span class="jp">分</span> = Phần — <em>phân, chia (分かる = hiểu)</em> · <span class="jp">覚</span> = Giác — <em>nhận thức (覚える = ghi nhớ)</em><br>
+<span class="jp">国</span> = Quốc — <em>nước (国債 = trái phiếu chính phủ)</em> · <span class="jp">大</span> = Đại — <em>lớn (大企業 = tập đoàn lớn)</em> · <span class="jp">企</span> = Xí — <em>toan tính (企業 = doanh nghiệp)</em> · <span class="jp">業</span> = Nghiệp — <em>nghiệp, việc làm (企業 = doanh nghiệp)</em> · <span class="jp">礼</span> = Lễ — <em>lễ, lời cảm ơn (お礼付き = kèm lời cảm ơn)</em> · <span class="jp">幅</span> = Bức — <em>bề rộng (大幅 = mạnh, lớn)</em> · <span class="jp">言</span> = Ngôn — <em>nói (と言います = nói là)</em> · <span class="jp">正</span> = Chính — <em>chính, thật (正体 = thân phận thật)</em> · <span class="jp">体</span> = Thể — <em>thân, thể (正体 = thân phận)</em> · <span class="jp">息</span> = Tức — <em>hơi, nghỉ (利息 = tiền lãi)</em> · <span class="jp">調</span> = Điều — <em>điều hòa (調整 = điều chỉnh)</em> · <span class="jp">整</span> = Chỉnh — <em>chỉnh, sắp (調整 = điều chỉnh)</em> · <span class="jp">略</span> = Lược — <em>lược, tóm tắt (略して = tắt là)</em> · <span class="jp">一</span> = Nhất — <em>một (一言で言えば = nói một câu)</em> · <span class="jp">年</span> = Niên — <em>năm (10年もの = kỳ hạn 10 năm)</em> · <span class="jp">料</span> = Liệu — <em>phí, liệu (レンタル料 = tiền thuê)</em>
+</div>
+</section>
+
+<section class="card" id="s4">
+<h2><span class="num">04</span> 4. Bài tập — Exercises (5 câu)</h2>
+<p class="small">Làm hết rồi mới bấm <em>Xem đáp án</em>. Các dạng: điền kana (2 câu), chọn nghĩa (2 câu), romaji → JA (1 câu).</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B1</span> <strong>Điền kana:</strong> 10年もの国債の〈 <span class="blank">&nbsp;</span> 〉りが大幅に上昇しました。（利回り — lợi suất）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">まわ</span></li>
+<li><span class="opt">B.</span> <span class="jp">ばわ</span></li>
+<li><span class="opt">C.</span> <span class="jp">まえ</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — まわ (mawa)</p>
+<p><span class="jp">利回り</span> đọc <span class="kana">りまわり</span> (ri-ma-wa-ri): <span class="jp">利</span>=り, <span class="jp">回</span>=まわ(り), <span class="jp">り</span> còn lại. Cấu trúc: 〈りまわ〉り → chỗ trống cần <span class="kana">まわ</span>. Chữ B ばわ sai (không có âm gồ ở đây); chữ C まえ = <span class="jp">前</span> (trước) — nghĩa khác hẳn.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B2</span> <strong>Điền kana:</strong> 1<ruby>年<rt>ねん</rt></ruby>〈 <span class="blank">&nbsp;</span> 〉の<ruby>短<rt>みじか</rt></ruby>いお金のレンタル料を短期金利と言います。（未満 — dưới, chưa tới）</div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">みまん</span></li>
+<li><span class="opt">B.</span> <span class="jp">まんみ</span></li>
+<li><span class="opt">C.</span> <span class="jp">みまんい</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — みまん (miman)</p>
+<p><span class="jp">未満</span> đọc <span class="kana">みまん</span>: <span class="jp">未</span>=み, <span class="jp">満</span>=まん. <span class="jp">1年未満</span> = “dưới 1 năm” — chính là mốc của <span class="jp">短期金利</span> (cue 55). Chữ B đảo vần; chữ C thêm âm i thừa.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B3</span> <strong>Chọn nghĩa đúng:</strong> 債券の「シーソーの法則」：債券の価格が上がると金利は下がります。</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Giá trái phiếu lên thì lãi suất cũng lên (cùng chiều).</li>
+<li><span class="opt">B.</span> Giá trái phiếu lên thì lãi suất xuống (ngược chiều — luật seesaw).</li>
+<li><span class="opt">C.</span> Giá trái phiếu không ảnh hưởng gì tới lãi suất.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p>Cue 70: <span class="jp">債券の価格が上がると金利は下がります。</span> — “Giá trái phiếu tăng thì lãi suất giảm.” <span class="jp">シーソー</span> (seesaw) = cái đòn bảy hai đầu — hai bên luôn <strong>ngược chiều</strong> nhau; ngược lại (cue 71) giá xuống thì lãi suất lên.</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B4</span> <strong>Chọn nghĩa đúng:</strong> 利上げはインフレを抑える、止めるブレーキとなるのです。</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Giảm lãi suất là bàn đạp ga thúc đẩy lạm phát.</li>
+<li><span class="opt">B.</span> Tăng lãi suất là phanh hãm/kìm lạm phát lại.</li>
+<li><span class="opt">C.</span> Lãi suất không liên quan gì tới lạm phát.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p>Cue 45: <span class="jp">利上げはインフレを抑える、止めるブレーキとなるのです。</span> — <span class="jp">利上げ</span> = tăng lãi suất, <span class="jp">ブレーキ</span> = phanh (brake), <span class="jp">抑える</span> = kìm lại. Ngược với利下げ (cue 46–50) mới là <span class="jp">アクセル</span> (ga).</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">B5</span> <strong>Chọn JA đúng từ romaji:</strong> <em>"Kinri wa okane no rentaru ryō desu."</em></div>
+<ul class="choices">
+<li><span class="opt">A.</span> <span class="jp">金利はお金のレンタル料です。</span></li>
+<li><span class="opt">B.</span> <span class="jp">債券はお金のレンタル料です。</span></li>
+<li><span class="opt">C.</span> <span class="jp">金利はお金の元本です。</span></li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: A — 金利はお金のレンタル料です。</p>
+<p>Cue 18: <span class="jp">金利を一言でわかりやすく言えば、お金のレンタル料です。</span> — <span class="jp">金利</span>=kinri (lãi suất), <span class="jp">レンタル料</span>=rentaru ryō (tiền thuê). Chữ B đổi 債券 (trái phiếu); chữ C nói về 元本 (vốn gốc, cue 20) — hai từ khác trong bài.</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>5/5 bài tập → chuyển sang <a href="https://nguyenluunhatminh02.github.io/japanese-vlog-lessons/">danh sách bài</a> · làm sai 1–2 câu → đọc lại câu tương ứng ở mục 02 rồi làm lại · sai ≥3 → ôn lại 12 từ vựng (mục 03).</p>
+</div></div>
+</section>
+
+<section class="card" id="s5">
+<h2><span class="num">05</span> 5. Đoán hiểu — Comprehension (2 câu)</h2>
+<p class="small">Trả lời theo nội dung 158 câu ở mục 02. Bấm mở đáp án để đối chiếu.</p>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H1</span> Khi <span class="jp">利上げ</span> (tăng lãi suất) xảy ra, doanh nghiệp phản ứng thế nào?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Mua thêm thiết bị và xây nhà máy mới.</li>
+<li><span class="opt">B.</span> Tạm dừng mua thiết bị, nhà máy (vì tiền thuê đắt hơn).</li>
+<li><span class="opt">C.</span> Vay nhiều hơn để mở rộng sản xuất.</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: B</p>
+<p>Cue 41: <span class="jp">会社は金利が上がり、レンタル料が高くなったので、今は設備や工場を買うのをやめようとなります。</span> — lãi suất tăng → “tiền thuê” đắt → doanh nghiệp <strong>dừng mua</strong> thiết bị/nhà máy. Đó chính là lý do利上げ là “brake” của kinh tế (cue 45).</p>
+</div></details>
+</div>
+
+<div class="question">
+<div class="q-text"><span class="q-no">H2</span> Theo bài, “<span class="jp">長期金利の正体</span>” (thân phận thật của lãi suất dài hạn) là gì?</div>
+<ul class="choices">
+<li><span class="opt">A.</span> Cổ phiếu (株式)</li>
+<li><span class="opt">B.</span> Tỷ giá hối đoái (為替)</li>
+<li><span class="opt">C.</span> Trái phiếu (債券) — cụ thể là lợi suất TPCP 10 năm</li>
+</ul>
+<details class="answer"><summary>Xem đáp án</summary><div class="body">
+<p class="correct">✅ Đáp án: C — 債券</p>
+<p>Cue 59: <span class="jp">実はこの長期金利の正体こそが次の2章でお話する債券なんです。</span> — “Thân phận thật của lãi suất dài hạn chính là trái phiếu mà chương 2 sẽ nói.” Cụ thể là <span class="jp">10年もの国債の利回り</span> (cue 58, 67–68).</p>
+</div></details>
+</div>
+
+<div class="callout good"><div class="ct">Bảng chấm nhanh</div><div class="cb">
+<p>2/2 hiểu → hoàn thành Bài 47 · sai 1 câu → nghe lại cue tương ứng rồi trả lời lại · sai cả 2 → đọc lại mục 02 (mẫu grammar ở cuối mục 03 cũng giúp ích).</p>
+</div></div>
+</section>
+
+<nav class="pager">
+<a class="home" href="https://nguyenluunhatminh02.github.io/japanese-vlog-lessons/"><span class="dir">📚 Danh sách bài</span><span class="ttl">Về trang tổng quan — Japanese Vlog Lessons</span></a>
+</nav>
+
+<footer class="end">Japanese YouTube · Bài 47 / cues 1–158 — ニュースがわかる！金融マーケットの基礎用語【Ⅱ】 · Notion-ready HTML</footer>
+
+</div>
+<script>
+var _au=null;
+function playSeg(btn,id){
+  if(_au){_au.pause();document.querySelectorAll(".play-btn.playing").forEach(function(b){b.classList.remove("playing");b.textContent="▶";});}
+  if(btn.classList.contains("playing")){_au=null;return;}
+  _au=new Audio("audio/"+id);
+  _au.onended=function(){btn.classList.remove("playing");btn.textContent="▶";};
+  btn.classList.add("playing");btn.textContent="⏸";
+  _au.play();
+}
+</script>
+</body>
+</html>

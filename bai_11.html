@@ -192,16 +192,16 @@ rt {
 .vocab-hl rt { color: inherit; opacity: .75; }
 
 /* Sentence block */
-.sent {
+.line-block {
   border-left: 3px solid var(--accent);
   background: var(--paper-2);
   border-radius: 0 8px 8px 0;
   padding: 10px 14px;
   margin: 12px 0;
 }
-.sent .jp-sent { margin: 0 0 2px; }
-.sent .romaji-line { margin: 0 0 2px; }
-.sent .vi-line { margin: 0; font-size: 14px; color: var(--muted); }
+.line-block .jp-sent { margin: 0 0 2px; }
+.line-block .romaji-line { margin: 0 0 2px; }
+.line-block .vi-line { margin: 0; font-size: 14px; color: var(--muted); }
 .scene-h {
   display: flex;
   align-items: center;
@@ -435,35 +435,35 @@ details.answer .body .correct { color: var(--green); font-weight: 700; }
 <!-- SCENE A -->
 <div class="scene-h"><span class="tag">A</span><span class="ttl">Quán Cane’s — 特別なご当地フード</span></div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent">プラスチック</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s178.mp3')">▶</button>
 <p class="romaji romaji-line">purasuchikku</p>
 <p class="vi-line">Nhựa.</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> Danh từ mượn tiếng Anh "plastic" viết bằng katakana. Không có ngữ pháp đặc biệt — chỉ là từ đơn.</div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent"><span class="vocab-hl"><ruby>容器<rt>ようき</rt></ruby></span></p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s179.mp3')">▶</button>
 <p class="romaji romaji-line">yōki</p>
 <p class="vi-line">Hộp / khối đựng.</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> Danh từ <span class="jp">容器</span> (yōki) = hộp, vật chứa. Không có trợ từ hay ngữ pháp đặc biệt. <span style="color:var(--purple,#5b4bbd);font-weight:600">容器 — Hán Việt: Dung Khí</span></div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent"><span class="vocab-hl">しっかりしてる</span></p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s180.mp3')">▶</button>
 <p class="romaji romaji-line">shikkari shiteru</p>
 <p class="vi-line">Rất chắc chắn, ổn định.</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">しっかり</span> (trạng từ: chắc chắn) + <span class="jp">してる</span> = <span class="jp">している</span> (đang/trạng thái). Mẫu <span class="jp">〜ている</span> chỉ trạng thái kéo dài.</div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent">このCane'sは</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s181.mp3')">▶</button>
 <p class="romaji romaji-line">kono cane's wa</p>
 <p class="vi-line">Quán Cane's này…</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">この</span> (này) + danh từ + <span class="jp">は</span> (trợ từ chủ đề). Mẫu <span class="jp">この + N + は</span> = "cái N này thì…"</div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent"><span class="vocab-hl"><ruby>ご当地<rt>ごとうち</rt></ruby></span>フードだそうで</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s182.mp3')">▶</button>
 <p class="romaji romaji-line">gotōchi fūdo da sō de</p>
 <p class="vi-line">Nghe nói là đặc sản địa phương…</p>
@@ -471,14 +471,14 @@ details.answer .body .correct { color: var(--green); font-weight: 700; }
 </div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent"><span class="vocab-hl">ささみフライ</span>でした</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s183.mp3')">▶</button>
 <p class="romaji romaji-line">sasami furai deshita</p>
 <p class="vi-line">Là món gà nạc chiên (sasami fry).</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> Danh từ + <span class="jp">でした</span> = là (quá khứ lịch sự). <span class="jp">ささみフライ</span> = sasami fry (gà nạc chiên).</div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent"><ruby>日本<rt>にほん</rt></ruby>にはない...ですよね？</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s184.mp3')">▶</button>
 <p class="romaji romaji-line">nihon ni wa nai... desu yo ne?</p>
 <p class="vi-line">Ở Nhật không có... đúng không?</p>
@@ -489,14 +489,14 @@ details.answer .body .correct { color: var(--green); font-weight: 700; }
 <!-- SCENE B -->
 <div class="scene-h"><span class="tag">B</span><span class="ttl">Đặt món &amp; nhận đồ — 注文と受け取り</span></div>
 
-<div class="sent">
-<p class="jp-sent"><span class="vocab-hl"><ruby>飲み物<rt>のみもの</rt></ruby></span>は<span class="vocab-hl"><ruby>安定<rt>あんてい</rt></ruby></span>のレモネードです</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s185.mp3')">▶</button>
+<div class="line-block">
+<p class="jp-sent"><span class="vocab-hl"><ruby>飲<rt>の</rt></ruby>み物</span>は<span class="vocab-hl"><ruby>安定<rt>あんてい</rt></ruby></span>のレモネードです</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s185.mp3')">▶</button>
 <p class="romaji romaji-line">nomimono wa antei no remonēdo desu</p>
 <p class="vi-line">Đồ uống thì quen thuộc rồi — lemonade.</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">は</span> (chủ đề) + <span class="jp">の</span> (sở hữu/đặc trưng). <span class="jp">安定の</span> = "ổn định" theo nghĩa "luôn chọn cái này, quen thuộc". <span class="jp">です</span> = là (khẳng định lịch sự). <span style="color:var(--purple,#5b4bbd);font-weight:600">安定 — Hán Việt: An Định</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">飲 — Hán Việt: Ẩm</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">物 — Hán Việt: Vật</span></div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent"><span class="vocab-hl"><ruby>注文<rt>ちゅうもん</rt></ruby></span>がめちゃくちゃ<span class="vocab-hl"><ruby>緊張<rt>きんちょう</rt></ruby></span>したんですけど</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s186.mp3')">▶</button>
 <p class="romaji romaji-line">chūmon ga mechakucha kinchō shita n desu kedo</p>
 <p class="vi-line">Đặt món hồi hộp lắm nhưng mà…</p>
@@ -504,7 +504,7 @@ details.answer .body .correct { color: var(--green); font-weight: 700; }
 </div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent"><span class="vocab-hl">カタコト</span>の<span class="vocab-hl"><ruby>英語<rt>えいご</rt></ruby></span>でも<span class="vocab-hl"><ruby>理解<rt>りかい</rt></ruby></span>してくれました</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s187.mp3')">▶</button>
 <p class="romaji romaji-line">katakoto no eigo demo rikai shite kuremashita</p>
 <p class="vi-line">Nói bập bẹ tiếng Anh họ cũng hiểu.</p>
@@ -512,57 +512,57 @@ details.answer .body .correct { color: var(--green); font-weight: 700; }
 </div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent">ソースありましたわ</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s188.mp3')">▶</button>
 <p class="romaji romaji-line">sōsu arimashita wa</p>
 <p class="vi-line">Có nước sốt đó.</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">ありました</span> = có (quá khứ lịch sự của あります). <span class="jp">わ</span> = trợ từ cuối câu (thường nữ dùng, nhấn mạnh cảm xúc).</div>
 </div>
 
-<div class="sent">
-<p class="jp-sent"><span class="vocab-hl"><ruby>受け取り<rt>うけとり</rt></ruby><ruby>時<rt>とき</rt></ruby></span>に<span class="vocab-hl"><ruby>名前<rt>なまえ</rt></ruby></span>を<span class="vocab-hl"><ruby>呼<rt>よ</rt></ruby>んでくださる</span>のですが</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s189.mp3')">▶</button>
+<div class="line-block">
+<p class="jp-sent"><span class="vocab-hl"><ruby>受<rt>う</rt></ruby>け取り<ruby>時<rt>とき</rt></ruby></span>に<span class="vocab-hl"><ruby>名前<rt>なまえ</rt></ruby></span>を<span class="vocab-hl"><ruby>呼<rt>よ</rt></ruby>んでくださる</span>のですが</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s189.mp3')">▶</button>
 <p class="romaji romaji-line">uketori-toki ni namae o yonde kudasaru no desu ga</p>
 <p class="vi-line">Lúc nhận đồ họ gọi tên mình, nhưng mà…</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">に</span> (thời điểm) + <span class="jp">を</span> (tân ngữ) + <span class="jp">てくださる</span> (tôn kính: ai đó làm cho mình) + <span class="jp">のですが</span> = giải thích nhưng mà (mềm mại). Mẫu <span class="jp">〜てくださる</span> thể hiện sự biết ơn.<br><span style="color:var(--purple,#5b4bbd);font-weight:600"><span style="color:var(--purple,#5b4bbd);font-weight:600">受 — Hán Việt: Thụ</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">取 — Hán Việt: Thủ</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">時 — Hán Việt: Thời</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">名 — Hán Việt: Danh</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">前 — Hán Việt: Tiền</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">呼 — Hán Việt: Hô</span></span>
 </div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent">しおねると<span class="vocab-hl">ローマ字</span>で<span class="vocab-hl"><ruby>伝<rt>つた</rt></ruby>えたら</span></p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s190.mp3')">▶</button>
 <p class="romaji romaji-line">shioneru to rōmaji de tsutaetara</p>
 <p class="vi-line">Mình ghi "shioneru" bằng chữ Latin…</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">と</span> = và/với. <span class="jp">で</span> = bằng (phương tiện/cách thức). <span class="jp">〜たら</span> = khi/nếu (điều kiện). <span class="jp">ローマ字</span> = chữ Latin. <span style="color:var(--purple,#5b4bbd);font-weight:600">字 — Hán Việt: Tự</span> · <span style="color:var(--purple,#5b4bbd);font-weight:600">伝 — Hán Việt: Truyền</span></div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent">しおにる...？</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s191.mp3')">▶</button>
 <p class="romaji romaji-line">shioniru...?</p>
 <p class="vi-line">"Shioniru...?" (họ đọc nhầm).</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> Câu hỏi với dấu <span class="jp">...</span> thể hiện sự ngập ngừng, không chắc chắn. Đây là cách đọc nhầm tên từ "shioneru" thành "shioniru".</div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent">しお...に...る...？</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s192.mp3')">▶</button>
 <p class="romaji romaji-line">shio...ni...ru...?</p>
 <p class="vi-line">"Shi...o...ni...ru...?" (đọc ngập ngừng).</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> Câu hỏi ngắt quãng với nhiều dấu <span class="jp">...</span> thể hiện sự ngập ngừng, đọc chậm từng âm tiết.</div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent">みたいな感じで</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s193.mp3')">▶</button>
 <p class="romaji romaji-line">mitai na kanji de</p>
 <p class="vi-line">Kiểu như vậy đó…</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">みたいな</span> = giống như, kiểu như. <span class="jp">感じで</span> = bằng cách/bằng cảm giác. <span class="jp">で</span> = bằng/với (phương tiện). <span style="color:var(--purple,#5b4bbd);font-weight:600">感 — Hán Việt: Cảm</span></div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent"><span class="vocab-hl"><ruby>呼<rt>よ</rt></ruby>ばれました</span></p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s194.mp3')">▶</button>
 <p class="romaji romaji-line">yobaremashita</p>
 <p class="vi-line">Bị gọi (tên) thế đó.</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">呼ばれました</span> = bị gọi (thể bị động quá khứ lịch sự). <span class="jp">呼ぶ</span> (gọi) → <span class="jp">呼ばれる</span> (bị gọi) → <span class="jp">呼ばれました</span> (quá khứ). <span style="color:var(--purple,#5b4bbd);font-weight:600">呼 — Hán Việt: Hô</span></div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent"><span class="vocab-hl"><ruby>海外<rt>かいがい</rt></ruby></span>では<span class="vocab-hl"><ruby>通用<rt>つうよう</rt></ruby></span>しなさそうな<span class="vocab-hl"><ruby>名前<rt>なまえ</rt></ruby></span>です</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s195.mp3')">▶</button>
 <p class="romaji romaji-line">kaigai de wa tsūyō shinasasō na namae desu</p>
 <p class="vi-line">Tên có vẻ không thông dụng ở nước ngoài.</p>
@@ -573,28 +573,28 @@ details.answer .body .correct { color: var(--green); font-weight: 700; }
 <!-- SCENE C -->
 <div class="scene-h"><span class="tag">C</span><span class="ttl">Ngắm đồ &amp; về — ウィンドウショッピングとトロリーバス</span></div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent"><span class="vocab-hl">ウィンドウショッピング</span>を<span class="vocab-hl"><ruby>楽<rt>たの</rt></ruby>しんで</span></p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s196.mp3')">▶</button>
 <p class="romaji romaji-line">windō shoppingu o tanoshinde</p>
 <p class="vi-line">Đi ngắm đồ qua cửa sổ cho vui (window shopping).</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">を</span> (tân ngữ) + <span class="jp">楽しんで</span> = thể て của <span class="jp">楽しむ</span> (tận hưởng). Mẫu <span class="jp">〜て</span> liên kết câu hoặc chỉ phương tiện. <span style="color:var(--purple,#5b4bbd);font-weight:600">楽 — Hán Việt: Lạc</span></div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent"><span class="vocab-hl">トロリーバス</span>で<span class="vocab-hl"><ruby>帰<rt>かえ</rt></ruby>ります</span></p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s197.mp3')">▶</button>
 <p class="romaji romaji-line">tororī basu de kaerimasu</p>
 <p class="vi-line">Về bằng xe buýt trolley.</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">で</span> = bằng (phương tiện). <span class="jp">帰ります</span> = về (lịch sự). Mẫu <span class="jp">Nで + V</span> = làm gì bằng N. <span style="color:var(--purple,#5b4bbd);font-weight:600">帰 — Hán Việt: Quy</span></div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent">テーマパークに<span class="vocab-hl"><ruby>来<rt>き</rt></ruby>た</span>ような<span class="vocab-hl"><ruby>可愛<rt>かわい</rt></ruby>い</span>デザイン</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s198.mp3')">▶</button>
 <p class="romaji romaji-line">tēma pāku ni kita yōna kawaii dezain</p>
 <p class="vi-line">Thiết kế dễ thương như công viên giải trí…</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="jp">に</span> (đến) + <span class="jp">来た</span> (quá khứ của 来る) + <span class="jp">ような</span> = giống như. <span class="jp">可愛い</span> = dễ thương. Mẫu <span class="jp">〜たような</span> so sánh. <span style="color:var(--purple,#5b4bbd);font-weight:600">来 — Hán Việt: Lai</span> <span style="color:var(--purple,#5b4bbd);font-weight:600">可愛 — Hán Việt: Khả Ái</span></div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent">ザ・<span class="vocab-hl"><ruby>外国<rt>がいこく</rt></ruby></span>を<span class="vocab-hl"><ruby>味<rt>あじ</rt></ruby>わえて</span><span class="vocab-hl"><ruby>嬉<rt>うれ</rt></ruby>しい</span>です</p><button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s199.mp3')">▶</button>
 <p class="romaji romaji-line">za gaikoku o ajiwaete ureshii desu</p>
 <p class="vi-line">Sướng vì được "thử" nước ngoài rõ rệt.</p>
@@ -619,10 +619,10 @@ details.answer .body .correct { color: var(--green); font-weight: 700; }
 <tr><td class="jp"><ruby>容器<rt>ようき</rt></ruby></td><td class="kana">ようき</td><td class="romaji">yōki</td><td class="hv">Dung Khí</td><td>Hộp, khối đựng</td></tr>
 <tr><td class="jp"><ruby>ご当地<rt>ごとうち</rt></ruby></td><td class="kana">ごとうち</td><td class="romaji">gotōchi</td><td class="hv">Đương Địa</td><td>Đặc sản địa phương</td></tr>
 <tr><td class="jp">ささみ</td><td class="kana">ささみ</td><td class="romaji">sasami</td><td class="hv">—</td><td>Ức/philê gà nạc</td></tr>
-<tr><td class="jp"><ruby>飲み物<rt>のみもの</rt></ruby></td><td class="kana">のみもの</td><td class="romaji">nomimono</td><td class="hv">Ẩm Vật</td><td>Đồ uống</td></tr>
+<tr><td class="jp"><ruby>飲<rt>の</rt></ruby>み物</td><td class="kana">のみもの</td><td class="romaji">nomimono</td><td class="hv">Ẩm Vật</td><td>Đồ uống</td></tr>
 <tr><td class="jp"><ruby>注文<rt>ちゅうもん</rt></ruby></td><td class="kana">ちゅうもん</td><td class="romaji">chūmon</td><td class="hv">Chú Văn</td><td>Việc đặt món, gọi món</td></tr>
 <tr><td class="jp">カタコト</td><td class="kana">かたこと</td><td class="romaji">katakoto</td><td class="hv">—</td><td>Bập bẹ (nói tiếng nước ngoài)</td></tr>
-<tr><td class="jp"><ruby>受け取り<rt>うけとり</rt></ruby></td><td class="kana">うけとり</td><td class="romaji">uketori</td><td class="hv">Thụ Thủ</td><td>Việc nhận đồ</td></tr>
+<tr><td class="jp"><ruby>受<rt>う</rt></ruby>け取り</td><td class="kana">うけとり</td><td class="romaji">uketori</td><td class="hv">Thụ Thủ</td><td>Việc nhận đồ</td></tr>
 <tr><td class="jp"><ruby>名前<rt>なまえ</rt></ruby></td><td class="kana">なまえ</td><td class="romaji">namae</td><td class="hv">Danh Tiền</td><td>Tên</td></tr>
 <tr><td class="jp">ウィンドウショッピング</td><td class="kana">うぃんどうしょっぴんぐ</td><td class="romaji">windō shoppingu</td><td class="hv">—</td><td>Ngắm đồ qua cửa sổ (không mua)</td></tr>
 <tr><td class="jp">トロリーバス</td><td class="kana">とろりーばす</td><td class="romaji">tororī basu</td><td class="hv">—</td><td>Xe buýt trolley (xe buýt có dây điện)</td></tr>

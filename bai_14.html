@@ -189,16 +189,16 @@ rt {
   font-weight: 600;
 }
 .vocab-hl rt { color: inherit; opacity: .75; }
-.sent {
+.line-block {
   border-left: 3px solid var(--accent);
   background: var(--paper-2);
   border-radius: 0 8px 8px 0;
   padding: 10px 14px;
   margin: 12px 0;
 }
-.sent .jp-sent { margin: 0 0 2px; }
-.sent .romaji-line { margin: 0 0 2px; }
-.sent .vi-line { margin: 0; font-size: 14px; color: var(--muted); }
+.line-block .jp-sent { margin: 0 0 2px; }
+.line-block .romaji-line { margin: 0 0 2px; }
+.line-block .vi-line { margin: 0; font-size: 14px; color: var(--muted); }
 .scene-h {
   display: flex;
   align-items: center;
@@ -408,56 +408,56 @@ details.answer .body ul li { margin: 3px 0; }
 
 <div class="scene-h"><span class="tag">A</span><span class="ttl">Lên xe buýt &amp; tới outlet</span></div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent">ではバスに乗って</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s242.mp3')">▶</button>
 <p class="romaji romaji-line">de wa basu ni notte</p>
 <p class="vi-line">Vậy mình lên xe buýt nhé —</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜に乗って</span> — dạng て của <span class="jp">乗る</span> (lên xe/phương tiện), dùng để nối chuỗi hành động: "lên xe buýt rồi…". <span class="jp">で</span> trong <span class="jp">では</span> là trợ từ nhấn mạnh "vậy thì". <span class="jp">に</span> chỉ phương tiện được lên (xe buýt). <span style="color:var(--purple,#5b4bbd);font-weight:600">乗 — Hán Việt: Thừa</span></div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent">グアムプレミア<span class="vocab-hl">アウトレット</span>まで行きます</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s243.mp3')">▶</button>
 <p class="romaji romaji-line">guamu puremia autoreto made ikimasu</p>
 <p class="vi-line">đi tới Guam Premier Outlet.</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜まで行きます</span> — <span class="jp">まで</span> = "tới, cho tới" (chỉ giới hạn điểm đến). <span class="jp">行きます</span> (行く) ở dạng kính ngữ ます. Không có <span class="jp">に</span> trước đích khi dùng <span class="jp">まで</span>: <span class="jp">Nまで行きます</span> = "đi tới N". <span style="color:var(--purple,#5b4bbd);font-weight:600">行 — Hán Việt: Hành</span></div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent"><span class="vocab-hl">グアムといえば</span>、<ruby>日本人<rt>にほんじん</rt></ruby>に人気の<span class="vocab-hl"><ruby>観光地<rt>かんこうち</rt></ruby></span>というイメージでしたが</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s244.mp3')">▶</button>
 <p class="romaji romaji-line">guamu to ieba, nihonjin ni ninki no kankōchi to iu imēji deshita ga</p>
 <p class="vi-line">Nói về Guam thì mình vẫn tưởng đó là <span class="vocab-hl">điểm du lịch</span> nổi tiếng với người Nhật, nhưng…</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜といえば</span> — "nói về N thì…" (mở chủ đề). <span class="pattern">〜という〜</span> — "tên gọi/kiểu của N" (イメージ = hình ảnh "là…"). <span class="jp">に</span> chỉ đối tượng yêu thích (日本人<strong>に</strong>人気 = nổi tiếng <em>với</em> người Nhật). <span class="jp">が</span> cuối câu = tương phản "nhưng…" (ngắt ý chờ tiếp). <span style="color:var(--purple,#5b4bbd);font-weight:600">日 — Hán Việt: Nhật · 本 — Hán Việt: Bổn · 人 — Hán Việt: Nhân · 気 — Hán Việt: Khí · 観 — Hán Việt: Quan · 光 — Hán Việt: Quang · 地 — Hán Việt: Địa</span></div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent">最近は<span class="vocab-hl">円安</span>などで</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s245.mp3')">▶</button>
 <p class="romaji romaji-line">saikin wa en-yasu nado de</p>
 <p class="vi-line">dạo này nhờ <span class="vocab-hl">đồng yen yếu</span> v.v…</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜などで</span> — <span class="jp">で</span> chỉ nguyên nhân/chiếu lý "nhờ, vì". <span class="jp">など</span> = "v.v., v.v…" (liệt kê không đầy đủ). <span class="jp">円安</span> (えんやす) = yen yếu — so với <span class="jp">円高</span> (yen mạnh). <span style="color:var(--purple,#5b4bbd);font-weight:600">最 — Hán Việt: Tối · 近 — Hán Việt: Cận · 円 — Hán Việt: Viên · 安 — Hán Việt: An</span></div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent">かなり<ruby>旅行者数<rt>りょこうしゃすう</rt></ruby>としては<ruby>減<rt>へ</rt></ruby>っていると聞いていました</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s246.mp3')">▶</button>
 <p class="romaji romaji-line">Kanari ryokōsha-sū to shite wa hette iru to kiite imashita.</p>
 <p class="vi-line">mình nghe nói <strong>số khách du lịch giảm khá nhiều</strong>.</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜と聞いていました</span> — "đã nghe nói là…" (dạng quá khứ ている của 聞く, giữ trạng thái "vẫn còn nghe"). <span class="pattern">〜としては</span> — "với tư cách là N" (đứng dưới góc độ đó). <span class="jp">減っている</span> = đang giảm, trạng thái kéo dài. <span class="jp">かなり</span> = "khá, khá nhiều". <span style="color:var(--purple,#5b4bbd);font-weight:600">旅 — Hán Việt: Lữ · 行 — Hán Việt: Hành · 者 — Hán Việt: Giả · 数 — Hán Việt: Số · 減 — Hán Việt: Giảm · 聞 — Hán Việt: Văn</span></div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent">でもバス<ruby>停<rt>てい</rt></ruby>で<ruby>困<rt>こま</rt></ruby>っている人がいた<ruby>時<rt>とき</rt></ruby></p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s247.mp3')">▶</button>
 <p class="romaji romaji-line">demo basu-tei de komatteiru hito ga ita toki</p>
 <p class="vi-line">Nhưng khi có người ở <span class="vocab-hl">trạm xe buýt</span> đang lúng túng,</p>
-<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜時</span> — "khi, lúc" (nối mệnh đề đứng trước bằng dạng dictionary/た). <span class="pattern">〜ている人がいた</span> — ている (đang làm)修饰 người + いた (quá khứ của いる). <span class="jp">で</span> chỉ nơi chốn xảy ra (バス<strong>停で</strong>困っている = đang lúng túng <em>tại</em> trạm). <span class="jp">が</span> = chủ ngữ "có người…". <span style="color:var(--purple,#5b4bbd);font-weight:600">停 — Hán Việt: Đình · 困 — Hán Việt: Khốn · 人 — Hán Việt: Nhân · 時 — Hán Việt: Thời</span></div>
+<div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜時</span> — "khi, lúc" (nối mệnh đề đứng trước bằng dạng dictionary/た). <span class="pattern">〜ている人がいた</span> — ている (đang làm)修飾 người + いた (quá khứ của いる). <span class="jp">で</span> chỉ nơi chốn xảy ra (バス<strong>停で</strong>困っている = đang lúng túng <em>tại</em> trạm). <span class="jp">が</span> = chủ ngữ "có người…". <span style="color:var(--purple,#5b4bbd);font-weight:600">停 — Hán Việt: Đình · 困 — Hán Việt: Khốn · 人 — Hán Việt: Nhân · 時 — Hán Việt: Thời</span></div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent"><ruby>運転手<rt>うんてんしゅ</rt></ruby>さんが<ruby>真<rt>ま</rt></ruby>っ先に<ruby>日本語<rt>にほんご</rt></ruby>で話しかけているのを見ると</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s248.mp3')">▶</button>
 <p class="romaji romaji-line">untenshu-san ga massaki ni nihongo de hanashikakete iru no o miru to</p>
 <p class="vi-line">mà thấy <span class="vocab-hl">tài xế</span> <strong>nói tiếng Nhật trước tiên</strong>,</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜のを見ると</span> — "khi nhìn thấy (ai) làm X" (の nominalizes mệnh đề trước 見る). <span class="pattern">話しかけている</span> — ている của 話しかける (đang lên tiếng/chào). <span class="jp">に</span> chỉ đối tượng nói (話しかけ<strong>ている</strong>). <span class="jp">で</span> chỉ phương tiện/ngôn ngữ (日本語<strong>で</strong> = bằng tiếng Nhật). <span class="jp">真っ先に</span> = "trước tiên, đầu tiên". <span style="color:var(--purple,#5b4bbd);font-weight:600">運 — Hán Việt: Vận · 転 — Hán Việt: Chuyển · 手 — Hán Việt: Thủ · 真 — Hán Việt: Chân · 先 — Hán Việt: Tiên · 日 — Hán Việt: Nhật · 本 — Hán Việt: Bổn · 語 — Hán Việt: Ngữ · 話 — Hán Việt: Thoại · 見 — Hán Việt: Kiến</span></div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent">今でも日本人がよく<ruby>訪<rt>おとず</rt></ruby>れているんだなと思いますね</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s249.mp3')">▶</button>
 <p class="romaji romaji-line">ima demo nihonjin ga yoku otozurete irun da na to omoimasu ne</p>
 <p class="vi-line">mình nghĩ: hóa ra giờ đây người Nhật vẫn ghé tới nhiều lắm.</p>
@@ -466,21 +466,21 @@ details.answer .body ul li { margin: 3px 0; }
 
 <div class="scene-h"><span class="tag">B</span><span class="ttl">Dùng app gọi xe STROLL</span></div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent">アウトレットに<ruby>到着<rt>とうちゃく</rt></ruby>したら</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s250.mp3')">▶</button>
 <p class="romaji romaji-line">autoreto ni tōchaku shitara</p>
 <p class="vi-line">Tới <span class="vocab-hl">outlet</span> rồi,</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜たら</span> — dạng条件 của する → したら: "sau khi làm X" (nhấn mạnh mốc hoàn thành rồi làm bước sau). <span class="jp">に</span> chỉ đích của sự đến (アウトレット<strong>に</strong>到着 = tới outlet). <span class="pattern">到着する</span> = đến nơi (từ Hán). Câu này là nửa đầu, nối tiếp bằng câu sau (ここから…). <span style="color:var(--purple,#5b4bbd);font-weight:600">到 — Hán Việt: Đáo · 着 — Hán Việt: Trước</span></div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent">ここから<span class="vocab-hl"><ruby>配車<rt>はいしゃ</rt></ruby></span>アプリ「STROLL」を使います</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s251.mp3')">▶</button>
 <p class="romaji romaji-line">koko kara haisha apuri "SUTORŌRU" o tsukaimasu</p>
 <p class="vi-line">từ đây tôi dùng app <strong>gọi xe</strong> "STROLL".</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜を使います</span> — "dùng N" (使う → 使います, kính ngữ). <span class="jp">から</span> chỉ điểm xuất phát (ここから = từ đây). <span class="jp">を</span> = trợ từ tân ngữ (app<strong>を</strong>使います). <span class="jp">配車</span> (はいしゃ) = việc gọi xe qua app. <span style="color:var(--purple,#5b4bbd);font-weight:600">配 — Hán Việt: Phối · 車 — Hán Việt: Xa · 使 — Hán Việt: Sứ</span></div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent">Uberみたいな感じです</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s252.mp3')">▶</button>
 <p class="romaji romaji-line">Ūbā mitai na kanji desu</p>
 <p class="vi-line">Cảm giác giống Uber vậy.</p>
@@ -489,56 +489,56 @@ details.answer .body ul li { margin: 3px 0; }
 
 <div class="scene-h"><span class="tag">C</span><span class="ttl">Vì sao cần xe riêng / STROLL</span></div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent">おそらく<span class="vocab-hl">パンデミック</span>の<ruby>影響<rt>えいきょう</rt></ruby>などもあると思うのですが</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s253.mp3')">▶</button>
 <p class="romaji romaji-line">osoraku pandemikku no eikyō nado mo aru to omou no desu ga</p>
 <p class="vi-line">Mình nghĩ cũng do ảnh hưởng của <span class="vocab-hl">đại dịch</span> v.v…</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜もあると思うのですが</span> — <span class="jp">も</span> = "cũng" (liệt kê thêm), <span class="pattern">〜と思う</span> = "mình nghĩ là…", <span class="jp">のですが</span> = "nhưng mà…" (giữ ý mở, chờ nói tiếp). <span class="jp">の</span> nối định ngữ (パンデミックの影響 = ảnh hưởng của đại dịch). <span class="jp">おそらく</span> = "có lẽ". <span style="color:var(--purple,#5b4bbd);font-weight:600">影 — Hán Việt: Ảnh · 響 — Hán Việt: Hưởng · 思 — Hán Việt: Tư</span></div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent">バスが<ruby>基本<rt>きほん</rt></ruby>アウトレットから</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s254.mp3')">▶</button>
 <p class="romaji romaji-line">basu ga kihon autoreto kara</p>
 <p class="vi-line">Về cơ bản, xe buýt chỉ chạy từ outlet…</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜が〜から</span> — <span class="jp">が</span> = chủ ngữ (バス<strong>が</strong> = xe buýt thì…), <span class="jp">から</span> = "từ" (điểm xuất phát). <span class="jp">基本</span> (きほん) = về cơ bản (trạng từ). Câu đang dở, nối tiếp câu sau: chỉ chạy <em>giữa</em> hai chỗ. <span style="color:var(--purple,#5b4bbd);font-weight:600">基 — Hán Việt: Cơ · 本 — Hán Việt: Bổn</span></div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent"><ruby>昨日<rt>きのう</rt></ruby>行ったマイクロネシアモールの<ruby>間<rt>あいだ</rt></ruby>でしか<ruby>走<rt>はし</rt></ruby>ってないんですね</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s255.mp3')">▶</button>
 <p class="romaji romaji-line">kinō itta Maikuroneshia mōru no aida de shika hashittenai n desu ne</p>
 <p class="vi-line">— chỉ chạy trong khoảng giữa outlet và khu Micronesia Mall mà mình đi hôm qua thôi.</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜でしか〜ない</span> — "chỉ…tại/trong N" (nhấn mạnh giới hạn). <span class="jp">しか</span> + thể phủ định = "chỉ có…thôi". <span class="pattern">〜の間</span> — "khoảng giữa, trong khoảng". <span class="jp">行った</span> = dạng quá khứ của 行く (đã đi) bổ nghĩa cho モール. <span class="jp">んですね</span> = giải thích + cảm thán "hóa ra là…". <span style="color:var(--purple,#5b4bbd);font-weight:600">昨 — Hán Việt: Tạc · 日 — Hán Việt: Nhật · 行 — Hán Việt: Hành · 間 — Hán Việt: Gian · 走 — Hán Việt: Tẩu</span></div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent">その先の<span class="vocab-hl"><ruby>観光<rt>かんこう</rt></ruby>スポット</span>に行くバスなどは<span class="vocab-hl"><ruby>廃止<rt>はいし</rt></ruby></span>となってしまっています</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s256.mp3')">▶</button>
 <p class="romaji romaji-line">sono saki no kankō supotto ni iku basu nado wa haishi to natte shimatte imasu</p>
 <p class="vi-line">Các chuyến xe buýt tới những <span class="vocab-hl">điểm du lịch</span> phía trước thì <strong>đã bị hủy</strong> rồi.</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜など</span> — "v.v., những thứ như…" (liệt kê không đầy đủ). <span class="pattern">〜となってしまっています</span> — <span class="jp">となる</span> = "trở thành" (kết quả), <span class="jp">てしまう</span> = "đã…mất rồi" (tiếc nuối), <span class="jp">ています</span> = trạng thái kéo dài. <span class="jp">に行く</span> = "đi tới N" (に chỉ đích). <span class="jp">その先</span> = "phía trước đó". <span style="color:var(--purple,#5b4bbd);font-weight:600">先 — Hán Việt: Tiên · 観 — Hán Việt: Quan · 光 — Hán Việt: Quang · 行 — Hán Việt: Hành · 廃 — Hán Việt: Phế · 止 — Hán Việt: Chỉ</span></div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent">なので<span class="vocab-hl">レンタカー</span>がないといけないです</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s257.mp3')">▶</button>
 <p class="romaji romaji-line">nanode rentakā ga nai to ikenai desu</p>
 <p class="vi-line">Vì vậy <strong>bắt buộc phải có xe thuê</strong>.</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜なので</span> — "vì vậy, do đó" (liên từ chỉ nguyên nhân). <span class="pattern">〜がないといけない</span> — "không có N thì không được" = "bắt buộc phải có N". <span class="jp">レンタカー</span> = xe thuê (rent-a-car). <span class="jp">が</span> = chủ ngữ (xe thuê <strong>thì</strong> phải có).</div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent">でも最近はSTROLLがかなり<ruby>普及<rt>ふきゅう</rt></ruby>しているみたいで</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s258.mp3')">▶</button>
 <p class="romaji romaji-line">demo saikin wa SUTORŌRU ga kanari fukyū shite iru mitai de</p>
 <p class="vi-line">Nhưng dạo này STROLL có vẻ <span class="vocab-hl">phổ biến</span> khá…</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">〜みたいで</span> — "có vẻ như…" (dạng て của みたい, nối câu). <span class="jp">かなり</span> = "khá, khá nhiều" (trạng từ chỉ mức độ). <span class="pattern">普及している</span> — ている của 普及する (đang phổ biến, trạng thái kéo dài). <span class="jp">でも</span> = "nhưng" (đối lập với câu trước). <span style="color:var(--purple,#5b4bbd);font-weight:600">最 — Hán Việt: Tối · 近 — Hán Việt: Cận · 普 — Hán Việt: Phổ · 及 — Hán Việt: Cập</span></div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent">すぐに<span class="vocab-hl"><ruby>配車<rt>はいしゃ</rt></ruby></span>できました</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s259.mp3')">▶</button>
 <p class="romaji romaji-line">sugu ni haisha dekimashita</p>
 <p class="vi-line">gọi xe ngay được luôn.</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">すぐに〜できました</span> — "ngay lập tức…đã có thể". <span class="jp">すぐに</span> = "ngay, lập tức" (trạng từ). <span class="pattern">配車できました</span> — できる (có thể) dạng quá khứ できました = "đã gọi xe được". <span class="jp">配車</span> (はいしゃ) = việc gọi xe qua app. <span style="color:var(--purple,#5b4bbd);font-weight:600">配 — Hán Việt: Phối · 車 — Hán Việt: Xa</span></div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent"><ruby>目的地<rt>もくてきち</rt></ruby>もアプリで<ruby>指定<rt>してい</rt></ruby>するので<ruby>安心<rt>あんしん</rt></ruby>です（金額も先に決まります）</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s260.mp3')">▶</button>
 <p class="romaji romaji-line">mokutekichi mo apuri de shitei suru no de anshin desu (kingaku mo saki ni kimarimasu)</p>
 <p class="vi-line"><strong>Điểm đến</strong> cũng chỉ định trên app nên <strong>yên tâm</strong> (số tiền cũng chốt trước).</p>
@@ -547,14 +547,14 @@ details.answer .body ul li { margin: 3px 0; }
 
 <div class="scene-h"><span class="tag">D</span><span class="ttl">Cảnh đẹp từ trên xe</span></div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent">車で10<ruby>分<rt>ぷん</rt></ruby></p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s261.mp3')">▶</button>
 <p class="romaji romaji-line">kuruma de juppun</p>
 <p class="vi-line">Đi xe 10 phút là…</p>
 <div class="grammar-note"><strong>Ngữ pháp:</strong> <span class="pattern">車で10分</span> — <span class="jp">で</span> chỉ phương tiện (bằng xe). <span class="jp">10分</span> (じゅっぷん) = 10 phút (đọc đặc biệt: じゅっ + ぷん). Câu này là cụm danh từ chỉ thời gian, nối tiếp câu sau. <span style="color:var(--purple,#5b4bbd);font-weight:600">車 — Hán Việt: Xa · 分 — Hán Việt: Phân</span></div>
 </div>
 
-<div class="sent">
+<div class="line-block">
 <p class="jp-sent">ハガニアの<ruby>街<rt>まち</rt></ruby>とタモン<ruby>湾<rt>わん</rt></ruby>の<span class="vocab-hl"><ruby>絶景<rt>ぜっけい</rt></ruby></span>を一<ruby>望<rt>ぼう</rt></ruby>できます</p><button class="play-btn" type="button" aria-label="Nghe audio" onclick="playSeg(this,'s262.mp3')">▶</button>
 <p class="romaji romaji-line">hagania no machi to tamon-wan no zekkei o ichibō dekimasu</p>
 <p class="vi-line">tầm nhìn bao quát cả phố Hagatna và vịnh Tamon — <span class="vocab-hl">cảnh đẹp mê hồn</span>.</p>

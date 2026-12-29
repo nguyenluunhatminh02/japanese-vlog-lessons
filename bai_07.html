@@ -461,10 +461,10 @@ details.answer .body ul li { margin: 3px 0; }
   margin: 14px 0;
 }
 .scene h3 { margin: 2px 0 8px; font-size: 15.5px; }
-.line { padding: 8px 0; border-bottom: 1px dashed var(--line); }
-.line:last-child { border-bottom: 0; padding-bottom: 2px; }
-.line .jp-sent { font-size: 1.1em; }
-.line .vi { font-size: 14px; color: var(--muted); margin: 2px 0 0; }
+.line-block { padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.line-block:last-child { border-bottom: 0; padding-bottom: 2px; }
+.line-block .jp-sent { font-size: 1.1em; }
+.line-block .vi { font-size: 14px; color: var(--muted); margin: 2px 0 0; }
 
 /* ===== Grammar note ===== */
 .grammar-note {
@@ -555,8 +555,8 @@ details.answer .body ul li { margin: 3px 0; }
 <div class="scene">
 <h3>🚿 Cảnh A — Tiện nghi trong phòng (cues 104–108)</h3>
 
-<div class="line">
-<p class="jp-sent">お<ruby>手洗い<rt>てあらい</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>にシャワールームがあります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s104.mp3')">▶</button></p>
+<div class="line-block">
+<p class="jp-sent">お<ruby>手洗<rt>てあら</rt></ruby>いの<ruby>前<rt>まえ</rt></ruby>にシャワールームがあります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s104.mp3')">▶</button></p>
 <p class="romaji">o-tearai no mae ni shawā rūmu ga arimasu.</p>
 <p class="vi">Trước nhà vệ sinh có phòng tắm sen.</p>
 <div class="grammar-note">
@@ -567,7 +567,7 @@ details.answer .body ul li { margin: 3px 0; }
 </div>
 </div>
 
-<div class="line">
+<div class="line-block">
 <p class="jp-sent">テレビとお<ruby>水<rt>みず</rt></ruby>3<ruby>本<rt>ぼん</rt></ruby>、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s105.mp3')">▶</button></p>
 <p class="romaji">terebi to o-mizu sanbon,</p>
 <p class="vi">Tivi và 3 chai nước,</p>
@@ -579,7 +579,7 @@ details.answer .body ul li { margin: 3px 0; }
 </div>
 </div>
 
-<div class="line">
+<div class="line-block">
 <p class="jp-sent">ポットや<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>もあって、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s106.mp3')">▶</button></p>
 <p class="romaji">potto ya reizōko mo atte,</p>
 <p class="vi">cả ấm đun và tủ lạnh cũng có,</p>
@@ -593,7 +593,7 @@ details.answer .body ul li { margin: 3px 0; }
 </div>
 </div>
 
-<div class="line">
+<div class="line-block">
 <p class="jp-sent"><span class="vocab-hl">ウェルカムドリンク</span>で、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s107.mp3')">▶</button></p>
 <p class="romaji">werukamu dorinku de,</p>
 <p class="vi">cùng đồ uống chào mừng,</p>
@@ -605,7 +605,7 @@ details.answer .body ul li { margin: 3px 0; }
 </div>
 </div>
 
-<div class="line">
+<div class="line-block">
 <p class="jp-sent">なんと<span class="vocab-hl">ワイン</span>とマカロンがありました！<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s108.mp3')">▶</button></p>
 <p class="romaji">nanto wain to makaron ga arimashita!</p>
 <p class="vi">thật bất ngờ, có cả rượu vang và macaron!</p>
@@ -621,7 +621,7 @@ details.answer .body ul li { margin: 3px 0; }
 <div class="scene">
 <h3>🏋️ Cảnh B — Tiện ích khách sạn (cues 109–113)</h3>
 
-<div class="line">
+<div class="line-block">
 <p class="jp-sent"><ruby>ホテル内<rt>ホテルない</rt></ruby>には24<ruby>時間<rt>じかん</rt></ruby><ruby>使<rt>つか</rt></ruby>える<span class="vocab-hl">ジム</span>や、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s109.mp3')">▶</button></p>
 <p class="romaji">hoteru-nai ni wa nijū-jikan tsukaeru jimu ya,</p>
 <p class="vi">Trong khách sạn có phòng gym dùng 24 giờ,</p>
@@ -633,7 +633,7 @@ details.answer .body ul li { margin: 3px 0; }
 </div>
 </div>
 
-<div class="line">
+<div class="line-block">
 <p class="jp-sent">ランドリールームもあります。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s110.mp3')">▶</button></p>
 <p class="romaji">randorī rūmu mo arimasu.</p>
 <p class="vi">có cả phòng giặt.</p>
@@ -645,7 +645,7 @@ details.answer .body ul li { margin: 3px 0; }
 </div>
 </div>
 
-<div class="line">
+<div class="line-block">
 <p class="jp-sent"><ruby>有料<rt>ゆうりょう</rt></ruby>でキッズルームもあるので、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s111.mp3')">▶</button></p>
 <p class="romaji">yūryō de kizzu rūmu mo aru node,</p>
 <p class="vi">Có cả phòng trẻ em (trả phí) nữa,</p>
@@ -659,7 +659,7 @@ details.answer .body ul li { margin: 3px 0; }
 </div>
 </div>
 
-<div class="line">
+<div class="line-block">
 <p class="jp-sent"><ruby>家族<rt>かぞく</rt></ruby><ruby>連<rt>づ</rt></ruby>れの方も<ruby>安心<rt>あんしん</rt></ruby>して<ruby>利用<rt>りよう</rt></ruby>できますね。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s112.mp3')">▶</button></p>
 <p class="romaji">kazoku-zure no kata mo anshin shite riyō dekimasu ne.</p>
 <p class="vi">nên gia đình có con cũng yên tâm sử dụng nhỉ.</p>
@@ -672,7 +672,7 @@ details.answer .body ul li { margin: 3px 0; }
 </div>
 </div>
 
-<div class="line">
+<div class="line-block">
 <p class="jp-sent">グアム<ruby>最大級<rt>さいだいきゅう</rt></ruby>のパイプオルガンを<ruby>備<rt>そな</rt></ruby>えるウエディングチャペルも。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s113.mp3')">▶</button></p>
 <p class="romaji">guamu saidaikyū no paipu orugan o sonaeru uedingu chaperu mo.</p>
 <p class="vi">Còn có nhà nguyện cưới gắn đàn ống lớn nhất Guam nữa.</p>
@@ -688,7 +688,7 @@ details.answer .body ul li { margin: 3px 0; }
 <div class="scene">
 <h3>🍽️ Cảnh C — Bữa tối ở lounge (cues 114–120)</h3>
 
-<div class="line">
+<div class="line-block">
 <p class="jp-sent">今日はもう<ruby>夕方<rt>ゆうがた</rt></ruby>の5<ruby>時<rt>じ</rt></ruby>なので、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s114.mp3')">▶</button></p>
 <p class="romaji">kyō wa mō yūgata no go-ji na node,</p>
 <p class="vi">Hôm nay đã gần 5 giờ chiều rồi nên,</p>
@@ -700,7 +700,7 @@ details.answer .body ul li { margin: 3px 0; }
 </div>
 </div>
 
-<div class="line">
+<div class="line-block">
 <p class="jp-sent"><ruby>ホテル内<rt>ホテルない</rt></ruby>の<span class="vocab-hl">ラウンジ</span>でご<ruby>飯<rt>はん</rt></ruby>を食べます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s115.mp3')">▶</button></p>
 <p class="romaji">hoteru-nai no raunji de gohan o tabemasu.</p>
 <p class="vi">mình ăn tối ở sảnh (lounge) trong khách sạn.</p>
@@ -714,7 +714,7 @@ details.answer .body ul li { margin: 3px 0; }
 </div>
 </div>
 
-<div class="line">
+<div class="line-block">
 <p class="jp-sent"><ruby>正式<rt>せいしき</rt></ruby>な<ruby>夕食<rt>ゆうしょく</rt></ruby><ruby>会場<rt>かいじょう</rt></ruby>ではないのですが、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s116.mp3')">▶</button></p>
 <p class="romaji">seishiki na yūshoku kaijō dewa nai no desu ga,</p>
 <p class="vi">Dù không phải phòng tiệc tối chính thức,</p>
@@ -728,7 +728,7 @@ details.answer .body ul li { margin: 3px 0; }
 </div>
 </div>
 
-<div class="line">
+<div class="line-block">
 <p class="jp-sent">ご飯もデザートも本当に<ruby>種類<rt>しゅるい</rt></ruby><ruby>豊富<rt>ほうふ</rt></ruby>で、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s117.mp3')">▶</button></p>
 <p class="romaji">gohan mo dezāto mo hontō ni shurui hōfu de,</p>
 <p class="vi">đồ ăn và tráng miệng đều phong phú lắm,</p>
@@ -740,7 +740,7 @@ details.answer .body ul li { margin: 3px 0; }
 </div>
 </div>
 
-<div class="line">
+<div class="line-block">
 <p class="jp-sent"><ruby>全部<rt>ぜんぶ</rt></ruby>は<ruby>取<rt>と</rt></ruby>りきれませんでした。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s118.mp3')">▶</button></p>
 <p class="romaji">zenbu wa torikiremasen deshita.</p>
 <p class="vi">mình không ăn hết được.</p>
@@ -752,7 +752,7 @@ details.answer .body ul li { margin: 3px 0; }
 </div>
 </div>
 
-<div class="line">
+<div class="line-block">
 <p class="jp-sent">お<ruby>酒<rt>さけ</rt></ruby>も<ruby>飲<rt>の</rt></ruby>み放題、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s119.mp3')">▶</button></p>
 <p class="romaji">osake mo nomihōdai,</p>
 <p class="vi">Rượu cũng uống thỏa thích,</p>
@@ -764,7 +764,7 @@ details.answer .body ul li { margin: 3px 0; }
 </div>
 </div>
 
-<div class="line">
+<div class="line-block">
 <p class="jp-sent">プールと<ruby>海<rt>うみ</rt></ruby>を<ruby>見<rt>み</rt></ruby>ながらいただきます。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s120.mp3')">▶</button></p>
 <p class="romaji">pūru to umi o minagara itadakimasu.</p>
 <p class="vi">mình vừa ngắm hồ bơi và biển vừa ăn.</p>
@@ -781,7 +781,7 @@ details.answer .body ul li { margin: 3px 0; }
 <div class="scene">
 <h3>🌅 Cảnh D — Hoàng hôn bất ngờ (cues 121–127)</h3>
 
-<div class="line">
+<div class="line-block">
 <p class="jp-sent"><ruby>空<rt>そら</rt></ruby>が<ruby>曇<rt>くも</rt></ruby>っていてちょっぴり<ruby>残念<rt>ざんねん</rt></ruby>に<ruby>思<rt>おも</rt></ruby>っていたのですが、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s121.mp3')">▶</button></p>
 <p class="romaji">sora ga kumotte itte choppuri zannen ni omotte ita no desu ga,</p>
 <p class="vi">Trời hơi nhiều mây nên mình hơi tiếc, nhưng mà,</p>
@@ -794,7 +794,7 @@ details.answer .body ul li { margin: 3px 0; }
 </div>
 </div>
 
-<div class="line">
+<div class="line-block">
 <p class="jp-sent">なんと、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s122.mp3')">▶</button></p>
 <p class="romaji">nanto,</p>
 <p class="vi">thật bất ngờ —</p>
@@ -805,7 +805,7 @@ details.answer .body ul li { margin: 3px 0; }
 </div>
 </div>
 
-<div class="line">
+<div class="line-block">
 <p class="jp-sent">こんなに綺麗な<span class="vocab-hl">夕焼け</span>を<ruby>見<rt>み</rt></ruby>ることができました！<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s123.mp3')">▶</button></p>
 <p class="romaji">konna ni kirei na yūyake o miru koto ga dekimashita!</p>
 <p class="vi">mình được thấy hoàng hôn đẹp như vậy!</p>
@@ -820,7 +820,7 @@ details.answer .body ul li { margin: 3px 0; }
 </div>
 </div>
 
-<div class="line">
+<div class="line-block">
 <p class="jp-sent">ホテルの方も、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s124.mp3')">▶</button></p>
 <p class="romaji">hoteru no kata mo,</p>
 <p class="vi">phía khách sạn cũng bảo,</p>
@@ -832,8 +832,8 @@ details.answer .body ul li { margin: 3px 0; }
 </div>
 </div>
 
-<div class="line">
-<p class="jp-sent">こんなに綺麗なのは<ruby>久しぶり<rt>ひさしぶり</rt></ruby>ですと、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s125.mp3')">▶</button></p>
+<div class="line-block">
+<p class="jp-sent">こんなに綺麗なのは<ruby>久<rt>ひさ</rt></ruby>しぶりですと、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s125.mp3')">▶</button></p>
 <p class="romaji">konna ni kirei na no wa hisashiburi desu to,</p>
 <p class="vi">"lâu lắm rồi mới thấy đẹp vậy",</p>
 <div class="grammar-note">
@@ -845,7 +845,7 @@ details.answer .body ul li { margin: 3px 0; }
 </div>
 </div>
 
-<div class="line">
+<div class="line-block">
 <p class="jp-sent">おっしゃっていたので、<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s126.mp3')">▶</button></p>
 <p class="romaji">osshatte ita node,</p>
 <p class="vi">nghe nói thế nên</p>
@@ -858,7 +858,7 @@ details.answer .body ul li { margin: 3px 0; }
 </div>
 </div>
 
-<div class="line">
+<div class="line-block">
 <p class="jp-sent">なかなかラッキーですね。<button class="play-btn" type="button" aria-label="Nghe audio câu này" onclick="playSeg(this,'s127.mp3')">▶</button></p>
 <p class="romaji">nakanaka rakkī desu ne.</p>
 <p class="vi">đúng là may mắn thật đấy.</p>
